@@ -1,0 +1,9 @@
+Talk: Semantic Technologies to Enhance Interoperability Between Multi-Energy Networks ([Claudio Sesto](https://www.linkedin.com/in/claudio-sesto-7182b7154/), RSE S.p.A.) at [AIOTI Semantic Interoperability Workshop](https://www.ercim.eu/events/aioti-workshop-on-semantic-interoperability-for-digital-twins#outline-agenda) 
+
+* Vlado [posted on linkedin](https://www.linkedin.com/feed/update/urn:li:share:7292946592683220992/): [Claudio Sesto](https://www.linkedin.com/in/claudio-sesto-7182b7154/) of [Ricerca sul Sistema Energetico \- RSE SpA](https://www.linkedin.com/company/ricerca-sul-sistema-energetico---rse-spa/) made a great presentation on [\#electricalCim](https://www.linkedin.com/feed/hashtag/?keywords=electricalcim&highlightedUpdateUrns=urn%3Ali%3Aactivity%3A7292946593681440768) and [\#BIM](https://www.linkedin.com/feed/hashtag/?keywords=bim&highlightedUpdateUrns=urn%3Ali%3Aactivity%3A7292946593681440768) / [\#IFC](https://www.linkedin.com/feed/hashtag/?keywords=ifc&highlightedUpdateUrns=urn%3Ali%3Aactivity%3A7292946593681440768), using [Ontotext](https://www.linkedin.com/company/ontotext-ad/) [\#GraphDB](https://www.linkedin.com/feed/hashtag/?keywords=graphdb&highlightedUpdateUrns=urn%3Ali%3Aactivity%3A7292946593681440768) and [Ontopic](https://www.linkedin.com/company/ontopic-vkg/) [\#ONTOP](https://www.linkedin.com/feed/hashtag/?keywords=ontop&highlightedUpdateUrns=urn%3Ali%3Aactivity%3A7292946593681440768) and time-series. Looking forward to collaboration\!  
+* Vlado: We can gain a lot if we collaborate on IFC-CIM.   
+* Svein: I assume that CIM \- BIM is done by object mapping.  
+* Vlado: they use GraphDB and ONTOP virtualization, and timeseries\!
+* Bottom of slide 6: reference about CIM-BIM work.
+* Slide 10: particularly interested in harmonization of CIM with IFC   
+
