@@ -1,5 +1,4 @@
 ﻿
-## Intro
 Our offer sec 3.3 describes a "CIM demo":
 - Internal project https://gitlab.ontotext.com/sol/demonstrators/statnett that
 - It's setup with Nordic44 data (see [Datasets](Datasets.md)) and a GraphQL schema over "half" of the CIM ontologies.
@@ -7,7 +6,7 @@ Our offer sec 3.3 describes a "CIM demo":
 - The ontology is also old because it was taken before [Inst4CIM-KG/rdfs-improved](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdfs-improved)
 - It doesn't have any integration between GraphQL and LLM: instead I talked with ChatGPT and pasted queries to `graphiql` manually.
 
-### Links
+# Links
 - GraphDB: https://cim.ontotext.com/graphdb/ user `readonly`, password `123456789`
 - SPARQL editor: https://cim.ontotext.com/graphdb/sparql 
 - SPARQL endpoint: https://cim.ontotext.com/graphdb/repositories/cim 
@@ -18,7 +17,7 @@ Our offer sec 3.3 describes a "CIM demo":
 
 Note: GraphDB-Elastic synchronization is currently disabled.
 
-## 3.3 CIM Demo 
+# Demo 
 Description from offer:
 
 This is a demo of SPARQL, GraphQL and LLM querying with CIM data. We think that it is fundamentally important for this project since it shows some pragmatic and innovative approaches for working with CIM data and simplified querying using GraphQL. We would be grateful for a chance to show you an online demo in an interview.
@@ -34,7 +33,7 @@ We wanted to show how CIM can be queried with GraphQL, so we converted the ontol
   * CIM Non-primitive types (having `cims:stereotype "CIMDatatype"`): eg `cim:ActivePower` maps to `cim:Float` and thereon to `xsd:float`
 * Allowed prop names to start with capital letter and include a dot
 
-### 3.3.1 CIM Property Shortening
+## Property Shortening
 
 We initiated a discussion in the CIM Semantics WG about shortening prop names to remove the domain class name prefix. See analysis and details in [CIM-shorten.md](https://github.com/VladimirAlexiev/soml/blob/master/owl2soml/CIM-shorten.md).
 
@@ -106,7 +105,7 @@ query psrWithLocationPointsAndVoltage {
 ```
 This is quite easier for an LLM to generate because it's more natural, and the LLM doesn't need to remember which abstract superclass to use in the prop name (eg identifiedObject for name, conductingEquipment for baseVoltage, and powerSystemResource for location).
 
-### 3.3.2 CIM SPARQL Queries
+## CIM SPARQL Queries
 
 CIM is a complex but straightforward ontology, so it takes some getting used to in order to write SPARQL queries. The Nordic 44 data is relatively small as KGs go, so all queries ran very fast (we wrote about 15 queries).
 
@@ -251,7 +250,8 @@ select ?res ?type ?name ?descr ?voltage ?seq ?x ?y {
 - But most of the time one needs to use complex UNION clauses for each kind of object, and each multivalued property
 - Compare to the GraphQL query in the previous section, which is quite simpler, and gets all data of 2 kinds of objects with location info.
 
-### 3.3.3 CIM GraphQL Queries
+## CIM GraphQL Queries
+
 We've shown a GraphQL query in section CIM Property Shortening. Here are some more. Please note some GraphQL shorthands:
 - `id` is the node URI, 
 - `type` is rdf:type,
@@ -289,19 +289,20 @@ query NO2_Substations {
 }
 ```
 
-### 3.3.4 CIM Elastic indexing and Kibana Visualizations
+## Elastic indexing and Kibana Visualizations
 The Ontotext Semantic Search addon (works together with Semantic Objects) indexes CIM data in Elasticsearch. Then we use Kibana to make charts and maps. Kibana is a powerful analytics environment that works over Elastic data. Visualizations are made using the [Vega-Lite](https://vega.github.io/vega-lite/) declarative visualization language. Eg here is a map of substations and transmission lines, where color distinguishes the voltage and the tooltip shows basic info about these objects. The chart is coded in JSON that you can see on the right:
 
 ![](img/CIM-map-kibana-vega-light.png)
 
-### 3.3.5 CIM LLM NLQ
+## LLM NLQ
 Now we come to the most interesting part: using LLM for CIM NLQ, by translating natural language questions to GraphQL queries. 
 
-#### 3.3.5.1 Understanding CIM UML Diagrams
+### Understanding CIM UML Diagrams
 You can try some exotic things with chatGPT, eg to read a UML diagram, give it some example GraphQL, ask it to make more queries.
 (Omitted)
 
-#### 3.3.5.2 CIM SOML Schema and LLM Prompt
+### SOML Schema
+
 But we already have a SOML schema, which is simple YAML and much easier for an LLM to understand and remember. We generated it from the CIM ontologies (see CIM Demo above). Using "half" of the CIM/CGMES ontologies results in a 260k chars generated SOML schema; adding Elasticsearch details (which fields to index and how) adds 2k to the size. These schemas include all kinds of detail, eg:
 ```yaml
 objects:
@@ -351,7 +352,7 @@ ControlInterface:
 This allows us to communicate bigger schemas without overflowing the LLM's conversation buffer (token limit). A token is about 4 chars, and modern LLMs have much bigger token buffers than before, so even bigger schemas can be accommodated. But by simplifying the schema, we can feed the LLM huge schemas, and it can still keep its "attention span". The reduced schema was made with the soml-simplify script (which itself was generated by LLM!).
 Now we're ready to make a system prompt, thus asking the LM to always keep these instructions in mind:
 
-##### System Prompt
+### LLM System Prompt
 You are Electrical CIM Navigator, a chatbot that can make GraphQL queries for the provided entity schema.
 Schema details:
 - Object names are followed by `ISA` (parent) then props
@@ -375,7 +376,7 @@ GraphQL details:
 Entity schema:
 `<statnett-simplified.yaml>`
 
-#### 3.3.5.3 CIM LLM Dialog
+### LLM Dialog
 
 Now we can ask the LLM to make queries for us. `Q:` is from the user, `A:` from the LLM, and `C:` a comment.
 
@@ -546,7 +547,7 @@ The response has a part about AC transmission line and then a part about substat
       },
 ```
 
-#### 3.3.5.4 CIM Map with LLM
+### Map with LLM
 Q: See this sample data. Make a map. Use color for voltage levels (low: blue, high: red). Overlay over OpenStreetMap. 
 
 A: I can guide you through the process so you can create it on your own. Based on the data structure you provided, here's a step-by-step guide:
@@ -611,7 +612,7 @@ The result is an HTML page with an interactive map. It shows tooltips over AClin
 
 ![](img/locations-show.png)
 
-### In Summary
+## In Summary
 
 In summary, LLM helps a lot with analytical tasks, but the best results are obtained when the human and LLM work together. 
 - LLM needed plenty of advice and corrections from the human to fetch the right data. Some human expertise about the structure and meaning of data was needed.
