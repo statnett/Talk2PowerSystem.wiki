@@ -1,26 +1,10 @@
-﻿# Intro
-
+﻿# Tasks
 - https://github.com/statnett/Talk2PowerSystem/issues/16 DONE consider derived (shortcut) props
 - https://github.com/statnett/Talk2PowerSystem/issues/20 cimex ontology: decide prefix and prop names
 - https://github.com/Sveino/Inst4CIM-KG/issues/156 CIM needs subproperties
 
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
-**Table of Contents**
-
-- [Intro](#intro)
-    - [Complex Query](#complex-query)
-    - [LLM Explanation and Simplification](#llm-explanation-and-simplification)
-- [Reasoning](#reasoning)
-    - [Derived Props](#derived-props)
-    - [Inference](#inference)
-    - [Discussion and Prior Examples](#discussion-and-prior-examples)
-    - [Implementing Reasoning](#implementing-reasoning)
-- [Simplified Query](#simplified-query)
-
-<!-- markdown-toc end -->
-
-## Complex Query
-Consider this [Demo1](Demo1.md) question:
+# Complex Query
+Consider this [Demo1](Demo1) question:
 - **Q1.3 Substation Connectivity** "List all substations that are connected via an AC-line or a DC line to substation named XYZ".
 
 The query for it looks like this: (saved query `Q3`)
@@ -107,9 +91,7 @@ WHERE {
 ```
 Ok, this is easier to **read**, but not easier to **understand or generate**, and it's a lot **less efficient** (0.8s vs 0.1s) because it does DISTINCT at the end only.
 
-# Reasoning
-
-## Derived Props
+# Derived Props
 
 The query can be simplified a lot if we add derived props.
 Assume a namespace `cimex:` (CIM Extensions):
@@ -208,7 +190,7 @@ Nevertheless, we could think about tightening up the derived subproperties to ex
 
 # Simplified Query
 
-After adding **cimex:** derived props, the query becomes much simpler (saved query `Q3-simple`):
+After adding `cimex:` derived props, the query becomes much simpler (saved query `Q3-simple`):
 
 ```sparql
 PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>

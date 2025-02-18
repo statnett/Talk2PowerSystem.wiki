@@ -1,26 +1,4 @@
-﻿# Demo0
-
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
-**Table of Contents**
-
-- [Demo0](#demo0)
-    - [Intro](#intro)
-        - [Links](#links)
-    - [3.3 CIM Demo ](#33-cim-demo)
-        - [3.3.1 CIM Property Shortening](#331-cim-property-shortening)
-        - [3.3.2 CIM SPARQL Queries](#332-cim-sparql-queries)
-        - [3.3.3 CIM GraphQL Queries](#333-cim-graphql-queries)
-        - [3.3.4 CIM Elastic indexing and Kibana Visualizations](#334-cim-elastic-indexing-and-kibana-visualizations)
-        - [3.3.5 CIM LLM NLQ](#335-cim-llm-nlq)
-            - [3.3.5.1 Understanding CIM UML Diagrams](#3351-understanding-cim-uml-diagrams)
-            - [3.3.5.2 CIM SOML Schema and LLM Prompt](#3352-cim-soml-schema-and-llm-prompt)
-                - [System Prompt](#system-prompt)
-            - [3.3.5.3 CIM LLM Dialog](#3353-cim-llm-dialog)
-            - [3.3.5.4 CIM Map with LLM](#3354-cim-map-with-llm)
-        - [In Summary](#in-summary)
-
-<!-- markdown-toc end -->
-
+﻿
 ## Intro
 Our offer sec 3.3 describes a "CIM demo":
 - Internal project https://gitlab.ontotext.com/sol/demonstrators/statnett that
@@ -313,6 +291,8 @@ query NO2_Substations {
 
 ### 3.3.4 CIM Elastic indexing and Kibana Visualizations
 The Ontotext Semantic Search addon (works together with Semantic Objects) indexes CIM data in Elasticsearch. Then we use Kibana to make charts and maps. Kibana is a powerful analytics environment that works over Elastic data. Visualizations are made using the [Vega-Lite](https://vega.github.io/vega-lite/) declarative visualization language. Eg here is a map of substations and transmission lines, where color distinguishes the voltage and the tooltip shows basic info about these objects. The chart is coded in JSON that you can see on the right:
+
+![](img/CIM-map-kibana-vega-light.png)
 
 ### 3.3.5 CIM LLM NLQ
 Now we come to the most interesting part: using LLM for CIM NLQ, by translating natural language questions to GraphQL queries. 

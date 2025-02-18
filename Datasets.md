@@ -1,6 +1,4 @@
-﻿# CIM Datasets
-
-The project considers the following datasets for testing and experimentation:
+﻿The project considers the following datasets for testing and experimentation:
 - Nordic44: Norway
 - Telemark-120 
 - Svedala (?)
