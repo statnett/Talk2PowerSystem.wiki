@@ -1,2 +1,6 @@
 Welcome to the Talk2PowerSystem wiki!
+* [[Datasets]]
+* [[Inference]]
+* [[Demo0]]
+* [[Demo1]]
 * [[RSE IFC-CIM Work]]

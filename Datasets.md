@@ -1,0 +1,52 @@
+﻿# CIM Datasets
+
+The project considers the following datasets for testing and experimentation:
+- Nordic44: Norway
+- Telemark-120 
+- Svedala (?)
+- ENTSO-E Conformance datasets (?) `ENTSO-E_Test_Configurations_v3.0.2`
+- Statnett confidential datasets (not publically available, ultimate target
+
+[Inst4CIM-KG/rdf-improved](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdf-improved#sample-instance-data) section Sample Instance Data 
+discusses the size of Nordic44, ENTSO-E,
+and a "multiplied" dataset with 94M triples.
+
+## Nordic44
+
+Nordic44 is a simplified model of the NO grid. 
+It is aligned with market information.
+
+There are 2 repos:
+- new: https://github.com/statnett/Nordic44
+- old: https://github.com/Sveino/Nordic44 
+
+Publication: 
+L. Vanfretti, S.H. Olsen, V.S. Narasimham Arava, G. Laera, A. Bidadfar, T. Rabuzin, S. H. Jakobsen, J. Lavenius, M. Baudette and F.J. Gómez-López, 
+An Open Data Repository and a Data Processing Software Toolset of an Equivalent Nordic Grid Model Matched to Historical Electricity Market Data. 
+Data in Brief (Elsevier), February 17 2017. 
+http://dx.doi.org/10.1016/j.dib.2017.02.021
+
+Issues related to Demo1:
+- https://github.com/Sveino/Nordic44/issues/15 Migrate from old to new repo
+- https://github.com/statnett/Nordic44/issues/1 populate Nordic44 data
+  - https://github.com/statnett/Nordic44/issues/18 Add missing N44-ENT file
+  - https://github.com/statnett/Nordic44/issues/14 Update NCP and Asset
+- https://github.com/statnett/Nordic44/issues/16 add Analog measurements
+- https://github.com/statnett/Nordic44/issues/8 provide all term definitions or migrate to CIM/CGMES/NC terms
+  - https://github.com/statnett/Nordic44/issues/5 migrate pti: props to CGMES or NC props
+- https://github.com/statnett/Nordic44/issues/2 convert subgeographic regions to nc:BiddingZone
+- https://github.com/statnett/Nordic44/issues/6 add mRID (GUID) from IdentifiedObject URLs
+
+## Telemark-120
+
+Telemark-120 (formerly CIM4NoUtility and DIGIN Grunnprofil) is another dataset of the NO grid 
+that includes extra info, eg aviation obstacles
+- From a brief look, its RDF data seems better structured than Nordic44. 
+  Eg instance URIs are URNs so don't need BASE. 
+- Available in CIM XML and JSON-LD, but lacks named graphs.
+
+## Svedala
+
+Svedala is a SE dataset aimed to test power flow. 
+It is much bigger than Nordic44.
+Svenska Kraftnat would be very happy if we use Svedala for experimentation.
