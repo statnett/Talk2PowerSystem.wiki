@@ -612,7 +612,7 @@ The result is an HTML page with an interactive map. It shows tooltips over AClin
 
 ![](img/locations-show.png)
 
-## In Summary
+### In Summary
 
 In summary, LLM helps a lot with analytical tasks, but the best results are obtained when the human and LLM work together. 
 - LLM needed plenty of advice and corrections from the human to fetch the right data. Some human expertise about the structure and meaning of data was needed.
