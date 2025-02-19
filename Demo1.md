@@ -177,7 +177,7 @@ select ?type ?p (count(*) as ?c) where {
 ```
 
 There are 201 `Line-Line` connections (402 with symmetric permutations) and 564 `Line-Substation` connections.
-Of them 86 `Line-Line` pairs and 50 `Line-Substation` pairs are in different regions:
+Of them 86 `Line-Line` pairs and 50 `Line-Substation` pairs are in different regions (saved query `line-conns`):
 ```sparql
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
@@ -238,7 +238,7 @@ select ?sub1Name ?lineName ?sub2Name {
 
 > Give me the analogue measurements that exist on AC-line "XYZ".
 
-There are no measurements about AC lines. There are 30 Analog measurements, and they are all about `entsoe2:EnergyCongestionZones`:
+There are no measurements about AC lines. There are 30 Analog measurements, and they are all about `entsoe2:EnergyCongestionZone`:
 ```sparql
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
@@ -246,12 +246,54 @@ select * {
   [] a cim:Analog;
     cim:IdentifiedObject.name ?measName;
     cim:IdentifiedObject.description ?measDescr;
-    # cim:Measurement.measurementType ?type; # all are "ThreePhaseActivePower"
+    cim:Measurement.measurementType ?type; # all are "ThreePhaseActivePower"
     cim:Measurement.PowerSystemResource [sesame:directType ?psrType; cim:IdentifiedObject.name ?psrName]
 }
 ```
 
 The question can be reformulated like this:
-> Give me all measurements of congestion zone NO-ELSP-3
+> Give me the analogue measurements of congestion zone NO-ELSP-3. Return measurement name, description and type
 
-However, `entsoe2:EnergyCongestionZones` is not described in the ontology.
+### Patch to Add entsoe2 Terms
+
+Note: for each zone, the above query returns two direct types: `entsoe2:EnergyCongestionZone, cim:PowerSystemResource`.
+The latter comes from `rdfs:range` reasoning for prop `cim:Measurement.PowerSystemResource`:
+although that class is inferred, it is not inferred through subclass reasoning.
+When we add the proper parent class `entsoe2:EnergyCongestionZone rdfs:subClassOf cim:PowerSystemResource` this problem disappears.
+
+`entsoe2:EnergyCongestionZone` is not described in the ontology, so we add it to `crmex:` for the LLM to be able to use it:
+
+```ttl
+entsoe2:EnergyCongestionZone a rdfs:Class;
+  rdfs:label "EnergyCongestionZone"@en;
+  rdfs:comment "Energy congestion zone"@en;
+  rdfs:subClassOf cim:PowerSystemResource;
+  rdfs:isDefinedBy crmex: .
+
+entsoe2:EnergyCongestionZone.netDCInterchange a rdf:Property;
+  rdfs:label "netDCInterchange"@en;
+  rdfs:comment "Net DC interchange"@en;
+  rdfs:domain entsoe2:EnergyCongestionZone;
+  cims:dataType cim:Float;
+  rdfs:isDefinedBy crmex: .
+
+entsoe2:EnergyCongestionZone.netACInterchangeTolerance a rdf:Property;
+  rdfs:label "netDCInterchangeTolerance"@en;
+  rdfs:comment "Net DC interchange tolerance"@en;
+  rdfs:domain entsoe2:EnergyCongestionZone;
+  cims:dataType cim:Float;
+  rdfs:isDefinedBy crmex: .
+
+entsoe2:EnergyCongestionZone.netACInterchange a rdf:Property;
+  rdfs:label "netACInterchange"@en;
+  rdfs:comment "Net AC interchange"@en;
+  rdfs:domain entsoe2:EnergyCongestionZone;
+  cims:dataType cim:Float;
+  rdfs:isDefinedBy crmex: .
+```
+
+There are other props and classes that relate to it, but we don't bother to define them, eg:
+- `entsoe2:EnergySchedulingArea.EnergyCongestionZone`
+- `pti:EnergySchedulingArea.ControlArea`
+- `pti:EnergyCongestionZone.marketCode`
+- `pti:ControlAreaGeneratingUnit.EnergyCongestionZone`
