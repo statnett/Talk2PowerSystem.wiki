@@ -19,7 +19,6 @@ Data observations:
 - The repo defines `cim`: as a versioned namespace: `<http://iec.ch/TC57/2013/CIM-schema-cim16#>`
 - UUID is made with uuid1() so the variation is in the last 2 chars of the first part, not at the end
 - There aren't any mRIDs: [Nordic44#6 add mRID (GUID) from IdentifiedObject URLs](https://github.com/statnett/Nordic44/issues/6)
-- There is
 - Uses ontology terms that are not defined: [Nordic44#8 provide all term definitions or migrate to CIM/CGMES/NC terms](https://github.com/statnett/Nordic44/issues/8)
   - Including `entsoe2:EnergyCongestionZone`: [Nordic44#10 Remove entsoe and entsoe2 namespaces](https://github.com/statnett/Nordic44/issues/10)
   - Including `pti:Substation.EnergySchedulingArea`: [Nordic44#5: migrate pti: props to CGMES or NC props](https://github.com/statnett/Nordic44/issues/5)
@@ -48,7 +47,7 @@ construct {?x ?p ?o} from onto:explicit {
 
 # Competency Questions
 
-## Q1 Transformers
+## Q1.1 Transformers
 
 > List all transformers within Substation "XYZ"
 
@@ -74,7 +73,7 @@ Blue is 300kV, red is 420kV, and there's only blue around ARENDAL: perhaps a Lin
 
 ![](img/Arendal-3-Lines.png)
 
-## Q2 Substations
+## Q1.2 Substations
 
 > List all substations within bidding zone "XYZ":
 
@@ -91,7 +90,7 @@ select ?sub ?subName {
   ?subgeographicalRegion a cim:SubGeographicalRegion ; cim:IdentifiedObject.name "NO1 SGR" .
 }
 ```
-Of course, the user may ask for "NO1", so we need more sophisticated entity resolution. 
+Of course, the user may ask for "NO1", so we need more sophisticated entity resolution.
 Autocomplete works:
 ```
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -102,11 +101,11 @@ select *  {
 ```
 Note: swapping the order of **auto:query** and **a** fails: [GDB-10567: bad plan: ordering of real prop vs Autocomplete magic prop](https://ontotext.atlassian.net/browse/GDB-10567)
 
-## Q3 Substation Connectivity
+## Q1.3 Substation Connectivity
 
 > List all substations that are connected via an AC-line or a DC line to substation named "XYZ"
 
-This diagram from Telemark-120 (also in our offer sec 5.11.2 Electricity-Specific Diagrams) 
+This diagram from Telemark-120 (also in our offer sec 5.11.2 Electricity-Specific Diagrams)
 shows that a substation is not directly connected to AC-lines but through a number of its equipments (transformers, busbars, breakers…)
 
 ![](img/Arendal-electric-diagram.png)
@@ -128,7 +127,9 @@ select ?sub1Name ?lineName ?sub2Name {
 }
 ```
 
-## Q4 AC Lines Crossing SubGeographicalRegions
+This raised some [Connection-Questions](Connection-Questions) that we put on a separate page.
+
+## Q1.4 AC Lines Crossing SubGeographicalRegions
 
 > List all AC-lines that traverse bidding zones X and Y (i.e. they have connectivity nodes that belong to bidding zone X and bidding zone Y).
 
@@ -146,9 +147,9 @@ select * {
         cim:Line.Region [cim:IdentifiedObject.name ?region]]
 } order by ?line
 ```
-* Lines are made of segments (`ACLineSegment-Equipment.EquipmentContainer-Line`)
-* Each Line has exactly one ACLineSegment.
-* The names are set as `lineName="LC "+segmentName`
+- Lines are made of segments (`ACLineSegment-Equipment.EquipmentContainer-Line`)
+- Each Line has exactly one ACLineSegment.
+- The names are set as `lineName="LC "+segmentName`
   (the only exception is segment "420SYSLEHAGAFOSS" corresponds to line "LC 420SYSLE-HAGAFOSS": dash added in the middle)
 
 Each line has only one region:
@@ -164,7 +165,7 @@ select * {
         cim:Line.Region [cim:IdentifiedObject.name ?region]
 } order by ?line
 ```
-The original question clarifies by talking of `ConnectivityNodes` but they have no `SubGeographicalRegion`.
+The original question clarifies by talking of `ConnectivityNodes` but they have no `Region`.
 
 The only things that have SubGeographicalRegion are `Line, Substation` and `GeographicalRegion` ("child" link to `SubGeographicalRegion`):
 ```sparql
@@ -176,29 +177,15 @@ select ?type ?p (count(*) as ?c) where {
 } group by ?type ?p
 ```
 
-There are 201 `Line-Line` connections (402 with symmetric permutations) and 564 `Line-Substation` connections.
-Of them 86 `Line-Line` pairs and 50 `Line-Substation` pairs are in different regions (saved query `line-conns`):
-```sparql
-PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
-PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
-select ?lineName ?regName ?otherName ?type ?otherRegName where { 
-	?line a cim:Line; cim:IdentifiedObject.name ?lineName; cimex:connectedThroughPart ?other.
-    ?line (cim:Line.Region|cim:Substation.Region) ?reg.
-    ?reg cim:IdentifiedObject.name ?regName.
-    ?other sesame:directType ?type; cim:IdentifiedObject.name ?otherName
-    filter(?line != ?other)
-    ?other (cim:Line.Region|cim:Substation.Region) ?otherReg.
-    ?otherReg cim:IdentifiedObject.name ?otherRegName
-    filter(?reg != ?otherReg)
-} 
-```
+[Connection-Questions#Lines Connected Directly](Connection-Questions#lines-connected-Directly) finds that lines can be connected directly.
 
-I don't think a situation like this (the parens indicate region) should return `Line1` as an answer:
+But in a situation like this can we say that `Line2` is cross-region? (the parens indicate region):
 ```
 Line1(NO1)-Line2(NO2)-Line3(NO3)
 ```
-I think the two things on the side should be point features: `Substation` not `Line`:
+Perhaps `Line1, Line3` should also be considered cross-region, regardless what is on their other ends??
+
+But I think the two things on the side should be point features: `Substation` not `Line`:
 ```
 Substation1(NO1)-Line2(NO2)-Substation3(NO3)
 ```
@@ -209,7 +196,8 @@ So I think we are looking for Lines that connect Substations that are in differe
 
 > List Lines that traverse bidding zones X and Y (i.e. are connected to a substation in bidding zone X and another substation in bidding zone Y).
 
-This query finds all such lines. Notice the "<" filter at the end: the two regions have a symmetric role, and we don't want permutations:
+This query finds all such lines. Notice the "<" filter at the end: the two regions have a symmetric role, and we don't want permutations
+(saved query `Q4-general`):
 ```sparql
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
@@ -223,7 +211,8 @@ select ?sub1Name ?reg1Name ?lineName ?sub2Name ?reg2Name {
   filter(?reg1Name<?reg2Name)
 }
 ```
-We want it for 2 specific regions, which simplifies the query. Eg here it is for NO1-NO5:
+We want it for 2 specific regions, which simplifies the query. Eg here it is for NO1-NO5
+(saved query `Q4`):
 ```
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
@@ -237,7 +226,7 @@ select ?sub1Name ?lineName ?sub2Name {
 }
 ```
 
-## Q5 Measurements
+## Q1.5 Measurements
 
 > Give me the analogue measurements that exist on AC-line "XYZ".
 
