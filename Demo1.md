@@ -194,16 +194,19 @@ select ?lineName ?regName ?otherName ?type ?otherRegName where {
 } 
 ```
 
-I don't know whether a situation like this (the parens indicate which region) should return `Line1` as an answer:
+I don't think a situation like this (the parens indicate region) should return `Line1` as an answer:
 ```
 Line1(NO1)-Line2(NO2)-Line3(NO3)
 ```
-I think the two things on the side should be `Substation` not `Line`:
+I think the two things on the side should be point features: `Substation` not `Line`:
 ```
 Substation1(NO1)-Line2(NO2)-Substation3(NO3)
 ```
 
-I think we are looking for Lines that connect Substations that are in different SubGeographicalRegions, and the question should be reformulated to:
+Another confusing aspect is AC vs DC ([Inst4CIM-KG#158 AC-DC confusion](https://github.com/Sveino/Inst4CIM-KG/issues/158).
+
+So I think we are looking for Lines that connect Substations that are in different SubGeographicalRegions, and the question should be reformulated to:
+
 > List Lines that traverse bidding zones X and Y (i.e. are connected to a substation in bidding zone X and another substation in bidding zone Y).
 
 This query finds all such lines. Notice the "<" filter at the end: the two regions have a symmetric role, and we don't want permutations:
