@@ -1,5 +1,5 @@
 ﻿This is an initial demo (before project kickoff) on the existing [Demo0](Demo0) data:
-- GraphDB: https://cim.ontotext.com/graphdb/ user `readonly`, password `123456789`
+- GraphDB: https://cim.ontotext.com/graphdb/ . Anonymous read-only access is enabled.
 
 This is Nordic44 data as described in [Datasets](Datasets).
 [CIM Primer](CIM-Primer) is useful to understand the questions.
