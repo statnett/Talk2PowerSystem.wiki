@@ -226,6 +226,10 @@ select ?sub1Name ?lineName ?sub2Name {
 }
 ```
 
+Note: The chatbot currently has trouble with identifying the lines because it tries to use the cim:Line.Region property
+to identify the two regions. This has been addressed with custom instructions but it indicates an issue
+with the ontology and lack of clarity for how to use the corresponding Line property.
+
 ## Q1.5 Measurements
 
 > Give me the analogue measurements that exist on AC-line "XYZ".
