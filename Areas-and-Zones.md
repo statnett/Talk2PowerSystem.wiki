@@ -22,4 +22,6 @@ The following kinds of Areas are most important for Transparency because they ar
 - `Market Balance Area, MBA`: geographic area in which there is a uniform balancing energy price. Consists of one or more Metering Grid Areas with common market rules for which the settlement responsible party carries out a balance settlement and which has the same price for imbalance. May also be defined due to bottlenecks.
 - `Scheduling Area, SCA`: same as Bidding Zone, except if there is more than one Responsibility Area within this Bidding Zone. In the latter case, the Scheduling Area equals Responsibility Area or a group of Responsibility Areas.
 
-TODO: make a table of ENTSO-E areas and corresponding Nordic44 areas (as RDF classes).
+TODO:
+- Make a table that maps ENTSO-E areas/zones to corresponding CMI classes in Nordic44 data
+- Add relevant relations from PSRs to zones
