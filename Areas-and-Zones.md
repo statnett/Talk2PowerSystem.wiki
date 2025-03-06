@@ -1,3 +1,5 @@
+Task: https://github.com/statnett/Talk2PowerSystem_PM/issues/23
+
 CIM uses various kinds of areas and zones.
 It's easy for an LLM to get confused with that variety, especially because a user is likely not to mention the precise authoritative zone kind in his/her question. 
 - Nordic44 BiddingZone vs SubGeographicalRegion vs EnergyCongestionZone (etc etc) vs
