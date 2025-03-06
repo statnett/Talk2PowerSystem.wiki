@@ -1,4 +1,4 @@
-Started in [https://github.com/statnett/Talk2PowerSystem/issues/17 Talk2PowerSystem#17].
+Started in [Talk2PowerSystem#17](https://github.com/statnett/Talk2PowerSystem/issues/17)
 - [Demo1](Demo1) had 5 questions
 - For Demo2, we target 10 more questions 
 
