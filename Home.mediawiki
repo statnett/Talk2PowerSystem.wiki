@@ -6,8 +6,8 @@ Welcome to the Talk2PowerSystem wiki!
 * [[Inference]]
 * Demos (question batches)
 ** [[Demo0]]: in proposal
-** [[Demo1]]: before kickoff
-** Demo2: targeting 15 questions for milestone M1, for now we only have [https://github.com/statnett/Talk2PowerSystem/issues/17 Talk2PowerSystem#17]
+** [[Demo1]]: 5 questions before kickoff
+** [[Demo2]]: targeting 15 questions for milestone M1
 * BIM-CIM
 ** [[RSE IFC-CIM Work]]
 * [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
