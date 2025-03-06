@@ -7,7 +7,7 @@ Our offer sec 3.3 describes a "CIM demo":
 - It doesn't have any integration between GraphQL and LLM: instead I talked with ChatGPT and pasted queries to `graphiql` manually.
 
 # Links
-- Interactive map [locations-show.html](img/locations-show.html) (added 2025-03-06) 
+- Interactive map [locations-show.html](https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/img/locations-show.html) (added 2025-03-06) 
 - GraphDB: https://cim.ontotext.com/graphdb/ user `readonly`, password `123456789`
 - SPARQL editor: https://cim.ontotext.com/graphdb/sparql 
 - SPARQL endpoint: https://cim.ontotext.com/graphdb/repositories/cim 
@@ -612,6 +612,8 @@ map.save('locations-show.html')
 The result is an HTML page with an interactive map. It shows tooltips over AClines and substations and uses color for the voltage level:
 
 ![](img/locations-show.png)
+
+Interactive map [locations-show.html](https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/img/locations-show.html) (added 2025-03-06) 
 
 ### In Summary
 
