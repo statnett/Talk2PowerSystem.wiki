@@ -1,10 +1,10 @@
-CIM uses a various kinds of areas and zones.
-It's easy for an LLM to get confused with these issues, especially because a user is likely not to mention the precise authoritative zone kind in his/her question. 
-- Bidding Zone vs SubGeographicalRegion vs Energy Congestion Zone (etc etc) vs
+CIM uses various kinds of areas and zones.
+It's easy for an LLM to get confused with that variety, especially because a user is likely not to mention the precise authoritative zone kind in his/her question. 
+- Nordic44 BiddingZone vs SubGeographicalRegion vs EnergyCongestionZone (etc etc) vs
 - ENTSO-E defined Areas/Zones in the EIC file (eg Balancing Area, Member State, etc). 
 
 Data questions:
-- Currently we have some old classes (namespace `entsoe2`).
+- At M0 we had some old classes (namespace `entsoe2`).
 - NC defines new classes, but is the list complete?
 - Why "FI1" and "SE1" Subregions have parent Region "NO" (FI and SE may be part of the Nordics but are separate countries)? 
 - What containment relations exist between areas? [Demo1 Q1.4 AC Lines Crossing SubGeographicalRegions](Demo1#q14-ac-lines-crossing-subgeographicalregions) has a UML diagram showing that `BiddingZone` is made up of `SchedulingAreas`, but the data doesn't show that
