@@ -12,3 +12,4 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[RSE IFC-CIM Work]]
 * [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
 ** [[Wiki Editing]]
+** [[Related Projects]]
