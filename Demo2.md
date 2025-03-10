@@ -84,6 +84,10 @@ This question has several parts, and each one needs to be elaborated:
   - OR issue the previous question as a subquery
   - OR issue the two queries in sequence, and use VALUES to pass the first result-set into the second query
 - "relevant operational limit sets": how do you define "relevant"?
-- "but also including end-components on each side": Lines only have Segments. 
-  Do you mean components (equipments) in the connected substations (eg Switches/Breakers), or something else?
+  - Several options: List the OperationalLimitTypes you find and ask the user to follow-up with which one(s) they want, or just make a decision and tell the user which one was used.
+- "but also including end-components on each side": Lines only have Segments. Do you mean components (equipments) in the connected substations (eg Switches/Breakers), or something else?
+  - Yes. For many purposes, users consider the switchgear (Bay components like switches and current transformers) at either side of the `cim:Line` to be part of the line. I think the more interesting point here is that there are often several possible interpretations and the system needs to communicate how it decided to interpret any ambiguity, and be able to retry if the user asks for a different interpretation.
+  - This was central to the original request this example question was based on, as the analyst wanted to know whether switchgear caused bottlenecks in the transmission system.
 - "compute the resulting limit": how to compute, is it sum, some other operation, or depends on limit kind?
+  - This question was probably a bit unclear, I implicitly meant CurrentLimit. (See above about asking for clarification.)
+  - CurrentLimits are computed through some formulas depending on the connectivity. If the components are attached in series ("like a string of christmas lights") you just select the smallest number. For the other case, you need to consider `r` and `x` to compute how the current is distributed between parallel segments. I think it could be easier to export the relevant entities and call an external function like `computeCurrentLimit(startComponent, endComponent, components, limitType)`.
