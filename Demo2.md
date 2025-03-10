@@ -52,19 +52,21 @@ Variations:
 - Nordic44 only has Analog measurements about EnergyCongestionZone
 - If that will remain so, we only need to add the "by type" part
 
-# Q2.5 Short Lines (Openable Faults)
-> find lines where the length is significantly shorter than the distance between stations to find openable faults, visualize in map.
+# Q2.5 Short Lines (Obvious errors)
+> find lines where the length is significantly shorter than the distance between stations to find obvious errors in the model, visualize in map.
 
 Unlike the others, this question requires special clarifications, so we may even discuss it in a separate task
 - Part of [Demo0](Demo0) is pretty complete map [locations-show.html](https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/img/locations-show.html) (added 2025-03-06) of substations and lines.
   We can use it to
   Andy and Svein, 
-- What is "openable fault"? Is it a data problem, or some electrical problem?
-  Tried to google, got "An open-circuit fault occurs when there is a break or disconnection in the electrical path": but I don't think that's it
-- How do we define length and distance, is it by geographic coordinates?
+- ~What is "openable fault"?~ A machine-translation problem, fixed.
+- How do we define length and distance, is it by geographic coordinates? Distance between stations is by coordinates, length can be found on `Conductor.length` I believe.
 - Why do we need "length" of lines, isn't it enough to check the start and end coordinates (of the first and last segment)?
+  - The length property is used for some electrical calculations, and needs to be accurate. For many models, the individual segments don't have coordinates unfortunately.
 - How accurate are the coordinates and line segments? Eg there are 2 parallel lines Helsinki-Oulu, 
   and one is shown with small right-angle segments (see below): I doubt these exist in reality
+  - There are parallel lines and their configuration can be quite complicated, but the Helsinki example looks unrealistic to me. For the purposes of answering questions like "how long is the line", I think it's OK to compute the longest non-cyclic path (but will double-check).
+  - Can't answer for Nordic44, but all our internal models have very accurate placement of stations.
 
 ![image](https://github.com/user-attachments/assets/7d40b637-3cf0-4f96-aa13-d434c6be1f16)
 
