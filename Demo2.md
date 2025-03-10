@@ -39,7 +39,9 @@ Clarifications needed:
 - Picking the right area depends on clarifying [Areas and Zones](Areas-and-Zones)
 - If a resource (eg `ConnectivityPoint, PowerTransformer`) doesn't have a link to an area, do we somehow use its relations to figure out its area?
   Or that is out of scope?
+  - For this to work on our internal models, it is very often necessary to follow the containment hierarchy (equipment -> bay -> voltagelevel -> substation) to find the relation to an area.
 - If numerous resources can be associated with an area (eg a Substation and all its parts), do we limit to only the top-level resource?
+  - OK to limit to top-level resource unless the user asked for a specific type, in which case you probably have to dig further down to find e.g. BusbarSections.
 
 Variations:
 - List resources filtered by Type and Within Area
