@@ -46,7 +46,7 @@ Clarifications needed:
 Variations:
 - List resources filtered by Type and Within Area
 - Count resources by Type and Within Area
-- List all <RESOURCE> <CARDINAL_DIRECTION> of <LOCATION> - ex "List all substations north of Trondheim". Clarification: Position of Substation is modeled via cim:PositionPoint and cim:Location.
+- List all \<RESOURCE\> \<CARDINAL_DIRECTION\> of \<LOCATION\> - ex "List all substations north of Trondheim". Clarification: Position of Substation is modeled via cim:PositionPoint and cim:Location.
 
 # Q2.4 Measurements by Type and Equipment
 > find all measurements of a certain type (analog or digital) (Active power, voltage, current ... ) for generator/AC line/power transformer end
