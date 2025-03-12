@@ -27,6 +27,7 @@ Notes:
 Variations:
 - List resources of N given types
 - List resources by super-class vs direct class only
+- List resources by class and filter by name (including and/or excluding some infix) - ex "List all synchronous machines that has "M1" og "M2" in the name, but not "300"". Clarifications : Get the IdentifiedObject.name of all SynchronousMachine. On the names, do "advanced" filtering with OR and NOT. Much information is in the name of the objects, so would be nice to be capable of advanced filtering based on the name. Statnett imagine users navigating in all out 77k Analogs using search on text. However, the example given here is using SynchronousMachine.
 
 Notes:
 - Show mRID (with link being the URL), name, direct type
