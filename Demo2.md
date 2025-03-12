@@ -27,7 +27,7 @@ Notes:
 Variations:
 - List resources of N given types
 - List resources by super-class vs direct class only
-- List resources by class and filter by property - ex. "List all analogs / measurements / timeseries  of type active power". Clarifications: List all Analogs that have Measurement.measurementType equal to ThreePhaseActivePower
+- List resources by class and filter by property - ex. "List all analogs / measurements / timeseries of type active power". Clarifications: List all Analogs that have Measurement.measurementType equal to ThreePhaseActivePower
 ```
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 SELECT ?analog ?measurementType {
@@ -36,6 +36,7 @@ SELECT ?analog ?measurementType {
     FILTER(?measurementType = "ThreePhaseActivePower")
 }
 ```
+- List resources by class and filter by multiple properties - ex "List all analogs / measurements / timeseries of type active power in substation Oslo". Clarifications: List all Analogs that have Measurement.measurementType equal to ThreePhaseActivePower and are contained in Substation with IdentifiedObject.name Oslo. "contained" means the containment og the PowerSystemResource that the Analog is referencing. Might not have sufficient data in Nordic44, since the Analog are not contained in Substations, but seems to be related to EnergyCongestionZone.
 - List resources by class and filter by name (including and/or excluding some infix) - ex "List all synchronous machines that has "M1" og "M2" in the name, but not "300"". Clarifications: Get the IdentifiedObject.name of all SynchronousMachine. On the names, do "advanced" filtering with OR and NOT. Much information is in the name of the objects, so would be nice to be capable of advanced filtering based on the name. Statnett imagine users navigating in all out 77k Analogs using search on text. However, the example given here is using SynchronousMachine.
 
 Notes:
