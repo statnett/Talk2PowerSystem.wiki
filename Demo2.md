@@ -79,10 +79,12 @@ Unlike the others, this question requires special clarifications, so we may even
   - The length property is used for some electrical calculations, and needs to be accurate. For many models, the individual segments don't have coordinates unfortunately.
 - How accurate are the coordinates and line segments? Eg there are 2 parallel lines Helsinki-Oulu, 
   and one is shown with small right-angle segments (see below): I doubt these exist in reality
-  - There are parallel lines and their configuration can be quite complicated, but the Helsinki example looks unrealistic to me. For the purposes of answering questions like "how long is the line", I think it's OK to compute the longest non-cyclic path (but will double-check).
+  - There are parallel lines and their configuration can be quite complicated (see second image below), but the Helsinki example looks unrealistic to me. For the purposes of answering questions like "how long is the line", I think it's OK to traverse one of the possible paths through the line segment graph.
   - Can't answer for Nordic44, but all our internal models have very accurate placement of stations.
 
-![image](https://github.com/user-attachments/assets/7d40b637-3cf0-4f96-aa13-d434c6be1f16)
+![Nordic44 on a map](https://github.com/user-attachments/assets/7d40b637-3cf0-4f96-aa13-d434c6be1f16)
+![Line with multiple ACLineSegment](https://github.com/user-attachments/assets/ea6d2c32-3dcb-4172-bf24-670706774430)
+
 
 # Q2.6 Lines Crossing BiddingZones
 > list AC and DC lines that traverse "adjacent bidding zones"
