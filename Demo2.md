@@ -14,6 +14,7 @@ Paraphrases:
 Variations:
 - list only part of the class hierarchy, 
   eg "count PSRs by type" or "count identified objects by type"
+- various ordering options: alphabetically, or by descending count
 
 Notes:
 - Use `sesame:directType` to list only leaf-level (concrete) classes
@@ -27,23 +28,84 @@ Notes:
 Variations:
 - List resources of N given types
 - List resources by super-class vs direct class only
-- List resources by class and filter by property - ex. "List all analogs / measurements / timeseries of type active power". Clarifications: List all Analogs that have Measurement.measurementType equal to ThreePhaseActivePower
-```
-PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
-SELECT ?analog ?measurementType {
-    ?analog a cim:Analog;
-            cim:Measurement.measurementType ?measurementType.
-    FILTER(?measurementType = "ThreePhaseActivePower")
-}
-```
-- List resources by class and filter by multiple properties - ex "List all analogs / measurements / timeseries of type active power in substation Oslo". Clarifications: List all Analogs that have Measurement.measurementType equal to ThreePhaseActivePower and are contained in Substation with IdentifiedObject.name Oslo. "contained" means the containment og the PowerSystemResource that the Analog is referencing. Might not have sufficient data in Nordic44, since the Analog are not contained in Substations, but seems to be related to EnergyCongestionZone.
-- List resources by class and filter by name (including and/or excluding some infix) - ex "List all synchronous machines that has "M1" or "M2" in the name, but not "300"". Clarifications: Get the IdentifiedObject.name of all SynchronousMachine. On the names, do "advanced" filtering with OR and NOT. Much information is in the name of the objects, so would be nice to be capable of advanced filtering based on the name. Statnett imagine users navigating in all out 77k Analogs using search on text. However, the example given here is using SynchronousMachine.
 
 Notes:
 - Show mRID (with link being the URL), name, direct type
 - Apply a default limit (eg 100) if no other limit is provided
 
-# Q2.3 Resources Within Area
+# Q2.3 List by Type and Property
+List resources by class and filter by property, where the property is class-dependent.
+- We mean here numeric, boolean or dateTime props, and a condition (equality or range) that is not a substring condition
+
+Variations:
+- List all analogs / measurements / timeseries of type Active Power.
+  - Clarification: List all Analog Measurements that have `measurementType` equal to "ThreePhaseActivePower"
+```sparql
+select * {
+  ?x a cim:Analog; cim:Measurement.measurementType "ThreePhaseActivePower"
+}
+```
+- List transformers with rma between 0 and 2
+  - Note: this prop is defined in the `pti:` namespace (`pti:PowerTransformer.rma`), but we don't have that ontology. We should translate it to a NC property, or pick another
+- List transformers that are normally in service
+  - Note: `cim:Equipment.normallyInService true`, but in Nordic44 it's always set "true" on all equiment
+- Find switches that are normally closed
+  - Note: `cim:Switch.normalOpen false`
+
+Here we already see a need for 2 specialized tools.
+
+## Property Disambiguation
+Given a domain (host) class and a fuzzy prop name, find the precise full prop URL
+- This relates to a problem with CIM's overly-specific prop names (prefixed by the domain class or superclass).
+- TODO Vlado: cite issues in "Inst4CIM-KG" and "soml-shorten"
+- How can the LLM know that the prop is `Equipment.normallyInService` not `PowerTransformer.normallyInService`?
+- It would need to trace the class hierarchy upward to find the precise superclass where the prop is attached
+- Prop suffixes (second part) are not globally unique, eg `b` is defined at the following classes:
+  - `cim:EquivalentShunt.b`
+  - `cim:NonlinearShuntCompensatorPoint.b`
+  - `cim:PowerTransformerEnd.b`
+  - `cim:TapChangerTablePoint.b`
+- So there is a need for a 
+  - Notice props are called `normallyInService` but `normalOpen`; and it's legit to ask "normally closed", so indeed fuzzy matching is needed
+
+## Value Disambiguation Tool
+Given a fuzzy property name and a value (mentioned implicitly or explicitly), disambiguate to a specific "property-object" pattern.
+This applies to Boolean, enumerated string or enumerated object (`cims:stereotype "enum"`) properties.
+
+Examples:
+- "Measurement of type active power" means `cim:Measurement.measurementType "ThreePhaseActivePower"`
+- "Switch that is normally closed" means `cim:Switch.normalOpen false`
+- "Terminals on phase A" means `cim:Terminal.phases cim:PhaseCode.A`
+
+# Q2.4 List by Type and Properties/Relations
+List resources by class and filter by properties (attributes and/or relations), where the properties are class-dependent.
+
+This has 2 complications compared to the previous question:
+- Multiple criteria
+- Some of the criteria may be object relations, so that will require either the Value Disambiguation tool, or chaining of queries.
+
+Variations:
+- List all analogs / measurements / timeseries of type active power in substation Oslo
+  - Note: List all Analog Measurements that have Measurement.measurementType "ThreePhaseActivePower" and are about Substation with `IdentifiedObject.name "OSLO"`.
+   "About" means the PowerSystemResource that the Analog is referencing.
+  - Note: we don't have Analog Measurements of Substations in Nordic44, all Measurements are about EnergyCongestionZone.
+
+# Q2.5 Search by mRID, Name, Description
+List resources by class and filter by parts of mRID, Name, Description (including and/or excluding some substring)
+
+Variants:
+- List all synchronous machines that have "M1" or "M2" in the name, but not "300"
+  - Note: Get the IdentifiedObject.name of all SynchronousMachines. On the names, do "advanced" filtering with OR and NOT. 
+  - Much information is in names (and descriptions), so it would be nice to allow advanced filtering based on name. 
+  - Statnett imagines users navigating in all out 77k Analogs using text search. However, the example given here is using SynchronousMachine.
+- Find the PSR "f1769ce8"
+  - Note: this refers to the unique (first) part of the mRID. See https://github.com/statnett/Talk2PowerSystem_PM/issues/22
+
+Note:
+- This applies to props mRID, name, alias, (maybe) description
+- For small databases like Nordic44 
+
+# Q2.6 Resources Within Area
 > filtered list of resources, where filter is a form of area division (schedule resource, bidding area, region...)
 
 Clarifications needed:
@@ -57,9 +119,19 @@ Clarifications needed:
 Variations:
 - List resources filtered by Type and Within Area
 - Count resources by Type and Within Area
-- List all \<RESOURCE\> \<CARDINAL_DIRECTION\> of \<LOCATION\> - ex "List all substations north of Trondheim". Clarification: Position of Substation is modeled via cim:PositionPoint and cim:Location.
 
-# Q2.4 Measurements by Type and Equipment
+# Q2.7 Geospatial Queries
+Variants:
+- List all `<RESOURCE>` `<CARDINAL_DIRECTION>` of `<LOCATION>` 
+  - Ex "List all substations north of Trondheim". Clarification: Position of Substation is modeled via cim:PositionPoint and cim:Location.
+  
+Clarifications needed:
+- What things have point locations? AFAIK in Nordic44 that is only Substations
+- What things have line locations? AFAIK in Nordic44 that is only ACLineSegments (and there are no DCLineSegments)
+- Do we need to extract geospatial info from descriptions? 
+  - Eg "SA NO2" is described as "NO2 - 2011-05-16: Southern Norway. West of Hasle (420kV), Sylling (4kV). East of Sauda (300kV)"
+
+# Q2.8 Measurements by Type and Equipment
 > find all measurements of a certain type (analog or digital) (Active power, voltage, current ... ) for generator/AC line/power transformer end
 
 - This overlaps with [Demo1 Q1.5 Measurements](Demo1#q15-measurements).
