@@ -85,7 +85,8 @@ at `ConnectivityNode` "RINGHALS    ".
 I thought there needs to be some equipment between the lines?
 
 # Correct Modeling
-This diagram shows how things should be: an ACLineSegment of KRISTIAN-ARENDAL is connected to a disconnector at KRISTIAN:
+This diagram shows how things should be: an ACLineSegment of KRISTIAN-ARENDAL is connected to a disconnector at KRISTIAN.
+Substations are connected only through Lines, and Lines are not connected directly to each other:
 
 ![image](https://github.com/user-attachments/assets/512fa1fa-82b5-463a-84d6-fb747f99c423)
 
