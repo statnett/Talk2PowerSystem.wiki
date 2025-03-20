@@ -1,6 +1,7 @@
-﻿[Demo1](Demo1) raises some questions about connectivity
+Task: https://github.com/statnett/Talk2PowerSystem_PM/issues/33
 
-Q1.3 Substation Connectivity asked about "OSLO":
+﻿[Demo1](Demo1) raises some questions about connectivity.
+[Q1.3 Substation Connectivity](Demo1#q13-substation-connectivity) asked about "OSLO":
 ```sparql
 PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -81,5 +82,13 @@ we can use [the previous query](https://cim.ontotext.com/graphdb/sparql?name=par
 it's the ACLineSegments "420HJALTA-RINGHALS 1" and "420RINGHALS-HALDEN 1",
 at `ConnectivityNode` "RINGHALS    ".
 
-I thought there needs to be some equipment between the lines: I guess I was mistaken?
+I thought there needs to be some equipment between the lines?
 
+# Correct Modeling
+This diagram shows how things should be: an ACLineSegment of KRISTIAN-ARENDAL is connected to a disconnector at KRISTIAN:
+
+![image](https://github.com/user-attachments/assets/512fa1fa-82b5-463a-84d6-fb747f99c423)
+
+# Resolution
+We believe this is incorrect (maybe some "shortcut") modeling in Nordic44.
+Can someone confirm it is a data problem, and give some guidance what do do about it?
