@@ -11,6 +11,7 @@ This is about managing the evolving state of the grid to maintain an up-to-date 
 Parallel to that, we have `SchemaOps`, focused on changes to the schema (CIM/CGMES ontology) itself:
 - Extending CIM to support new equipment types or concepts.
 - Aligning the schema with other standards or adding new details driven by regulatory changes or market design updates.
+
 Both processes are critical — but distinct — in the lifecycle of power system models.
 
 # MLOps
