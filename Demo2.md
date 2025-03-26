@@ -138,7 +138,7 @@ Clarifications needed:
 - Nordic44 only has Analog measurements about EnergyCongestionZone
 - If that will remain so, we only need to add the "by type" part
 
-# Q2.5 Short Lines (Obvious errors)
+# Q2.9 Short Lines (Obvious errors)
 > find lines where the length is significantly shorter than the distance between stations to find obvious errors in the model, visualize in map.
 
 Unlike the others, this question requires special clarifications, so we may even discuss it in a separate task
@@ -158,13 +158,13 @@ Unlike the others, this question requires special clarifications, so we may even
 ![Line with multiple ACLineSegment](https://github.com/user-attachments/assets/ea6d2c32-3dcb-4172-bf24-670706774430)
 
 
-# Q2.6 Lines Crossing BiddingZones
+# Q2.10 Lines Crossing BiddingZones
 > list AC and DC lines that traverse "adjacent bidding zones"
 
 - This overlaps with [Demo1 Q1.4 AC Lines Crossing SubGeographicalRegions](Demo1#q14-ac-lines-crossing-subgeographicalregions).
 - It also depends on [Connection Questions](Connection-Questions)
 
-# Q2.7 Calculate Operational Limits
+# Q2.11 Calculate Operational Limits
 > for one of those lines, look up all relevant operational limit sets (not only for the AC Line, but also including end-components on each side) and compute the resulting limit
 
 This question has several parts, and each one needs to be elaborated:
