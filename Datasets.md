@@ -3,6 +3,7 @@
 - Telemark-120 
 - Svedala (?)
 - ENTSO-E Conformance datasets (?) `ENTSO-E_Test_Configurations_v3.0.2`
+- UK ReliCap. (Extensiopn of the ENTSO-E datasets, it's in a private Github repo)
 - Statnett confidential datasets (not publically available, ultimate target
 
 [Inst4CIM-KG/rdf-improved](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdf-improved#sample-instance-data) section Sample Instance Data 
