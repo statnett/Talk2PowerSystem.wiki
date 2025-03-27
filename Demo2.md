@@ -122,7 +122,7 @@ Variations:
 
 # Q2.7 Geospatial Queries
 Variants:
-- List all `<RESOURCE>` `<CARDINAL_DIRECTION>` of `<LOCATION>` 
+- List all `<RESOURCE_TYPE>` `<CARDINAL_DIRECTION>` of `<RESOURCE>` 
   - Ex "List all substations north of Trondheim":
   ```sparql
   PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -141,8 +141,7 @@ Note that the relevant predicates for coordinates are named yPosition and xPosit
 Clarifications needed:
 - What things have point locations? AFAIK in Nordic44 that is only Substations
 - What things have line locations? AFAIK in Nordic44 that is only ACLineSegments (and there are no DCLineSegments)
-- Should we allow other geospatial primitives, eg "within 30km of Oslo" (distance) or even "within 30km of the Line Oslo-Kristiansand" (envelope)?
-  - GraphDB already supports some [geospatial queries](https://graphdb.ontotext.com/documentation/10.8/geo-spatial-extensions.html) we can take advantage of.
+- Should we allow other geospatial primitives, eg "within 30km of Oslo" (distance) or even "within 30km of the Line Oslo-Kristiansand" (envelope)? GraphDB already supports some [geospatial queries](https://graphdb.ontotext.com/documentation/10.8/geo-spatial-extensions.html) we can take advantage of, but envelope is not one of them.
 - Do we need to extract geospatial info from descriptions? 
   - Eg "SA NO2" is described as "NO2 - 2011-05-16: Southern Norway. West of Hasle (420kV), Sylling (4kV). East of Sauda (300kV)"
 
