@@ -123,8 +123,21 @@ Variations:
 # Q2.7 Geospatial Queries
 Variants:
 - List all `<RESOURCE>` `<CARDINAL_DIRECTION>` of `<LOCATION>` 
-  - Ex "List all substations north of Trondheim". Clarification: Position of Substation is modeled via cim:PositionPoint and cim:Location.
-  
+  - Ex "List all substations north of Trondheim":
+  ```sparql
+  PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+  SELECT ?substation ?substationName ?latitude {
+    ?positionPoint cim:PositionPoint.yPosition ?latitude.
+    FILTER(xsd:float(?latitude) > 63.4305) # 63.4472221818584 is the latitude of Trondheim
+    ?positionPoint cim:PositionPoint.Location ?location.
+    ?substation a cim:Substation;
+                cim:PowerSystemResource.Location ?location;
+                cim:IdentifiedObject.name ?substationName.
+  }
+  ```
+Note that the relevant predicates for coordinates are named yPosition and xPosition instead of latitude and longitude. Also the rdfs:comment is "Y axis position"/"X axis position", i.e. tautological. The range of the predicates is modeled with cims:dataType and it's cim:String, not cim:Float.
+
 Clarifications needed:
 - What things have point locations? AFAIK in Nordic44 that is only Substations
 - What things have line locations? AFAIK in Nordic44 that is only ACLineSegments (and there are no DCLineSegments)
