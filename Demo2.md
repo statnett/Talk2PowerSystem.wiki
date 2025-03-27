@@ -141,7 +141,7 @@ Note that the relevant predicates for coordinates are named yPosition and xPosit
 Clarifications needed:
 - What things have point locations? AFAIK in Nordic44 that is only Substations
 - What things have line locations? AFAIK in Nordic44 that is only ACLineSegments (and there are no DCLineSegments)
-- Should we allow other geospatial primitives, eg "within 30km of Oslo" (distance) or even "within 30km of the Line Oslo-Kristiansand" (envelope)? GraphDB already supports some [geospatial queries](https://graphdb.ontotext.com/documentation/10.8/geo-spatial-extensions.html) we can take advantage of, but envelope is not one of them.
+- Should we allow other geospatial primitives, eg "within 30km of Oslo" (distance) or even "within 30km of the Line Oslo-Kristiansand" (envelope)? GraphDB already supports some [geospatial queries](https://graphdb.ontotext.com/documentation/10.8/geo-spatial-extensions.html) we can take advantage of. However, envelope is not one of them, and also this functionality relies on the [WGS84 ontology](https://www.w3.org/2003/01/geo/wgs84_pos?_gl=1*c8zuy0*_ga*MTk2OTI5MDA5Ni4xNzQxODcxODY0*_ga_HGSKWBWCRK*MTc0MzA4MDIxOS4xNS4xLjE3NDMwODAzOTcuMC4wLjA.)
 - Do we need to extract geospatial info from descriptions? 
   - Eg "SA NO2" is described as "NO2 - 2011-05-16: Southern Norway. West of Hasle (420kV), Sylling (4kV). East of Sauda (300kV)"
 
