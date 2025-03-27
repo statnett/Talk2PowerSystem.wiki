@@ -128,6 +128,8 @@ Variants:
 Clarifications needed:
 - What things have point locations? AFAIK in Nordic44 that is only Substations
 - What things have line locations? AFAIK in Nordic44 that is only ACLineSegments (and there are no DCLineSegments)
+- Should we allow other geospatial primitives, eg "within 30km of Oslo" (distance) or even "within 30km of the Line Oslo-Kristiansand" (envelope)?
+  - GraphDB already supports some [geospatial queries](https://graphdb.ontotext.com/documentation/10.8/geo-spatial-extensions.html) we can take advantage of.
 - Do we need to extract geospatial info from descriptions? 
   - Eg "SA NO2" is described as "NO2 - 2011-05-16: Southern Norway. West of Hasle (420kV), Sylling (4kV). East of Sauda (300kV)"
 
