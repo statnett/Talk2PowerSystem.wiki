@@ -136,7 +136,7 @@ Variants:
                 cim:IdentifiedObject.name ?substationName.
   }
   ```
-Note that the relevant predicates for coordinates are named yPosition and xPosition instead of latitude and longitude. Also the rdfs:comment is "Y axis position"/"X axis position", i.e. tautological. The range of the predicates is modeled with cims:dataType and it's cim:String, not cim:Float.
+Note that the range of the predicates yPosition and xPosition is modeled with cims:dataType and it's cim:String, not cim:Float.
 
 Clarifications needed:
 - What things have point locations? AFAIK in Nordic44 that is only Substations
