@@ -136,7 +136,7 @@ Variants:
                 cim:IdentifiedObject.name ?substationName.
   }
   ```
-Note that the range of the predicates yPosition and xPosition is modeled with cims:dataType and it's cim:String, not cim:Float.
+Note that the range of the predicates yPosition and xPosition is modeled with cims:dataType and it's cim:String, not cim:Float. This should be fixed by https://github.com/statnett/Nordic44/issues/34 "fix datatypes" checkbox.
 
 Clarifications needed:
 - What things have point locations? AFAIK in Nordic44 that is only Substations
