@@ -186,7 +186,18 @@ Unlike the others, this question requires special clarifications, so we may even
 - This overlaps with [Demo1 Q1.4 AC Lines Crossing SubGeographicalRegions](Demo1#q14-ac-lines-crossing-subgeographicalregions).
 - It also depends on [Connection Questions](Connection-Questions)
 
-# Q2.11 Calculate Operational Limits
+# Q2.11 Switches in series
+
+- "List all Switches in Kristiansand in series with the line going to Arendal" / "List both Breaker and Disconnector in Substation Kristiansand connected to the Bay going to Arendal (Kristiansand 300 Arendal 1 Bay)"
+
+Followed by:
+
+- "Which switches are in series with each other?"  / "Which switches are 'glued' with one or several ConectivityNodes where each of the ConnectivityNode do not have anything else connected?"
+- "Is the line Kristian-Arendal normally supplied by BusbarSection A or BusbarSection B"
+
+Depends on [Connection Questions](Connection-Questions)
+
+# Q2.12 Calculate Operational Limits
 > for one of those lines, look up all relevant operational limit sets (not only for the AC Line, but also including end-components on each side) and compute the resulting limit
 
 This question has several parts, and each one needs to be elaborated:
