@@ -89,7 +89,15 @@ Variations:
   - Note: List all Analog Measurements that have Measurement.measurementType "ThreePhaseActivePower" and are about Substation with `IdentifiedObject.name "OSLO"`.
    "About" means the PowerSystemResource that the Analog is referencing.
   - Note: we don't have Analog Measurements of Substations in Nordic44, all Measurements are about EnergyCongestionZone.
-
+- "List all generators belonging to ScheduleResource NOKG05" / "List GeneratingUnit with pti:GeneratingUnit.ScheduleResource pointing to the pti:ScheduleResourceGeneration with pti:ScehdulreResource.marketCode 'NOKG05'"
+  ```sparql
+  PREFIX pti: <http://www.pti-us.com/PTI_CIM-schema-cim16#>
+  PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+  SELECT ?generatingUnit ?generatingUnitName { 
+    ?scheduleResourceGeneration a pti:ScheduleResourceGeneration; pti:ScheduleResource.marketCode "NOKG05".
+    ?generatingUnit pti:GeneratingUnit.ScheduleResource ?scheduleResourceGeneration; cim:IdentifiedObject.name ?generatingUnitName.
+  }
+  ```
 # Q2.5 Search by mRID, Name, Description
 List resources by class and filter by parts of mRID, Name, Description (including and/or excluding some substring)
 
