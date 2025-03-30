@@ -57,7 +57,7 @@ Here we already see a need for 2 specialized tools.
 ## Property Disambiguation
 Given a domain (host) class and a fuzzy prop name, find the precise full prop URL
 - This relates to a problem with CIM's overly-specific prop names (prefixed by the domain class or superclass).
-- TODO Vlado: cite issues in "Inst4CIM-KG" and "soml-shorten"
+- This need has been discussed at length at issue [shorten prop names in JSONLD?](https://github.com/Sveino/Inst4CIM-KG/issues/100), with prior analysis in 2023 by Vladimir [CIM Shorten Prop Names](https://github.com/VladimirAlexiev/soml/blob/master/owl2soml/CIM-shorten.md#cim-shorten-prop-names)
 - How can the LLM know that the prop is `Equipment.normallyInService` not `PowerTransformer.normallyInService`?
 - It would need to trace the class hierarchy upward to find the precise superclass where the prop is attached
 - Prop suffixes (second part) are not globally unique, eg `b` is defined at the following classes:
