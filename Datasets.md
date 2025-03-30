@@ -1,13 +1,14 @@
 ﻿The project considers the following datasets for testing and experimentation:
-- Nordic44: Norway
-- Telemark-120 
-- Svedala (?)
-- ENTSO-E Conformance datasets (?) `ENTSO-E_Test_Configurations_v3.0.2`
-- UK ReliCap. (Extensiopn of the ENTSO-E datasets, it's in a private Github repo)
-- Statnett confidential datasets (not publically available, ultimate target
+- NO Nordic44: Norway and transborder resources with Sweden, Finland
+- NO Telemark-120: Norway
+- Assets
+- SE Svedala: Sweden
+- EU ENTSO-E Conformance datasets. `ENTSO-E_Test_Configurations_v3.0.2`
+- UK ReliCap. Extension of the ENTSO-E datasets, it's in a private Github repo
+- NO Statnett confidential datasets (not publically available, ultimate target
 
 [Inst4CIM-KG/rdf-improved](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdf-improved#sample-instance-data) section Sample Instance Data 
-discusses the size of Nordic44, ENTSO-E,
+discusses the size of Nordic44, ENTSO-E, 
 and a "multiplied" dataset with 94M triples.
 
 ## Nordic44
@@ -49,3 +50,8 @@ that includes extra info, eg aviation obstacles
 Svedala is a SE dataset aimed to test power flow. 
 It is much bigger than Nordic44.
 Svenska Kraftnat would be very happy if we use Svedala for experimentation.
+
+## Assets and CIM4Enterprise
+- [Nordic44/Enterprise](https://github.com/statnett/Nordic44/tree/main/instances/Enterprise/cimxml) now includes sample data about AssetCatalog (switches by Schneider Electric and Siemens Energy) and AssetManagement (Statnett lifecycle information about these switches)
+- The ontologies are in [statnett/CIM4Enterprise](https://github.com/statnett/CIM4Enterprise/tree/main/profile/merge-owl) but use older namespace versions than the data (see https://github.com/statnett/Nordic44/issues/35)
+- [Sveino/AssetCatalog](https://github.com/Sveino/AssetCatalog) has asset info from DIGIN about `BundledCable Bushing CircuitBreaker DSOTransformerSpecification Disconnector LoadBreakSwitch ManufacturerTransfomerShipment`. It includes XML schemas not RDFS ontologies
