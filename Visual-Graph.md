@@ -29,7 +29,7 @@ select * {
 }
 ```
 
-Note the differentiate advanced graph configurations from saved visualisations:
+Note the difference between **advanced graph configurations** and **saved graphs**:
 - *advanced graph configurations* are sets of queries determining how a graph is constructed
   They are dependent on a fixed or user provided input and
   are laid out automatically by a layout algorithm.
