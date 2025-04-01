@@ -1,14 +1,14 @@
 # Visual Graphs in GraphDB
 
-Visual Graph are a straightforward way to explore and inspect particular subgraphs of a given Knowledge Graph.
+Visual Graph are a straightforward way to explore and inspect particular sub-graphs of a given Knowledge Graph.
 They are constructed via a dedicated page in the GraphDB workbench by expressing a series of SPARQL queries, declaring
-- Starting point: the inital state of the graph
-- Graph expansion: `CONSTRUCT` query expressing how the graph is to be expanded
-- Node and edge basics and extras: what labels to show in the nodes and relations
+- **Starting point**: the initial state of the graph
+- **Graph expansion**: `CONSTRUCT` query expressing how the graph is to be expanded
+- **Node and edge basics and extras**: what labels to show in the nodes and relations
 
-Refer to [the documentation](https://graphdb.ontotext.com/documentation/10.8/visualize-and-explore.html#create-your-own-visual-graph) for a full walktrough
+Refer to [the documentation](https://graphdb.ontotext.com/documentation/10.8/visualize-and-explore.html#create-your-own-visual-graph) for a full walkthrough
 
-The CONSTRUCT query in the graph expansion can contain arbitraty logic
+The CONSTRUCT query in the **graph expansion** can contain arbitraty logic
 and express triples, that are not present in the data. 
 This leads to visual graphs which may differ from the original data. 
 
@@ -16,6 +16,18 @@ This is very useful for the purpose of illustration and simplification and is us
 In  Both examples below, the `^cim:Terminal.ConnectivityNode/cim:Terminal.ConnectivityNode` property path
 between various equipment nodes and `cim:ConnectivityNode`,
 is shortened as `cimex:connectedTo`, effectively omitting `cim:Terminal` nodes from the visual graph.
+
+For CIM RDF this is the **node basics** query
+
+```sparql
+PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
+select * {
+    ?node sesame:directType ?type
+    optional {?node cim:IdentifiedObject.name ?label}
+    optional {?node cim:IdentifiedObject.description ?comment}    
+}
+```
 
 Note the differentiate advanced graph configurations from saved visualisations:
 - *advanced graph configurations* are sets of queries determining how a graph is constructed
@@ -30,7 +42,8 @@ based on Nordic44, are visible on [cim.ontotext.com](https://cim.ontotext.com/gr
 
 ## Voltage Level Diagram
 
-The `Voltage Level Diagram` [visual graph configuration](https://cim.ontotext.com/graphdb/graphs-visualizations?config=99638482586148159e97fb379901dc54) displays the equipment and connections within a particular voltage level. 
+The `Voltage Level Diagram` [visual graph configuration](https://cim.ontotext.com/graphdb/graphs-visualizations?config=99638482586148159e97fb379901dc54) 
+displays the equipment and connections within a particular voltage level. 
 
 The expansion is based on the following CONSTRUCT query, 
 where `?node` is bound to a node of type `cim:VoltageLevel`
@@ -64,7 +77,7 @@ and corresponds to the following connectivity diagram:
 
 ## Lines and Voltage Levels
 
-The Lines and Voltage Lebvel saved graph shows connectivity on the macro level. 
+The Lines and Voltage Level saved graph shows connectivity on the macro level. 
 It represents how different voltage levels are connected through AC lines.
 The graph is constructed using the following `CONSTRUCT` query:
 
