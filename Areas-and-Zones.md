@@ -2,6 +2,19 @@ Task: https://github.com/statnett/Talk2PowerSystem_PM/issues/23
 
 CIM uses various kinds of areas and zones.
 It's easy for an LLM to get confused with that variety, especially because a user is likely not to mention the precise authoritative zone kind in his/her question. 
+
+
+| CIM/NCP| Description |Name example |Transparency|
+|--------|-------------|-------------|-------------|
+| `GeographicalRegion` | "A geographical region of a power system network model." Typically represents countries, as required by CGMES. | "NO" - which include the full Nordic |Member State (Country), CTY|
+| `SubGeographicalRegion` | "A subset of a geographical region." Used for grouping substations for navigation or visualization purposes only. | NO1 SGR | N/A
+| `ControlArea` |<"def to big to be included"> Represents the equipment under the control of a System Operator and is associated with operational power flow. | NO CA (Norwegian Control Area) | `Control Area, CA=CTA` |
+| `EnergyArea` / `LoadArea` |"The class is the root or first level in a hierarchical structure for grouping of loads for the purpose of load flow load scaling." Used for scaling the Load | NO LA (Norwegian Load Area) | N/A |
+| `SubLoadArea` |"The class is the second level in a hierarchical structure for grouping of loads for the purpose of load flow load scaling." Used for scaling the Load | NO1 SLA (Norwegian Sub Load Area) | N/A |
+| `BiddingZone` |"A bidding zone is a market-based method for handling power transmission congestion." Provide the energy prices | NO1 (Norwegian Area 1 Bidding Zone) | `Bidding Zone, BZN`|
+| `SchedulingArea` |"An area where production and/or consumption of energy can be forecasted, scheduled and measured." Provide the energy prices | SA-NO1 (Scheduling Area for Norwegian Area 1 Bidding Zone) | `Scheduling Area, SCA`|
+
+@Vladimir - can this be deleted?
 - Nordic44 BiddingZone vs SubGeographicalRegion vs EnergyCongestionZone (etc etc) vs
 - ENTSO-E defined Areas/Zones in the EIC file (eg Balancing Area, Member State, etc). 
 
@@ -25,5 +38,5 @@ The following kinds of Areas are most important for Transparency because they ar
 - `Scheduling Area, SCA`: same as Bidding Zone, except if there is more than one Responsibility Area within this Bidding Zone. In the latter case, the Scheduling Area equals Responsibility Area or a group of Responsibility Areas.
 
 TODO:
-- Make a table that maps ENTSO-E areas/zones to corresponding CMI classes in Nordic44 data
+- Make a table that maps ENTSO-E areas/zones to corresponding CIM classes in Nordic44 data
 - Add relevant relations from PSRs to zones
