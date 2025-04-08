@@ -101,6 +101,21 @@ Assume a namespace `cimex:` (CIM Extensions):
 - `cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode / cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment` -> `cimex:connectedTo` (symmetric)
 - `cimex:hasPartTransitive / cimex:connectedTo / cimex:isPartTransitive` -> `cimex:connectedThroughPart` (symmetric)
 
+## Aside: ASHRAE/Bricks Connections
+
+If you think CIM has a complex connection model, 
+consider the [ASHRAE 223p standard](https://docs.open223.info/explanation/223_overview.html#topology) that has an even more elaborate connection model.
+The same is referenced in the [Bricks Schema](https://docs.brickschema.org/modeling/connections.html) that has a simpler model.
+ASHRAE 223p and Bricks are used in Building Management Systems to describe 
+producers (eg a heater), consumers (eg a radiator), flows, sensors, actuators, and the connections between them.
+
+`cnx` is the basic asserted (symmetric) relation, and all relations on the following figure can be inferred from it:
+
+![](https://docs.open223.info/_images/connection-relationships.png)
+
+ASHRAE inference is implemented using SHACL Rules (Triple and SPARQL rules) as discussed in [data-shapes#343](https://github.com/w3c/data-shapes/issues/343).
+How this could be implemented efficiently is discussed in [data-shapes#347](https://github.com/w3c/data-shapes/issues/347).
+
 ## Inference
 [Inst4CIM-KG section Reasoning](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdfs-improved#reasoning) discusses what reasoning is appropriate with CIM.
 - CIM defines `rdfs:subClassOf` reasoning and SHACL should rely on it.
