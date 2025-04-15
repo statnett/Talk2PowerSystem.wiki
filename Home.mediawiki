@@ -8,7 +8,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Demo0]]: in proposal
 ** [[Demo1]]: 5 questions before kickoff
 ** [[Demo2]]: targeting 15 questions for milestone M1
-* Talk2PowerSystem Chat
+* [[Talk2PowerSystem Chat]]
 * BIM-CIM
 ** [[RSE IFC-CIM Work]]
 * [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
