@@ -22,7 +22,7 @@ By default before sending the generated query to the server, the tool performs s
 - validates that the query is a valid SPARQL read query (SELECT, ASK, CONSTRUCT or DESCRIBE) in terms of SPARQL syntax
 - GraphDB `/repositories/{repositoryID}/namespaces` endpoint returns the known prefixes for the given repository. If the generated query contains prefix definitions, which mismatch the known prefixes, they are corrected.
 - If the query contains prefixed IRIs with prefixes, which are not defined in the query, but are in the known prefixes by the repository, the prefixes are automatically added
-- For all IRIs in the query with exception of those starting with "http://www.w3.org/2001/XMLSchema#" or "http://www.ontotext.com/owlim/RDFRank#" or "http://www.ontotext.com/plugins/autocomplete#" the tool checks if they are stored in the repository by using the special predicate "http://www.ontotext.com/owlim/entity#id"
+- For all IRIs in the query with exception of those starting with `http://www.w3.org/2001/XMLSchema#` or `http://www.ontotext.com/owlim/RDFRank#` or `http://www.ontotext.com/plugins/autocomplete#` the tool checks if they are stored in the repository by using the special predicate `http://www.ontotext.com/owlim/entity#id`
 
 #### Autocomplete search tool
 
