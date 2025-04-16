@@ -26,4 +26,9 @@ By default before sending the generated query to the server, the tool performs s
 
 #### Autocomplete search tool
 
+The tool provides means to the agent to identify named entities mentioned in the users' questions. The implementation uses the [GraphDB Autocomplete index](https://graphdb.ontotext.com/documentation/10.8/autocomplete-index.html) in which the LLM can search by name and class. Since Talk2PowerSystem uses the CIM ontology in which all classes inherit from cim:IdentifiedObject, currently in the autocomplete index we add the following properties:
+- cim:IdentifiedObject.name 
+
 #### Now tool
+
+The tool returns the current UTC date time in `yyyy-mm-ddTHH:MM:SS` format. This is useful for users' questions involving some sort of temporality relative to the time the questions are posed. 
