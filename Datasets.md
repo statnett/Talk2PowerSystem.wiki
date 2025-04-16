@@ -38,8 +38,9 @@ Issues related to Demo1:
 - https://github.com/statnett/Nordic44/issues/6 add mRID (GUID) from IdentifiedObject URLs
 
 ## Telemark-120
+Task to describe it: https://github.com/statnett/Talk2PowerSystem_PM/issues/56
 
-Telemark-120 (formerly CIM4NoUtility and DIGIN Grunnprofil) is another dataset of the NO grid 
+[Telemark-120](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120) (formerly CIM4NoUtility and DIGIN10 Grunnprofil) is another dataset of the NO grid 
 that includes extra info, eg aviation obstacles
 - From a brief look, its RDF data seems better structured than Nordic44. 
   Eg instance URIs are URNs so don't need BASE. 
