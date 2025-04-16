@@ -34,8 +34,10 @@ Notes:
 > list all resources of a certain type in model
 
 Variations:
-- List resources of N given types
+- List resources of any of N given types
 - List resources by super-class vs direct class only
+- List resources of given type ordered by characteristic (e.g. generators by descending net max output)
+- List resources of given type grouped by characteristic (e.g. substations grouped by region)
 
 Notes:
 - Show mRID (with link being the URL), name, direct type
