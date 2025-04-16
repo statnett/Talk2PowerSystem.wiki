@@ -15,9 +15,17 @@ Variations:
 - list only part of the class hierarchy, 
   eg "count PSRs by type" or "count identified objects by type"
 - various ordering options: alphabetically, or by descending count
+- What are the top-level non-enumeration "interesting" classes?
+- What is the class tree starting at a given class?
+
+Considerations:
+- Use `sesame:directType` to list only leaf-level (concrete) classes
+- Disregard non-electrical classes e.g. rdf:List, rdfs:Property, owl:Class
+- Some variations can be answered from ontology alone, others (e.g. counts) require query. How do we handle each version?
+- Available ordering is determined by the data e.g. order by date, by amount, by name (alphabetically), etc. Aggregations allow ordering by count on the aggregation but possibly in different ways.
+- Combination of limit and ordering can be explicit "e.g. biggest 5 substations"
 
 Notes:
-- Use `sesame:directType` to list only leaf-level (concrete) classes
 - Would be nice to have this in UI: click on count to get a list of those objects (drill-down or follow-up)
 - Models are represented by named graphs but we won't tackle this until later in the project.
   So for this iteration we just work with all data
