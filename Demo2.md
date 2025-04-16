@@ -46,6 +46,7 @@ Notes:
 # Q2.3 List by Type and Property
 List resources by class and filter by property, where the property is class-dependent.
 - We mean here numeric, boolean or dateTime props, and a condition (equality or range) that is not a substring condition
+- Also filter by properties pointing at enumeration classes (e.g. by entsoe:LimitTypeKind)
 
 Variations:
 - List all analogs / measurements / timeseries of type Active Power.
