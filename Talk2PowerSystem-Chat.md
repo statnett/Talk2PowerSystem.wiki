@@ -48,6 +48,7 @@ Note: Talk2PowerSystem uses the CIM ontology, in which about 90% of instances in
 You can see this in GraphDB> Explore> Class Hierarchy, e.g. here's the one for [Nordic44](Datasets#nordic44):
 ![image](https://github.com/user-attachments/assets/c371b7f2-215f-495d-a7b9-ed32aa378c49)
 
+Resources without `name` and `mRID` include enumerations and simpler "value objects" like `PositionPoint, DiagramPositionPoint, SvVoltage`, etc
 
 #### Now tool
 
