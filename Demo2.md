@@ -91,9 +91,10 @@ Examples:
 # Q2.4 List by Type and Properties/Relations
 List resources by class and filter by properties (attributes and/or relations), where the properties are class-dependent.
 
-This has 2 complications compared to the previous question:
+This has multiple complications compared to the previous question:
 - Multiple criteria
 - Some of the criteria may be object relations, so that will require either the Value Disambiguation tool, or chaining of queries.
+- We can have property chains instead of single properties as a filter (e.g. get NominalVoltage through VoltageLevel node)
 
 Variations:
 - List all analogs / measurements / timeseries of type active power in substation Oslo
