@@ -54,7 +54,6 @@ The expansion is based on the following CONSTRUCT query,
 where `?node` is bound to a node of type `cim:VoltageLevel`
 
 
-
 ```sparql
 PREFIX no44: <http://www.Statnett.no/IGM/Nordic44_CGM#>
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -69,6 +68,9 @@ where {
        cim:Terminal.ConductingEquipment ?eq .
 }
 ```
+Most intersting are those voltage levels which have two `cim:BusbarSection` elements, such as 
+[KRISTIAN 300](https://cim.ontotext.com/graphdb/graphs-visualizations?config=99638482586148159e97fb379901dc54&uri=http:%2F%2Fwww.Statnett.no%2FIGM%2FNordic44_CGM%23_f1769660-9aeb-11e5-91da-b8763fd99c5f) and
+[ARENDAL 300](https://cim.ontotext.com/graphdb/graphs-visualizations?config=99638482586148159e97fb379901dc54&uri=http:%2F%2Fwww.Statnett.no%2FIGM%2FNordic44_CGM%23_f1769672-9aeb-11e5-91da-b8763fd99c5f)
 
 The [KRISTIAN 300 saved graph](https://cim.ontotext.com/graphdb/graphs-visualizations?saved=7866f294896245d39a931533e9610628&embedded) shows the equipment 
 in the [KRISTIAN 300](https://cim.ontotext.com/graphdb/resource?uri=http:%2F%2Fwww.Statnett.no%2FIGM%2FNordic44_CGM%23_f1769660-9aeb-11e5-91da-b8763fd99c5f&role=subject) voltage level
