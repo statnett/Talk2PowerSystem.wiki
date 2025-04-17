@@ -20,12 +20,17 @@ is shortened as `cimex:connectedTo`, effectively omitting `cim:Terminal` nodes f
 For CIM RDF this is the **node basics** query
 
 ```sparql
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
 select * {
-    ?node sesame:directType ?type
-    optional {?node cim:IdentifiedObject.name ?label}
-    optional {?node cim:IdentifiedObject.description ?comment}    
+    ?node sesame:directType ?type . ?type rdfs:label ?type_label
+    optional {?node cim:IdentifiedObject.name ?name. 
+        bind(concat(?type_label,"\n",?name) as ?label)
+    }
+    optional {?node cim:IdentifiedObject.description ?comment}
+    filter(!sameterm(?type,owl:Thing))
 }
 ```
 
