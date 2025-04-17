@@ -103,4 +103,4 @@ corresponding to the 300kV and 420kV voltage levels.
 
 ![Kristian300-ACLine-vizgraph.png](img/Kristian300-ACLine-vizgraph.png)
 
-[click to see full graph](https://cim.ontotext.com/graphdb/graphs-visualizations?saved=7ea7ed4371e146c88ff781ed3518df23&embedded)
+[click to see full graph](https://cim.ontotext.com/graphdb/graphs-visualizations?saved=c4603ded05584c05b5e1d3ec9b3ca643)
