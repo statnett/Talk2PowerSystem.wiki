@@ -2,6 +2,7 @@
 - https://github.com/statnett/Talk2PowerSystem/issues/16 DONE consider derived (shortcut) props
 - https://github.com/statnett/Talk2PowerSystem/issues/20 cimex ontology: decide prefix and prop names
 - https://github.com/Sveino/Inst4CIM-KG/issues/156 CIM needs subproperties
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/93 Removing Tautologies
 
 # Complex Query
 Consider this [Demo1](Demo1) question:
