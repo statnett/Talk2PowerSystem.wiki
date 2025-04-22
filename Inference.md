@@ -129,8 +129,20 @@ Here we enable the above and add:
 - `owl:SymmetricProperty`: `cimex:connectedTo, cimex:connectedThroughPart` are declared symmetric,
   but we don't need this reasoning since the respective property chains are already symmetric.
 
-We use `owl2-rl-optimized` (see [GraphDB documentation](https://graphdb.ontotext.com/documentation/10.8/rules-optimisations.html#hints-on-optimizing-graphdb-s-rulesets)),
+We use a custom ruleset [owl2-rl-optimized](https://github.com/statnett/Talk2PowerSystem/blob/main/cim_owl2-rl-optimized.pie) (see [GraphDB documentation](https://graphdb.ontotext.com/documentation/10.8/rules-optimisations.html#hints-on-optimizing-graphdb-s-rulesets)),
 but we can further optimize by using custom rules (e.g. fixed-arity property chains, instead of chains represented with `rdf:List`).
+
+This query can be used to load and use it directly
+
+```sparql
+PREFIX sys: <http://www.ontotext.com/owlim/system#>
+INSERT DATA {
+    <_:cim-owl-rl-optimised> sys:addRuleset <https://raw.githubusercontent.com/statnett/Talk2PowerSystem/refs/heads/main/cim_owl2-rl-optimized.pie> .
+    [] sys:defaultRuleset "cim-owl-rl-optimised". 
+    [] sys:reinfer [].
+}
+```            
+
 
 ## Discussion and Prior Examples
 Statnett:
