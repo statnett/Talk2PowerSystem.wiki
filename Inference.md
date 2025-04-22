@@ -1,8 +1,8 @@
 ﻿# Tasks
-- https://github.com/statnett/Talk2PowerSystem/issues/16 DONE consider derived (shortcut) props
-- https://github.com/statnett/Talk2PowerSystem/issues/20 cimex ontology: decide prefix and prop names
-- https://github.com/Sveino/Inst4CIM-KG/issues/156 CIM needs subproperties
-- https://github.com/statnett/Talk2PowerSystem_PM/issues/93 Removing Tautologies
+- [#16](https://github.com/statnett/Talk2PowerSystem/issues/16) (DONE) consider derived (shortcut) props
+- [#20](https://github.com/statnett/Talk2PowerSystem/issues/20) cimex ontology: decide prefix and prop names
+- [#156](https://github.com/Sveino/Inst4CIM-KG/issues/156) CIM needs subproperties
+- [#93](https://github.com/statnett/Talk2PowerSystem_PM/issues/93) (DONE) Removing Tautologies
 
 # Complex Query
 Consider this [Demo1](Demo1) question:
@@ -129,10 +129,14 @@ Here we enable the above and add:
 - `owl:SymmetricProperty`: `cimex:connectedTo, cimex:connectedThroughPart` are declared symmetric,
   but we don't need this reasoning since the respective property chains are already symmetric.
 
-We use a custom ruleset [owl2-rl-optimized](https://github.com/statnett/Talk2PowerSystem/blob/main/cim_owl2-rl-optimized.pie) (see [GraphDB documentation](https://graphdb.ontotext.com/documentation/10.8/rules-optimisations.html#hints-on-optimizing-graphdb-s-rulesets)),
-but we can further optimize by using custom rules (e.g. fixed-arity property chains, instead of chains represented with `rdf:List`).
+We use a custom ruleset [owl2-rl-optimized](https://github.com/statnett/Talk2PowerSystem/blob/main/cim_owl2-rl-optimized.pie) 
+(see [GDB doc](https://graphdb.ontotext.com/documentation/10.8/rules-optimisations.html#hints-on-optimizing-graphdb-s-rulesets))
+Which is:
+- optimised to remove tautologies (see [#93](https://github.com/statnett/Talk2PowerSystem_PM/issues/93)) 
+- uses a more efficient `transitiveOver` rule (see [here](https://graphdb.ontotext.com/documentation/11.0/rules-optimisations.html#transitiveover))
+- can further be optimized by using more custom rules (e.g. fixed-arity property chains, instead of chains represented with `rdf:List`).
 
-This query can be used to load and use it directly
+This query can be used to load and use it directly.
 
 ```sparql
 PREFIX sys: <http://www.ontotext.com/owlim/system#>
