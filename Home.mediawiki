@@ -2,15 +2,18 @@ Welcome to the Talk2PowerSystem wiki!
 * [[Datasets]] and data understanding:
 ** [[CIM-Primer]]
 ** [[Connection Questions]]
-** [[Areas and Zones]]
+** [[Areas and Zones]] and [[Bidding Zone]]
+** [[Visual Graph]]
 * [[Inference]]
 * Demos (question batches)
 ** [[Demo0]]: in proposal
 ** [[Demo1]]: 5 questions before kickoff
-** [[Demo2]]: targeting 15 questions for milestone M1
-* [[Talk2PowerSystem Chat]]
+** [[Demo2]]: targeting 15 questions for milestone M2
+* [[Talk2PowerSystem Chat]] features and tools
+** [[Code Generation]] (not much here yet)
 * BIM-CIM
 ** [[RSE IFC-CIM Work]]
 * [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
+** [[Related Repositories]]
+** [[ModelOps, SchemaOps, MLOps]]
 ** [[Wiki Editing]]
-** [[Related Projects]]
