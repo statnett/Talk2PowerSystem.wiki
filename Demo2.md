@@ -1,6 +1,12 @@
 Started in [Talk2PowerSystem#17](https://github.com/statnett/Talk2PowerSystem/issues/17)
 - [Demo1](Demo1) had 5 questions
-- For Demo2, we target 10 more questions 
+- For Demo2, we target 10 more questions
+
+Terminology:
+- "original": competency question given by Statnett: shown as a quotation. We convert those to parameterized templates
+- "paraphrase": asking the same thing with a differnet surface form (or in different language)
+- "variant": asking a similar but different thing, thus multiplying the number of templates
+- "TODO"
 
 # Q2.1 Count by Type
 > list all resource types in model (what is there?)
@@ -9,21 +15,22 @@ Paraphrases:
 - what data do you have?
 - what data is there?
 - count resources by type
+  - (that's not a pure paraphrase, more like a variant)
 - show how many resources are there by class
 
 Variations:
-- list only part of the class hierarchy, 
+- List only part of the class hierarchy, 
   eg "count PSRs by type" or "count identified objects by type"
-- various ordering options: alphabetically, or by descending count
+- Various ordering options: alphabetically, or by descending count
 - What are the top-level non-enumeration "interesting" classes?
 - What is the class tree starting at a given class?
 
 Considerations:
 - Use `sesame:directType` to list only leaf-level (concrete) classes
-- Disregard non-electrical classes e.g. rdf:List, rdfs:Property, owl:Class
+- Disregard non-electrical (non-`cim, eu, nc`) classes e.g. rdf:List, rdfs:Property, owl:Class
 - Some variations can be answered from ontology alone, others (e.g. counts) require query. How do we handle each version?
 - Available ordering is determined by the data e.g. order by date, by amount, by name (alphabetically), etc. Aggregations allow ordering by count on the aggregation but possibly in different ways.
-- Combination of limit and ordering can be explicit "e.g. biggest 5 substations"
+- Combination of limit and ordering can be explicit "e.g. biggest 5 substations", or by default
 
 Notes:
 - Would be nice to have this in UI: click on count to get a list of those objects (drill-down or follow-up)
@@ -45,10 +52,28 @@ Notes:
 
 # Q2.3 List by Type and Property
 List resources by class and filter by property, where the property is class-dependent.
+
 - We mean here numeric, boolean or dateTime props, and a condition (equality or range) that is not a substring condition
 - Also filter by properties pointing at enumeration classes (e.g. by entsoe:LimitTypeKind)
 
-Variations:
+Variations: 
+This question is very suited for multiplication by adding type-dependent properties.
+Eg this query finds props of `GeneratingUnit`:
+```sparql
+select * {
+  ?p rdfs:domain  cim:GeneratingUnit
+} order by ?p
+```
+TODO: why adding range returns only 19?
+```
+  ?p rdfs:domain  cim:GeneratingUnit; rdfs:range ?range
+```
+Answer: because it uses old versions of the CIM ontologies. See https://github.com/statnett/Talk2PowerSystem_PM/issues/19 for the newest versions.
+This variant returns 39 (TODO why?)
+```
+  ?p rdfs:domain cim:GeneratingUnit; cims:dataType|rdfs:range ?range
+```
+
 - List all analogs / measurements / timeseries of type Active Power.
   - Clarification: List all Analog Measurements that have `measurementType` equal to "ThreePhaseActivePower"
 ```sparql
@@ -56,8 +81,9 @@ select * {
   ?x a cim:Analog; cim:Measurement.measurementType "ThreePhaseActivePower"
 }
 ```
-- List transformers with rma between 0 and 2
+- List transformers with `rma` between 0 and 2
   - Note: this prop is defined in the `pti:` namespace (`pti:PowerTransformer.rma`), but we don't have that ontology. We should translate it to a NC property, or pick another
+  - Answer: it's not used in production
 - List transformers that are normally in service
   - Note: `cim:Equipment.normallyInService true`, but in Nordic44 it's always set "true" on all equiment
 - Find switches that are normally closed
@@ -98,18 +124,20 @@ This has multiple complications compared to the previous question:
 
 Variations:
 - List all analogs / measurements / timeseries of type active power in substation Oslo
-  - Note: List all Analog Measurements that have Measurement.measurementType "ThreePhaseActivePower" and are about Substation with `IdentifiedObject.name "OSLO"`.
+  - Meaning: List all Analog Measurements that have Measurement.measurementType "ThreePhaseActivePower" and are about Substation with `IdentifiedObject.name "OSLO"`.
    "About" means the PowerSystemResource that the Analog is referencing.
   - Note: we don't have Analog Measurements of Substations in Nordic44, all Measurements are about EnergyCongestionZone.
-- "List all generators belonging to ScheduleResource NOKG05" / "List GeneratingUnit with pti:GeneratingUnit.ScheduleResource pointing to the pti:ScheduleResourceGeneration with pti:ScehdulreResource.marketCode 'NOKG05'"
-  ```sparql
+- "List all generators belonging to ScheduleResource NOKG05"
+  - Meaning: "List cim:GeneratingUnit with pti:GeneratingUnit.ScheduleResource pointing to the pti:ScheduleResourceGeneration with pti:SchedureResource.marketCode 'NOKG05'"
+```sparql
   PREFIX pti: <http://www.pti-us.com/PTI_CIM-schema-cim16#>
   PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
   SELECT ?generatingUnit ?generatingUnitName { 
     ?scheduleResourceGeneration a pti:ScheduleResourceGeneration; pti:ScheduleResource.marketCode "NOKG05".
     ?generatingUnit pti:GeneratingUnit.ScheduleResource ?scheduleResourceGeneration; cim:IdentifiedObject.name ?generatingUnitName.
   }
-  ```
+```
+
 # Q2.5 Search by mRID, Name, Description
 List resources by class and filter by parts of mRID, Name, Description (including and/or excluding some substring)
 
@@ -118,12 +146,15 @@ Variants:
   - Note: Get the IdentifiedObject.name of all SynchronousMachines. On the names, do "advanced" filtering with OR and NOT. 
   - Much information is in names (and descriptions), so it would be nice to allow advanced filtering based on name. 
   - Statnett imagines users navigating in all out 77k Analogs using text search. However, the example given here is using SynchronousMachine.
+  - TODO: Confirm whether this is a valid need, because regex operations on a large population of objects are very expensive; 
+    whereas FTS will require more complex indexing and FTS query generation
 - Find the PSR "f1769ce8"
   - Note: this refers to the unique (first) part of the mRID. See https://github.com/statnett/Talk2PowerSystem_PM/issues/22
 
 Note:
 - This applies to props mRID, name, alias, (maybe) description
-- For small databases like Nordic44 
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/68 Tool: "Identify object" handles it
+- We use GraphDB's Autocomplete index
 
 # Q2.6 Resources Within Area
 > filtered list of resources, where filter is a form of area division (schedule resource, bidding area, region...)
@@ -143,25 +174,38 @@ Variations:
 # Q2.7 Geospatial Queries
 Variants:
 - List all `<RESOURCE_TYPE>` `<CARDINAL_DIRECTION>` of `<RESOURCE>` 
-  - Ex "List all substations north of Trondheim":
-  ```sparql
-  PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
-  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-  SELECT ?substation ?substationName ?latitude {
-    ?positionPoint cim:PositionPoint.yPosition ?latitude.
-    FILTER(xsd:float(?latitude) > 63.4305) # 63.4472221818584 is the latitude of Trondheim
-    ?positionPoint cim:PositionPoint.Location ?location.
-    ?substation a cim:Substation;
-                cim:PowerSystemResource.Location ?location;
-                cim:IdentifiedObject.name ?substationName.
-  }
-  ```
-Note that the range of the predicates yPosition and xPosition is modeled with cims:dataType and it's cim:String, not cim:Float. This should be fixed by https://github.com/statnett/Nordic44/issues/34 "fix datatypes" checkbox.
+  - Example "List all substations north of Trondheim":
+
+Variant 1:
+```sparql
+PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?substation ?substationName ?latitude {
+  ?substation a cim:Substation;
+     cim:PowerSystemResource.Location ?location;
+     cim:IdentifiedObject.name ?substationName.
+  ?positionPoint cim:PositionPoint.Location ?location.
+  ?positionPoint cim:PositionPoint.yPosition ?latitude.
+  FILTER(xsd:float(?latitude) > 63.4305) # 63.4472221818584 is the latitude of Trondheim
+}
+```
+- Critique: I think "Trondheim" here should mean that Substation, and we should not rely on LLM's general geographic knowledge
+- Note: the range of the predicates `xPosition, yPosition` is modeled with `cims:dataType` and it's `cim:String`, not `cim:Float`. 
+  This should be fixed by https://github.com/statnett/Nordic44/issues/34 "fix datatypes" checkbox.
+  But geographic coordinates will remain strings.
+
+Variant 2: using GeoSPARQL
+- https://github.com/statnett/Nordic44/issues/41 : convert Nordic44 to GeoSPARQL WKT
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/72 : Tool "Geospatial indexing"
+- TODO write the query
 
 Clarifications needed:
 - What things have point locations? AFAIK in Nordic44 that is only Substations
 - What things have line locations? AFAIK in Nordic44 that is only ACLineSegments (and there are no DCLineSegments)
-- Should we allow other geospatial primitives, eg "within 30km of Oslo" (distance) or even "within 30km of the Line Oslo-Kristiansand" (envelope)? GraphDB already supports some [geospatial queries](https://graphdb.ontotext.com/documentation/10.8/geo-spatial-extensions.html) we can take advantage of. However, envelope is not one of them, and also this functionality relies on the [WGS84 ontology](https://www.w3.org/2003/01/geo/wgs84_pos?_gl=1*c8zuy0*_ga*MTk2OTI5MDA5Ni4xNzQxODcxODY0*_ga_HGSKWBWCRK*MTc0MzA4MDIxOS4xNS4xLjE3NDMwODAzOTcuMC4wLjA.)
+- Should we allow other geospatial primitives, eg "within 30km of Oslo" (distance) or even "within 30km of the Line Oslo-Kristiansand" (envelope)? 
+  - GraphDB supports older [geospatial](https://graphdb.ontotext.com/documentation/10.8/geo-spatial-extensions.html) and newer [GeoSPARQL](https://graphdb.ontotext.com/documentation/11.0/geosparql-support.html) that we can take advantage of.
+  - The former relies on the [WGS84 ontology](https://www.w3.org/2003/01/geo/wgs84_pos) and the latter relies on [GeoSPARQL 1.0](https://opengeospatial.github.io/ogc-geosparql/geosparql10/)
+  - GraphDB supports "within" but not "envelope" 
 - Do we need to extract geospatial info from descriptions? 
   - Eg "SA NO2" is described as "NO2 - 2011-05-16: Southern Norway. West of Hasle (420kV), Sylling (4kV). East of Sauda (300kV)"
 
@@ -192,15 +236,17 @@ Unlike the others, this question requires special clarifications, so we may even
 ![Line with multiple ACLineSegment](https://github.com/user-attachments/assets/ea6d2c32-3dcb-4172-bf24-670706774430)
 
 
+Note: https://github.com/statnett/Talk2PowerSystem_PM/issues/72 lists it as one of the use cases
+
 # Q2.10 Lines Crossing BiddingZones
 > list AC and DC lines that traverse "adjacent bidding zones"
 
 - This overlaps with [Demo1 Q1.4 AC Lines Crossing SubGeographicalRegions](Demo1#q14-ac-lines-crossing-subgeographicalregions).
 - It also depends on [Connection Questions](Connection-Questions)
 
-# Q2.11 Switches in series
+# Q2.11 Switches in Series
 
-- "List all Switches in Kristiansand in series with the line going to Arendal" / "List both Breaker and Disconnector in Substation Kristiansand connected to the Bay going to Arendal (Kristiansand 300 Arendal 1 Bay)"
+- "List all Switches in Kristiansand in series with the line going to Arendal" / "List Switches (Breakers and Disconnectors) in Substation Kristiansand connected to the Bay going to Arendal (Kristiansand 300 Arendal 1 Bay)"
 
 Followed by:
 
@@ -208,6 +254,11 @@ Followed by:
 - "Is the line Kristian-Arendal normally supplied by BusbarSection A or BusbarSection B"
 
 Depends on [Connection Questions](Connection-Questions)
+
+- This depends on "Query Threading" (see next)
+
+TODO: work out the SPARQL for these questions
+- Svein: the Topology works this out. Don't prioritize these questions
 
 # Q2.12 Calculate Operational Limits
 > for one of those lines, look up all relevant operational limit sets (not only for the AC Line, but also including end-components on each side) and compute the resulting limit
@@ -218,12 +269,21 @@ This question has several parts, and each one needs to be elaborated:
   - Save the full and precise result-set from the previous question
   - OR issue the previous question as a subquery
   - OR issue the two queries in sequence, and use VALUES to pass the first result-set into the second query
-- "relevant operational limit sets": how do you define "relevant"?
+  - https://github.com/statnett/Talk2PowerSystem_PM/issues/73 "Threading" of queries
+- "Relevant operational limit sets": how do you define "relevant"?
   - Several options: List the OperationalLimitTypes you find and ask the user to follow-up with which one(s) they want, or just make a decision and tell the user which one was used.
-- "but also including end-components on each side": Lines only have Segments. Do you mean components (equipments) in the connected substations (eg Switches/Breakers), or something else?
+- "But also including end-components on each side": Lines only have Segments. Do you mean components (equipments) in the connected substations (eg Switches/Breakers), or something else?
   - Yes. For many purposes, users consider the switchgear (Bay components like switches and current transformers) at either side of the `cim:Line` to be part of the line. I think the more interesting point here is that there are often several possible interpretations and the system needs to communicate how it decided to interpret any ambiguity, and be able to retry if the user asks for a different interpretation.
   - This was central to the original request this example question was based on, as the analyst wanted to know whether switchgear caused bottlenecks in the transmission system.
-- "compute the resulting limit": how to compute, is it sum, some other operation, or depends on limit kind?
-  - This question was probably a bit unclear, I implicitly meant CurrentLimit. (See above about asking for clarification.)
-  - CurrentLimits are computed through some formulas depending on the connectivity. If the components are attached in series ("like a string of christmas lights") you just select the smallest number. For the other case, you need to consider `r` and `x` to compute how the current is distributed between parallel segments.
-  - It could be easier to export the relevant entities and call an external function like `computeCurrentLimit(startComponent, endComponent, components, limitType)`. See [Code Generation](Code-Generation) for details
+- "Compute the resulting limit": how to compute, is it `min, sum` or some other operation? Or does it depend on limit kind?
+  - This question was probably a bit unclear, I implicitly meant `CurrentLimit`. (See above about asking for clarification.)
+  - `CurrentLimits` are computed through some formulas depending on the connectivity. 
+    If the components are attached in series ("like a string of christmas lights") you just select the smallest number. 
+    For the other case, you need to consider `r` and `x` to compute how the current is distributed between parallel segments.
+  - It could be easier to export the relevant entities and call an external function like `computeCurrentLimit(startComponent, endComponent, components, limitType)`. 
+    See [Code Generation](Code-Generation) for details
+
+# Q2.13 Count by Characteristics
+
+- Count substations by Bidding Zone
+- TODO: What types of compensation are there (active, reactive power; related to shunts)
