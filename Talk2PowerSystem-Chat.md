@@ -22,7 +22,7 @@ If the ontology schema changes, the agent must be re-created / re-initialized.
 The schema is configured using a SPARQL CONSTRUCT query that returns 
 descriptions of the ontology terms actually used in the KG, 
 and the used enumeration values (instances of a class, which has `cims:stereotype uml:enumeration`).
-In addition to these enumeration values, `string enumerations` are added to the prompt - properties values, which are modeled as string, but the set of possible values is quite small (up to ten). The following properties are considered as `string enumeration` ones [1]:
+In addition to these enumeration values, `string enumerations` are added to the prompt - properties values, which are modeled as string, but the set of possible values is quite small (up to ten). The following properties are considered as `string enumeration` ones[1] :
 - cim:Measurement.measurementType
 - pti:Diagram.type
 - pti:Measurement.uncefactUnitCode
@@ -40,7 +40,7 @@ and GraphDB "magic" predicates (starting with `http://www.ontotext.com/owlim/RDF
 
 The tool provides means to the LLM agent to identify named entities mentioned in the users' question. 
 The implementation uses the [GraphDB Autocomplete index](https://graphdb.ontotext.com/documentation/11.0/autocomplete-index.html) whereas the LLM can search by name and class. 
-Currently in the autocomplete index we add the following properties [1]:
+Currently in the autocomplete index we add the following properties[1] :
 - `cim:IdentifiedObject.name`
 - `pti:EnergyCongestionZone.marketCode`
 - `pti:ScheduleResource.marketCode`
@@ -60,4 +60,4 @@ This is useful for users' questions involving some sort of temporality relative 
 
 ## Relevant issues
 
-[1] https://github.com/statnett/Talk2PowerSystem_PM/issues/71
+[1]: https://github.com/statnett/Talk2PowerSystem_PM/issues/71
