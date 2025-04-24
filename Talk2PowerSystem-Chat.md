@@ -61,3 +61,4 @@ This is useful for users' questions involving some sort of temporality relative 
 ## Relevant issues
 
 [1]: https://github.com/statnett/Talk2PowerSystem_PM/issues/71
+[2]: https://github.com/statnett/Talk2PowerSystem_PM/issues/70
