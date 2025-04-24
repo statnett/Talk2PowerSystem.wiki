@@ -1,11 +1,8 @@
-- TODO: what other sections apart from Implementation will you have?
-- TODO: I think add links to tasks, although they are not available publically. That way we can more easily add/update information as it evolves
-
 ## Implementation
 
 ### General Overview
 
-Talk2PowerSystem Chat is implemented using [LangGraph](https://www.langchain.com/langgraph) and [ReAct agents](https://github.com/langchain-ai/react-agent). 
+Talk2PowerSystem Chat is implemented using [LangGraph](https://www.langchain.com/langgraph) and [ReAct agents](https://arxiv.org/abs/2210.03629). 
 LangGraph is part of the LangChain ecosystem. 
 LangChain is a popular open-source Python framework that enables developers to quickly implement LLM applications. 
 The LangGraph ReAct agents implementation allows for easier switching between LLM models (open-source or commercial services), making the Talk2PowerSystem Chat LLM-agnostic.
@@ -24,7 +21,11 @@ The ontology schema definition is added to the agent instructions upon creation 
 If the ontology schema changes, the agent must be re-created / re-initialized. 
 The schema is configured using a SPARQL CONSTRUCT query that returns 
 descriptions of the ontology terms actually used in the KG, 
-and the used enumeration values (concepts from related vocabularies).
+and the used enumeration values (instances of a class, which has `cims:stereotype uml:enumeration`).
+In addition to these enumeration values, `string enumerations` are added to the prompt - properties values, which are modeled as string, but the set of possible values is quite small (up to ten). The following properties are considered as `string enumeration` ones [1]:
+- cim:Measurement.measurementType
+- pti:Diagram.type
+- pti:Measurement.uncefactUnitCode
 
 By default, before sending the generated query to the server, the tool performs some checks:
 - Validates that it is a valid SPARQL query (SELECT, ASK, CONSTRUCT or DESCRIBE: not an update), in terms of SPARQL syntax
@@ -39,18 +40,24 @@ and GraphDB "magic" predicates (starting with `http://www.ontotext.com/owlim/RDF
 
 The tool provides means to the LLM agent to identify named entities mentioned in the users' question. 
 The implementation uses the [GraphDB Autocomplete index](https://graphdb.ontotext.com/documentation/11.0/autocomplete-index.html) whereas the LLM can search by name and class. 
-Currently in the autocomplete index we add the following properties:
+Currently in the autocomplete index we add the following properties [1]:
 - `cim:IdentifiedObject.name`
-- TODO: add more as we implement the more powerful "Identify object" tool
-- TODO: rename the tool when it uses more than Autocomplete
+- `pti:EnergyCongestionZone.marketCode`
+- `pti:ScheduleResource.marketCode`
+- `pti:Resources.PSSEID`
+- `cim:CoordinateSystem.crsUrn`
 
 Note: Talk2PowerSystem uses the CIM ontology, in which about 90% of instances inherit from `cim:IdentifiedObject`.
 You can see this in GraphDB> Explore> Class Hierarchy, e.g. here's the one for [Nordic44](Datasets#nordic44):
 ![image](https://github.com/user-attachments/assets/c371b7f2-215f-495d-a7b9-ed32aa378c49)
 
-Resources without `name` and `mRID` include enumerations and simpler "value objects" like `PositionPoint, DiagramPositionPoint, SvVoltage`, etc
+Resources without `name` and `mRID` include enumerations and simpler "value objects" like `PositionPoint`, `DiagramPositionPoint`, `SvVoltage`, etc
 
 #### Now tool
 
 The tool returns the current UTC date time in `yyyy-mm-ddTHH:MM:SS` format. 
 This is useful for users' questions involving some sort of temporality relative to the time the question is posed.
+
+## Relevant issues
+
+[1] https://github.com/statnett/Talk2PowerSystem_PM/issues/71
