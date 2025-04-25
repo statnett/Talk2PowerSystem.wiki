@@ -51,7 +51,10 @@ Notes:
 - Apply a default limit (eg 100) if no other limit is provided
 
 # Q2.3 List by Type and Property
-List resources by class and filter by property, where the property is class-dependent.
+
+> As a Power System Engineer I want to get a filtered list of equipment of a certain type (e.g. generating units) so I am certain that I include all relevant equipment in my further analysis. Typical filtering options include `nominal_voltage = 300 kV`, `bidding_zone = NO1` or `MRID contains the string "3413fa"`)
+
+List resources by class and filter by properties, where properties are class-dependent.
 
 - We mean here numeric, boolean or dateTime props, and a condition (equality or range) that is not a substring condition
 - Also filter by properties pointing at enumeration classes (e.g. by entsoe:LimitTypeKind)
@@ -213,30 +216,31 @@ Clarifications needed:
 > find all measurements of a certain type (analog or digital) (Active power, voltage, current ... ) for generator/AC line/power transformer end
 
 - This overlaps with [Demo1 Q1.5 Measurements](Demo1#q15-measurements).
-- Nordic44 only has Analog measurements about EnergyCongestionZone
+- Nordic44 only has Analog measurements "ThreePhaseActivePower" about EnergyCongestionZone
 - If that will remain so, we only need to add the "by type" part
 
 # Q2.9 Short Lines (Obvious errors)
 > find lines where the length is significantly shorter than the distance between stations to find obvious errors in the model, visualize in map.
 
-Unlike the others, this question requires special clarifications, so we may even discuss it in a separate task
-- Part of [Demo0](Demo0) is pretty complete map [locations-show.html](https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/img/locations-show.html) (added 2025-03-06) of substations and lines.
-  We can use it to
-  Andy and Svein, 
-- ~What is "openable fault"?~ A machine-translation problem, fixed.
+Unlike the others, this question requires several clarifications:
+- Part of [Demo0](Demo0) is a pretty complete map [locations-show.html](https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/img/locations-show.html) (added 2025-03-06) of substations and lines.
+- `What is "openable fault"?` A machine-translation problem, fixed.
 - How do we define length and distance, is it by geographic coordinates? Distance between stations is by coordinates, length can be found on `Conductor.length` I believe.
 - Why do we need "length" of lines, isn't it enough to check the start and end coordinates (of the first and last segment)?
   - The length property is used for some electrical calculations, and needs to be accurate. For many models, the individual segments don't have coordinates unfortunately.
 - How accurate are the coordinates and line segments? Eg there are 2 parallel lines Helsinki-Oulu, 
   and one is shown with small right-angle segments (see below): I doubt these exist in reality
   - There are parallel lines and their configuration can be quite complicated (see second image below), but the Helsinki example looks unrealistic to me. For the purposes of answering questions like "how long is the line", I think it's OK to traverse one of the possible paths through the line segment graph.
-  - Can't answer for Nordic44, but all our internal models have very accurate placement of stations.
+  - Our internal models have very accurate placement of stations: but Lines are modeled as single segments, and single geospatial line
+  - So the only thing we can check is that sttraight-iline (geospatial) distance is less than `Conductor.length`
+  - Note: [#72 Tool "Geospatial indexing"](https://github.com/statnett/Talk2PowerSystem_PM/issues/72) lists it as one of the use cases.
 
 ![Nordic44 on a map](https://github.com/user-attachments/assets/7d40b637-3cf0-4f96-aa13-d434c6be1f16)
 ![Line with multiple ACLineSegment](https://github.com/user-attachments/assets/ea6d2c32-3dcb-4172-bf24-670706774430)
 
-
-Note: https://github.com/statnett/Talk2PowerSystem_PM/issues/72 lists it as one of the use cases
+Future extension if we have precise Line geometries:
+- Find the hottest point on a line
+- Take into account the terrain, elevation, and weather (wind, storms)
 
 # Q2.10 Lines Crossing BiddingZones
 > list AC and DC lines that traverse "adjacent bidding zones"
@@ -246,22 +250,23 @@ Note: https://github.com/statnett/Talk2PowerSystem_PM/issues/72 lists it as one 
 
 # Q2.11 Switches in Series
 
-- "List all Switches in Kristiansand in series with the line going to Arendal" / "List Switches (Breakers and Disconnectors) in Substation Kristiansand connected to the Bay going to Arendal (Kristiansand 300 Arendal 1 Bay)"
-
-Followed by:
-
-- "Which switches are in series with each other?"  / "Which switches are 'glued' with one or several ConectivityNodes where each of the ConnectivityNode do not have anything else connected?"
+- "Which switches are in series with each other?"
+  - Elaboration: "Which switches are 'glued' with one or several ConectivityNodes where each of the ConnectivityNodes do not have anything else connected?"
+- More complex variant: "List all Switches in Kristiansand in series with the line going to Arendal"
+  - Elaboration: "List Switches (Breakers and Disconnectors) in Substation Kristiansand connected to the Bay going to Arendal (Kristiansand 300 Arendal 1 Bay)"
 - "Is the line Kristian-Arendal normally supplied by BusbarSection A or BusbarSection B"
 
 Depends on [Connection Questions](Connection-Questions)
 
-- This depends on "Query Threading" (see next)
+TODO (wait for Statnett to confirm until 2 May): work out the SPARQL for these questions.
 
-TODO: work out the SPARQL for these questions
-- Svein: the Topology works this out. Don't prioritize these questions
+Svein: the Topology works this out. Don't prioritize these questions.
+But further discussion brought them out as interesting.
 
 # Q2.12 Calculate Operational Limits
 > for one of those lines, look up all relevant operational limit sets (not only for the AC Line, but also including end-components on each side) and compute the resulting limit
+
+> As a Power System Engineer I would like to request the operational limits that are associated with components along an AC or DC line (identified by its name or unique ID) so that I later can process the limits and find the total limit by applying the appropriate function
 
 This question has several parts, and each one needs to be elaborated:
 - "for one of those lines": the lines can be selected by any method, so this needs to be handled as a follow-up question in the conversation.
@@ -269,19 +274,26 @@ This question has several parts, and each one needs to be elaborated:
   - Save the full and precise result-set from the previous question
   - OR issue the previous question as a subquery
   - OR issue the two queries in sequence, and use VALUES to pass the first result-set into the second query
-  - https://github.com/statnett/Talk2PowerSystem_PM/issues/73 "Threading" of queries
+  - Task ["Threading" of queries](https://github.com/statnett/Talk2PowerSystem_PM/issues/73)
 - "Relevant operational limit sets": how do you define "relevant"?
-  - Several options: List the OperationalLimitTypes you find and ask the user to follow-up with which one(s) they want, or just make a decision and tell the user which one was used.
+  - Several options: List the `OperationalLimitTypes` you find and ask the user to follow-up with which one(s) they want, or just make a decision and tell the user which one was used.
 - "But also including end-components on each side": Lines only have Segments. Do you mean components (equipments) in the connected substations (eg Switches/Breakers), or something else?
   - Yes. For many purposes, users consider the switchgear (Bay components like switches and current transformers) at either side of the `cim:Line` to be part of the line. I think the more interesting point here is that there are often several possible interpretations and the system needs to communicate how it decided to interpret any ambiguity, and be able to retry if the user asks for a different interpretation.
   - This was central to the original request this example question was based on, as the analyst wanted to know whether switchgear caused bottlenecks in the transmission system.
-- "Compute the resulting limit": how to compute, is it `min, sum` or some other operation? Or does it depend on limit kind?
-  - This question was probably a bit unclear, I implicitly meant `CurrentLimit`. (See above about asking for clarification.)
+- "Compute the resulting limit using the appropriate function":
+  - How to compute, is it `min, sum` or some other operation? Or does it depend on limit kind?
+  - I implicitly meant `CurrentLimit`. (See above about asking for clarification.)
   - `CurrentLimits` are computed through some formulas depending on the connectivity. 
-    If the components are attached in series ("like a string of christmas lights") you just select the smallest number. 
-    For the other case, you need to consider `r` and `x` to compute how the current is distributed between parallel segments.
+    - If the components are attached in series ("like a string of christmas lights") you just select the smallest number. 
+    - For the other case, you need to consider `r` and `x` to compute how the current is distributed between parallel segments.
   - It could be easier to export the relevant entities and call an external function like `computeCurrentLimit(startComponent, endComponent, components, limitType)`. 
     See [Code Generation](Code-Generation) for details
+
+Limits are temperature-dependent. You can have a 20% difference depending on the weather (the colder the weather, the better for the grid).
+
+Where to learn about OperationalLimits?
+- CIM Primer doesn't have material on it
+- Maybe we can just ask ChatGPT?
 
 # Q2.13 Count by Characteristics
 
