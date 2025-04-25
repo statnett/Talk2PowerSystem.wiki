@@ -1,0 +1,65 @@
+Current status: 25-Apr-2025.
+
+== Introduction
+// https://github.com/statnett/Talk2PowerSystem_PM/issues/40
+
+This document describes the Communication, Dissemination, Exploitation and Sustainability aspects of the project.
+They are important to ensure the impact and sustainability of the development efforts.
+
+* *Communication*: write blog posts, attend trade events
+* *Dissemination*: write joint research papers, attend scientific conferences
+* *Exploitation*: work with Statnett application owners and end-users to make the project results more usable and reusable in day-to-day work
+* *Sustainability and Proliferation*: work with other electrical enterprises to attract them for joint exploitation and development
+* *Research Proposals*: research appropriate funding calls, build appropriate consortia, write research proposals.
+** Also work towards securing GPU funding for joint training/fine-tuning of an electrical-CIM specific LLM.
+// https://github.com/statnett/Talk2PowerSystem_PM/issues/39
+
+This is a living document that will evolve with the project.
+It tracks ideas and actions, organized around a Timeline of monthly activities:
+
+* *Actual*: We clearly indicate DONE and provide as much information as possible (links to call for papers, presentation, recording, etc) 
+* *Planned*: The timing of future activities can change multiple times
+
+Exploitation and Sustainability are covered in a separate confidential document.
+
+== Communication 
+
+Participation in events and quarterly blog posts about the project.
+
+Mar 2025:
+
+* DONE: https://graphwise.ai/news/graphwise-statnett-project-kicks-off/[Project kickoff Blogpost]. Graphwise website, 19 Mar 2025.
+  https://www.linkedin.com/posts/valexiev_graphwise-statnett-llm-project-kicks-off-activity-7308401426005655553-1Ply[LinkedIn 1],
+  https://www.linkedin.com/feed/update/urn:li:activity:7308221425729863680/[LinkedIn 2],
+  https://x.com/valexiev1/status/1902631624233156842[Twitter]
+* DONE: SmartGrid Forum. Svein Olsen. The Hague, Netherlands, 18-20 Mar 2025.
+  Statnett presented the project.
+// https://github.com/statnett/Talk2PowerSystem_PM/issues/41
+* DONE: EDF's RDF Community Workshop. Nikola Tulechki. EDF, Paris, 27 Mar 2025.
+  Graphwise attended this whole-day workshop and presented the project, with a view of attracting EDF as a collaborator.
+
+Apr 2025:
+
+* DONE: Statnett-LLM project: Talk2PowerSystem. Vladimir Alexiev and Neli Hateva. Graphwise LastFriday meeting, 25 Apr 2025
+** Abstract: Electricity is one of the early domains to use semantic technologies (starting in the 1990s). The IEC electrical CIM and ENTSO-E CGMES are comprehensive UML models of the electrical enterprise, from which RDFS/OWL ontologies and SHACL shapes are derived. They are the foundation of managing the electrical grid (Transmission System Operators), distribution (Distribution System Operators) and markets.
+Statnett is the Norwegian TSO and a leader in applying and extending CIM/CGMES. They have been using GraphDB (and we have been working on electricity) for about 5 years. 
+The Talk2PowerSystem project aims to "democratise power system analytics" by enabling Natural Language Querying (NLQ) over electrical KGs through SPARQL (and later GraphQL) generation, and related use cases such as integration with their enterprise systems, time-series processing, code generation for power system analytics libraries, etc. We are creating a comprehensive Q&A dataset for electricity, and will likely store it in RDF (e.g. by extending the QADO ontology). We are currently working with OpenAI models, but also plan to work with local LLMs, and perhaps train an Electricity-specific model.
+The project started in Feb 2025 and will continue until Mar 2026. Significant dissemination is planned (blogs but also research papers). We hope to continue it with large-scale EU funded projects, and extend it in other electrical enterprises, such as the Swedish TSO and EDF (largest French producer). 
+
+
+May 2025:
+
+* Blog: Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM.
+
+Jul 2025:
+
+* Present at NorwAI initiative (Statnett is a member)
+
+Oct 2025:
+
+* Talk2PowerSystem presentation at https://nfea.no/arrangementer/digitalization-in-the-automation-domain-2025/[Digitization in the Automation Domain].
+  Svein Olsen. Oslo, Norway, 22-23 Oct 2025.
+// https://github.com/statnett/Talk2PowerSystem_PM/issues/107
+
+== Dissemination
+
