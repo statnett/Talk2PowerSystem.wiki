@@ -20,7 +20,7 @@ It tracks ideas and actions, organized around a Timeline of monthly activities:
 * *Actual*: We clearly indicate DONE and provide as much information as possible (links to call for papers, presentation, recording, etc) 
 * *Planned*: The timing of future activities can change multiple times
 
-Exploitation and Sustainability are covered in a separate confidential document.
+ https://github.com/statnett/Talk2PowerSystem_PM/wiki/Exploitation[Exploitation and Sustainability] are covered in a separate confidential document.
 
 == Communication 
 
