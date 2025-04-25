@@ -55,7 +55,6 @@ where `?node` is bound to a node of type `cim:VoltageLevel`
 
 
 ```sparql
-PREFIX no44: <http://www.Statnett.no/IGM/Nordic44_CGM#>
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
 construct {
