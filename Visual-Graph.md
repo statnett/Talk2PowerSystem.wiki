@@ -21,7 +21,7 @@ For CIM RDF this is the **node basics** query
 
 ```sparql
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 select * {
@@ -55,7 +55,7 @@ where `?node` is bound to a node of type `cim:VoltageLevel`
 
 
 ```sparql
-PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
 PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
 construct {
         ?cn cimex:connectedTo ?eq .
@@ -88,7 +88,7 @@ It represents how different voltage levels are connected through AC lines.
 The graph is constructed using the following `CONSTRUCT` query:
 
 ```sparql
-PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
 PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
 construct {
     ?line cimex:connectedTo ?vl.     
