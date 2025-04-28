@@ -16,6 +16,9 @@ select distinct ?s where {
 } 
 ```
 
+58 results!
+
+
 ## MRID presence and correctness
 see [#52](https://github.com/statnett/Talk2PowerSystem_PM/issues/52)
 
@@ -67,7 +70,7 @@ select * {
 ![image](https://github.com/user-attachments/assets/e8b468c1-ba97-40de-9e9c-10a87786c263)
 
 ## check that names are normalized/canonical strings 
-see ![#53](https://github.com/statnett/Talk2PowerSystem_PM/issues/53)
+see [#53](https://github.com/statnett/Talk2PowerSystem_PM/issues/53)
 
 Names should be canonical strings, i.e. no leading, trailing or consecutive spaces.
 Otherwise when you print them, you can't tell apart two names that differ only in spacing.
