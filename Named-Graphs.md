@@ -19,7 +19,7 @@ select ?g ?name (count(*) as ?c) where {
 
 Duplication across graphs
 
-```
+```sparql
 PREFIX dct: <http://purl.org/dc/terms/>
 select  ?s ?p ?o (count(*) as ?c) where {
     graph ?g {
