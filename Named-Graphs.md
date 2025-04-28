@@ -3,7 +3,7 @@ WORK IN PROGRESS
 This page explores the usage of named graphs in Nordic44 and 
 its implications w.r.t data duplication and reasoning
 
-Counts per named graph
+## Counts per named graph
 
 ```sparql
 PREFIX dct: <http://purl.org/dc/terms/>
@@ -17,7 +17,7 @@ select ?g ?name (count(*) as ?c) where {
 
 ![image](https://github.com/user-attachments/assets/75a24f1e-f1f7-4724-97ab-d98e60b88175)
 
-Duplication across graphs
+## Duplication across graphs
 
 ```sparql
 PREFIX dct: <http://purl.org/dc/terms/>
