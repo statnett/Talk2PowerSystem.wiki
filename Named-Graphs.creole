@@ -61,6 +61,30 @@ where {
 }
 ```
 
+## overcount issues
+
+There is no overcount for duplcated triples across graphs in GDB. 
+
+```
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+select (count(*) as ?c) 
+{
+    bind(<http://www.Statnett.no/IGM/Nordic44_CGM#_2dd903cd-bdfb-11e5-94fa-c8f73332c8f4> as ?s)
+    graph ?g {
+    	?s a cim:Terminal .
+    }
+}
+```
+?c = 3 
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+select (count(*) as ?c) 
+{
+    bind(<http://www.Statnett.no/IGM/Nordic44_CGM#_2dd903cd-bdfb-11e5-94fa-c8f73332c8f4> as ?s)
+    ?s a cim:Terminal .
+}
+?c = 1 
+ 
+
 
 
 
