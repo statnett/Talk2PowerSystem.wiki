@@ -91,5 +91,4 @@ Substations are connected only through Lines, and Lines are not connected direct
 ![image](https://github.com/user-attachments/assets/512fa1fa-82b5-463a-84d6-fb747f99c423)
 
 # Resolution
-We believe this is incorrect (maybe some "shortcut") modeling in Nordic44.
-Can someone confirm it is a data problem, and give some guidance what do do about it?
+Substations should in principle not be connected to each other without an AC or DC line bewtween. We don't expect this issue in a real model where the CIM-modelling team executes their modelling according to strict, common guidelines. In a real system the modelling error should not appear because the modelling team executes the modelling in line with strict guidelines. Even if it did appear, it should be detected by the automatic consistency tests that are run as part of the model merging process. The best solution is therefore to fix the model so that is does not contain the error, i.e. by adding AC-lines and any other lacking components.    
