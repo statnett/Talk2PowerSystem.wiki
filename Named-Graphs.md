@@ -28,7 +28,18 @@ select  ?s ?p ?o (count(*) as ?c) where {
 } group by ?s ?p ?o having (?c>1) order by desc(?c)
 ```
 
-Triples exist in up to 3 named graphs
+Triples exist in up to 3 named graphs, all of them are `?x rdf:type ?o`
+
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+select  ?s ?p ?o (count(*) as ?c) where {
+    graph ?g {
+        ?s ?p ?o .
+    	filter(!sameterm(?p,rdf:type)) 
+    }
+} group by ?s ?p ?o having (?c>1) order by desc(?c)
+```
+
 
 ## `nordic44_mono` repo
 
