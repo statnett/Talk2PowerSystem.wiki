@@ -5,6 +5,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Areas and Zones]] and [[Bidding Zone]]
 ** [[Visual Graph]]
 ** [[Named Graphs]]
+** [[Data Checks]]
 * [[Inference]]
 * Demos (question batches)
 ** [[Demo0]]: in proposal
