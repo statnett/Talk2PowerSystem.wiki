@@ -1,9 +1,10 @@
 Welcome to the Talk2PowerSystem wiki!
 * [[Datasets]] and data understanding:
-** [[CIM-Primer]]
+** [[CIM Primer]]
 ** [[Connection Questions]]
 ** [[Areas and Zones]] and [[Bidding Zone]]
 ** [[Visual Graph]]
+** [[Named Graphs]]
 * [[Inference]]
 * Demos (question batches)
 ** [[Demo0]]: in proposal
