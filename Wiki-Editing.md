@@ -26,8 +26,8 @@ Please note:
   However, switching the syntax does not automatically convert the page to the new syntax
 - For web editing: you can paste an image into the editor. 
   It's saved to `https://github.com/user-attachments/assets/` (just like the images in this page),
-  and added to
-- If you checkout: we prefer new images to be in folder `img/`, especially if they'd be reused between pages
+  and added to the page
+- If you checkout: we prefer images to be in folder `img/`, especially if they'd be reused between pages
 - For both wiki and READMEs, we use [Semantic Line Breaks](https://sembr.org/),
   which helps to express thoughts more clearly and to diff/merge versions.
   That means to put each "unit of thought" (important clause) on a separate line.
