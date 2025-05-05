@@ -1,7 +1,8 @@
-WORK IN PROGRESS
+WORK IN PROGRESS.
+See https://github.com/Sveino/Inst4CIM-KG/issues/164
 
 This page explores the usage of named graphs in Nordic44 and 
-its implications w.r.t data duplication and reasoning
+its implications regarding data duplication and reasoning
 
 ## Counts per named graph
 
