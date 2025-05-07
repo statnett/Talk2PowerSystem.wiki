@@ -21,3 +21,4 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Related Repositories]]
 ** [[ModelOps, SchemaOps, MLOps]]
 ** [[Wiki Editing]]
+* [[Training Materials]]
