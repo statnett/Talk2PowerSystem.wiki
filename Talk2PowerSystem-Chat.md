@@ -24,8 +24,6 @@ descriptions of the ontology terms actually used in the KG,
 and the used enumeration values (instances of a class, which has `cims:stereotype uml:enumeration`).
 In addition to these enumeration values, `string enumerations` are added to the prompt - properties values, which are modeled as string, but the set of possible values is quite small (up to ten). The following properties are considered as `string enumeration` ones\[[1]\] :
 - cim:Measurement.measurementType
-- pti:Diagram.type
-- pti:Measurement.uncefactUnitCode
 
 By default, before sending the generated query to the server, the tool performs some checks:
 - Validates that it is a valid SPARQL query (SELECT, ASK, CONSTRUCT or DESCRIBE: not an update), in terms of SPARQL syntax
@@ -42,9 +40,7 @@ The tool provides means to the LLM agent to identify named entities mentioned in
 The implementation uses the [GraphDB Autocomplete index](https://graphdb.ontotext.com/documentation/11.0/autocomplete-index.html) whereas the LLM can search by name and class. 
 Currently in the autocomplete index we add the following properties\[[1]\] :
 - `cim:IdentifiedObject.name`
-- `pti:EnergyCongestionZone.marketCode`
-- `pti:ScheduleResource.marketCode`
-- `pti:Resources.PSSEID`
+- `cim:IdentifiedObject.aliasName`
 - `cim:CoordinateSystem.crsUrn`
 
 Note: Talk2PowerSystem uses the CIM ontology, in which about 90% of instances inherit from `cim:IdentifiedObject`.
