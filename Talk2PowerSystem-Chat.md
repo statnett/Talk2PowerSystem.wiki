@@ -21,10 +21,10 @@ By default, before sending the generated query to the server, the tool performs 
 - Validates that it is a valid SPARQL query (SELECT, ASK, CONSTRUCT or DESCRIBE: not an update), in terms of SPARQL syntax.
 Note: you can browse the SPARQL grammar interactively at [SPARQL 1.1 Grammar Diagrams](https://rawgit2.com/VladimirAlexiev/grammar-diagrams/master/sparql11-grammar.xhtml)
 - Obtains the known prefixes for the given repository from GraphDB's `/repositories/{repositoryID}/namespaces` endpoint. If the generated query contains prefix definitions that mismatch the known prefixes, they are corrected.
-- If the query contains prefixes that are not defined in the query but are in the known prefixes of the repository, the prefixes are automatically added
-- For all IRIs in the query the tool checks whether they are stored in the repository by using the special predicate `http://www.ontotext.com/owlim/entity#id` (this is a very fast way to check for the existence of a resource node)
+- If the query contains prefixes that are not defined in the query but are in the known prefixes of the repository, the prefixes are automatically added.
+- For all IRIs in the query the tool checks whether they are stored in the repository by using the special predicate `http://www.ontotext.com/owlim/entity#id` (this is a very fast way to check for the existence of a resource node).
   - An exception is made for datatypes (starting with `http://www.w3.org/2001/XMLSchema#`) 
-and GraphDB "magic" predicates (starting with `http://www.ontotext.com/owlim/RDFRank#` or `http://www.ontotext.com/plugins/autocomplete#`)
+and GraphDB "magic" predicates (starting with `http://www.ontotext.com/owlim/RDFRank#` or `http://www.ontotext.com/plugins/autocomplete#`).
 
 The ontology schema definition is added to the agent instructions upon creation of the agent. 
 If the ontology schema changes, the agent must be re-created / re-initialized. 
