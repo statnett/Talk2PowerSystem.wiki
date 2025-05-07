@@ -22,7 +22,18 @@ If the ontology schema changes, the agent must be re-created / re-initialized.
 The schema is configured using a SPARQL CONSTRUCT query that returns 
 descriptions of the ontology terms actually used in the KG, 
 and the used enumeration values (instances of a class, which has `cims:stereotype uml:enumeration`).
-In addition to these enumeration values, `string enumerations` are added to the prompt - properties values, which are modeled as string, but the set of possible values is quite small (up to ten). The following properties are considered as `string enumeration` ones\[[1]\] :
+In addition to these enumeration values, `string enumerations` are added to the prompt - properties values, which are modeled as string, but the set of possible values is quite small (up to a hundred)\[[1]\]. To identify such properties we use the following query
+```sparql
+SELECT DISTINCT ?predicate (COUNT (DISTINCT ?object) AS ?uniq) {
+    ?subject a cim:IdentifiedObject;
+    ?predicate ?object .
+    FILTER (DATATYPE(?object) = xsd:string)
+}
+GROUP BY ?predicate
+ORDER BY DESC(?uniq)
+``` 
+and manually select the relevant ones based on the count and the use cases.
+Currently, the following properties are considered as `string enumeration` ones :
 - cim:Measurement.measurementType
 
 By default, before sending the generated query to the server, the tool performs some checks:
