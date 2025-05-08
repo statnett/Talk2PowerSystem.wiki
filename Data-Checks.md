@@ -1,4 +1,4 @@
- This page lists checks for data quality and consistancy
+ This page lists checks for data quality and consistency
 
 ## URIs without object
 
