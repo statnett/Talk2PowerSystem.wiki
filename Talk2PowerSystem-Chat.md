@@ -285,6 +285,16 @@ To evaluate the ability of the LLM to properly resolve which properties to use w
           cim:EnergyConsumer.q ?reactivePower .
   }
   ```
+  - "give me synchronous machines and their active and reactive power injection" :heavy_check_mark: 
+  ```sparql
+  SELECT ?machine ?machineName ?activePower ?reactivePower WHERE {
+    ?machine a cim:SynchronousMachine ;
+            cim:IdentifiedObject.name ?machineName ;
+            cim:RotatingMachine.p ?activePower ;
+            cim:RotatingMachine.q ?reactivePower .
+  }
+  ```
+
 ## Relevant issues
 
 [1]: https://github.com/statnett/Talk2PowerSystem_PM/issues/71
