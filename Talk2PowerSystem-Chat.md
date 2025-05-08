@@ -275,7 +275,16 @@ To evaluate the ability of the LLM to properly resolve which properties to use w
       ?terminal cim:IdentifiedObject.name ?terminalName .
     }
     ```
-
+- `cim:SvPowerFlow.p` vs `cim:EnergyConsumer.p` vs `cim:RotatingMachine.p`
+  - "give me non conform loads and their active and reactive power" :heavy_check_mark: 
+  ```sparql
+  SELECT ?load ?loadName ?activePower ?reactivePower WHERE {
+    ?load a cim:NonConformLoad ;
+          cim:IdentifiedObject.name ?loadName ;
+          cim:EnergyConsumer.p ?activePower ;
+          cim:EnergyConsumer.q ?reactivePower .
+  }
+  ```
 ## Relevant issues
 
 [1]: https://github.com/statnett/Talk2PowerSystem_PM/issues/71
