@@ -27,7 +27,7 @@ Note: you can browse the SPARQL grammar interactively at [SPARQL 1.1 Grammar Dia
   - An exception is made for datatypes (starting with `http://www.w3.org/2001/XMLSchema#`) 
 and GraphDB "magic" predicates (starting with `http://www.ontotext.com/owlim/RDFRank#` or `http://www.ontotext.com/plugins/autocomplete#`).
 
-The ontology schema definition is added to the agent instructions upon creation of the agent. 
+The ontology schema definition is added to the agent instructions upon creation of the agent\[[2]\]. 
 If the ontology schema changes, the agent must be re-created / re-initialized. 
 The schema is configured using a SPARQL CONSTRUCT query that returns descriptions of the ontology terms actually used in the KG, 
 and the used enumeration values (instances of a class, which has `cims:stereotype uml:enumeration`).
