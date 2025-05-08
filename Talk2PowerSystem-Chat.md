@@ -139,6 +139,53 @@ SELECT ?transformer ?transformerName WHERE {
                  cim:IdentifiedObject.name ?tapChangerName .
   }
   ```
+  - `cim:RatioTapChanger` is subclass of `cim:TapChanger`, `cim:PowerSystemResource` and `cim:IdentifiedObject`. `cim:SynchronousMachine` is subclass of `cim:RotatingMachine`, `cim:RegulatingCondEq`, `cim:EnergyConnection`, `cim:ConductingEquipment`, `cim:Equipment`, `cim:PowerSystemResource` and `cim:IdentifiedObject`.
+`cim:LinearShuntCompensator` is subclass of `cim:ShuntCompensator`, `cim:RegulatingCondEq`, `cim:EnergyConnection`, `cim:ConductingEquipment`, `cim:Equipment`, `cim:PowerSystemResource` and `cim:IdentifiedObject`. So we can also consider the questions:
+    - "Give me equipment for which the control is enabled" :heavy_check_mark:
+    ```sparql
+    SELECT ?equipment ?equipmentName WHERE {
+      ?equipment a cim:Equipment ;
+                 cim:RegulatingCondEq.controlEnabled true ;
+                 cim:IdentifiedObject.name ?equipmentName .
+    }
+    ```
+    - "Give me psrs for which the control is enabled" :x: wrong, because there is no union with `cim:TapChanger.controlEnabled`
+    ```sparql
+    SELECT ?psr ?psrName WHERE {
+      ?psr a cim:PowerSystemResource ;
+           cim:RegulatingCondEq.controlEnabled true ;
+           cim:IdentifiedObject.name ?psrName .
+    }
+    ```
+- `cim:OperationalLimitSet.Terminal`, `nc:PinTerminal.Terminal`, `cim:RegulatingControl.Terminal`, `cim:TransformerEnd.Terminal`, `cim:SvPowerFlow.Terminal`:
+  - "List state variables for power flow and their associated terminals" - the query is correct in the part with the property, what's wrong is that `cim:SvPowerFlow` is not a subclass of `cim:IdentifiedObject` and hence no `cim:IdentifiedObject.name`
+  ```sparql
+  SELECT ?stateVariable ?stateVariableName ?terminal ?terminalName WHERE {
+    ?stateVariable a cim:SvPowerFlow ;
+                   cim:SvPowerFlow.Terminal ?terminal ;
+                   cim:IdentifiedObject.name ?stateVariableName .
+    ?terminal cim:IdentifiedObject.name ?terminalName .
+  }
+  ```
+  - "List power transformer ends and their associated terminals". At first, the generated query is wrong
+  ```sparql
+  SELECT ?transformerEnd ?transformerEndName ?terminal ?terminalName WHERE {
+    ?transformerEnd a cim:PowerTransformerEnd ;
+                     cim:PowerTransformerEnd.Terminal ?terminal ;
+                     cim:IdentifiedObject.name ?transformerEndName .
+    ?terminal cim:IdentifiedObject.name ?terminalName .
+  }
+  ```
+  because there is no predicate `cim:PowerTransformerEnd.Terminal`. Since we do query validation, we feed back to the LLM the error `Error: ValueError('The following IRIs are not used in the data stored in GraphDB: <https://cim.ucaiug.io/ns#PowerTransformerEnd.Terminal>')
+ Please fix your mistakes.` The second time the LLM generates a correct query :heavy_check_mark: 
+  ```sparql
+  SELECT ?transformerEnd ?transformerEndName ?terminal ?terminalName WHERE {
+    ?transformerEnd a cim:PowerTransformerEnd ;
+                     cim:TransformerEnd.Terminal ?terminal ;
+                     cim:IdentifiedObject.name ?transformerEndName .
+    ?terminal cim:IdentifiedObject.name ?terminalName .
+  }
+  ```
 
 ## Relevant issues
 
