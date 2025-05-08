@@ -213,6 +213,42 @@ SELECT ?transformer ?transformerName WHERE {
     ?terminal cim:IdentifiedObject.name ?terminalName .
   }
   ```
+  - `cim:OperationalLimitSet` is subclass of `cim:IdentifiedObject`. `nc:PinTerminal` is subclass of `nc:GateInputPin`, `nc:FunctionInputVariable` and `cim:IdentifiedObject`. `cim:TapChangerControl` is subclass of `cim:RegulatingControl`, `cim:PowerSystemResource` and `cim:IdentifiedObject`. `cim:PowerTransformerEnd` is subclass of `cim:TransformerEnd` and `cim:IdentifiedObject`. `cim:SvPowerFlow` is a root class, i.e. it's not a subclass of `cim:IdentifiedObject`. So we can also ask:
+    - "Give me identified objects and to which terminals they are linked" :heavy_check_mark: in some sense it looks correct
+    ```sparql
+    SELECT ?identifiedObject ?identifiedObjectName ?terminal ?terminalName WHERE { ?identifiedObject a cim:IdentifiedObject; cim:IdentifiedObject.name ?identifiedObjectName . ?terminal a cim:Terminal; cim:Terminal.ConductingEquipment ?identifiedObject; cim:IdentifiedObject.name ?terminalName . }
+    ```
+    - "Give me power system resources and to which terminals they are linked" :heavy_check_mark: in some sense it looks correct
+    ```sparql
+    SELECT ?resource ?resourceName ?terminal ?terminalName WHERE { ?resource a cim:PowerSystemResource; cim:IdentifiedObject.name ?resourceName . ?terminal a cim:Terminal; cim:Terminal.ConductingEquipment ?resource; cim:IdentifiedObject.name ?terminalName . }
+    ```
+    - "Give me regulating controls and to which terminals they are linked" :heavy_check_mark: 
+    ```sparql
+    SELECT ?regulatingControl ?regulatingControlName ?terminal ?terminalName WHERE {
+      ?regulatingControl a cim:RegulatingControl ;
+                          cim:IdentifiedObject.name ?regulatingControlName ;
+                          cim:RegulatingControl.Terminal ?terminal .
+      ?terminal cim:IdentifiedObject.name ?terminalName .
+    }
+    ```
+    - "Give me transformer ends and to which terminals they are linked". First query is
+    ```sparql
+    SELECT ?transformerEnd ?transformerEndName ?terminal ?terminalName WHERE {
+      ?transformerEnd a cim:PowerTransformerEnd ;
+                      cim:IdentifiedObject.name ?transformerEndName ;
+                      cim:PowerTransformerEnd.Terminal ?terminal .
+      ?terminal cim:IdentifiedObject.name ?terminalName .
+    }
+    ```
+    After feeding the error `Error: ValueError('The following IRIs are not used in the data stored in GraphDB: <https://cim.ucaiug.io/ns#PowerTransformerEnd.Terminal>')` the query is correct :heavy_check_mark: 
+    ```sparql
+    SELECT ?transformerEnd ?transformerEndName ?terminal ?terminalName WHERE {
+      ?transformerEnd a cim:PowerTransformerEnd ;
+                      cim:IdentifiedObject.name ?transformerEndName ;
+                      cim:TransformerEnd.Terminal ?terminal .
+      ?terminal cim:IdentifiedObject.name ?terminalName .
+    }
+    ```
 
 ## Relevant issues
 
