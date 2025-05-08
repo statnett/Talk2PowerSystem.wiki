@@ -51,7 +51,7 @@ Currently, the following properties are considered as `string enumeration` ones 
 The tool provides means to the LLM agent to identify named entities mentioned in the users' question. 
 The implementation uses the [GraphDB Autocomplete index](https://graphdb.ontotext.com/documentation/11.0/autocomplete-index.html) whereas the LLM can search by name and class.
 To identify which properties to include in the autocomplete index, we use the same procedure as for the `string enumerations`\[[1]\]. 
-Currently in the autocomplete index we add the following properties:
+Currently in the autocomplete index we add the following properties\[[4]\]:
 - `cim:IdentifiedObject.name`
 - `cim:IdentifiedObject.aliasName`
 - `cim:CoordinateSystem.crsUrn`
