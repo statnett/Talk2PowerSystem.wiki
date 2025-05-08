@@ -97,17 +97,20 @@ We have 5 properties with suffix `Terminal`:
 - `cim:TransformerEnd.Terminal`
 - `cim:SvPowerFlow.Terminal`
 - `nc:PinTerminal.Terminal`
+
 We have 4 properties with suffix `inService`:
 - `cim:Equipment.inService`
 - `nc:RemedialActionScheme.inService`
 - `nc:StageTrigger.inService`
 - `cim:SvStatus.inService`
+
 but also
 - `nc:Equipment.InServiceAction`
 - `cim:Equipment.normallyInService`
+
 which are close.
 
-To evaluate the ability of the LLM to property resolve which properties to use we've observed the generated SPARQL queries by `gpt-4o-2024-11-20` for the following questions:
+To evaluate the ability of the LLM to properly resolve which properties to use we've observed the generated SPARQL queries by `gpt-4o-2024-11-20` for the following questions:
 
 - "List transformers that are normally in service" :heavy_check_mark:
 ```sparql
