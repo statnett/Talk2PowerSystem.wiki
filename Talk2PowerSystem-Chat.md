@@ -294,6 +294,19 @@ To evaluate the ability of the LLM to properly resolve which properties to use w
             cim:RotatingMachine.q ?reactivePower .
   }
   ```
+  - "give me state variables for power flow and their active and reactive power flows" :heavy_check_mark: 
+  ```sparql
+  SELECT ?stateVariable ?stateVariableName ?terminal ?terminalName ?activePower ?reactivePower WHERE {
+    ?stateVariable a cim:SvPowerFlow ;
+                   cim:SvPowerFlow.Terminal ?terminal ;
+                   cim:SvPowerFlow.p ?activePower ;
+                   cim:SvPowerFlow.q ?reactivePower .
+    ?terminal cim:IdentifiedObject.name ?terminalName .
+    OPTIONAL { ?stateVariable cim:IdentifiedObject.name ?stateVariableName . }
+  }
+  ```
+
+**Conclusion:** Judging by the above examples we think the LLM resolves the properties pretty well for questions, where we ask for specific resources (leaf classes or closer to leafs) . Asking questions for root classes or closer to roots leads to confusion and lack of union over multiple properties, but such questions shouldn't be expected.
 
 ## Relevant issues
 
