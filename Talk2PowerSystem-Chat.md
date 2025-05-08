@@ -92,12 +92,47 @@ HAVING (?count >= 2)
 ORDER BY DESC(?count)
 ```
 We have 5 properties with suffix `Terminal`:
-- cim:OperationalLimitSet.Terminal
-- cim:RegulatingControl.Terminal
-- cim:TransformerEnd.Terminal
-- cim:SvPowerFlow.Terminal
-- nc:PinTerminal.Terminal
-etc.
+- `cim:OperationalLimitSet.Terminal`
+- `cim:RegulatingControl.Terminal`
+- `cim:TransformerEnd.Terminal`
+- `cim:SvPowerFlow.Terminal`
+- `nc:PinTerminal.Terminal`
+We have 4 properties with suffix `inService`:
+- `cim:Equipment.inService`
+- `nc:RemedialActionScheme.inService`
+- `nc:StageTrigger.inService`
+- `cim:SvStatus.inService`
+but also
+- `nc:Equipment.InServiceAction`
+- `cim:Equipment.normallyInService`
+which are close.
+
+To evaluate the ability of the LLM to property resolve which properties to use we've observed the generated SPARQL queries by `gpt-4o-2024-11-20` for the following questions:
+
+- "List transformers that are normally in service" :heavy_check_mark:
+```sparql
+SELECT ?transformer ?transformerName WHERE {
+  ?transformer a cim:PowerTransformer ;
+               cim:Equipment.normallyInService true ;
+               cim:IdentifiedObject.name ?transformerName .
+}
+```
+- "List all synchronous machines for which the control is enabled" :heavy_check_mark:
+```sparql
+SELECT ?machine ?machineName WHERE {
+  ?machine a cim:SynchronousMachine ;
+           cim:RegulatingCondEq.controlEnabled true ;
+           cim:IdentifiedObject.name ?machineName .
+}
+```
+- "List all linear shunt compensators for which the control is disabled" :heavy_check_mark:
+```sparql
+SELECT ?compensator ?compensatorName WHERE {
+  ?compensator a cim:LinearShuntCompensator ;
+               cim:RegulatingCondEq.controlEnabled false ;
+               cim:IdentifiedObject.name ?compensatorName .
+}
+```
 
 ## Relevant issues
 
