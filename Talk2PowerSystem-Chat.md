@@ -12,6 +12,13 @@ The Talk2PowerSystem ReAct agent has access to the following tools:
 * `autocomplete_search_tool`: uses GraphDB Autocomplete index to search by name and class for IRIs of named entities mentioned in the users' questions.
 * `now_tool`: returns the current UTC date time in `yyyy-mm-ddTHH:MM:SS` format.
 
+### History vs memory
+
+**History** keeps all messages between the user and AI intact. History is what the user sees in the UI. It represents what was actually said. 
+**Memory** keeps some information, which is presented to the LLM to make it behave as if it "remembers" the conversation. Memory is quite different from history. Depending on the memory algorithm used, it can modify history in various ways: evict some messages, summarize multiple messages, summarize separate messages, remove unimportant details from messages, inject extra information (e.g., for RAG) or instructions (e.g., for structured outputs) into messages, and so on.
+
+The chatbot currently offers only "memory", not "history".
+
 ### Tools
 
 #### SPARQL Query tool
