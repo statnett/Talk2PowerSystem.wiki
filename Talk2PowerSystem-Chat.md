@@ -76,3 +76,11 @@ This is useful for users' questions involving some sort of temporality relative 
 [2]: https://github.com/statnett/Talk2PowerSystem_PM/issues/70
 
 \[2\][https://github.com/statnett/Talk2PowerSystem_PM/issues/70](https://github.com/statnett/Talk2PowerSystem_PM/issues/70)
+
+[3]: https://github.com/statnett/Talk2PowerSystem_PM/issues/69
+
+\[2\][https://github.com/statnett/Talk2PowerSystem_PM/issues/69](https://github.com/statnett/Talk2PowerSystem_PM/issues/69)
+
+[4]: https://github.com/statnett/Talk2PowerSystem_PM/issues/68
+
+\[2\][https://github.com/statnett/Talk2PowerSystem_PM/issues/68](https://github.com/statnett/Talk2PowerSystem_PM/issues/68)
