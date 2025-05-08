@@ -105,15 +105,41 @@ which are close.
 
 To evaluate the ability of the LLM to properly resolve which properties to use we've observed the generated SPARQL queries by `gpt-4o-2024-11-20` for the following questions:
 
-- "List transformers that are normally in service" :heavy_check_mark:
-```sparql
-SELECT ?transformer ?transformerName WHERE {
-  ?transformer a cim:PowerTransformer ;
-               cim:Equipment.normallyInService true ;
-               cim:IdentifiedObject.name ?transformerName .
-}
+- `cim:Equipment.inService` vs `nc:RemedialActionScheme.inService` vs `nc:StageTrigger.inService` vs `cim:SvStatus.inService` vs `nc:Equipment.InServiceAction` vs `cim:Equipment.normallyInService`
+  - "List transformers that are normally in service" :heavy_check_mark:
+  ```sparql
+  SELECT ?transformer ?transformerName WHERE {
+    ?transformer a cim:PowerTransformer ;
+                   cim:Equipment.normallyInService true ;
+                 cim:IdentifiedObject.name ?transformerName .
+  }
 ```
-
+  - "List transformers that are in service" :heavy_check_mark:
+  ```sparql
+  SELECT ?transformer ?transformerName WHERE {
+    ?transformer a cim:PowerTransformer ;
+                 cim:IdentifiedObject.name ?transformerName ;
+                 cim:Equipment.inService true .
+  }
+  ```
+  - "List transformers for which the state variable is in service"  :heavy_check_mark:
+  ```sparql
+  SELECT ?transformer ?transformerName WHERE {
+    ?transformer a cim:PowerTransformer ;
+                 cim:IdentifiedObject.name ?transformerName .
+    ?stateVar a cim:SvStatus ;
+              cim:SvStatus.ConductingEquipment ?transformer ;
+              cim:SvStatus.inService true .
+  }
+  ```
+  - "5 busbar sections in service" :heavy_check_mark: 
+  ```sparql
+  SELECT ?busbar ?busbarName WHERE {
+    ?busbar a cim:BusbarSection ;
+            cim:Equipment.inService true ;
+            cim:IdentifiedObject.name ?busbarName .
+  } LIMIT 5
+  ```
 - `cim:RegulatingCondEq.controlEnabled` vs `cim:TapChanger.controlEnabled`:
   - "List all synchronous machines for which the control is enabled" :heavy_check_mark:
   ```sparql
