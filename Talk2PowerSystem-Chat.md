@@ -67,6 +67,38 @@ Resources without `name` and `mRID` include enumerations and simpler "value obje
 The tool returns the current UTC date time in `yyyy-mm-ddTHH:MM:SS` format. 
 This is useful for users' questions involving some sort of temporality relative to the time the question is posed.
 
+## Experiments
+
+### \[[2]\] Property resolving
+
+The properties' names in the ontology schema are overly-specific, prefixed by the domain class or super-class followed by a dot, for example `cim:SvVoltage.TopologicalNode`. Properties suffixes (second part after the not) are not globally unique. Check the results of this query
+```sparql
+PREFIX onto: <http://www.ontotext.com/>
+SELECT (COUNT(DISTINCT ?property) AS ?count) (GROUP_CONCAT(DISTINCT ?property; SEPARATOR="; ") AS ?properties) ?suffix
+FROM onto:explicit
+{
+    {
+        SELECT DISTINCT ?property {
+            {
+                [] ?property []
+            }
+        }
+    }
+    ?property ?p ?o.
+    BIND (STRAFTER(STRAFTER(STR(?property), "#"), ".") AS ?suffix)
+}
+GROUP BY ?suffix
+HAVING (?count >= 2)
+ORDER BY DESC(?count)
+```
+We have 5 properties with suffix `Terminal`:
+- cim:OperationalLimitSet.Terminal
+- cim:RegulatingControl.Terminal
+- cim:TransformerEnd.Terminal
+- cim:SvPowerFlow.Terminal
+- nc:PinTerminal.Terminal
+etc.
+
 ## Relevant issues
 
 [1]: https://github.com/statnett/Talk2PowerSystem_PM/issues/71
