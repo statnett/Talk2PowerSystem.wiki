@@ -113,7 +113,7 @@ To evaluate the ability of the LLM to properly resolve which properties to use w
                    cim:Equipment.normallyInService true ;
                  cim:IdentifiedObject.name ?transformerName .
   }
-```
+  ```
   - "List transformers that are in service" :heavy_check_mark:
   ```sparql
   SELECT ?transformer ?transformerName WHERE {
