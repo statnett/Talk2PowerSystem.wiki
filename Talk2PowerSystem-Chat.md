@@ -158,13 +158,22 @@ SELECT ?transformer ?transformerName WHERE {
     }
     ```
 - `cim:OperationalLimitSet.Terminal`, `nc:PinTerminal.Terminal`, `cim:RegulatingControl.Terminal`, `cim:TransformerEnd.Terminal`, `cim:SvPowerFlow.Terminal`:
-  - "List state variables for power flow and their associated terminals" - the query is correct in the part with the property, what's wrong is that `cim:SvPowerFlow` is not a subclass of `cim:IdentifiedObject` and hence no `cim:IdentifiedObject.name`
+  - "List state variables for power flow and their associated terminals" - the query is correct in the part with the property, what's wrong is that `cim:SvPowerFlow` is not a subclass of `cim:IdentifiedObject` and hence no `cim:IdentifiedObject.name` :x:
   ```sparql
   SELECT ?stateVariable ?stateVariableName ?terminal ?terminalName WHERE {
     ?stateVariable a cim:SvPowerFlow ;
                    cim:SvPowerFlow.Terminal ?terminal ;
                    cim:IdentifiedObject.name ?stateVariableName .
     ?terminal cim:IdentifiedObject.name ?terminalName .
+  }
+  ```
+  - "List pin terminals and to which terminals they are linked." - the query is correct in the part with the property, what's wrong is that `nc:PinTerminal` and the linked terminals lack `cim:IdentifiedObject.name` :x:
+  ```sparql
+  SELECT ?pinTerminal ?pinTerminalName ?linkedTerminal ?linkedTerminalName WHERE {
+    ?pinTerminal a nc:PinTerminal ;
+                cim:IdentifiedObject.name ?pinTerminalName ;
+                nc:PinTerminal.Terminal ?linkedTerminal .
+     ?linkedTerminal cim:IdentifiedObject.name ?linkedTerminalName .
   }
   ```
   - "List power transformer ends and their associated terminals". At first, the generated query is wrong
@@ -183,6 +192,24 @@ SELECT ?transformer ?transformerName WHERE {
     ?transformerEnd a cim:PowerTransformerEnd ;
                      cim:TransformerEnd.Terminal ?terminal ;
                      cim:IdentifiedObject.name ?transformerEndName .
+    ?terminal cim:IdentifiedObject.name ?terminalName .
+  }
+  ```
+  - "List tap changer controls and their associated terminals" :heavy_check_mark: 
+  ```sparql
+  SELECT ?tapChangerControl ?tapChangerControlName ?terminal ?terminalName WHERE {
+    ?tapChangerControl a cim:TapChangerControl ;
+                       cim:RegulatingControl.Terminal ?terminal ;
+                       cim:IdentifiedObject.name ?tapChangerControlName .
+    ?terminal cim:IdentifiedObject.name ?terminalName .
+  }
+  ```
+  - "List all operational limit sets and to which terminals they are linked." :heavy_check_mark: 
+  ```sparql
+  SELECT ?limitSet ?limitSetName ?terminal ?terminalName WHERE {
+    ?limitSet a cim:OperationalLimitSet ;
+              cim:OperationalLimitSet.Terminal ?terminal ;
+              cim:IdentifiedObject.name ?limitSetName .
     ?terminal cim:IdentifiedObject.name ?terminalName .
   }
   ```
