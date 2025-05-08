@@ -120,6 +120,7 @@ SELECT ?transformer ?transformerName WHERE {
                cim:IdentifiedObject.name ?transformerName .
 }
 ```
+
 - "List all synchronous machines for which the control is enabled" :heavy_check_mark:
 ```sparql
 SELECT ?machine ?machineName WHERE {
@@ -128,12 +129,23 @@ SELECT ?machine ?machineName WHERE {
            cim:IdentifiedObject.name ?machineName .
 }
 ```
+
 - "List all linear shunt compensators for which the control is disabled" :heavy_check_mark:
 ```sparql
 SELECT ?compensator ?compensatorName WHERE {
   ?compensator a cim:LinearShuntCompensator ;
                cim:RegulatingCondEq.controlEnabled false ;
                cim:IdentifiedObject.name ?compensatorName .
+}
+```
+
+
+- "List all ratio tap changers for which the control is enabled" :heavy_check_mark:
+```sparql
+SELECT ?tapChanger ?tapChangerName WHERE {
+  ?tapChanger a cim:RatioTapChanger ;
+               cim:TapChanger.controlEnabled true ;
+               cim:IdentifiedObject.name ?tapChangerName .
 }
 ```
 
