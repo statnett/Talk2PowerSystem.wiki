@@ -71,7 +71,7 @@ This is useful for users' questions involving some sort of temporality relative 
 
 ### \[[2]\] Property resolving
 
-The properties' names in the ontology schema are overly-specific, prefixed by the domain class or super-class followed by a dot, for example `cim:SvVoltage.TopologicalNode`. Properties suffixes (second part after the not) are not globally unique. Check the results of this query
+The properties' names in the ontology schema are overly-specific, prefixed by the domain class or super-class followed by a dot, for example `cim:SvVoltage.TopologicalNode`. Properties suffixes (second part after the dot) are not globally unique. Check the results of this query
 ```sparql
 PREFIX onto: <http://www.ontotext.com/>
 SELECT (COUNT(DISTINCT ?property) AS ?count) (GROUP_CONCAT(DISTINCT ?property; SEPARATOR="; ") AS ?properties) ?suffix
