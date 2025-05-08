@@ -4,7 +4,7 @@
   * Has two learning paths: "GraphDB Developer" and "GraphDB Knowledge Graph Engineer", each consisting of 3 courses
   * The second learning path has 3 courses:
     * Course 1: Introduction to Semantic Technologies
-     * Course 2: Semantic models with GraphDB
+    * Course 2: Semantic models with GraphDB
     * Course 3: SPARQL
   * Normally the 3 courses need to be taken in sequence, and we highly recommend it if you have no experience with semantic technologies or want to get a certificate.
   * To take only a selected course, register and then contact "bob dot ducharme at graphwise.ai"
