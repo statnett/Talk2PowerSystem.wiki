@@ -91,13 +91,6 @@ GROUP BY ?suffix
 HAVING (?count >= 2)
 ORDER BY DESC(?count)
 ```
-We have 5 properties with suffix `Terminal`:
-- `cim:OperationalLimitSet.Terminal`
-- `cim:RegulatingControl.Terminal`
-- `cim:TransformerEnd.Terminal`
-- `cim:SvPowerFlow.Terminal`
-- `nc:PinTerminal.Terminal`
-
 We have 4 properties with suffix `inService`:
 - `cim:Equipment.inService`
 - `nc:RemedialActionScheme.inService`
@@ -121,33 +114,31 @@ SELECT ?transformer ?transformerName WHERE {
 }
 ```
 
-- "List all synchronous machines for which the control is enabled" :heavy_check_mark:
-```sparql
-SELECT ?machine ?machineName WHERE {
-  ?machine a cim:SynchronousMachine ;
-           cim:RegulatingCondEq.controlEnabled true ;
-           cim:IdentifiedObject.name ?machineName .
-}
-```
-
-- "List all linear shunt compensators for which the control is disabled" :heavy_check_mark:
-```sparql
-SELECT ?compensator ?compensatorName WHERE {
-  ?compensator a cim:LinearShuntCompensator ;
-               cim:RegulatingCondEq.controlEnabled false ;
-               cim:IdentifiedObject.name ?compensatorName .
-}
-```
-
-
-- "List all ratio tap changers for which the control is enabled" :heavy_check_mark:
-```sparql
-SELECT ?tapChanger ?tapChangerName WHERE {
-  ?tapChanger a cim:RatioTapChanger ;
-               cim:TapChanger.controlEnabled true ;
-               cim:IdentifiedObject.name ?tapChangerName .
-}
-```
+- `cim:RegulatingCondEq.controlEnabled` vs `cim:TapChanger.controlEnabled`:
+  - "List all synchronous machines for which the control is enabled" :heavy_check_mark:
+  ```sparql
+  SELECT ?machine ?machineName WHERE {
+    ?machine a cim:SynchronousMachine ;
+             cim:RegulatingCondEq.controlEnabled true ;
+             cim:IdentifiedObject.name ?machineName .
+  }
+  ```
+  - "List all linear shunt compensators for which the control is disabled" :heavy_check_mark:
+  ```sparql
+  SELECT ?compensator ?compensatorName WHERE {
+    ?compensator a cim:LinearShuntCompensator ;
+                 cim:RegulatingCondEq.controlEnabled false ;
+                 cim:IdentifiedObject.name ?compensatorName .
+  }
+  ```
+  - "List all ratio tap changers for which the control is enabled" :heavy_check_mark:
+  ```sparql
+  SELECT ?tapChanger ?tapChangerName WHERE {
+    ?tapChanger a cim:RatioTapChanger ;
+                 cim:TapChanger.controlEnabled true ;
+                 cim:IdentifiedObject.name ?tapChangerName .
+  }
+  ```
 
 ## Relevant issues
 
