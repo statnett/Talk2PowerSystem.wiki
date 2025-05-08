@@ -15,9 +15,9 @@ The Talk2PowerSystem ReAct agent has access to the following tools:
 ### History vs memory
 
 **History** keeps all messages between the user and AI intact. History is what the user sees in the UI. It represents what was actually said. 
-**Memory** keeps some information, which is presented to the LLM to make it behave as if it "remembers" the conversation. Memory is quite different from history. Depending on the memory algorithm used, it can modify history in various ways: evict some messages, summarize multiple messages, summarize separate messages, remove unimportant details from messages, inject extra information (e.g., for RAG) or instructions (e.g., for structured outputs) into messages, and so on.
+**Memory** keeps some information, which is presented to the LLM to make it behave as if it "remembers" the conversation. Memory is quite different from history. Depending on the memory algorithm used, it can modify history in various ways: evict some messages, summarize multiple messages, summarize separate messages, remove unimportant details from messages, inject extra information (e.g., for RAG) or instructions (e.g., for structured outputs) into messages, and so on. Memory can also be shared between users.
 
-The chatbot currently offers only "memory", not "history".
+The chat bot currently offers only "memory", which is conversation-based, but not "history".
 
 ### Tools
 
