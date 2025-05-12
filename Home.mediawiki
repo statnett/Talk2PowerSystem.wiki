@@ -14,7 +14,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Demo3]]: targeting further 20 questions for milestone M2 or later
 * [[Talk2PowerSystem Chat]] features and tools
 ** [[Code Generation]] (not much here yet)
-* BIM-CIM
+* [[BIM-CIM]]: BIM-CIM integration about Substation data
 ** [[RSE IFC-CIM Work]]
 * [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
 ** [[Dissemination]]
