@@ -40,7 +40,7 @@ Mar 2025:
 
 Apr 2025:
 
-* DONE: Statnett-LLM project: Talk2PowerSystem. Vladimir Alexiev and Neli Hateva. Graphwise LastFriday meeting, 25 Apr 2025
+* DONE: https://docs.google.com/presentation/d/1VX6ea3uqqj7jint_H7dBcJrYWqyqBio4-RVam4tozEY/edit[Statnett-LLM project: Talk2PowerSystem]. Vladimir Alexiev and Neli Hateva. Graphwise LastFriday meeting, 25 Apr 2025
 ** Abstract: Electricity is one of the early domains to use semantic technologies (starting in the 1990s). The IEC electrical CIM and ENTSO-E CGMES are comprehensive UML models of the electrical enterprise, from which RDFS/OWL ontologies and SHACL shapes are derived. They are the foundation of managing the electrical grid (Transmission System Operators), distribution (Distribution System Operators) and markets.
 Statnett is the Norwegian TSO and a leader in applying and extending CIM/CGMES. They have been using GraphDB (and we have been working on electricity) for about 5 years. 
 The Talk2PowerSystem project aims to "democratise power system analytics" by enabling Natural Language Querying (NLQ) over electrical KGs through SPARQL (and later GraphQL) generation, and related use cases such as integration with their enterprise systems, time-series processing, code generation for power system analytics libraries, etc. We are creating a comprehensive Q&A dataset for electricity, and will likely store it in RDF (e.g. by extending the QADO ontology). We are currently working with OpenAI models, but also plan to work with local LLMs, and perhaps train an Electricity-specific model.
