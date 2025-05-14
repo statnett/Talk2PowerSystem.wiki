@@ -90,4 +90,4 @@ Even more hardcore ones:
 > Same as above, but seen over a wider time-range
 
 # Q3. TODO  
-> As the system operator (TSO) I would like to extract all parts of a network model that belongs to a DSO so the DSO can receive this model and load it into their own graph database. 
+> As the system operator (TSO) I would like to extract all parts of a network model that belongs to a DSO so the DSO can receive this model and load it into their own graph database. NB: an alternative approach is to allow the DSO access our full model use the named graph concept to hide the parts they should not see. 
