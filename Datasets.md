@@ -4,7 +4,7 @@
 - Assets
 - SE Svedala: Sweden
 - EU ENTSO-E Conformance datasets. `ENTSO-E_Test_Configurations_v3.0.2`
-- UK ReliCap. Extension of the ENTSO-E datasets, it's in a private Github repo
+- [ENTSO-E ReliCapGrid](https://github.com/entsoe-tso/relicapgrid). Extension of the ENTSO-E datasets: Reliability + Capacity is a collection of test models using CGMES and Network Code CIM profiles. Maybe is in a private Github repo, but I have access (and issue posting/triage rights)
 - NO Statnett confidential datasets (not publically available, ultimate target
 
 [Inst4CIM-KG/rdf-improved](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdf-improved#sample-instance-data) section Sample Instance Data 
