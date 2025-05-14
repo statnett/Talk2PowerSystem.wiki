@@ -89,3 +89,5 @@ Even more hardcore ones:
 # Q3.TODO Line Outage Over Time-Range
 > Same as above, but seen over a wider time-range
 
+# Q3. TODO  
+> As the system operator (TSO) I would like to extract all parts of a network model that belongs to a DSO so the DSO can receive this model and load it into their own graph database. 
