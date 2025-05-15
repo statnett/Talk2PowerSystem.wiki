@@ -1,4 +1,3 @@
-## RSE IFC-CIM Work
 * Talk: Semantic Technologies to Enhance Interoperability Between Multi-Energy Networks ([Claudio Sesto](https://www.linkedin.com/in/claudio-sesto-7182b7154/), RSE S.p.A.) at [AIOTI Workshop on Semantic Interoperability for Digital Twins](https://www.ercim.eu/events/aioti-workshop-on-semantic-interoperability-for-digital-twins#outline-agenda) 
 
 * Relevant poste on [LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7292946592683220992/): 
