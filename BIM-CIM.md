@@ -1,12 +1,4 @@
 # BIM-CIM Integration
-* [RSE IFC-CIM Work](#rse-ifc-cim-work)
-* [ICDD as CIM Container](#icdd-as-cim-container)
-* [Chimera](#chimera)
-  * [OntopSpark](#ontopspark)
-  * [SPARQL queries using notebooks and Apache Spark](#sparql-queries-using-notebooks-and-apache-spark)
-* [Papers](#papers)
-  * [Digital twin for asset management of electric power systems based on IEC CIM and BIM integration (CIGRE 2024)](#digital-twin-for-asset-management-of-electric-power-systems-based-on-iec-cim-and-bim-integration)
-  * [Event-Based Resource Management Framework for Distributed Decision-Making in Decentralized Virtual Power Plants](#event-based-resource-management-framework-for-distributed-decision-making-in-decentralized-virtual-power-plants)
 
 ## RSE IFC-CIM Work
 Talk: Semantic Technologies to Enhance Interoperability Between Multi-Energy Networks ([Claudio Sesto](https://www.linkedin.com/in/claudio-sesto-7182b7154/), RSE S.p.A.) at https://www.ercim.eu/events/aioti-workshop-on-semantic-interoperability-for-digital-twins#outline-agenda 
