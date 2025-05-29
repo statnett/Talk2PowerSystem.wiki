@@ -48,8 +48,14 @@ The project started in Feb 2025 and will continue until Mar 2026. Significant di
 
 
 May 2025:
-
+* DONE: 4 slides from the above presentation were presented by Graphwise president Atanas Kiryakov at Knowledge Graph Conference (New York) and the Boston Data Summit
+* DONE: Blog [Supercharge Enterprise GenAI Applications with TTYG 2.0](https://graphwise.ai/blog/supercharge-enterprise-genai-applications-with-ttyg-2-0/) by Graphwise partner Zenia Graph.
+  * TODO: this is the 3 or 4th blog on `GraphDB TTYG` by Graphwise partners, find all of them and list here
 * Blog: Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM.
+
+Jun 2025:
+
+* Present at CIM UG meeting hosted by EDF
 
 Jul 2025:
 
