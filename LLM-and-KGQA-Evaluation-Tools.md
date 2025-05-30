@@ -222,7 +222,7 @@ Links:
 * Groundedness: is the answer based on the provided context?  
 * Answer Relevance: is the answer relevant to the question?
 
-![][image4]
+![answerRelevance](https://github.com/user-attachments/assets/b9350f43-9892-4eec-9c49-4a0cb82fd4dc)
 
 Mentions of [TruLens in Google Scholar](https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=trulens&btnG=)
 
@@ -289,7 +289,8 @@ Resources:
 * [Discord](https://discord.gg/5qGUJ6mh7C) 
 
 RAGAS best covers the metrics mentioned in the Survey, and actually has more [metrics](https://docs.ragas.io/en/stable/concepts/metrics/index.html):  
-![][image5]
+
+![ragasScore](https://github.com/user-attachments/assets/5e348dec-c2fd-48e3-a3c1-20611465deb5)
 
 * Faithfulness  
 * Answer relevancy  
@@ -338,11 +339,11 @@ Concepts:
 
 * Evaluation is the process of assessing the performance and effectiveness of your LLM-powered applications. It involves testing the model's responses against a set of predefined criteria or benchmarks to ensure it meets the desired quality standards and fulfills the intended purpose. This process is vital for building reliable applications.
 
-![][image6]
+![evaluator](https://github.com/user-attachments/assets/11ca657e-eaee-43ed-84e3-dca46e98bade)
 
 * [Tracing](https://docs.smith.langchain.com/concepts/tracing) gives you observability inside your chains and agents. It is the series of steps that your application takes to go from input to output. Traces contain individual steps called runs. These can be individual calls from a model, retriever, tool, or sub-chains. Tracing gives you observability inside your chains and agents, and is vital in diagnosing issues. 
 
-![][image7]
+![tracing](https://github.com/user-attachments/assets/3095af9d-14e4-40df-8e3d-9acbcd7f317f)
 
 LangSmith is not open source: [https://docs.smith.langchain.com/pricing](https://docs.smith.langchain.com/pricing)
 
@@ -628,7 +629,7 @@ Visualization of a [DAG flow](https://microsoft.github.io/promptflow/how-to-guid
 
 (Note: we want to use something similar to edit structured data (YAML-LD or DSL) for MTS machine rules)
 
-![][image8]
+![dagFlow](https://github.com/user-attachments/assets/eac32b6d-aaa6-4a63-ae06-08edef4758c1)
 
 ## Bee
 
@@ -658,7 +659,7 @@ By IBM.
 
 * Supports OpenAI SDK, Vercel AI SDK, Anthropic SDK, LiteLLM, LLamaIndex, LangChain…
 
-![][image9]
+![helicone](https://github.com/user-attachments/assets/b8eca8c6-2b05-4c32-a1d9-9efd6f921f91)
 
 * Free tier: monthly 100k requests
 
@@ -716,7 +717,7 @@ Hands-On Workshop: Evaluating RAG & LLM App. starts in 8 hours. Does anyone have
 
 [https://www.superannotate.com/blog/llm-evaluation-guide\#top-10-llm-evaluation-frameworks-and-tools](https://www.superannotate.com/blog/llm-evaluation-guide#top-10-llm-evaluation-frameworks-and-tools)
 
-![][image10]
+![superannotate](https://github.com/user-attachments/assets/bf4184fc-04d1-4b73-a855-f642223b7a81)
 
 This lists mostly commercial platforms:
 
@@ -806,7 +807,7 @@ It encompasses 8 distinct environments to provide a more comprehensive evaluatio
 
 * Web Browsing (WB) ([Mind2Web](https://github.com/OSU-NLP-Group/Mind2Web))
 
-![][image11]
+![challenges](https://github.com/user-attachments/assets/6bd32e94-526f-4193-8a55-093461d18e0d)
 
 It shows significant gap between leading commercial LLM and open source LLMs:
 
