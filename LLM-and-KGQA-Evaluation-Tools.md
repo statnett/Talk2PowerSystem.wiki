@@ -63,7 +63,7 @@ This takes a very pragmatic approach and looks for tools available on GitHub.
 
 It's a brief paper and not very deep, but introduces a number of perspectives/aspects for potential evaluation ("Correctness" is just one, although the most often implemented)
 
-![][image3]
+![hudsonSoftwareEngineeringPerspective2024](https://github.com/user-attachments/assets/7ab53ae7-6563-4cc9-a3ba-e4dbf4149e64)
 
 # Tools/Frameworks
 
