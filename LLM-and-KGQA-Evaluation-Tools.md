@@ -84,7 +84,7 @@ See [LLM Evaluation Framework Experiments](https://docs.google.com/document/d/1T
 
 [LLMbench](#llmbench)
 
-# Surveys {#surveys}
+# Surveys
 
 (These long and ugly identifiers are citation keys in the [LLM](https://www.zotero.org/groups/5289705/ontotext-llm) Zotero bibliography)
 
@@ -112,7 +112,7 @@ It's a brief paper and not very deep, but introduces a number of perspectives/as
 
 ![][image3]
 
-# Tools/Frameworks {#tools/frameworks}
+# Tools/Frameworks
 
 ## DeepEval  {#deepeval}
 
@@ -715,7 +715,7 @@ By IBM.
 
 Mentioned by Ivelina 2 Dec 2024
 
-# Comparisons {#comparisons}
+# Comparisons
 
 Tools that I had already discovered are marked with (\*). ***That's 70% new tools, so we can expect a lot more tools to pop up :-)***
 
@@ -800,7 +800,7 @@ Each response must be reviewed for cleanliness and relevance. To meet your monit
 * [Datadog](https://www.datadoghq.com/)  
   Maybe that's not an eval tool: "an infrastructure and application monitoring software that has expanded its integrations into the world of LLMs and associated tools. It provides out-of-the-box dashboards for LLM observability. You can enable OpenAI usage tracing"
 
-# Other Resources {#other-resources}
+# Other Resources
 
 These are not evaluation tools, but other related resources.
 
