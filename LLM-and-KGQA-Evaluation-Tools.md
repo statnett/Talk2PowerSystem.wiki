@@ -65,9 +65,7 @@ It's a brief paper and not very deep, but introduces a number of perspectives/as
 
 ## DeepEval
 
-Vlado before trying: this looks very good. 
-
-Andrey: see [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0#heading=h.kr2fjd3iyvbq)
+See [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0#heading=h.kr2fjd3iyvbq)
 
 [https://github.com/confident-ai/deepeval](https://github.com/confident-ai/deepeval): 3.2k stars, 247 forks, 65 contributors
 
@@ -175,7 +173,7 @@ LLM Evaluate is a modular and simplistic package that allows you to run evaluati
 * [Blog](https://mlflow.org/blog).  
   * [LLM as judge](https://mlflow.org/blog/llm-as-judge)
 
-Ivelina: it is available as managed service in Databricks
+it is available as managed service in Databricks
 
 ## OpenCompass
 
@@ -662,8 +660,6 @@ By IBM.
 ## Traceloop OpenLLMetry
 
 ## Neptune AI
-
-Mentioned by Ivelina 2 Dec 2024
 
 # Comparisons
 
