@@ -1,94 +1,47 @@
-As of 2024-10-08, I've listed 20 tools (a few don't have any info yet). 
-
-We don't yet have comparison criteria or a comparison matrix.
-
-But the ones I have liked best (subjectively\!) are:
-
-* [DeepEval](#deepeval) (see [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0#heading=h.kr2fjd3iyvbq))  
-* [MLFlow](#mlflow) (see [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0#heading=h.qm55we4pxv96))  
-* [Prompt Flow](#prompt-flow)
-
-See [LLM Evaluation Framework Experiments](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0)
-
-# Contents {#contents}
-
-[Contents](#contents)
-
-[Surveys](#surveys)
-
-[gaoRetrievalAugmentedGenerationLarge2024](#gaoretrievalaugmentedgenerationlarge2024)
-
-[hudsonSoftwareEngineeringPerspective2024](#hudsonsoftwareengineeringperspective2024)
-
-[Tools/Frameworks](#tools/frameworks)
-
-[OpenCompass](#opencompass)
-
-[TruLens](#trulens)
-
-[RAGAS](#ragas)
-
-[ARES](#ares)
-
-[LangSmith](#langsmith)
-
-[LangChain AutoEvaluator](#langchain-autoevaluator)
-
-[Giskard](#giskard)
-
-[promptfoo](#promptfoo)
-
-[DeepEval](#deepeval)
-
-[Uptrain](#uptrain)
-
-[Lunary](#lunary)
-
-[Arize Phoenix](#arize-phoenix)
-
-[LabelStudio](#labelstudio)
-
-[DeepChecks](#deepchecks)
-
-[MLFlow](#mlflow)
-
-[ChainForge](#chainforge)
-
-[Guardrails AI](#guardrails-ai)
-
-[OpenPipe](#openpipe)
-
-[Prompt Flow](#prompt-flow)
-
-[Bee](#bee)
-
-[SuperAnnotate](#superannotate)
-
-[Helicone](#helicone)
-
-[Traceloop OpenLLMetry](#traceloop-openllmetry)
-
-[Comparisons](#comparisons)
-
-[By GuyBuildingAI](#by-guybuildingai)
-
-[By DeepChecks](#by-deepchecks)
-
-[By SuperAnnotate](#by-superannotate)
-
-[By LakeFS](#by-lakefs)
-
-[Other Resources](#other-resources)
-
-[OpenAI Evals](#openai-evals)
-
-[LLMbench](#llmbench)
+<!-- TOC -->
+* [Surveys](#surveys)
+  * [gaoRetrievalAugmentedGenerationLarge2024](#gaoretrievalaugmentedgenerationlarge2024)
+  * [hudsonSoftwareEngineeringPerspective2024](#hudsonsoftwareengineeringperspective2024)
+* [Tools/Frameworks](#toolsframeworks)
+  * [DeepEval](#deepeval)
+  * [MLFlow](#mlflow)
+  * [OpenCompass](#opencompass)
+  * [TruLens](#trulens)
+  * [RAGAS](#ragas)
+  * [ARES](#ares)
+  * [LangSmith](#langsmith)
+  * [LangChain AutoEvaluator](#langchain-autoevaluator)
+  * [Giskard](#giskard)
+  * [promptfoo](#promptfoo)
+  * [Uptrain](#uptrain)
+  * [Lunary](#lunary)
+  * [Arize Phoenix](#arize-phoenix)
+  * [LabelStudio](#labelstudio)
+  * [DeepChecks](#deepchecks)
+  * [ChainForge](#chainforge)
+  * [Guardrails AI](#guardrails-ai)
+  * [OpenPipe](#openpipe)
+  * [Prompt Flow](#prompt-flow)
+  * [Bee](#bee)
+  * [SuperAnnotate](#superannotate)
+  * [Helicone](#helicone)
+  * [Traceloop OpenLLMetry](#traceloop-openllmetry)
+  * [Neptune AI](#neptune-ai)
+* [Comparisons](#comparisons)
+  * [By GuyBuildingAI](#by-guybuildingai)
+  * [By DeepChecks](#by-deepchecks)
+  * [By SuperAnnotate](#by-superannotate)
+  * [By LakeFS](#by-lakefs)
+* [Other Resources](#other-resources)
+  * [OpenAI Evals](#openai-evals)
+  * [LLMbench](#llmbench)
+<!-- TOC -->
 
 # Surveys
 
 (These long and ugly identifiers are citation keys in the [LLM](https://www.zotero.org/groups/5289705/ontotext-llm) Zotero bibliography)
 
-## gaoRetrievalAugmentedGenerationLarge2024 {#gaoretrievalaugmentedgenerationlarge2024}
+## gaoRetrievalAugmentedGenerationLarge2024
 
 Retrieval-Augmented Generation for Large Language Models: A Survey.
 
@@ -102,11 +55,11 @@ It lists 3 tools:
 
 ![gaoRetrievalAugmentedGenerationLarge2024Tools](https://github.com/user-attachments/assets/ac09c605-036a-443c-a54d-584751977c87)
 
-## hudsonSoftwareEngineeringPerspective2024 {#hudsonsoftwareengineeringperspective2024}
+## hudsonSoftwareEngineeringPerspective2024
 
 [A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks](https://arxiv.org/abs/2406.08216): arXiv 2406
 
-This takes a very pragmatic approach and looks for tools available on Github.
+This takes a very pragmatic approach and looks for tools available on GitHub.
 
 It's a brief paper and not very deep, but introduces a number of perspectives/aspects for potential evaluation ("Correctness" is just one, although the most often implemented)
 
@@ -114,7 +67,7 @@ It's a brief paper and not very deep, but introduces a number of perspectives/as
 
 # Tools/Frameworks
 
-## DeepEval  {#deepeval}
+## DeepEval
 
 Vlado before trying: this looks very good. 
 
@@ -183,7 +136,7 @@ Also:
 
 * Offers a hosted platform with a generous free tier to run real-time evaluations in production.
 
-## MLFlow {#mlflow}
+## MLFlow
 
 See [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0#heading=h.qm55we4pxv96). 
 
@@ -205,7 +158,7 @@ Features:
 
 * Build applications with prompt engineering
 
-* Track progress during fine tuning
+* Track progress during fine-tuning
 
 * Package and deploy models
 
@@ -228,7 +181,7 @@ LLM Evaluate is a modular and simplistic package that allows you to run evaluati
 
 Ivelina: it is available as managed service in Databricks
 
-## OpenCompass {#opencompass}
+## OpenCompass
 
 3.8k stars, 406 forks, 120 contributors
 
@@ -238,11 +191,11 @@ Ivelina: it is available as managed service in Databricks
 
 A Universal Evaluation Platform for Foundation Models. 
 
-An LLM evaluation platform, supporting a wide range of models (Llama3, Mistral, InternLM2, GPT-4, LLaMa2, Qwen, GLM, Claude, etc) over 100+ datasets.
+An LLM evaluation platform, supporting a wide range of models (Llama3, Mistral, InternLM2, GPT-4, LLaMa2, Qwen, GLM, Claude, etc.) over 100+ datasets.
 
 * Home: [https://opencompass.org.cn/](https://opencompass.org.cn/) 
 
-## TruLens {#trulens}
+## TruLens
 
 2.1k stars, 181 forks, 57 contributors
 
@@ -289,7 +242,7 @@ Mentions of [TruLens in Google Scholar](https://scholar.google.com/scholar?hl=en
   Introduces the "RAG triad" concept
 
 * [Evaluating Retrieval-Augmented Generation for Question Answering with Large Language Models](https://ceur-ws.org/Vol-3762/495.pdf), Ital-IA 2024:  
-  Estimates Answer Relevance with TruLens and RAGAS, and Answer Correctness with RAGAS. Explains the evaluation approach (Spearman correlations etc)
+  Estimates Answer Relevance with TruLens and RAGAS, and Answer Correctness with RAGAS. Explains the evaluation approach (Spearman correlations etc.)
 
 * [Luna: An Evaluation Foundation Model to Catch Language Model Hallucinations with High Accuracy and Low Cost](https://arxiv.org/abs/2406.00975) arXiv 2406
 
@@ -309,7 +262,7 @@ Mentions of [TruLens in Google Scholar](https://scholar.google.com/scholar?hl=en
 
 * [Causal Reasoning in Large Language Models using Causal Graph Retrieval Augmented Generation](https://ieeexplore.ieee.org/abstract/document/10613566/?casa_token=y2UZcsKEoCEAAAAA:ZTFWKafwmttTybgsGYLYaVBMWWvdHzwuqSV78GNqxJMgfknW2qn8eZK-y6J_iR9mEpOP3CUCufu7)
 
-## RAGAS {#ragas}
+## RAGAS
 
 6.8k stars, 672 forks, 142 contributors (+5 in a week)
 
@@ -351,7 +304,7 @@ Extra source repos:
 
 * [https://github.com/alextakele/python-random-quote](https://github.com/alextakele/python-random-quote) (given in PWC)
 
-## ARES {#ares}
+## ARES
 
 0.45k stars
 
@@ -369,7 +322,7 @@ Extra source repos:
 
 * Tried on eight different knowledge-intensive tasks in KILT, SuperGLUE, and AIS
 
-## LangSmith {#langsmith}
+## LangSmith
 
 \[7 in hudsonSoftwareEngineeringPerspective2024\] is called LangChain Evals and is claimed to have 79k stars (the main [langchain](https://github.com/langchain-ai/langchain) repo has 93k stars today). There are some matches related to evaluation in the LangChain documentation: [https://python.langchain.com/](https://python.langchain.com/) . They mostly point to:
 
@@ -410,7 +363,7 @@ Resources:
 
 * [How to: add metadata and tags to traces](https://docs.smith.langchain.com/how_to_guides/tracing/trace_with_langchain#add-metadata-and-tags-to-traces)
 
-## LangChain AutoEvaluator {#langchain-autoevaluator}
+## LangChain AutoEvaluator
 
 0.7k stars
 
@@ -425,7 +378,7 @@ Description:
 
 * **App overview**: This app aims to address the above limitations. Recent [work](https://arxiv.org/abs/2212.09251) from Anthropic has used model-written evaluation sets. OpenAI and others [have shown](https://github.com/openai/evals/blob/main/evals/registry/modelgraded/closedqa.yaml) that model-graded evaluation is an effective way to evaluate models. This app combines both of these ideas into a single workspace, auto-generating a QA test set and auto-grading the result of the specified QA chain.
 
-## Giskard  {#giskard}
+## Giskard
 
 \[3 in hudsonSoftwareEngineeringPerspective2024\]
 
@@ -469,7 +422,7 @@ RAG Evaluation Toolkit (RAGET):
 
 Uses a freemium model: [https://www.giskard.ai/pricing](https://www.giskard.ai/pricing). Doesn't have a free evaluation, but you can deploy it as Python.
 
-## promptfoo  {#promptfoo}
+## promptfoo
 
 \[34 in hudsonSoftwareEngineeringPerspective2024\]
 
@@ -498,7 +451,7 @@ Features
 * Open-source: LLM evals are a commodity and should be served by 100% open-source projects with no strings attached.  
 * Private: This software runs completely locally. The evals run on your machine and talk directly with the LLM.
 
-## Uptrain {#uptrain}
+## Uptrain
 
 [https://github.com/uptrain-ai/uptrain](https://github.com/uptrain-ai/uptrain) 
 
@@ -520,7 +473,7 @@ Notes:
 
 * [https://demo.uptrain.ai/evals\_demo/](https://demo.uptrain.ai/evals_demo/) This site can’t provide a secure connection. ERR\_SSL\_PROTOCOL\_ERROR
 
-## Lunary {#lunary}
+## Lunary
 
 1k stars, 8 contributors
 
@@ -534,7 +487,7 @@ The production toolkit for LLMs. Observability, prompt management and evaluation
 * Formerly "llmonitor"  
 * Mentioned in LangChain documentation: [integrations/providers/llmonitor](https://python.langchain.com/docs/integrations/providers/llmonitor/) 
 
-## Arize Phoenix {#arize-phoenix}
+## Arize Phoenix
 
 [https://phoenix.arize.com/](https://phoenix.arize.com/) 
 
@@ -574,7 +527,7 @@ Docs:
   * Scenario 2: Bad Response, Bad Retrieval  
   * Scenario 3: Bad Response, Mixed Retrieval
 
-## LabelStudio {#labelstudio}
+## LabelStudio
 
 18.5k stars, 2.3k forks, 150 contributors, 519 declared users
 
@@ -602,7 +555,7 @@ This is more for creating labeled datasets, not so much for evaluation. Features
 
 Freemium: [comparison between open source and enterprise version](https://labelstud.io/guide/label_studio_compare)
 
-## DeepChecks {#deepchecks}
+## DeepChecks
 
 3.6k stars, 252 forks, 51 contributors, 416 declared users
 
@@ -627,13 +580,13 @@ Notes:
 * Complicated developer experience  
 * open-source offering is unique as it focuses heavily on the dashboards and the visualization UI, which makes it easy for users to visualize evaluation results.
 
-## ChainForge {#chainforge}
+## ChainForge
 
-## Guardrails AI {#guardrails-ai}
+## Guardrails AI
 
-## OpenPipe {#openpipe}
+## OpenPipe
 
-## Prompt Flow {#prompt-flow}
+## Prompt Flow
 
 ***This looks very good.***
 
@@ -677,7 +630,7 @@ Visualization of a [DAG flow](https://microsoft.github.io/promptflow/how-to-guid
 
 ![][image8]
 
-## Bee {#bee}
+## Bee
 
 I think this is a sort of LLM IDE (but I'm not sure).  Check that it's compatible with LangChain. 
 
@@ -687,14 +640,14 @@ By IBM.
 
 [https://i-am-bee.github.io/bee-agent-framework/](https://i-am-bee.github.io/bee-agent-framework/) 
 
-## SuperAnnotate {#superannotate}
+## SuperAnnotate
 
 [https://www.superannotate.com](https://www.superannotate.com) 
 
 * [LLMs & GenAI Playground](https://www.superannotate.com/llms-genai-playground)  
 * This doesn't seem to be open source, which is a deal-breaker
 
-## Helicone {#helicone}
+## Helicone
 
 * [Helicone / LLM-Observability for Developers](https://www.helicone.ai/)  
 * [https://github.com/Helicone/helicone](https://github.com/Helicone/helicone) : 1.9k stars, 216 forks, 57 contributors
@@ -709,7 +662,7 @@ By IBM.
 
 * Free tier: monthly 100k requests
 
-## Traceloop OpenLLMetry {#traceloop-openllmetry}
+## Traceloop OpenLLMetry
 
 ## Neptune AI
 
@@ -719,7 +672,7 @@ Mentioned by Ivelina 2 Dec 2024
 
 Tools that I had already discovered are marked with (\*). ***That's 70% new tools, so we can expect a lot more tools to pop up :-)***
 
-## By GuyBuildingAI {#by-guybuildingai}
+## By GuyBuildingAI
 
 [https://dev.to/guybuildingai/-top-5-open-source-llm-evaluation-frameworks-in-2024-98m](https://dev.to/guybuildingai/-top-5-open-source-llm-evaluation-frameworks-in-2024-98m) 
 
@@ -731,7 +684,7 @@ it seems like every week there is a new open-source repo trying to do the same t
 4. DeepChecks (\*)  
 5. Arize Phoenix (\*)
 
-## By DeepChecks {#by-deepchecks}
+## By DeepChecks
 
 DeepChecks Blog: [Best 10 LLM Evaluation Tools in 2024](https://www.deepchecks.com/best-llm-evaluation-tools/). 
 
@@ -759,7 +712,7 @@ DeepChecks Blog: [Best 10 LLM Evaluation Tools in 2024](https://www.deepchecks.c
 
 Hands-On Workshop: Evaluating RAG & LLM App. starts in 8 hours. Does anyone have the chance to attend it? 
 
-## By SuperAnnotate {#by-superannotate}
+## By SuperAnnotate
 
 [https://www.superannotate.com/blog/llm-evaluation-guide\#top-10-llm-evaluation-frameworks-and-tools](https://www.superannotate.com/blog/llm-evaluation-guide#top-10-llm-evaluation-frameworks-and-tools)
 
@@ -779,7 +732,7 @@ And some open source tools that were already listed:
 * DeepEval  
 * Prompt Flow
 
-## By LakeFS {#by-lakefs}
+## By LakeFS
 
 [LLM Observability Tools: 2024 Comparison](https://lakefs.io/blog/llm-observability-tools/) 
 
@@ -792,7 +745,7 @@ Each response must be reviewed for cleanliness and relevance. To meet your monit
 * [Portkey](https://portkey.ai/)   
   Maybe that's not an eval tool: "a proxy that lets you keep a prompt library and supply variables in the template to access your LLM. The tool maintains all of your integration’s fundamental parameters, including temperature. It provides tools for caching responses, creating load balancing between models, and configuring fallbacks."
 
-* [Helicone](https://helicone.ai/) ([Github](https://drdroid.io/engineering-tools/list-of-top-llm-observability-tools#) here)
+* [Helicone](https://helicone.ai/) ([GitHub](https://drdroid.io/engineering-tools/list-of-top-llm-observability-tools#) here)
 
 * TruLens (\*)  
 * Arize Phoenix (\*)  
@@ -804,7 +757,7 @@ Each response must be reviewed for cleanliness and relevance. To meet your monit
 
 These are not evaluation tools, but other related resources.
 
-## OpenAI Evals {#openai-evals}
+## OpenAI Evals
 
 [https://github.com/openai/evals](https://github.com/openai/evals) 
 
@@ -817,7 +770,7 @@ This was the first collection of very diverse LLM evaluation cases. At the begin
 * [modelgraded](https://github.com/openai/evals/tree/main/evals/registry/modelgraded) is a set of evals that are graded (evaluated) by LLM  
 * [modelgraded/closedqa](https://github.com/openai/evals/blob/main/evals/registry/modelgraded/closedqa.yaml) is the same for closed-answer (factual) Q\&A 
 
-## LLMbench {#llmbench}
+## LLMbench
 
 2.2k stars, 150 forks
 
@@ -847,7 +800,7 @@ It encompasses 8 distinct environments to provide a more comprehensive evaluatio
 
 * Lateral Thinking Puzzles (LTP)
 
-* House-Holding (HH) ([ALFWorld](https://github.com/alfworld/alfworld)), eg following commands in the kitchen
+* House-Holding (HH) ([ALFWorld](https://github.com/alfworld/alfworld)), e.g. following commands in the kitchen
 
 * Web Shopping (WS) ([WebShop](https://github.com/princeton-nlp/webshop))
 
