@@ -663,45 +663,32 @@ By IBM.
 
 # Comparisons
 
-Tools that I had already discovered are marked with (\*). ***That's 70% new tools, so we can expect a lot more tools to pop up :-)***
-
 ## By GuyBuildingAI
 
 [https://dev.to/guybuildingai/-top-5-open-source-llm-evaluation-frameworks-in-2024-98m](https://dev.to/guybuildingai/-top-5-open-source-llm-evaluation-frameworks-in-2024-98m) 
 
 it seems like every week there is a new open-source repo trying to do the same thing as the other 30+ frameworks that already exist
 
-1. DeepEval (\*)  
-2. MLflow  
-3. RAGAS (\*)  
-4. DeepChecks (\*)  
-5. Arize Phoenix (\*)
+1. DeepEval
+2. MLflow
+3. RAGAS
+4. DeepChecks
+5. Arize Phoenix
 
 ## By DeepChecks
 
 DeepChecks Blog: [Best 10 LLM Evaluation Tools in 2024](https://www.deepchecks.com/best-llm-evaluation-tools/). 
 
 1. DeepChecks
-
 2. LLMbench
-
 3. MLflow
-
-4. Arize Phoenix (\*)
-
-5. DeepEval (\*)
-
-6. RAGAS (\*)
-
+4. Arize Phoenix
+5. DeepEval
+6. RAGAS
 7. ChainForge
-
 8. Guardrails AI
-
 9. OpenPipe
-
 10. Prompt Flow
-
-***Useful tool descriptions, though a bit slanted towards the one they rate first: their own ;-)***
 
 Hands-On Workshop: Evaluating RAG & LLM App. starts in 8 hours. Does anyone have the chance to attend it? 
 
@@ -733,15 +720,15 @@ LLM observability refers to gaining total visibility into all layers of an LLM-b
 
 Each response must be reviewed for cleanliness and relevance. To meet your monitoring objectives, you must set up recording of your LLM prompts and replies, followed by contextual analysis.
 
-* Lunary (\*)  
-* LangSmith (\*)  
+* Lunary
+* LangSmith
 * [Portkey](https://portkey.ai/)   
   Maybe that's not an eval tool: "a proxy that lets you keep a prompt library and supply variables in the template to access your LLM. The tool maintains all of your integration’s fundamental parameters, including temperature. It provides tools for caching responses, creating load balancing between models, and configuring fallbacks."
 
 * [Helicone](https://helicone.ai/) ([GitHub](https://drdroid.io/engineering-tools/list-of-top-llm-observability-tools#) here)
 
-* TruLens (\*)  
-* Arize Phoenix (\*)  
+* TruLens
+* Arize Phoenix
 * Traceloop OpenLLMetry  
 * [Datadog](https://www.datadoghq.com/)  
   Maybe that's not an eval tool: "an infrastructure and application monitoring software that has expanded its integrations into the world of LLMs and associated tools. It provides out-of-the-box dashboards for LLM observability. You can enable OpenAI usage tracing"
