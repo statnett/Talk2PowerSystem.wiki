@@ -1,5 +1,3 @@
-# LLM and KGQA Evaluation Tools
-
 As of 2024-10-08, I've listed 20 tools (a few don't have any info yet). 
 
 We don't yet have comparison criteria or a comparison matrix.
@@ -98,11 +96,11 @@ This is the survey that Vaso recommended.
 
 It considers the following evaluation aspects and metrics applicable for them:
 
-![][image1]
+![gaoRetrievalAugmentedGenerationLarge2024](https://github.com/user-attachments/assets/e8b931ab-c5a9-491b-9f5e-fdd60d753ee8)
 
 It lists 3 tools:
 
-![][image2]
+![gaoRetrievalAugmentedGenerationLarge2024Tools](https://github.com/user-attachments/assets/ac09c605-036a-443c-a54d-584751977c87)
 
 ## hudsonSoftwareEngineeringPerspective2024 {#hudsonsoftwareengineeringperspective2024}
 
@@ -365,7 +363,7 @@ Extra source repos:
 
 [Ares: An automated evaluation framework for retrieval-augmented generation systems](https://arxiv.org/abs/2311.09476),  arXiv:2311.09476
 
-* By creating its own synthetic training data, ARES finetunes lightweight LM judges to assess the quality of individual RAG components. 
+* By creating its own synthetic training data, ARES finetunes lightweight LMM judges to assess the quality of individual RAG components. 
 
 * To mitigate potential prediction errors, ARES utilizes a small set of human-annotated datapoints for prediction-powered inference (PPI). 
 
