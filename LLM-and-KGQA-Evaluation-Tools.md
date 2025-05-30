@@ -1,7 +1,7 @@
 <!-- TOC -->
 * [Surveys](#surveys)
-  * [gaoRetrievalAugmentedGenerationLarge2024](#gaoretrievalaugmentedgenerationlarge2024)
-  * [hudsonSoftwareEngineeringPerspective2024](#hudsonsoftwareengineeringperspective2024)
+  * ["Retrieval-Augmented Generation for Large Language Models: A Survey"](#retrieval-augmented-generation-for-large-language-models-a-survey)
+  * ["A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks"](#a-software-engineering-perspective-on-testing-large-language-models-research-practice-tools-and-benchmarks)
 * [Tools/Frameworks](#toolsframeworks)
   * [DeepEval](#deepeval)
   * [MLFlow](#mlflow)
@@ -39,15 +39,11 @@
 
 # Surveys
 
-(These long and ugly identifiers are citation keys in the [LLM](https://www.zotero.org/groups/5289705/ontotext-llm) Zotero bibliography)
+## "Retrieval-Augmented Generation for Large Language Models: A Survey"
 
-## gaoRetrievalAugmentedGenerationLarge2024
+"Retrieval-Augmented Generation for Large Language Models: A Survey.", 2024, Gao et al., arXiv: https://arxiv.org/abs/2312.10997
 
-Retrieval-Augmented Generation for Large Language Models: A Survey.
-
-This is the survey that Vaso recommended. 
-
-It considers the following evaluation aspects and metrics applicable for them:
+The survey considers the following evaluation aspects and metrics applicable for them:
 
 ![gaoRetrievalAugmentedGenerationLarge2024](https://github.com/user-attachments/assets/e8b931ab-c5a9-491b-9f5e-fdd60d753ee8)
 
@@ -55,11 +51,11 @@ It lists 3 tools:
 
 ![gaoRetrievalAugmentedGenerationLarge2024Tools](https://github.com/user-attachments/assets/ac09c605-036a-443c-a54d-584751977c87)
 
-## hudsonSoftwareEngineeringPerspective2024
+## "A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks"
 
-[A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks](https://arxiv.org/abs/2406.08216): arXiv 2406
+"A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks", 2024, Hudson et al., arXiv: https://arxiv.org/abs/2406.08216
 
-This takes a very pragmatic approach and looks for tools available on GitHub.
+The survey takes a very pragmatic approach and looks for tools available on GitHub.
 
 It's a brief paper and not very deep, but introduces a number of perspectives/aspects for potential evaluation ("Correctness" is just one, although the most often implemented)
 
