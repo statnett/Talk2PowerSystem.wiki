@@ -690,8 +690,6 @@ DeepChecks Blog: [Best 10 LLM Evaluation Tools in 2024](https://www.deepchecks.c
 9. OpenPipe
 10. Prompt Flow
 
-Hands-On Workshop: Evaluating RAG & LLM App. starts in 8 hours. Does anyone have the chance to attend it? 
-
 ## By SuperAnnotate
 
 [https://www.superannotate.com/blog/llm-evaluation-guide\#top-10-llm-evaluation-frameworks-and-tools](https://www.superannotate.com/blog/llm-evaluation-guide#top-10-llm-evaluation-frameworks-and-tools)
@@ -771,19 +769,12 @@ A Comprehensive Benchmark to Evaluate LLMs as Agents (ICLR'24)
 It encompasses 8 distinct environments to provide a more comprehensive evaluation of the LLMs' ability to operate as autonomous agents in various scenarios:
 
 * Operating System (OS)
-
 * Database (DB)
-
 * Knowledge Graph (KG)
-
 * Digital Card Game (DCG)
-
 * Lateral Thinking Puzzles (LTP)
-
 * House-Holding (HH) ([ALFWorld](https://github.com/alfworld/alfworld)), e.g. following commands in the kitchen
-
 * Web Shopping (WS) ([WebShop](https://github.com/princeton-nlp/webshop))
-
 * Web Browsing (WB) ([Mind2Web](https://github.com/OSU-NLP-Group/Mind2Web))
 
 ![challenges](https://github.com/user-attachments/assets/6bd32e94-526f-4193-8a55-093461d18e0d)
