@@ -84,15 +84,13 @@ It's a brief paper and not very deep, but introduces a number of perspectives/as
 
 [https://github.com/confident-ai/deepeval](https://github.com/confident-ai/deepeval): 7k stars, 631 forks, 154 contributors
 
-* home: [https://www.confident-ai.com/](https://www.confident-ai.com/)
-* [Docs](https://docs.confident-ai.com/docs/getting-started)
+* [Confident AI Home Page](https://www.confident-ai.com/)
+* [Documentation](https://docs.confident-ai.com/docs/getting-started)
 * README: [Metrics and Features](https://github.com/confident-ai/deepeval#-metrics-and-features), [Getting Started](https://github.com/confident-ai/deepeval#-quickstart), [Integrations](https://github.com/confident-ai/deepeval#-integrations)
-* [Blog](https://www.confident-ai.com/blog): ***great blogs\!***
+* [Blog](https://www.confident-ai.com/blog)
 * [Colab notebook](https://colab.research.google.com/drive/1PPxYEBa6eu__LquGoFFJZkhYgWVYE6kh?usp=sharing)
-
 * [Discord](https://discord.gg/a3K9c8GRGt)
-
-\[2 in hudsonSoftwareEngineeringPerspective2024\]
+* Reviewed in "A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks", 2024, Hudson et al.
 
 The LLM Evaluation Platform
 
