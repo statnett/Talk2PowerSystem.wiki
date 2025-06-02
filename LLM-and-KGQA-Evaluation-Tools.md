@@ -154,13 +154,8 @@ Also:
         * G-Eval, Tool Correctness
     * G-Eval is CoT-based detailed evaluation of the result, effectively extra chatbot-evaluating chatbot
     * Tool Correctness is definitely a support metric for our agents/assistants
-        * Andrey: I have no clue why they require a chatbot for it
-        * Vlado: do we have a clear conception which of our tools/agents are suitable for what sort of question?
 * **Major issue**: aims at working with GPT-4o, supports calling custom models but support for assistant/agents is clunkier. Still something is offered and probably more coming in the future.
 * **Moderate issue**: it seems everything is sent/calculated in the cloud on their end? Weird since you can use local models and they do offer support for sensitive data but it is definitely not just a local library.
-    * Vlado: so what is their open source?
-    * Andrey: I think only the client side, but it sends data for evaluation to their servers. The only way to start an evaluation is to login to their server
-    * Vlado: this is a deal breaker for many scenarios.
 * **Concern**: All metrics are based on asking a model whether a model’s response is a thing e.g. biased, toxic, factual, accurate, etc. Maybe that is the only way to do it but I don’t think that’s necessarily our case.
 * **Upside**: Confirms what metrics and approaches we want to aim for and how to implement them.
 
@@ -170,8 +165,6 @@ Also:
     1. Easily "unit test" LLM outputs in a similar way to Pytest.
     2. Plug-and-use 14+ LLM-evaluated metrics, most with research backing.
     3. Synthetic dataset generation with state-of-the-art evolution techniques.
-        1. Vlado: this is very interesting\!
-        2. Andrey: I haven't tried it yet, and it's not part of their initial tutorials
     4. Metrics are simple to customize and cover all use cases.
     5. Real-time evaluations in production.
 2. Using local models  
