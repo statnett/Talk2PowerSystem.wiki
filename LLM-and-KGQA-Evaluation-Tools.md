@@ -795,7 +795,7 @@ This is an open-source platform to discover, run, and compose AI agents from any
 
 [https://dev.to/guybuildingai/-top-5-open-source-llm-evaluation-frameworks-in-2024-98m](https://dev.to/guybuildingai/-top-5-open-source-llm-evaluation-frameworks-in-2024-98m)
 
-it seems like every week there is a new open-source repo trying to do the same thing as the other 30+ frameworks that already exist
+It seems like every week there is a new open-source repo trying to do the same thing as the other 30+ frameworks that already exist.
 
 1. DeepEval
 2. MLflow
@@ -850,9 +850,7 @@ Each response must be reviewed for cleanliness and relevance. To meet your monit
 * LangSmith
 * [Portkey](https://portkey.ai/)   
   Maybe that's not an eval tool: "a proxy that lets you keep a prompt library and supply variables in the template to access your LLM. The tool maintains all of your integration’s fundamental parameters, including temperature. It provides tools for caching responses, creating load balancing between models, and configuring fallbacks."
-
-* [Helicone](https://helicone.ai/) ([GitHub](https://drdroid.io/engineering-tools/list-of-top-llm-observability-tools#) here)
-
+* [Helicone](https://helicone.ai/)
 * TruLens
 * Arize Phoenix
 * Traceloop OpenLLMetry
@@ -865,9 +863,7 @@ These are not evaluation tools, but other related resources.
 
 ## OpenAI Evals
 
-[https://github.com/openai/evals](https://github.com/openai/evals)
-
-14.7k stars, 459 contributors.
+[https://github.com/openai/evals](https://github.com/openai/evals), 16.3k stars, 2.7k forks, 459 contributors
 
 A framework for evaluating LLMs and LLM systems, and an open-source registry of benchmarks.
 
@@ -878,9 +874,7 @@ This was the first collection of very diverse LLM evaluation cases. At the begin
 
 ## LLMbench
 
-2.2k stars, 150 forks
-
-[https://github.com/THUDM/AgentBench](https://github.com/THUDM/AgentBench)
+[https://github.com/THUDM/AgentBench](https://github.com/THUDM/AgentBench), 2.6k stars, 183 forks, 15 contributors
 
 [LLMbench](https://llmbench.ai) consists of 3 benchmarks where 25 LLMs are evaluated:
 
