@@ -4,6 +4,8 @@
   * ["A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks"](#a-software-engineering-perspective-on-testing-large-language-models-research-practice-tools-and-benchmarks)
 * [Tools/Frameworks](#toolsframeworks)
   * [DeepEval](#deepeval)
+    * [Evaluation Details](#evaluation-details)
+  * [DeepEval Full Notes](#deepeval-full-notes)
   * [MLFlow](#mlflow)
   * [OpenCompass](#opencompass)
   * [TruLens](#trulens)
@@ -36,7 +38,6 @@
   * [OpenAI Evals](#openai-evals)
   * [LLMbench](#llmbench)
 <!-- TOC -->
-
 # Surveys
 
 ## "Retrieval-Augmented Generation for Large Language Models: A Survey"
@@ -65,9 +66,7 @@ It's a brief paper and not very deep, but introduces a number of perspectives/as
 
 ## DeepEval
 
-See [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0#heading=h.kr2fjd3iyvbq)
-
-[https://github.com/confident-ai/deepeval](https://github.com/confident-ai/deepeval): 3.2k stars, 247 forks, 65 contributors
+[https://github.com/confident-ai/deepeval](https://github.com/confident-ai/deepeval): 7k stars, 631 forks, 154 contributors
 
 * home: [https://www.confident-ai.com/](https://www.confident-ai.com/)
 * [Docs](https://docs.confident-ai.com/docs/getting-started)
@@ -85,24 +84,24 @@ An all-in-one LLM evaluation platform to easily evaluate, compare, and share tes
 
 * Similar to Pytest but specialized for unit testing of LLM outputs.
 * Metrics (incorporates the latest research):
- * G-Eval
- * Summarization
- * Answer Relevancy
- * Faithfulness
- * Contextual Recall
- * Contextual Precision
- * RAGAS (average of 4 of the above metrics)
- * Hallucination
- * Toxicity
- * Bias
+* G-Eval
+* Summarization
+* Answer Relevancy
+* Faithfulness
+* Contextual Recall
+* Contextual Precision
+* RAGAS (average of 4 of the above metrics)
+* Hallucination
+* Toxicity
+* Bias
 * Implemented benchmarks:
- * MMLU
- * HellaSwag
- * DROP
- * BIG-Bench Hard
- * TruthfulQA
- * HumanEval
- * GSM8K
+* MMLU
+* HellaSwag
+* DROP
+* BIG-Bench Hard
+* TruthfulQA
+* HumanEval
+* GSM8K
 * Covers RAG, fine-tuning, LangChain, LlamaIndex
 * Determine the optimal hyperparameters to improve your RAG pipeline
 * Transition from OpenAI to hosting your own Llama with confidence
@@ -129,6 +128,105 @@ Also:
 * Allows you to generate synthetic datasets using your knowledge base as context, or load datasets from CSVs, JSONs, or Hugging face.
 
 * Offers a hosted platform with a generous free tier to run real-time evaluations in production.
+
+### Evaluation Details
+
+[Tutorial](https://docs.confident-ai.com/docs/getting-started)
+
+* Effectively writing python unit tests
+    * Custom metrics available on answers
+* Fully integrated with Confident AI so… stuff goes through them somehow?
+* Metrics
+    * Answer, conversation and multimodal metrics
+    * Answer metrics overall
+        * Accept input (question), actual\_answer (target) and LLM model
+        * Also have various other custom parameters that *should* be used
+        * G-Eval, Tool Correctness
+    * G-Eval is CoT-based detailed evaluation of the result, effectively extra chatbot-evaluating chatbot
+    * Tool Correctness is definitely a support metric for our agents/assistants
+        * Andrey: I have no clue why they require a chatbot for it
+        * Vlado: do we have a clear conception which of our tools/agents are suitable for what sort of question?
+* **Major issue**: aims at working with GPT-4o, supports calling custom models but support for assistant/agents is clunkier. Still something is offered and probably more coming in the future.
+* **Moderate issue**: it seems everything is sent/calculated in the cloud on their end? Weird since you can use local models and they do offer support for sensitive data but it is definitely not just a local library.
+    * Vlado: so what is their open source?
+    * Andrey: I think only the client side, but it sends data for evaluation to their servers. The only way to start an evaluation is to login to their server
+    * Vlado: this is a deal breaker for many scenarios.
+* **Concern**: All metrics are based on asking a model whether a model’s response is a thing e.g. biased, toxic, factual, accurate, etc. Maybe that is the only way to do it but I don’t think that’s necessarily our case.
+* **Upside**: Confirms what metrics and approaches we want to aim for and how to implement them.
+
+## DeepEval Full Notes
+
+1. Open-source evaluation framework for LLMS
+    1. Easily "unit test" LLM outputs in a similar way to Pytest.
+    2. Plug-and-use 14+ LLM-evaluated metrics, most with research backing.
+    3. Synthetic dataset generation with state-of-the-art evolution techniques.
+        1. Vlado: this is very interesting\!
+        2. Andrey: I haven't tried it yet, and it's not part of their initial tutorials
+    4. Metrics are simple to customize and cover all use cases.
+    5. Real-time evaluations in production.
+2. Using local models  
+   deepeval set-local-model \--model-name=\<model\_name\> \\  
+   \--base-url="http://localhost:11434/v1/" \\  
+   \--api-key="ollama"
+3. Metrics available
+    1. Answer metrics
+        1. Generally each has input, expected answer and evaluating model
+        2. G-Eval
+            1. Most versatile metric
+            2. Steps:
+                1. generate a series of evaluation\_steps using a chain of thought (CoTs) based on the given criteria;
+                2. use the generated steps to determine the final score using the parameters presented in an LLMTestCase.
+        3. Summarization
+            1. Use LLM to evaluate coverage and accuracy of summary
+            2. Summarization \= min(Alignment Score, Coverage Score)
+            3. GPT-4o by default but can use custom models
+            4. Details on building the metric: [A Step-By-Step Guide to Evaluating an LLM Text Summarization Task \- Confident AI](https://www.confident-ai.com/blog/a-step-by-step-guide-to-evaluating-an-llm-text-summarization-task)
+        4. Faithfulness
+            1. Requires retrieval\_context in addition to other parameters
+            2. Faithfulness \= Claims / Truthful Claims
+        5. Answer Relevancy
+            1. Relevancy \= Relevant Statements / Total Statements
+        6. Contextual Relevancy
+            1. Might be very relevant to us as an approach when retrieving results so long as we can get accurate target sets
+            2. Based on retrieval context
+        7. Contextual Precision
+            1. Might be very relevant to us as an approach when retrieving results so long as we can get accurate target sets
+            2. Based on retrieval context
+            3. Strong emphasis on the top result
+            4. Rewards relevant ordering in result selection
+        8. Contextual Recall
+            1. Might be very relevant to us as an approach when retrieving results if we can get accurate target sets
+            2. Based on retrieval context
+        9. Tool correctness
+            1. Define input, actual\_input, tools\_called and expected\_tools
+            2. We definitely want this metric but making use of it requires us to do all the heavy lifting essentially
+            3. Tool Correctness \= Correctly Used Tools / Total Tools Called
+        10. Ragas
+            1. Generalized RAG pipeline generator and retriever combining 4 metrics
+        11. Hallucination
+            1. Looks for contradictions between produced and expected result
+        12. Toxicity
+            1. Err… sure
+        13. Bias
+            1. Is your model’s response biased? This model will tell you\!
+        14. Custom metrics
+            1. Easy to define, run on their end
+            2. The only way to use a not-LLM metric
+    2. Conversation metrics
+        1. Expected data always Turns  \+ \[ input \+ actual\_output\] per turn
+        2. Role adherence
+            1. Extra chatbot\_role needs to be specified
+            2. Adherence \= Adhered Turns / Total Turns
+        3. Knowledge Retention
+            1. Retention \= No Knowledge Attrition Turns / Total Turns
+        4. Conversation Completeness
+            1. Completeness \= Satisfied User Intentions / User Intentions
+        5. Conversation Relevancy
+            1. Relevancy \= Turns with Relevant Output / Total Turns
+    3. Multimodal metrics
+        1. Text to Image
+        2. Image Editing
+4. Using custom LLMs
 
 ## MLFlow
 
@@ -161,17 +259,17 @@ Features:
 LLM Evaluate is a modular and simplistic package that allows you to run evaluations in your own evaluation pipelines. It offers RAG evaluation and QA evaluation. Intuitive developer experience.
 
 * [Docs](https://mlflow.org/docs/latest/)
- * [Model Evaluation](https://mlflow.org/docs/latest/model-evaluation/index.html)
- * [MLflow LLM Evaluation](https://mlflow.org/docs/latest/llms/llm-evaluate/index.html)
- * [MLflow Tracing](https://mlflow.org/docs/latest/llms/tracing/index.html)
- * [LLM Tracking](https://mlflow.org/docs/latest/llms/index.html#id5)
- * [OpenAI autologging](https://mlflow.org/docs/latest/llms/openai/autologging.html)
- * [LangChain trace logging](https://mlflow.org/docs/latest/llms/langchain/autologging.html)
+* [Model Evaluation](https://mlflow.org/docs/latest/model-evaluation/index.html)
+* [MLflow LLM Evaluation](https://mlflow.org/docs/latest/llms/llm-evaluate/index.html)
+* [MLflow Tracing](https://mlflow.org/docs/latest/llms/tracing/index.html)
+* [LLM Tracking](https://mlflow.org/docs/latest/llms/index.html#id5)
+* [OpenAI autologging](https://mlflow.org/docs/latest/llms/openai/autologging.html)
+* [LangChain trace logging](https://mlflow.org/docs/latest/llms/langchain/autologging.html)
 
- * Use [MLflow Evaluate](https://mlflow.org/docs/latest/llms/prompt-engineering/index.html#step-10-evaluate-the-new-prompt-template-on-previous-inputs) with the Prompt Engineering UI
+* Use [MLflow Evaluate](https://mlflow.org/docs/latest/llms/prompt-engineering/index.html#step-10-evaluate-the-new-prompt-template-on-previous-inputs) with the Prompt Engineering UI
 
 * [Blog](https://mlflow.org/blog).
- * [LLM as judge](https://mlflow.org/blog/llm-as-judge)
+* [LLM as judge](https://mlflow.org/blog/llm-as-judge)
 
 it is available as managed service in Databricks
 
@@ -274,10 +372,10 @@ Evaluation framework for your Retrieval Augmented Generation (RAG) pipelines
 Resources:
 
 * [Documentation](https://docs.ragas.io/)
- * [How-to Guides](https://docs.ragas.io/en/stable/howtos/index.html)
- * [References](https://docs.ragas.io/en/stable/references/index.html)
- * [Synthetic Test Data generation](https://docs.ragas.io/en/stable/concepts/testset_generation.html)
- * [Utilizing User Feedback](https://docs.ragas.io/en/stable/concepts/feedback.html)
+* [How-to Guides](https://docs.ragas.io/en/stable/howtos/index.html)
+* [References](https://docs.ragas.io/en/stable/references/index.html)
+* [Synthetic Test Data generation](https://docs.ragas.io/en/stable/concepts/testset_generation.html)
+* [Utilizing User Feedback](https://docs.ragas.io/en/stable/concepts/feedback.html)
 * README: [Installation](https://github.com/explodinggradients/ragas#shield-installation), [Quickstart](https://github.com/explodinggradients/ragas#fire-quickstart)
 * [Hugging Face](https://huggingface.co/explodinggradients)
 * [Discord](https://discord.gg/5qGUJ6mh7C)
@@ -407,11 +505,11 @@ RAG Evaluation Toolkit (RAGET):
 
 * RAGET can generate automatically a list of question, reference\_answer and reference\_context from the knowledge base of the RAG. You can then use this generated test set to evaluate your RAG agent.
 * RAGET computes scores *for each component of the RAG agent*. The scores are computed by aggregating the correctness of the agent’s answers on different question types. Components evaluated with RAGET:
- * Generator: the LLM used inside the RAG to generate the answers
- * Retriever: fetch relevant documents from the knowledge base according to a user query
- * Rewriter: rewrite the user query to make it more relevant to the knowledge base or to account for chat history
- * Router: filter the query of the user based on his intentions
- * Knowledge Base: the set of documents given to the RAG to generate the answers
+* Generator: the LLM used inside the RAG to generate the answers
+* Retriever: fetch relevant documents from the knowledge base according to a user query
+* Rewriter: rewrite the user query to make it more relevant to the knowledge base or to account for chat history
+* Router: filter the query of the user based on his intentions
+* Knowledge Base: the set of documents given to the RAG to generate the answers
 
 * See [raget\_demo](https://github.com/Giskard-AI/raget_demo) Demonstration notebook
 
@@ -498,29 +596,29 @@ Not open source ?
 Docs:
 
 * [LLM Evaluation](https://arize.com/blog-course/llm-evaluation-the-definitive-guide/). In-depth topics:
- * LLM As a Judge
- * LLM Model Evals vs. LLM System Evals
- * LLM Model Evals
- * LLM System Evals
- * When To Use Each
- * LLM System Evaluation Metrics
- * Top LLM System Evaluation Metrics
- * LLM RAG Retrieval Metrics
- * Exercise: Evaluating Context Relevance
- * How To Build An LLM Eval
- * LLM Benchmarks: Why Precision, Recall
- * How To Run LLM Evals
- * Questions To Consider
- * Needle In a Haystack Tests
+* LLM As a Judge
+* LLM Model Evals vs. LLM System Evals
+* LLM Model Evals
+* LLM System Evals
+* When To Use Each
+* LLM System Evaluation Metrics
+* Top LLM System Evaluation Metrics
+* LLM RAG Retrieval Metrics
+* Exercise: Evaluating Context Relevance
+* How To Build An LLM Eval
+* LLM Benchmarks: Why Precision, Recall
+* How To Run LLM Evals
+* Questions To Consider
+* Needle In a Haystack Tests
 * [LLM Tracing](https://docs.arize.com/phoenix/tracing/llm-traces)
 * [RAG Evaluation](https://arize.com/blog-course/rag-evaluation/)
- * Troubleshooting Retrieval and Responses
- * Response Evaluation Metrics
- * Retrieval Evaluation Metrics
- * Troubleshooting RAG Workflows
- * Scenario 1: Good Response, Good Retrieval
- * Scenario 2: Bad Response, Bad Retrieval
- * Scenario 3: Bad Response, Mixed Retrieval
+* Troubleshooting Retrieval and Responses
+* Response Evaluation Metrics
+* Retrieval Evaluation Metrics
+* Troubleshooting RAG Workflows
+* Scenario 1: Good Response, Good Retrieval
+* Scenario 2: Bad Response, Bad Retrieval
+* Scenario 3: Bad Response, Mixed Retrieval
 
 ## LabelStudio
 
