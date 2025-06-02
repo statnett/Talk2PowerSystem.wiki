@@ -565,11 +565,9 @@ Uses a freemium model: [https://www.giskard.ai/pricing](https://www.giskard.ai/p
 
 ## promptfoo
 
-\[34 in hudsonSoftwareEngineeringPerspective2024\]
+[https://github.com/promptfoo/promptfoo](https://github.com/promptfoo/promptfoo), 7k stars, 554 forks, 178 contributors
 
-4.4k stars, 326 forks, 115 contributors.
-
-[https://github.com/promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)
+Reviewed in "A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks", 2024, Hudson et al.
 
 * [Discord](https://discord.gg/gHPS9jjfbs)
 
@@ -594,14 +592,12 @@ Features
 
 ## Uptrain
 
-[https://github.com/uptrain-ai/uptrain](https://github.com/uptrain-ai/uptrain)
-
-2.2k stars, 191 forks
+[https://github.com/uptrain-ai/uptrain](https://github.com/uptrain-ai/uptrain), 2.3k stars, 198 forks, 40 contributors
 
 [https://uptrain.ai/](https://uptrain.ai/) is an open-source unified platform to evaluate and improve Generative AI applications.
 
-* provides grades for 20+ preconfigured evaluations (covering language, code, embedding use cases),
-* performs root cause analysis on failure cases and gives insights on how to resolve them.
+* Provides grades for 20+ preconfigured evaluations (covering language, code, embedding use cases),
+* Performs root cause analysis on failure cases and gives insights on how to resolve them.
 * Covers all your LLMOps needs: Enterprise grade tooling to help you iterate faster and stay ahead of competitors
 * Faster and Systematic Experimentation: Get quantitative scores and make the right decisions. Eliminate guesswork, subjectivity and hours of manual review.
 * Automated Regression Testing: Automated testing for each prompt-change/config-change/code-change across a diverse test set. Prompt versioning allows you to roll back changes hassle-free.
@@ -612,19 +608,17 @@ Notes:
 
 * Mentioned as a "provider" in langchain documentation: [https://python.langchain.com/docs/integrations/providers/uptrain/](https://python.langchain.com/docs/integrations/providers/uptrain/)
 
-* [https://demo.uptrain.ai/evals\_demo/](https://demo.uptrain.ai/evals_demo/) This site can’t provide a secure connection. ERR\_SSL\_PROTOCOL\_ERROR
+* [https://demo.uptrain.ai/evals\_demo/](https://demo.uptrain.ai/evals_demo/) - this site can’t provide a secure connection. ERR\_SSL\_PROTOCOL\_ERROR
 
 ## Lunary
 
-1k stars, 8 contributors
-
-[https://github.com/lunary-ai/lunary](https://github.com/lunary-ai/lunary)
+[https://github.com/lunary-ai/lunary](https://github.com/lunary-ai/lunary), 1.3k stars, 155 forks, 9 contributors
 
 [https://lunary.ai/](https://lunary.ai/)
 
 The production toolkit for LLMs. Observability, prompt management and evaluations.
 
-* cost and usage analytics, user tracking, tracing, monitoring, evaluation tools.
+* Cost and usage analytics, user tracking, tracing, monitoring, evaluation tools.
 * Formerly "llmonitor"
 * Mentioned in LangChain documentation: [integrations/providers/llmonitor](https://python.langchain.com/docs/integrations/providers/llmonitor/)
 
