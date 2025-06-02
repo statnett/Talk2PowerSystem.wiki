@@ -755,13 +755,11 @@ Visualization of a [DAG flow](https://microsoft.github.io/promptflow/how-to-guid
 
 ## Bee
 
-I think this is a sort of LLM IDE (but I'm not sure).  Check that it's compatible with LangChain.
+[https://github.com/i-am-bee/bee-agent-framework](https://github.com/i-am-bee/bee-agent-framework): 2.5k stars, 293 forks, 42 contributors
 
 By IBM.
 
-[https://github.com/i-am-bee/bee-agent-framework](https://github.com/i-am-bee/bee-agent-framework): 1k stars, 19 contributors, 99 forks
-
-[https://i-am-bee.github.io/bee-agent-framework/](https://i-am-bee.github.io/bee-agent-framework/)
+This is an open-source platform to discover, run, and compose AI agents from any framework.
 
 ## SuperAnnotate
 
