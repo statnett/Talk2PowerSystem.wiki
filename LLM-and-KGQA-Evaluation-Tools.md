@@ -421,13 +421,11 @@ Mentions of [TruLens in Google Scholar](https://scholar.google.com/scholar?hl=en
 
 ## RAGAS
 
-6.8k stars, 672 forks, 142 contributors (+5 in a week)
-
-[https://github.com/explodinggradients/ragas](https://github.com/explodinggradients/ragas)
+[https://github.com/explodinggradients/ragas](https://github.com/explodinggradients/ragas) 9.4k stars, 925 forks, 201 contributors
 
 Evaluation framework for your Retrieval Augmented Generation (RAG) pipelines
 
-\[164 in gao2024retrievalaugmented\]
+Reviewed in "Retrieval-Augmented Generation for Large Language Models: A Survey", 2024, Gao et al.
 
 [Ragas: Automated evaluation of retrieval augmented generation](https://arxiv.org/abs/2309.15217), arXiv:2309.15217
 
@@ -464,13 +462,11 @@ Extra source repos:
 
 ## ARES
 
-0.45k stars
-
-[https://github.com/stanford-futuredata/ares](https://github.com/stanford-futuredata/ares)
+[https://github.com/stanford-futuredata/ares](https://github.com/stanford-futuredata/ares) 0.599k stars, 59 forks, 8 contributors
 
 * Home: [https://ares-ai.vercel.app/](https://ares-ai.vercel.app/)
 
-\[165 in gao2024retrievalaugmented\]
+Reviewed in "Retrieval-Augmented Generation for Large Language Models: A Survey", 2024, Gao et al.
 
 [Ares: An automated evaluation framework for retrieval-augmented generation systems](https://arxiv.org/abs/2311.09476),  arXiv:2311.09476
 
