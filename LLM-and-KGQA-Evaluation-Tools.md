@@ -664,14 +664,12 @@ Docs:
 
 ## LabelStudio
 
-18.5k stars, 2.3k forks, 150 contributors, 519 declared users
-
-[https://github.com/HumanSignal/label-studio](https://github.com/HumanSignal/label-studio)
+[https://github.com/HumanSignal/label-studio](https://github.com/HumanSignal/label-studio), 22.3k stars, 2.8k forks, 167 contributors, 844 declared users
 
 Open Source Data Labeling Platform
 
-* home: [https://labelstud.io/](https://labelstud.io/)
-* [Docs](https://labelstud.io/guide/)
+* Home: [https://labelstud.io/](https://labelstud.io/)
+* [Documentation](https://labelstud.io/guide/)
 * [Blog](https://labelstud.io/blog/)
 * [Videos](https://labelstud.io/videos/), [Starter Tutorial](https://labelstud.io/learn/getting-started-with-label-studio)
 * [Community](https://labelstud.io/community/), [Academic Program](https://labelstud.io/academic)
@@ -692,13 +690,11 @@ Freemium: [comparison between open source and enterprise version](https://labels
 
 ## DeepChecks
 
-3.6k stars, 252 forks, 51 contributors, 416 declared users
-
-[https://github.com/deepchecks/deepchecks](https://github.com/deepchecks/deepchecks)
+[https://github.com/deepchecks/deepchecks](https://github.com/deepchecks/deepchecks), 3.8k stars, 269 forks, 52 contributors
 
 Tests for Continuous Validation of ML Models & Data. Holistic open-source solution for all of your AI & ML validation needs, enabling to thoroughly test your data and models from research to production.
 
-* home: [https://www.deepchecks.com/llm-evaluation/](https://www.deepchecks.com/llm-evaluation/)
+* Home: [https://www.deepchecks.com/llm-evaluation/](https://www.deepchecks.com/llm-evaluation/)
 * [Docs1](https://docs.deepchecks.com/stable)
 
 * [Docs2](https://www.deepchecks.com/docs/)
@@ -713,7 +709,7 @@ Notes:
 
 * Geared more towards evaluating the LLM itself, rather than LLM systems/applications.
 * Complicated developer experience
-* open-source offering is unique as it focuses heavily on the dashboards and the visualization UI, which makes it easy for users to visualize evaluation results.
+* Open-source offering is unique as it focuses heavily on the dashboards and the visualization UI, which makes it easy for users to visualize evaluation results.
 
 ## ChainForge
 
@@ -723,17 +719,11 @@ Notes:
 
 ## Prompt Flow
 
-***This looks very good.***
+[https://github.com/microsoft/promptflow](https://github.com/microsoft/promptflow), 10.4k stars, 982 forks, 107 contributors, 1.9k declared users
 
 By Microsoft.
 
-9.3k stars, 843 forks, 104 developers, 885 declared users
-
-[https://github.com/microsoft/promptflow](https://github.com/microsoft/promptflow)
-
 Build high-quality LLM apps \- from prototyping, testing to production deployment and monitoring.
-
-(I don't know whether this is an eval tool, or needs to be moved in "other")
 
 [https://microsoft.github.io/promptflow/](https://microsoft.github.io/promptflow/)
 
@@ -741,9 +731,9 @@ Build high-quality LLM apps \- from prototyping, testing to production deploymen
 
 * [Tutorials](https://microsoft.github.io/promptflow/tutorials/index.html)
 
-* Has [dk, cli](https://pypi.org/project/promptflow/) and [vscode extension](https://marketplace.visualstudio.com/items?itemName=prompt-flow.prompt-flow)
+* Has [sdk, cli](https://pypi.org/project/promptflow/) and [vscode extension](https://marketplace.visualstudio.com/items?itemName=prompt-flow.prompt-flow)
 
-suite of development tools designed to streamline the end-to-end development cycle of LLM-based AI applications, from ideation, prototyping, testing, evaluation to production deployment and monitoring. It makes prompt engineering much easier and enables you to build LLM apps with production quality.
+Suite of development tools designed to streamline the end-to-end development cycle of LLM-based AI applications, from ideation, prototyping, testing, evaluation to production deployment and monitoring. It makes prompt engineering much easier and enables you to build LLM apps with production quality.
 
 With prompt flow, you will be able to:
 
@@ -760,8 +750,6 @@ With prompt flow, you will be able to:
 * Collaborate with your team by leveraging the cloud version of [Prompt flow in Azure AI](https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/overview-what-is-prompt-flow?view=azureml-api-2).
 
 Visualization of a [DAG flow](https://microsoft.github.io/promptflow/how-to-guides/develop-a-dag-flow/index.html) in [Promptflow using visual studio code](https://marketplace.visualstudio.com/items?itemName=prompt-flow.prompt-flow)
-
-(Note: we want to use something similar to edit structured data (YAML-LD or DSL) for MTS machine rules)
 
 ![dagFlow](https://github.com/user-attachments/assets/eac32b6d-aaa6-4a63-ae06-08edef4758c1)
 
