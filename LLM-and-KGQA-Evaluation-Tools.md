@@ -17,7 +17,7 @@
   * [TruLens](#trulens)
   * [RAGAS](#ragas)
   * [ARES](#ares)
-  * [LangSmith](#langsmith)
+  * [LangChain Evals](#langchain-evals)
   * [LangChain AutoEvaluator](#langchain-autoevaluator)
   * [Giskard](#giskard)
   * [promptfoo](#promptfoo)
@@ -44,7 +44,6 @@
   * [OpenAI Evals](#openai-evals)
   * [LLMbench](#llmbench)
 <!-- TOC -->
-
 # Surveys
 
 ## "Retrieval-Augmented Generation for Large Language Models: A Survey"
@@ -98,24 +97,24 @@ An all-in-one LLM evaluation platform to easily evaluate, compare, and share tes
 
 * Similar to Pytest but specialized for unit testing of LLM outputs.
 * Metrics (incorporates the latest research):
-  * G-Eval
-  * Summarization
-  * Answer Relevancy
-  * Faithfulness
-  * Contextual Recall
-  * Contextual Precision
-  * RAGAS (average of 4 of the above metrics)
-  * Hallucination
-  * Toxicity
-  * Bias
+    * G-Eval
+    * Summarization
+    * Answer Relevancy
+    * Faithfulness
+    * Contextual Recall
+    * Contextual Precision
+    * RAGAS (average of 4 of the above metrics)
+    * Hallucination
+    * Toxicity
+    * Bias
 * Implemented benchmarks:
-  * MMLU
-  * HellaSwag
-  * DROP
-  * BIG-Bench Hard
-  * TruthfulQA
-  * HumanEval
-  * GSM8K
+    * MMLU
+    * HellaSwag
+    * DROP
+    * BIG-Bench Hard
+    * TruthfulQA
+    * HumanEval
+    * GSM8K
 * Covers RAG, fine-tuning, LangChain, LlamaIndex
 * Determine the optimal hyperparameters to improve your RAG pipeline
 * Transition from OpenAI to hosting your own Llama with confidence
@@ -294,7 +293,7 @@ MLflow is tightly integrated in Databricks.
 
 * Models can be loaded using the mlflow.pyfunc module
 * Autologging is available
-* Supported libraries  
+* Supported libraries
 
 ![MLflowLibs](https://github.com/user-attachments/assets/c8dab30c-aba1-40ef-a50e-c1a82cd001f7)
 
@@ -338,7 +337,7 @@ MLflow simplifies the transition from development to production:
 #### MLflow Notebook
 
 Notebook on Databricks  
-[https://docs.databricks.com/en/mlflow/quick-start-python.html](https://docs.databricks.com/en/mlflow/quick-start-python.html)  
+[https://docs.databricks.com/en/mlflow/quick-start-python.html](https://docs.databricks.com/en/mlflow/quick-start-python.html)
 
 ![MLflowNotebook](https://github.com/user-attachments/assets/0e3543cd-d9ae-4b61-81da-9d764d9e88a6)
 
@@ -476,9 +475,13 @@ Reviewed in "Retrieval-Augmented Generation for Large Language Models: A Survey"
 
 * Tried on eight different knowledge-intensive tasks in KILT, SuperGLUE, and AIS
 
-## LangSmith
+## LangChain Evals
 
-\[7 in hudsonSoftwareEngineeringPerspective2024\] is called LangChain Evals and is claimed to have 79k stars (the main [langchain](https://github.com/langchain-ai/langchain) repo has 93k stars today). There are some matches related to evaluation in the LangChain documentation: [https://python.langchain.com/](https://python.langchain.com/) . They mostly point to:
+Reviewed in "A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks", 2024, Hudson et al.
+
+https://github.com/langchain-ai/langchain, 109k stars, 17.7k forks, 3632 contributors
+
+There are some matches related to evaluation in the LangChain documentation: [https://python.langchain.com/](https://python.langchain.com/). They mostly point to:
 
 [LangSmith](https://docs.smith.langchain.com/)[​](https://python.langchain.com/docs/how_to/#langsmith)
 
@@ -498,11 +501,7 @@ Concepts:
 
 ![tracing](https://github.com/user-attachments/assets/3095af9d-14e4-40df-8e3d-9acbcd7f317f)
 
-LangSmith is not open source: [https://docs.smith.langchain.com/pricing](https://docs.smith.langchain.com/pricing)
-
-* Free trial, 5k traces/month
-* $39/seat, 10k traces/month
-* $5 per 1000 traces
+* LangSmith is not open source: [https://docs.smith.langchain.com/pricing](https://docs.smith.langchain.com/pricing)
 * Provided as SaaS, but can also be [self-hosted](https://docs.smith.langchain.com/self_hosting). Works on Docker, [Kubernetes](https://docs.smith.langchain.com/self_hosting/installation/kubernetes). Works on all major cloud platforms.
 
 Resources:
