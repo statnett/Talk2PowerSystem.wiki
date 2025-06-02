@@ -238,7 +238,7 @@ Also:
 
 ## MLflow
 
-[https://github.com/mlflow/mlflow](https://github.com/mlflow/mlflow) 18.6k stars, 776 contributors, 4.2k forks, 44k declared users
+[https://github.com/mlflow/mlflow](https://github.com/mlflow/mlflow) 20.7k stars, 856 contributors, 4.6k forks, 62.1k declared users
 
 [MLflow](https://mlflow.org/) is a platform for the machine learning lifecycle (traditional ML and LLM).
 
@@ -274,13 +274,12 @@ LLM Evaluate is a modular and simplistic package that allows you to run evaluati
 
 * Use [MLflow Evaluate](https://mlflow.org/docs/latest/llms/prompt-engineering/index.html#step-10-evaluate-the-new-prompt-template-on-previous-inputs) with the Prompt Engineering UI
 
-* [Blog](https://mlflow.org/blog).
+* [Blog](https://mlflow.org/blog)
 * [LLM as judge](https://mlflow.org/blog/llm-as-judge)
 
-it is available as managed service in Databricks
+It is available as managed service in Databricks.
 
 ### Evaluation Details
-
 
 MLflow is tightly integrated in Databricks.
 
