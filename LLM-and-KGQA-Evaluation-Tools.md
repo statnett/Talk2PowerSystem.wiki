@@ -344,11 +344,9 @@ Notebook on Databricks
 
 ## OpenCompass
 
-3.8k stars, 406 forks, 120 contributors
+[https://github.com/open-compass/opencompass](https://github.com/open-compass/opencompass) 5.4k stars, 585 forks, 151 contributors
 
-[https://github.com/open-compass/opencompass](https://github.com/open-compass/opencompass)
-
-\[10 in hudsonSoftwareEngineeringPerspective2024\]
+Reviewed in "A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks", 2024, Hudson et al.
 
 A Universal Evaluation Platform for Foundation Models.
 
@@ -358,11 +356,9 @@ An LLM evaluation platform, supporting a wide range of models (Llama3, Mistral, 
 
 ## TruLens
 
-2.1k stars, 181 forks, 57 contributors
+[https://github.com/truera/trulens/](https://github.com/truera/trulens/) 2.5k stars, 218 forks, 62 contributors
 
-[https://github.com/truera/trulens/](https://github.com/truera/trulens/)
-
-\[42 in hudsonSoftwareEngineeringPerspective2024\]
+Reviewed in "A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks", 2024, Hudson et al.
 
 This is a general LLM evaluation tool that focuses on answer quality, and also some other aspects such as safety. It's been called "a framework for explaining deep network behavior".
 
@@ -370,10 +366,10 @@ It supports (instruments and evaluates) LangChain, LlamaIndex and NVIDIA Nemo Gu
 
 Links:
 
-* home: [https://www.trulens.org/](https://www.trulens.org/)
-* docs: [getting started](https://www.trulens.org/trulens/getting_started/), detailed ([tracking](https://www.trulens.org/trulens/tracking/instrumentation/))
-* [colab notebook](https://colab.research.google.com/github/truera/trulens/blob/main/examples/quickstart/quickstart.ipynb)
-* [slack](https://communityinviter.com/apps/aiqualityforum/josh)
+* Home: [https://www.trulens.org/](https://www.trulens.org/)
+* Documentation: [getting started](https://www.trulens.org/trulens/getting_started/), detailed ([tracking](https://www.trulens.org/trulens/tracking/instrumentation/))
+* [Colab Notebook](https://colab.research.google.com/github/truera/trulens/blob/main/examples/quickstart/quickstart.ipynb)
+* [Slack](https://communityinviter.com/apps/aiqualityforum/josh)
 
 "RAG Triad":
 
@@ -399,7 +395,7 @@ Mentions of [TruLens in Google Scholar](https://scholar.google.com/scholar?hl=en
 * [Development and Evaluation of a Retrieval-Augmented Generation Tool for Creating SAPPhIRE Models of Artificial Systems](https://arxiv.org/abs/2406.19493)  
   we use the state-of-the-art automated RAG evaluation tool called the ‘RAG Triad’ provided by TruLens. This approach emphasizes three quality scores of the RAG system
 
-* Retrieval augmented generation for large language models: A survey. arXiv:2312.10997:  
+* [Retrieval augmented generation for large language models: A survey](https://arxiv.org/abs/2312.10997):  
   Introduces the "RAG triad" concept
 
 * [Evaluating Retrieval-Augmented Generation for Question Answering with Large Language Models](https://ceur-ws.org/Vol-3762/495.pdf), Ital-IA 2024:  
