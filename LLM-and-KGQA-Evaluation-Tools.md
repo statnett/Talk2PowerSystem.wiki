@@ -98,24 +98,24 @@ An all-in-one LLM evaluation platform to easily evaluate, compare, and share tes
 
 * Similar to Pytest but specialized for unit testing of LLM outputs.
 * Metrics (incorporates the latest research):
-* G-Eval
-* Summarization
-* Answer Relevancy
-* Faithfulness
-* Contextual Recall
-* Contextual Precision
-* RAGAS (average of 4 of the above metrics)
-* Hallucination
-* Toxicity
-* Bias
+  * G-Eval
+  * Summarization
+  * Answer Relevancy
+  * Faithfulness
+  * Contextual Recall
+  * Contextual Precision
+  * RAGAS (average of 4 of the above metrics)
+  * Hallucination
+  * Toxicity
+  * Bias
 * Implemented benchmarks:
-* MMLU
-* HellaSwag
-* DROP
-* BIG-Bench Hard
-* TruthfulQA
-* HumanEval
-* GSM8K
+  * MMLU
+  * HellaSwag
+  * DROP
+  * BIG-Bench Hard
+  * TruthfulQA
+  * HumanEval
+  * GSM8K
 * Covers RAG, fine-tuning, LangChain, LlamaIndex
 * Determine the optimal hyperparameters to improve your RAG pipeline
 * Transition from OpenAI to hosting your own Llama with confidence
