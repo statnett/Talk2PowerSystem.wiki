@@ -38,19 +38,27 @@
   * [OpenAI Evals](#openai-evals)
   * [LLMbench](#llmbench)
 <!-- TOC -->
+
 # Surveys
 
 ## "Retrieval-Augmented Generation for Large Language Models: A Survey"
 
-"Retrieval-Augmented Generation for Large Language Models: A Survey.", 2024, Gao et al., arXiv: https://arxiv.org/abs/2312.10997
+@misc{gao2024retrievalaugmented,
+title={Retrieval-Augmented Generation for Large Language Models: A Survey},
+author={Yunfan Gao and Yun Xiong and Xinyu Gao and Kangxiang Jia and Jinliu Pan and Yuxi Bi and Yi Dai and Jiawei Sun and Qianyu Guo and Meng Wang and Haofen Wang},
+year={2024},
+eprint={2312.10997},
+archivePrefix={arXiv},
+primaryClass={cs.CL}
+}
 
 The survey considers the following evaluation aspects and metrics applicable for them:
 
-![gaoRetrievalAugmentedGenerationLarge2024](https://github.com/user-attachments/assets/e8b931ab-c5a9-491b-9f5e-fdd60d753ee8)
+![gao2024retrievalaugmented](https://github.com/user-attachments/assets/e8b931ab-c5a9-491b-9f5e-fdd60d753ee8)
 
 It lists 3 tools:
 
-![gaoRetrievalAugmentedGenerationLarge2024Tools](https://github.com/user-attachments/assets/ac09c605-036a-443c-a54d-584751977c87)
+![gao2024retrievalaugmentedTools](https://github.com/user-attachments/assets/ac09c605-036a-443c-a54d-584751977c87)
 
 ## "A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks"
 
@@ -362,7 +370,7 @@ Mentions of [TruLens in Google Scholar](https://scholar.google.com/scholar?hl=en
 
 Evaluation framework for your Retrieval Augmented Generation (RAG) pipelines
 
-\[164 in gaoRetrievalAugmentedGenerationLarge2024\]
+\[164 in gao2024retrievalaugmented\]
 
 [Ragas: Automated evaluation of retrieval augmented generation](https://arxiv.org/abs/2309.15217), arXiv:2309.15217
 
@@ -405,7 +413,7 @@ Extra source repos:
 
 * Home: [https://ares-ai.vercel.app/](https://ares-ai.vercel.app/)
 
-\[165 in gaoRetrievalAugmentedGenerationLarge2024\]
+\[165 in gao2024retrievalaugmented\]
 
 [Ares: An automated evaluation framework for retrieval-augmented generation systems](https://arxiv.org/abs/2311.09476),  arXiv:2311.09476
 
