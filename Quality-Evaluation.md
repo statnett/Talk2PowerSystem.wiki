@@ -7,9 +7,9 @@ Inspired by the approach in ["_CrunchQA: A Synthetic Dataset for Question Answer
 To support this evaluation methodology, we developed a framework called [_TTYG Evaluation_](https://github.com/Ontotext-AD/ttyg-evaluation) that is agnostic to the underlying implementation or LLM model used. It accepts as input a gold-standard corpus (GSC) and the system’s output, and evaluates not only the accuracy of the responses, but also the execution performance and estimated cost—calculated based on token usage statistics. This makes it suitable for comparing different agent implementations in a consistent and reproducible manner.
 
 The accuracy for a single question in the GSC is calculated under the following assumptions:
-- For each question, the GSC defines a sequence of expected tool calls. Multiple tools can be invoked at the same step, represented as a list of lists, e.g., [[t₁, ..., tₙ], ..., [tₖ, ..., tₘ]]
-- We assume that the final step in this sequence, [tₖ, ..., tₘ], contains the tool(s) responsible for retrieving the data needed to answer the question.
+- For each question, the GSC defines a sequence of expected tool calls. Multiple tools can be invoked at the same step, represented as a list of lists, e.g., `[[t₁, ..., tₙ], ..., [tₖ, ..., tₘ]]`
+- We assume that the final step in this sequence, `[tₖ, ..., tₘ]`, contains the tool(s) responsible for retrieving the data needed to answer the question.
 
-Accuracy is computed by comparing the outputs of the final tool calls [tₖ, ..., tₘ] against the system's actual tool calls. If none of the expected tools in the final step have a matching output in the system's response, the accuracy is 0. Otherwise, accuracy is defined as the number of matched tool calls in the final step divided by the total number of expected tool calls in that step.
+Accuracy is computed by comparing the outputs of the final tool calls `[tₖ, ..., tₘ]` against the system's actual tool calls. If none of the expected tools in the final step have a matching output in the system's response, the accuracy is 0. Otherwise, accuracy is defined as the number of matched tool calls in the final step divided by the total number of expected tool calls in that step.
 
 A tool call is considered a match if its output is equivalent to that of an expected tool. We do not compare the tools based on the input arguments, as this is not trivial, i.e. for SPARQL query tool comparing if two SPARQL queries are semantically equivalent is NP-complete problem. 
