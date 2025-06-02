@@ -1,43 +1,3 @@
-<!-- TOC -->
-* [Surveys](#surveys)
-  * ["Retrieval-Augmented Generation for Large Language Models: A Survey"](#retrieval-augmented-generation-for-large-language-models-a-survey)
-  * ["A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks"](#a-software-engineering-perspective-on-testing-large-language-models-research-practice-tools-and-benchmarks)
-* [Tools/Frameworks](#toolsframeworks)
-  * [DeepEval](#deepeval)
-    * [Evaluation Details](#evaluation-details)
-  * [DeepEval Full Notes](#deepeval-full-notes)
-  * [MLFlow](#mlflow)
-  * [OpenCompass](#opencompass)
-  * [TruLens](#trulens)
-  * [RAGAS](#ragas)
-  * [ARES](#ares)
-  * [LangSmith](#langsmith)
-  * [LangChain AutoEvaluator](#langchain-autoevaluator)
-  * [Giskard](#giskard)
-  * [promptfoo](#promptfoo)
-  * [Uptrain](#uptrain)
-  * [Lunary](#lunary)
-  * [Arize Phoenix](#arize-phoenix)
-  * [LabelStudio](#labelstudio)
-  * [DeepChecks](#deepchecks)
-  * [ChainForge](#chainforge)
-  * [Guardrails AI](#guardrails-ai)
-  * [OpenPipe](#openpipe)
-  * [Prompt Flow](#prompt-flow)
-  * [Bee](#bee)
-  * [SuperAnnotate](#superannotate)
-  * [Helicone](#helicone)
-  * [Traceloop OpenLLMetry](#traceloop-openllmetry)
-  * [Neptune AI](#neptune-ai)
-* [Comparisons](#comparisons)
-  * [By GuyBuildingAI](#by-guybuildingai)
-  * [By DeepChecks](#by-deepchecks)
-  * [By SuperAnnotate](#by-superannotate)
-  * [By LakeFS](#by-lakefs)
-* [Other Resources](#other-resources)
-  * [OpenAI Evals](#openai-evals)
-  * [LLMbench](#llmbench)
-<!-- TOC -->
 
 # Surveys
 
@@ -159,7 +119,7 @@ Also:
 * **Concern**: All metrics are based on asking a model whether a model’s response is a thing e.g. biased, toxic, factual, accurate, etc. Maybe that is the only way to do it but I don’t think that’s necessarily our case.
 * **Upside**: Confirms what metrics and approaches we want to aim for and how to implement them.
 
-## DeepEval Full Notes
+### DeepEval Full Notes
 
 1. Open-source evaluation framework for LLMS
     1. Easily "unit test" LLM outputs in a similar way to Pytest.
@@ -231,13 +191,13 @@ Also:
         2. Image Editing
 4. Using custom LLMs
 
-## MLFlow
+## MLflow
 
 See [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0#heading=h.qm55we4pxv96).
 
 [https://github.com/mlflow/mlflow](https://github.com/mlflow/mlflow) 18.6k stars, 776 contributors, 4.2k forks, 44k declared users
 
-[MLFlow](https://mlflow.org/) is a platform for the machine learning lifecycle (traditional ML and LLM).
+[MLflow](https://mlflow.org/) is a platform for the machine learning lifecycle (traditional ML and LLM).
 
 Characteristics:
 
@@ -275,6 +235,68 @@ LLM Evaluate is a modular and simplistic package that allows you to run evaluati
 * [LLM as judge](https://mlflow.org/blog/llm-as-judge)
 
 it is available as managed service in Databricks
+
+### Evaluation Details
+
+
+MLflow is tightly integrated in Databricks.
+
+* A tracking system that lets the user track model parameters and model metrics
+* Streamlines the model development and deployment processes
+* Ensures reproducibility, scalability, and traceability
+* Smooth quick start
+* The tracking server can be deployed locally
+* Nice interface that allows for easy comparison of results and parameters
+
+![][image1]
+
+* Models can be loaded using the mlflow.pyfunc module
+* Autologging is available
+* Supported libraries  
+  ![][image2]
+
+#### MLflow Tracking
+
+Tracking is central to the MLflow ecosystem, facilitating the systematic organization of experiments and runs:
+
+* Experiments and Runs: Each experiment encapsulates a specific aspect of your research, and each experiment can house multiple runs. Runs document critical data like metrics, parameters, and the code state.
+* Artifacts: Store crucial output from runs, be it models, visualizations, datasets, or other metadata. This repository of artifacts ensures traceability and easy access.
+* Metrics and Parameters: By allowing users to log parameters and metrics, MLflow makes it straightforward to compare different runs, facilitating model optimization.
+* Dependencies and Environment: The platform automatically captures the computational environment, ensuring that experiments are reproducible across different setups.
+* Input Examples and Model Signatures: These features allow developers to define the expected format of the model’s inputs, making validation and debugging more straightforward.
+* UI Integration: The integrated UI provides a visual overview of all runs, enabling easy comparison and deeper insights.
+* Search Functionality: Efficiently sift through your experiments using MLflow’s robust search functionality.
+* APIs: Comprehensive APIs are available, allowing users to interact with the tracking system programmatically, integrating it into existing workflows.
+
+#### MLflow Evaluate
+
+Ensuring model quality is paramount:
+
+* Auto-generated Metrics: MLflow automatically evaluates models, providing key metrics for regression (like RMSE, MAE) and classification (such as F1-score, AUC-ROC).
+* Visualization: Understand your model better with automatically generated plots. For instance, MLflow can produce confusion matrices, precision-recall curves, and more for classification tasks.
+* Extensibility: While MLflow provides a rich set of evaluation tools out of the box, it’s also designed to accommodate custom metrics and visualizations.
+
+#### MLflow Model Registry
+
+This feature acts as a catalog for models:
+
+* Versioning: As models evolve, keeping track of versions becomes crucial. The Model Registry handles versioning, ensuring that users can revert to older versions or compare different iterations.
+* Annotations: Models in the registry can be annotated with descriptions, use-cases, or other relevant metadata.
+* Lifecycle Stages: Track the stage of each model version, be it ‘staging’, ‘production’, or ‘archived’. This ensures clarity in deployment and maintenance processes.
+
+#### MLflow Deployment
+
+MLflow simplifies the transition from development to production:
+
+* Consistency: By meticulously recording dependencies and the computational environment, MLflow ensures that models behave consistently across different deployment setups.
+* Docker Support: Facilitate deployment in containerized environments using Docker, encapsulating all dependencies and ensuring a uniform runtime environment.
+* Scalability: MLflow is designed to accommodate both small-scale deployments and large, distributed setups, ensuring that it scales with your needs.
+
+#### MLflow Notebook
+
+Notebook on Databricks  
+[https://docs.databricks.com/en/mlflow/quick-start-python.html](https://docs.databricks.com/en/mlflow/quick-start-python.html)  
+![][image3]
 
 ## OpenCompass
 
