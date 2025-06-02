@@ -638,29 +638,29 @@ Not open source ?
 Docs:
 
 * [LLM Evaluation](https://arize.com/blog-course/llm-evaluation-the-definitive-guide/). In-depth topics:
-* LLM As a Judge
-* LLM Model Evals vs. LLM System Evals
-* LLM Model Evals
-* LLM System Evals
-* When To Use Each
-* LLM System Evaluation Metrics
-* Top LLM System Evaluation Metrics
-* LLM RAG Retrieval Metrics
-* Exercise: Evaluating Context Relevance
-* How To Build An LLM Eval
-* LLM Benchmarks: Why Precision, Recall
-* How To Run LLM Evals
-* Questions To Consider
-* Needle In a Haystack Tests
+  * LLM As a Judge
+  * LLM Model Evals vs. LLM System Evals
+  * LLM Model Evals
+  * LLM System Evals
+  * When To Use Each
+  * LLM System Evaluation Metrics
+  * Top LLM System Evaluation Metrics
+  * LLM RAG Retrieval Metrics
+  * Exercise: Evaluating Context Relevance
+  * How To Build An LLM Eval
+  * LLM Benchmarks: Why Precision, Recall
+  * How To Run LLM Evals
+  * Questions To Consider
+  * Needle In a Haystack Tests
 * [LLM Tracing](https://docs.arize.com/phoenix/tracing/llm-traces)
 * [RAG Evaluation](https://arize.com/blog-course/rag-evaluation/)
-* Troubleshooting Retrieval and Responses
-* Response Evaluation Metrics
-* Retrieval Evaluation Metrics
-* Troubleshooting RAG Workflows
-* Scenario 1: Good Response, Good Retrieval
-* Scenario 2: Bad Response, Bad Retrieval
-* Scenario 3: Bad Response, Mixed Retrieval
+  * Troubleshooting Retrieval and Responses
+  * Response Evaluation Metrics
+  * Retrieval Evaluation Metrics
+  * Troubleshooting RAG Workflows
+  * Scenario 1: Good Response, Good Retrieval
+  * Scenario 2: Bad Response, Bad Retrieval
+  * Scenario 3: Bad Response, Mixed Retrieval
 
 ## LabelStudio
 
