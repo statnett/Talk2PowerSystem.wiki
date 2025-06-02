@@ -149,7 +149,7 @@ Also:
 
 * Effectively writing python unit tests
     * Custom metrics available on answers
-* Fully integrated with Confident AI so… stuff goes through them somehow?
+* Fully integrated with Confident AI
 * Metrics
     * Answer, conversation and multimodal metrics
     * Answer metrics overall
@@ -159,8 +159,8 @@ Also:
     * G-Eval is CoT-based detailed evaluation of the result, effectively extra chatbot-evaluating chatbot
     * Tool Correctness is definitely a support metric for our agents/assistants
 * **Major issue**: aims at working with GPT-4o, supports calling custom models but support for assistant/agents is clunkier. Still something is offered and probably more coming in the future.
-* **Moderate issue**: it seems everything is sent/calculated in the cloud on their end? Weird since you can use local models and they do offer support for sensitive data but it is definitely not just a local library.
-* **Concern**: All metrics are based on asking a model whether a model’s response is a thing e.g. biased, toxic, factual, accurate, etc. Maybe that is the only way to do it but I don’t think that’s necessarily our case.
+* **Moderate issue**: it seems everything is sent/calculated in the cloud on their end. Weird since you can use local models and they do offer support for sensitive data but it is definitely not just a local library.
+* **Concern**: All metrics are based on asking a model whether a model’s response is a thing e.g. biased, toxic, factual, accurate, etc.
 * **Upside**: Confirms what metrics and approaches we want to aim for and how to implement them.
 
 ### DeepEval Full Notes
@@ -171,10 +171,12 @@ Also:
     3. Synthetic dataset generation with state-of-the-art evolution techniques.
     4. Metrics are simple to customize and cover all use cases.
     5. Real-time evaluations in production.
-2. Using local models  
+2. Using local models
+```
    deepeval set-local-model \--model-name=\<model\_name\> \\  
    \--base-url="http://localhost:11434/v1/" \\  
    \--api-key="ollama"
+```
 3. Metrics available
     1. Answer metrics
         1. Generally each has input, expected answer and evaluating model
@@ -213,7 +215,6 @@ Also:
         11. Hallucination
             1. Looks for contradictions between produced and expected result
         12. Toxicity
-            1. Err… sure
         13. Bias
             1. Is your model’s response biased? This model will tell you\!
         14. Custom metrics
