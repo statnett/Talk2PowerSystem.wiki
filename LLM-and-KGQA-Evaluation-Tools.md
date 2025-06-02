@@ -530,24 +530,16 @@ Description:
 
 ## Giskard
 
-\[3 in hudsonSoftwareEngineeringPerspective2024\]
+[https://github.com/Giskard-AI/giskard](https://github.com/Giskard-AI/giskard), 4.6k stars, 324 forks, 51 contributors
 
-4k stars, 254 forks, 48 contributors
+Reviewed in "A Software Engineering Perspective on Testing Large Language Models: Research, Practice, Tools and Benchmarks", 2024, Hudson et al.
 
-[https://github.com/Giskard-AI/giskard](https://github.com/Giskard-AI/giskard)
-
-* home: [https://www.giskard.ai/](https://www.giskard.ai/)
-
+* Home: [https://www.giskard.ai/](https://www.giskard.ai/)
 * [Documentation](https://docs.giskard.ai/en/stable/)
-
 * [Discord](https://gisk.ar/discord)
-
 * [Colab notebook](https://colab.research.google.com/github/giskard-ai/giskard/blob/main/docs/getting_started/quickstart/quickstart_llm.ipynb)
-
 * [Tutorials and guides on Machine Learning Testing](https://www.giskard.ai/knowledge-categories/tutorials)
-
 * [Resources](https://www.giskard.ai/knowledge-categories/resources)
-
 * [Glossary](https://www.giskard.ai/glossary)
 
 The Evaluation & Testing framework for LLMs & ML models
@@ -562,12 +554,11 @@ RAG Evaluation Toolkit (RAGET):
 
 * RAGET can generate automatically a list of question, reference\_answer and reference\_context from the knowledge base of the RAG. You can then use this generated test set to evaluate your RAG agent.
 * RAGET computes scores *for each component of the RAG agent*. The scores are computed by aggregating the correctness of the agent’s answers on different question types. Components evaluated with RAGET:
-* Generator: the LLM used inside the RAG to generate the answers
-* Retriever: fetch relevant documents from the knowledge base according to a user query
-* Rewriter: rewrite the user query to make it more relevant to the knowledge base or to account for chat history
-* Router: filter the query of the user based on his intentions
-* Knowledge Base: the set of documents given to the RAG to generate the answers
-
+  * Generator: the LLM used inside the RAG to generate the answers
+  * Retriever: fetch relevant documents from the knowledge base according to a user query
+  * Rewriter: rewrite the user query to make it more relevant to the knowledge base or to account for chat history
+  * Router: filter the query of the user based on his intentions
+  * Knowledge Base: the set of documents given to the RAG to generate the answers
 * See [raget\_demo](https://github.com/Giskard-AI/raget_demo) Demonstration notebook
 
 Uses a freemium model: [https://www.giskard.ai/pricing](https://www.giskard.ai/pricing). Doesn't have a free evaluation, but you can deploy it as Python.
