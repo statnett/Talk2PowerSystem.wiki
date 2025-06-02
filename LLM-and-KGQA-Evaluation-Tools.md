@@ -770,8 +770,10 @@ This is an open-source platform to discover, run, and compose AI agents from any
 
 ## Helicone
 
+[https://github.com/Helicone/helicone](https://github.com/Helicone/helicone) : 3.9k stars, 381 forks, 83 contributors
+
 * [Helicone / LLM-Observability for Developers](https://www.helicone.ai/)
-* [https://github.com/Helicone/helicone](https://github.com/Helicone/helicone) : 1.9k stars, 216 forks, 57 contributors
+
 
 * The open-source LLM-Observability Platform for Developers (logging, monitoring, and debugging).
 
