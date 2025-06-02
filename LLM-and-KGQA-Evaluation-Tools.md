@@ -52,6 +52,8 @@ archivePrefix={arXiv},
 primaryClass={cs.CL}
 }
 
+https://arxiv.org/abs/2312.10997
+
 The survey considers the following evaluation aspects and metrics applicable for them:
 
 ![gao2024retrievalaugmented](https://github.com/user-attachments/assets/e8b931ab-c5a9-491b-9f5e-fdd60d753ee8)
