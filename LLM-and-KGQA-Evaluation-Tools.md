@@ -294,12 +294,13 @@ MLflow is tightly integrated in Databricks.
 * The tracking server can be deployed locally
 * Nice interface that allows for easy comparison of results and parameters
 
-![][image1]
+![MLflowInterface](https://github.com/user-attachments/assets/d57b0718-c51f-473b-8de3-4b109f0c2d0c)
 
 * Models can be loaded using the mlflow.pyfunc module
 * Autologging is available
 * Supported libraries  
-  ![][image2]
+
+![MLflowLibs](https://github.com/user-attachments/assets/c8dab30c-aba1-40ef-a50e-c1a82cd001f7)
 
 #### MLflow Tracking
 
@@ -342,7 +343,8 @@ MLflow simplifies the transition from development to production:
 
 Notebook on Databricks  
 [https://docs.databricks.com/en/mlflow/quick-start-python.html](https://docs.databricks.com/en/mlflow/quick-start-python.html)  
-![][image3]
+
+![MLflowNotebook](https://github.com/user-attachments/assets/0e3543cd-d9ae-4b61-81da-9d764d9e88a6)
 
 ## OpenCompass
 
