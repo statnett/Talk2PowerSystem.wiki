@@ -518,12 +518,9 @@ Resources:
 
 ## LangChain AutoEvaluator
 
-0.7k stars
-
-However, there are only 2 repos matching [eval](https://github.com/orgs/langchain-ai/repositories?q=eval), and here I describe the one that looks better:
+[https://github.com/langchain-ai/auto-evaluator](https://github.com/langchain-ai/auto-evaluator), 0.765k stars, 104 forks, 5 contributors
 
 * Home: [autoevaluator.langchain.com](https://autoevaluator.langchain.com/)
-* Source: [https://github.com/langchain-ai/auto-evaluator](https://github.com/langchain-ai/auto-evaluator)
 
 Description:
 
