@@ -25,7 +25,6 @@
   * [Bee](#bee)
   * [SuperAnnotate](#superannotate)
   * [Helicone](#helicone)
-  * [Monocle](#monocle)
   * [Traceloop OpenLLMetry](#traceloop-openllmetry)
   * [Neptune AI](#neptune-ai)
 * [Comparisons](#comparisons)
@@ -657,8 +656,6 @@ By IBM.
 ![helicone](https://github.com/user-attachments/assets/b8eca8c6-2b05-4c32-a1d9-9efd6f921f91)
 
 * Free tier: monthly 100k requests
-
-## Monocle
 
 ## Traceloop OpenLLMetry
 
