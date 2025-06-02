@@ -239,8 +239,6 @@ Also:
 
 ## MLflow
 
-See [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0#heading=h.qm55we4pxv96).
-
 [https://github.com/mlflow/mlflow](https://github.com/mlflow/mlflow) 18.6k stars, 776 contributors, 4.2k forks, 44k declared users
 
 [MLflow](https://mlflow.org/) is a platform for the machine learning lifecycle (traditional ML and LLM).
