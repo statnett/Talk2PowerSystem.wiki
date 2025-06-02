@@ -12,4 +12,7 @@ The accuracy for a single question in the GSC is calculated under the following 
 
 Accuracy is computed by comparing the outputs of the final tool calls `[tₖ, ..., tₘ]` against the system's actual tool calls. If none of the expected tools in the final step have a matching output in the system's response, the accuracy is 0. Otherwise, accuracy is defined as the number of matched tool calls in the final step divided by the total number of expected tool calls in that step.
 
-A tool call is considered a match if its output is equivalent to that of an expected tool. We do not compare the tools based on the input arguments, as this is not trivial, i.e. for SPARQL query tool comparing if two SPARQL queries are semantically equivalent is NP-complete problem. 
+A tool call is considered a match if its output is equivalent to that of an expected tool. We do not compare the tools based on the input arguments, as this is not trivial, i.e. for SPARQL query tool comparing if two SPARQL queries are semantically equivalent is undecidable problem \[1\]. 
+
+[1]: Melisachew Wudage Chekol, Jérôme Euzenat, Pierre Genevès, Nabil Layaïda. Evaluating and benchmarking SPARQL query containment solvers. Proc. 12th International semantic web conference
+(ISWC), Oct 2013, Sydney, Australia. pp.408-423, ff10.1007/978-3-642-41338-4_26ff. ffhal-00917911f
