@@ -25,6 +25,7 @@
   * [Bee](#bee)
   * [SuperAnnotate](#superannotate)
   * [Helicone](#helicone)
+  * [Monocle](#monocle)
   * [Traceloop OpenLLMetry](#traceloop-openllmetry)
   * [Neptune AI](#neptune-ai)
 * [Comparisons](#comparisons)
@@ -69,11 +70,11 @@ See [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhx
 
 [https://github.com/confident-ai/deepeval](https://github.com/confident-ai/deepeval): 3.2k stars, 247 forks, 65 contributors
 
-* home: [https://www.confident-ai.com/](https://www.confident-ai.com/)   
-* [Docs](https://docs.confident-ai.com/docs/getting-started)  
-* README: [Metrics and Features](https://github.com/confident-ai/deepeval#-metrics-and-features), [Getting Started](https://github.com/confident-ai/deepeval#-quickstart), [Integrations](https://github.com/confident-ai/deepeval#-integrations)  
-* [Blog](https://www.confident-ai.com/blog): ***great blogs\!***  
-* [Colab notebook](https://colab.research.google.com/drive/1PPxYEBa6eu__LquGoFFJZkhYgWVYE6kh?usp=sharing) 
+* home: [https://www.confident-ai.com/](https://www.confident-ai.com/)
+* [Docs](https://docs.confident-ai.com/docs/getting-started)
+* README: [Metrics and Features](https://github.com/confident-ai/deepeval#-metrics-and-features), [Getting Started](https://github.com/confident-ai/deepeval#-quickstart), [Integrations](https://github.com/confident-ai/deepeval#-integrations)
+* [Blog](https://www.confident-ai.com/blog): ***great blogs\!***
+* [Colab notebook](https://colab.research.google.com/drive/1PPxYEBa6eu__LquGoFFJZkhYgWVYE6kh?usp=sharing)
 
 * [Discord](https://discord.gg/a3K9c8GRGt)
 
@@ -83,28 +84,28 @@ The LLM Evaluation Platform
 
 An all-in-one LLM evaluation platform to easily evaluate, compare, and share test results to identify LLM regressions. Automatically Catch Regressions in LLM Systems.
 
-* Similar to Pytest but specialized for unit testing of LLM outputs.   
-* Metrics (incorporates the latest research):  
-  * G-Eval  
-  * Summarization  
-  * Answer Relevancy  
-  * Faithfulness  
-  * Contextual Recall  
-  * Contextual Precision  
-  * RAGAS (average of 4 of the above metrics)  
-  * Hallucination  
-  * Toxicity  
-  * Bias  
-* Implemented benchmarks:  
-  * MMLU  
-  * HellaSwag  
-  * DROP  
-  * BIG-Bench Hard  
-  * TruthfulQA  
-  * HumanEval  
-  * GSM8K  
-* Covers RAG, fine-tuning, LangChain, LlamaIndex  
-* Determine the optimal hyperparameters to improve your RAG pipeline  
+* Similar to Pytest but specialized for unit testing of LLM outputs.
+* Metrics (incorporates the latest research):
+ * G-Eval
+ * Summarization
+ * Answer Relevancy
+ * Faithfulness
+ * Contextual Recall
+ * Contextual Precision
+ * RAGAS (average of 4 of the above metrics)
+ * Hallucination
+ * Toxicity
+ * Bias
+* Implemented benchmarks:
+ * MMLU
+ * HellaSwag
+ * DROP
+ * BIG-Bench Hard
+ * TruthfulQA
+ * HumanEval
+ * GSM8K
+* Covers RAG, fine-tuning, LangChain, LlamaIndex
+* Determine the optimal hyperparameters to improve your RAG pipeline
 * Transition from OpenAI to hosting your own Llama with confidence
 
 * Supply ground truths as benchmarks to evaluate your LLM outputs. Evaluate performance against expected outputs to pinpoint areas for iterations.
@@ -117,7 +118,7 @@ An all-in-one LLM evaluation platform to easily evaluate, compare, and share tes
 
 * Output classification: Discover recurring queries and responses to optimize for specific use cases.
 
-* Run evaluations on the cloud through simple APIs. Judge your LLM application on one, centralized platform.  
+* Run evaluations on the cloud through simple APIs. Judge your LLM application on one, centralized platform.
 * Or evaluate LLMs that run locally on your machine
 
 Also:
@@ -132,7 +133,7 @@ Also:
 
 ## MLFlow
 
-See [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0#heading=h.qm55we4pxv96). 
+See [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhxG4_XSVZYm9mJTjL3Qbs-nc/edit?tab=t.0#heading=h.qm55we4pxv96).
 
 [https://github.com/mlflow/mlflow](https://github.com/mlflow/mlflow) 18.6k stars, 776 contributors, 4.2k forks, 44k declared users
 
@@ -140,8 +141,8 @@ See [detailed section](https://docs.google.com/document/d/1TlFN6rwTZtCrcwEh-XEhx
 
 Characteristics:
 
-* Open Source: Integrate with any ML library and platform  
-* Comprehensive: Manage end-to-end ML and GenAI workflows, from development to production  
+* Open Source: Integrate with any ML library and platform
+* Comprehensive: Manage end-to-end ML and GenAI workflows, from development to production
 * Unified: Unified platform for both traditional ML and GenAI applications
 
 Features:
@@ -160,18 +161,18 @@ Features:
 
 LLM Evaluate is a modular and simplistic package that allows you to run evaluations in your own evaluation pipelines. It offers RAG evaluation and QA evaluation. Intuitive developer experience.
 
-* [Docs](https://mlflow.org/docs/latest/)  
-  * [Model Evaluation](https://mlflow.org/docs/latest/model-evaluation/index.html)   
-  * [MLflow LLM Evaluation](https://mlflow.org/docs/latest/llms/llm-evaluate/index.html)	  
-  * [MLflow Tracing](https://mlflow.org/docs/latest/llms/tracing/index.html)  
-  * [LLM Tracking](https://mlflow.org/docs/latest/llms/index.html#id5)   
-  * [OpenAI autologging](https://mlflow.org/docs/latest/llms/openai/autologging.html)   
-  * [LangChain trace logging](https://mlflow.org/docs/latest/llms/langchain/autologging.html) 
+* [Docs](https://mlflow.org/docs/latest/)
+ * [Model Evaluation](https://mlflow.org/docs/latest/model-evaluation/index.html)
+ * [MLflow LLM Evaluation](https://mlflow.org/docs/latest/llms/llm-evaluate/index.html)
+ * [MLflow Tracing](https://mlflow.org/docs/latest/llms/tracing/index.html)
+ * [LLM Tracking](https://mlflow.org/docs/latest/llms/index.html#id5)
+ * [OpenAI autologging](https://mlflow.org/docs/latest/llms/openai/autologging.html)
+ * [LangChain trace logging](https://mlflow.org/docs/latest/llms/langchain/autologging.html)
 
-  * Use [MLflow Evaluate](https://mlflow.org/docs/latest/llms/prompt-engineering/index.html#step-10-evaluate-the-new-prompt-template-on-previous-inputs) with the Prompt Engineering UI
+ * Use [MLflow Evaluate](https://mlflow.org/docs/latest/llms/prompt-engineering/index.html#step-10-evaluate-the-new-prompt-template-on-previous-inputs) with the Prompt Engineering UI
 
-* [Blog](https://mlflow.org/blog).  
-  * [LLM as judge](https://mlflow.org/blog/llm-as-judge)
+* [Blog](https://mlflow.org/blog).
+ * [LLM as judge](https://mlflow.org/blog/llm-as-judge)
 
 it is available as managed service in Databricks
 
@@ -179,21 +180,21 @@ it is available as managed service in Databricks
 
 3.8k stars, 406 forks, 120 contributors
 
-[https://github.com/open-compass/opencompass](https://github.com/open-compass/opencompass) 
+[https://github.com/open-compass/opencompass](https://github.com/open-compass/opencompass)
 
-\[10 in hudsonSoftwareEngineeringPerspective2024\] 
+\[10 in hudsonSoftwareEngineeringPerspective2024\]
 
-A Universal Evaluation Platform for Foundation Models. 
+A Universal Evaluation Platform for Foundation Models.
 
 An LLM evaluation platform, supporting a wide range of models (Llama3, Mistral, InternLM2, GPT-4, LLaMa2, Qwen, GLM, Claude, etc.) over 100+ datasets.
 
-* Home: [https://opencompass.org.cn/](https://opencompass.org.cn/) 
+* Home: [https://opencompass.org.cn/](https://opencompass.org.cn/)
 
 ## TruLens
 
 2.1k stars, 181 forks, 57 contributors
 
-[https://github.com/truera/trulens/](https://github.com/truera/trulens/) 
+[https://github.com/truera/trulens/](https://github.com/truera/trulens/)
 
 \[42 in hudsonSoftwareEngineeringPerspective2024\]
 
@@ -203,17 +204,17 @@ It supports (instruments and evaluates) LangChain, LlamaIndex and NVIDIA Nemo Gu
 
 Links:
 
-* home: [https://www.trulens.org/](https://www.trulens.org/)   
-* docs: [getting started](https://www.trulens.org/trulens/getting_started/), detailed ([tracking](https://www.trulens.org/trulens/tracking/instrumentation/))  
-* [colab notebook](https://colab.research.google.com/github/truera/trulens/blob/main/examples/quickstart/quickstart.ipynb)   
+* home: [https://www.trulens.org/](https://www.trulens.org/)
+* docs: [getting started](https://www.trulens.org/trulens/getting_started/), detailed ([tracking](https://www.trulens.org/trulens/tracking/instrumentation/))
+* [colab notebook](https://colab.research.google.com/github/truera/trulens/blob/main/examples/quickstart/quickstart.ipynb)
 * [slack](https://communityinviter.com/apps/aiqualityforum/josh)
 
 "RAG Triad":
 
-[https://www.trulens.org/trulens/getting\_started/core\_concepts/rag\_triad/](https://www.trulens.org/trulens/getting_started/core_concepts/rag_triad/) 
+[https://www.trulens.org/trulens/getting\_started/core\_concepts/rag\_triad/](https://www.trulens.org/trulens/getting_started/core_concepts/rag_triad/)
 
-* Context Relevance: is the retrieved context relevant to the question?  
-* Groundedness: is the answer based on the provided context?  
+* Context Relevance: is the retrieved context relevant to the question?
+* Groundedness: is the answer based on the provided context?
 * Answer Relevance: is the answer relevant to the question?
 
 ![answerRelevance](https://github.com/user-attachments/assets/b9350f43-9892-4eec-9c49-4a0cb82fd4dc)
@@ -260,39 +261,39 @@ Mentions of [TruLens in Google Scholar](https://scholar.google.com/scholar?hl=en
 
 6.8k stars, 672 forks, 142 contributors (+5 in a week)
 
-[https://github.com/explodinggradients/ragas](https://github.com/explodinggradients/ragas) 
+[https://github.com/explodinggradients/ragas](https://github.com/explodinggradients/ragas)
 
 Evaluation framework for your Retrieval Augmented Generation (RAG) pipelines
 
 \[164 in gaoRetrievalAugmentedGenerationLarge2024\]
 
-[Ragas: Automated evaluation of retrieval augmented generation](https://arxiv.org/abs/2309.15217), arXiv:2309.15217 
+[Ragas: Automated evaluation of retrieval augmented generation](https://arxiv.org/abs/2309.15217), arXiv:2309.15217
 
-* Works without having to rely on ground truth human annotations  
+* Works without having to rely on ground truth human annotations
 * A reference-free (not tied to having ground truth available) evaluation framework for retrieval augmented generation
 
 Resources:
 
-* [Documentation](https://docs.ragas.io/)  
-  * [How-to Guides](https://docs.ragas.io/en/stable/howtos/index.html)  
-  * [References](https://docs.ragas.io/en/stable/references/index.html)  
-  * [Synthetic Test Data generation](https://docs.ragas.io/en/stable/concepts/testset_generation.html)  
-  * [Utilizing User Feedback](https://docs.ragas.io/en/stable/concepts/feedback.html)  
-* README: [Installation](https://github.com/explodinggradients/ragas#shield-installation), [Quickstart](https://github.com/explodinggradients/ragas#fire-quickstart)  
-* [Hugging Face](https://huggingface.co/explodinggradients)  
-* [Discord](https://discord.gg/5qGUJ6mh7C) 
+* [Documentation](https://docs.ragas.io/)
+ * [How-to Guides](https://docs.ragas.io/en/stable/howtos/index.html)
+ * [References](https://docs.ragas.io/en/stable/references/index.html)
+ * [Synthetic Test Data generation](https://docs.ragas.io/en/stable/concepts/testset_generation.html)
+ * [Utilizing User Feedback](https://docs.ragas.io/en/stable/concepts/feedback.html)
+* README: [Installation](https://github.com/explodinggradients/ragas#shield-installation), [Quickstart](https://github.com/explodinggradients/ragas#fire-quickstart)
+* [Hugging Face](https://huggingface.co/explodinggradients)
+* [Discord](https://discord.gg/5qGUJ6mh7C)
 
-RAGAS best covers the metrics mentioned in the Survey, and actually has more [metrics](https://docs.ragas.io/en/stable/concepts/metrics/index.html):  
+RAGAS best covers the metrics mentioned in the Survey, and actually has more [metrics](https://docs.ragas.io/en/stable/concepts/metrics/index.html):
 
 ![ragasScore](https://github.com/user-attachments/assets/5e348dec-c2fd-48e3-a3c1-20611465deb5)
 
-* Faithfulness  
-* Answer relevancy  
-* Context recall  
-* Context precision  
-* Context utilization  
-* Context entity recall  
-* Noise Sensitivity  
+* Faithfulness
+* Answer relevancy
+* Context recall
+* Context precision
+* Context utilization
+* Context entity recall
+* Noise Sensitivity
 * Summarization Score
 
 Extra source repos:
@@ -305,15 +306,15 @@ Extra source repos:
 
 [https://github.com/stanford-futuredata/ares](https://github.com/stanford-futuredata/ares)
 
-* Home: [https://ares-ai.vercel.app/](https://ares-ai.vercel.app/) 
+* Home: [https://ares-ai.vercel.app/](https://ares-ai.vercel.app/)
 
 \[165 in gaoRetrievalAugmentedGenerationLarge2024\]
 
 [Ares: An automated evaluation framework for retrieval-augmented generation systems](https://arxiv.org/abs/2311.09476),  arXiv:2311.09476
 
-* By creating its own synthetic training data, ARES finetunes lightweight LMM judges to assess the quality of individual RAG components. 
+* By creating its own synthetic training data, ARES finetunes lightweight LMM judges to assess the quality of individual RAG components.
 
-* To mitigate potential prediction errors, ARES utilizes a small set of human-annotated datapoints for prediction-powered inference (PPI). 
+* To mitigate potential prediction errors, ARES utilizes a small set of human-annotated datapoints for prediction-powered inference (PPI).
 
 * Tried on eight different knowledge-intensive tasks in KILT, SuperGLUE, and AIS
 
@@ -321,12 +322,12 @@ Extra source repos:
 
 \[7 in hudsonSoftwareEngineeringPerspective2024\] is called LangChain Evals and is claimed to have 79k stars (the main [langchain](https://github.com/langchain-ai/langchain) repo has 93k stars today). There are some matches related to evaluation in the LangChain documentation: [https://python.langchain.com/](https://python.langchain.com/) . They mostly point to:
 
-[LangSmith](https://docs.smith.langchain.com/)[​](https://python.langchain.com/docs/how_to/#langsmith) 
+[LangSmith](https://docs.smith.langchain.com/)[​](https://python.langchain.com/docs/how_to/#langsmith)
 
-* Allows you to closely trace, monitor and evaluate your LLM application.   
-* Seamlessly integrates with LangChain and LangGraph, and you can use it to inspect and debug individual steps of your chains and agents as you build.  
-* LangSmith helps with every step of evaluation from creating a dataset to defining metrics to running evaluators.  
-* Provides an evaluation framework that helps you define metrics and run your app against your dataset  
+* Allows you to closely trace, monitor and evaluate your LLM application.
+* Seamlessly integrates with LangChain and LangGraph, and you can use it to inspect and debug individual steps of your chains and agents as you build.
+* LangSmith helps with every step of evaluation from creating a dataset to defining metrics to running evaluators.
+* Provides an evaluation framework that helps you define metrics and run your app against your dataset
 * Allows you to track results over time and automatically run your evaluators on a schedule or as part of CI/Code
 
 Concepts:
@@ -335,15 +336,15 @@ Concepts:
 
 ![evaluator](https://github.com/user-attachments/assets/11ca657e-eaee-43ed-84e3-dca46e98bade)
 
-* [Tracing](https://docs.smith.langchain.com/concepts/tracing) gives you observability inside your chains and agents. It is the series of steps that your application takes to go from input to output. Traces contain individual steps called runs. These can be individual calls from a model, retriever, tool, or sub-chains. Tracing gives you observability inside your chains and agents, and is vital in diagnosing issues. 
+* [Tracing](https://docs.smith.langchain.com/concepts/tracing) gives you observability inside your chains and agents. It is the series of steps that your application takes to go from input to output. Traces contain individual steps called runs. These can be individual calls from a model, retriever, tool, or sub-chains. Tracing gives you observability inside your chains and agents, and is vital in diagnosing issues.
 
 ![tracing](https://github.com/user-attachments/assets/3095af9d-14e4-40df-8e3d-9acbcd7f317f)
 
 LangSmith is not open source: [https://docs.smith.langchain.com/pricing](https://docs.smith.langchain.com/pricing)
 
-* Free trial, 5k traces/month  
-* $39/seat, 10k traces/month  
-* $5 per 1000 traces  
+* Free trial, 5k traces/month
+* $39/seat, 10k traces/month
+* $5 per 1000 traces
 * Provided as SaaS, but can also be [self-hosted](https://docs.smith.langchain.com/self_hosting). Works on Docker, [Kubernetes](https://docs.smith.langchain.com/self_hosting/installation/kubernetes). Works on all major cloud platforms.
 
 Resources:
@@ -362,10 +363,10 @@ Resources:
 
 0.7k stars
 
-However, there are only 2 repos matching [eval](https://github.com/orgs/langchain-ai/repositories?q=eval), and here I describe the one that looks better: 
+However, there are only 2 repos matching [eval](https://github.com/orgs/langchain-ai/repositories?q=eval), and here I describe the one that looks better:
 
-* Home: [autoevaluator.langchain.com](https://autoevaluator.langchain.com/)  
-* Source: [https://github.com/langchain-ai/auto-evaluator](https://github.com/langchain-ai/auto-evaluator) 
+* Home: [autoevaluator.langchain.com](https://autoevaluator.langchain.com/)
+* Source: [https://github.com/langchain-ai/auto-evaluator](https://github.com/langchain-ai/auto-evaluator)
 
 Description:
 
@@ -379,9 +380,9 @@ Description:
 
 4k stars, 254 forks, 48 contributors
 
-[https://github.com/Giskard-AI/giskard](https://github.com/Giskard-AI/giskard) 
+[https://github.com/Giskard-AI/giskard](https://github.com/Giskard-AI/giskard)
 
-* home: [https://www.giskard.ai/](https://www.giskard.ai/) 
+* home: [https://www.giskard.ai/](https://www.giskard.ai/)
 
 * [Documentation](https://docs.giskard.ai/en/stable/)
 
@@ -389,29 +390,29 @@ Description:
 
 * [Colab notebook](https://colab.research.google.com/github/giskard-ai/giskard/blob/main/docs/getting_started/quickstart/quickstart_llm.ipynb)
 
-* [Tutorials and guides on Machine Learning Testing](https://www.giskard.ai/knowledge-categories/tutorials) 
+* [Tutorials and guides on Machine Learning Testing](https://www.giskard.ai/knowledge-categories/tutorials)
 
-* [Resources](https://www.giskard.ai/knowledge-categories/resources) 
+* [Resources](https://www.giskard.ai/knowledge-categories/resources)
 
-* [Glossary](https://www.giskard.ai/glossary) 
+* [Glossary](https://www.giskard.ai/glossary)
 
 The Evaluation & Testing framework for LLMs & ML models
 
 * Control risks of performance, bias and security issues in AI models.
 
-RAG Evaluation Toolkit (RAGET): 
+RAG Evaluation Toolkit (RAGET):
 
 * Automatically generate evaluation datasets & evaluate RAG application answers
 
 * If you're testing a RAG application, you can get an even more in-depth assessment using RAGET, Giskard's RAG Evaluation Toolkit.
 
-* RAGET can generate automatically a list of question, reference\_answer and reference\_context from the knowledge base of the RAG. You can then use this generated test set to evaluate your RAG agent.  
-* RAGET computes scores *for each component of the RAG agent*. The scores are computed by aggregating the correctness of the agent’s answers on different question types. Components evaluated with RAGET:  
-  * Generator: the LLM used inside the RAG to generate the answers  
-  * Retriever: fetch relevant documents from the knowledge base according to a user query  
-  * Rewriter: rewrite the user query to make it more relevant to the knowledge base or to account for chat history  
-  * Router: filter the query of the user based on his intentions  
-  * Knowledge Base: the set of documents given to the RAG to generate the answers
+* RAGET can generate automatically a list of question, reference\_answer and reference\_context from the knowledge base of the RAG. You can then use this generated test set to evaluate your RAG agent.
+* RAGET computes scores *for each component of the RAG agent*. The scores are computed by aggregating the correctness of the agent’s answers on different question types. Components evaluated with RAGET:
+ * Generator: the LLM used inside the RAG to generate the answers
+ * Retriever: fetch relevant documents from the knowledge base according to a user query
+ * Rewriter: rewrite the user query to make it more relevant to the knowledge base or to account for chat history
+ * Router: filter the query of the user based on his intentions
+ * Knowledge Base: the set of documents given to the RAG to generate the answers
 
 * See [raget\_demo](https://github.com/Giskard-AI/raget_demo) Demonstration notebook
 
@@ -423,48 +424,48 @@ Uses a freemium model: [https://www.giskard.ai/pricing](https://www.giskard.ai/p
 
 4.4k stars, 326 forks, 115 contributors.
 
-[https://github.com/promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) 
+[https://github.com/promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)
 
 * [Discord](https://discord.gg/gHPS9jjfbs)
 
 Features
 
-* Test your prompts, agents, and RAGs.   
-* Red teaming, pentesting, and vulnerability scanning for LLMs.   
-* Compare performance of OpenAI GPT, Azure, Anthropic Claude, Google Gemini, Llama, HuggingFace models, or integrate custom API providers for [any LLM API](https://www.promptfoo.dev/docs/providers)   
-* Simple declarative configs with command line and CI/CD integration  
-* Build reliable prompts, models, and RAGs with benchmarks specific to your use-case  
-* Secure your apps with automated [red teaming](https://www.promptfoo.dev/docs/red-team/) and pentesting  
-* Speed up evaluations with caching, concurrency, and live reloading  
-* Score outputs automatically by defining [metrics](https://www.promptfoo.dev/docs/configuration/expected-outputs)  
-* Use as a [CLI](https://www.promptfoo.dev/docs/usage/command-line), [library](https://www.promptfoo.dev/docs/usage/node-package), or in [CI/CD](https://www.promptfoo.dev/docs/integrations/github-action)  
-* Developer friendly: fast, with quality-of-life features like live reloads and caching.  
-* Battle-tested: Originally built for LLM apps serving over 10 million users in production. Our tooling is flexible and can be adapted to many setups.  
-* Simple, declarative test cases: Define evals without writing code or working with heavy notebooks.  
-* Language agnostic: Use Python, Javascript, or any other language.  
-* Share & collaborate: Built-in share functionality & web viewer for working with teammates.  
-* Open-source: LLM evals are a commodity and should be served by 100% open-source projects with no strings attached.  
+* Test your prompts, agents, and RAGs.
+* Red teaming, pentesting, and vulnerability scanning for LLMs.
+* Compare performance of OpenAI GPT, Azure, Anthropic Claude, Google Gemini, Llama, HuggingFace models, or integrate custom API providers for [any LLM API](https://www.promptfoo.dev/docs/providers)
+* Simple declarative configs with command line and CI/CD integration
+* Build reliable prompts, models, and RAGs with benchmarks specific to your use-case
+* Secure your apps with automated [red teaming](https://www.promptfoo.dev/docs/red-team/) and pentesting
+* Speed up evaluations with caching, concurrency, and live reloading
+* Score outputs automatically by defining [metrics](https://www.promptfoo.dev/docs/configuration/expected-outputs)
+* Use as a [CLI](https://www.promptfoo.dev/docs/usage/command-line), [library](https://www.promptfoo.dev/docs/usage/node-package), or in [CI/CD](https://www.promptfoo.dev/docs/integrations/github-action)
+* Developer friendly: fast, with quality-of-life features like live reloads and caching.
+* Battle-tested: Originally built for LLM apps serving over 10 million users in production. Our tooling is flexible and can be adapted to many setups.
+* Simple, declarative test cases: Define evals without writing code or working with heavy notebooks.
+* Language agnostic: Use Python, Javascript, or any other language.
+* Share & collaborate: Built-in share functionality & web viewer for working with teammates.
+* Open-source: LLM evals are a commodity and should be served by 100% open-source projects with no strings attached.
 * Private: This software runs completely locally. The evals run on your machine and talk directly with the LLM.
 
 ## Uptrain
 
-[https://github.com/uptrain-ai/uptrain](https://github.com/uptrain-ai/uptrain) 
+[https://github.com/uptrain-ai/uptrain](https://github.com/uptrain-ai/uptrain)
 
 2.2k stars, 191 forks
 
-[https://uptrain.ai/](https://uptrain.ai/) is an open-source unified platform to evaluate and improve Generative AI applications. 
+[https://uptrain.ai/](https://uptrain.ai/) is an open-source unified platform to evaluate and improve Generative AI applications.
 
-* provides grades for 20+ preconfigured evaluations (covering language, code, embedding use cases),   
-* performs root cause analysis on failure cases and gives insights on how to resolve them.  
-* Covers all your LLMOps needs: Enterprise grade tooling to help you iterate faster and stay ahead of competitors  
-* Faster and Systematic Experimentation: Get quantitative scores and make the right decisions. Eliminate guesswork, subjectivity and hours of manual review.  
-* Automated Regression Testing: Automated testing for each prompt-change/config-change/code-change across a diverse test set. Prompt versioning allows you to roll back changes hassle-free.  
-* Know Where Things Are Going Wrong: Not just monitoring, UpTrain isolates error cases and finds common patterns among them. UpTrain provides root cause analysis and helps make improvements faster.  
+* provides grades for 20+ preconfigured evaluations (covering language, code, embedding use cases),
+* performs root cause analysis on failure cases and gives insights on how to resolve them.
+* Covers all your LLMOps needs: Enterprise grade tooling to help you iterate faster and stay ahead of competitors
+* Faster and Systematic Experimentation: Get quantitative scores and make the right decisions. Eliminate guesswork, subjectivity and hours of manual review.
+* Automated Regression Testing: Automated testing for each prompt-change/config-change/code-change across a diverse test set. Prompt versioning allows you to roll back changes hassle-free.
+* Know Where Things Are Going Wrong: Not just monitoring, UpTrain isolates error cases and finds common patterns among them. UpTrain provides root cause analysis and helps make improvements faster.
 * Enriched Datasets for your testing needs: UpTrain helps create diverse test sets for different use cases. You can also enrich your existing datasets by capturing different edge cases encountered in production.
 
 Notes:
 
-* Mentioned as a "provider" in langchain documentation: [https://python.langchain.com/docs/integrations/providers/uptrain/](https://python.langchain.com/docs/integrations/providers/uptrain/) 
+* Mentioned as a "provider" in langchain documentation: [https://python.langchain.com/docs/integrations/providers/uptrain/](https://python.langchain.com/docs/integrations/providers/uptrain/)
 
 * [https://demo.uptrain.ai/evals\_demo/](https://demo.uptrain.ai/evals_demo/) This site can’t provide a secure connection. ERR\_SSL\_PROTOCOL\_ERROR
 
@@ -474,78 +475,78 @@ Notes:
 
 [https://github.com/lunary-ai/lunary](https://github.com/lunary-ai/lunary)
 
-[https://lunary.ai/](https://lunary.ai/) 
+[https://lunary.ai/](https://lunary.ai/)
 
 The production toolkit for LLMs. Observability, prompt management and evaluations.
 
-* cost and usage analytics, user tracking, tracing, monitoring, evaluation tools.  
-* Formerly "llmonitor"  
-* Mentioned in LangChain documentation: [integrations/providers/llmonitor](https://python.langchain.com/docs/integrations/providers/llmonitor/) 
+* cost and usage analytics, user tracking, tracing, monitoring, evaluation tools.
+* Formerly "llmonitor"
+* Mentioned in LangChain documentation: [integrations/providers/llmonitor](https://python.langchain.com/docs/integrations/providers/llmonitor/)
 
 ## Arize Phoenix
 
-[https://phoenix.arize.com/](https://phoenix.arize.com/) 
+[https://phoenix.arize.com/](https://phoenix.arize.com/)
 
-[https://docs.arize.com/phoenix](https://docs.arize.com/phoenix) 
+[https://docs.arize.com/phoenix](https://docs.arize.com/phoenix)
 
 Not open source ?
 
-* Open-Source Tracing and Evaluation: Trace, evaluate, and iterate on generative AI applications  
-* AI observability and LLM evaluation platform   
-* Support for LangChain applications  
+* Open-Source Tracing and Evaluation: Trace, evaluate, and iterate on generative AI applications
+* AI observability and LLM evaluation platform
+* Support for LangChain applications
 * Detailed traces of input, embeddings, retrieval, functions, and output messages.
 
 Docs:
 
-* [LLM Evaluation](https://arize.com/blog-course/llm-evaluation-the-definitive-guide/). In-depth topics:  
-  * LLM As a Judge  
-  * LLM Model Evals vs. LLM System Evals  
-  * LLM Model Evals  
-  * LLM System Evals  
-  * When To Use Each  
-  * LLM System Evaluation Metrics  
-  * Top LLM System Evaluation Metrics  
-  * LLM RAG Retrieval Metrics  
-  * Exercise: Evaluating Context Relevance  
-  * How To Build An LLM Eval  
-  * LLM Benchmarks: Why Precision, Recall  
-  * How To Run LLM Evals  
-  * Questions To Consider  
-  * Needle In a Haystack Tests  
-* [LLM Tracing](https://docs.arize.com/phoenix/tracing/llm-traces)  
-* [RAG Evaluation](https://arize.com/blog-course/rag-evaluation/)  
-  * Troubleshooting Retrieval and Responses  
-  * Response Evaluation Metrics  
-  * Retrieval Evaluation Metrics  
-  * Troubleshooting RAG Workflows  
-  * Scenario 1: Good Response, Good Retrieval  
-  * Scenario 2: Bad Response, Bad Retrieval  
-  * Scenario 3: Bad Response, Mixed Retrieval
+* [LLM Evaluation](https://arize.com/blog-course/llm-evaluation-the-definitive-guide/). In-depth topics:
+ * LLM As a Judge
+ * LLM Model Evals vs. LLM System Evals
+ * LLM Model Evals
+ * LLM System Evals
+ * When To Use Each
+ * LLM System Evaluation Metrics
+ * Top LLM System Evaluation Metrics
+ * LLM RAG Retrieval Metrics
+ * Exercise: Evaluating Context Relevance
+ * How To Build An LLM Eval
+ * LLM Benchmarks: Why Precision, Recall
+ * How To Run LLM Evals
+ * Questions To Consider
+ * Needle In a Haystack Tests
+* [LLM Tracing](https://docs.arize.com/phoenix/tracing/llm-traces)
+* [RAG Evaluation](https://arize.com/blog-course/rag-evaluation/)
+ * Troubleshooting Retrieval and Responses
+ * Response Evaluation Metrics
+ * Retrieval Evaluation Metrics
+ * Troubleshooting RAG Workflows
+ * Scenario 1: Good Response, Good Retrieval
+ * Scenario 2: Bad Response, Bad Retrieval
+ * Scenario 3: Bad Response, Mixed Retrieval
 
 ## LabelStudio
 
 18.5k stars, 2.3k forks, 150 contributors, 519 declared users
 
-[https://github.com/HumanSignal/label-studio](https://github.com/HumanSignal/label-studio) 
+[https://github.com/HumanSignal/label-studio](https://github.com/HumanSignal/label-studio)
 
 Open Source Data Labeling Platform
 
-* home: [https://labelstud.io/](https://labelstud.io/)   
-* [Docs](https://labelstud.io/guide/)  
-* [Blog](https://labelstud.io/blog/)  
-* [Videos](https://labelstud.io/videos/), [Starter Tutorial](https://labelstud.io/learn/getting-started-with-label-studio)  
-* [Community](https://labelstud.io/community/), [Academic Program](https://labelstud.io/academic)  
+* home: [https://labelstud.io/](https://labelstud.io/)
+* [Docs](https://labelstud.io/guide/)
+* [Blog](https://labelstud.io/blog/)
+* [Videos](https://labelstud.io/videos/), [Starter Tutorial](https://labelstud.io/learn/getting-started-with-label-studio)
+* [Community](https://labelstud.io/community/), [Academic Program](https://labelstud.io/academic)
 * [Slack](https://slack.labelstud.io/?source=site)
 
 The most flexible data labeling platform to fine-tune LLMs, prepare training data or validate AI models. Multi-type data labeling and annotation tool with standardized output format.
 
 This is more for creating labeled datasets, not so much for evaluation. Features:
 
-* Flexible and configurable: Configurable layouts and templates adapt to your dataset and workflow.  
-* Integrate with your ML/AI pipeline: Webhooks, Python SDK and API allow you to authenticate, create projects, import tasks, manage model predictions, and more.  
-* ML-assisted labeling: Save time by using predictions to assist your labeling process with ML backend integration.  
-* Connect your cloud storage: Connect to cloud object storage and label data there directly with S3 and GCP.  
-* Explore & understand your data: Prepare and manage your dataset in our Data Manager using advanced filters.  
+* Flexible and configurable: Configurable layouts and templates adapt to your dataset and workflow.
+* Integrate with your ML/AI pipeline: Webhooks, Python SDK and API allow you to authenticate, create projects, import tasks, manage model predictions, and more.
+* ML-assisted labeling: Save time by using predictions to assist your labeling process with ML backend integration.
+* Connect your cloud storage: Connect to cloud object storage and label data there directly with S3 and GCP.
+* Explore & understand your data: Prepare and manage your dataset in our Data Manager using advanced filters.
 * Multiple projects and users: Support multiple projects, use cases and data types in one platform.
 
 Freemium: [comparison between open source and enterprise version](https://labelstud.io/guide/label_studio_compare)
@@ -558,7 +559,7 @@ Freemium: [comparison between open source and enterprise version](https://labels
 
 Tests for Continuous Validation of ML Models & Data. Holistic open-source solution for all of your AI & ML validation needs, enabling to thoroughly test your data and models from research to production.
 
-* home: [https://www.deepchecks.com/llm-evaluation/](https://www.deepchecks.com/llm-evaluation/)   
+* home: [https://www.deepchecks.com/llm-evaluation/](https://www.deepchecks.com/llm-evaluation/)
 * [Docs1](https://docs.deepchecks.com/stable)
 
 * [Docs2](https://www.deepchecks.com/docs/)
@@ -571,8 +572,8 @@ Tests for Continuous Validation of ML Models & Data. Holistic open-source soluti
 
 Notes:
 
-* Geared more towards evaluating the LLM itself, rather than LLM systems/applications.  
-* Complicated developer experience  
+* Geared more towards evaluating the LLM itself, rather than LLM systems/applications.
+* Complicated developer experience
 * open-source offering is unique as it focuses heavily on the dashboards and the visualization UI, which makes it easy for users to visualize evaluation results.
 
 ## ChainForge
@@ -589,7 +590,7 @@ By Microsoft.
 
 9.3k stars, 843 forks, 104 developers, 885 declared users
 
-[https://github.com/microsoft/promptflow](https://github.com/microsoft/promptflow) 
+[https://github.com/microsoft/promptflow](https://github.com/microsoft/promptflow)
 
 Build high-quality LLM apps \- from prototyping, testing to production deployment and monitoring.
 
@@ -601,7 +602,7 @@ Build high-quality LLM apps \- from prototyping, testing to production deploymen
 
 * [Tutorials](https://microsoft.github.io/promptflow/tutorials/index.html)
 
-* Has [dk, cli](https://pypi.org/project/promptflow/) and [vscode extension](https://marketplace.visualstudio.com/items?itemName=prompt-flow.prompt-flow) 
+* Has [dk, cli](https://pypi.org/project/promptflow/) and [vscode extension](https://marketplace.visualstudio.com/items?itemName=prompt-flow.prompt-flow)
 
 suite of development tools designed to streamline the end-to-end development cycle of LLM-based AI applications, from ideation, prototyping, testing, evaluation to production deployment and monitoring. It makes prompt engineering much easier and enables you to build LLM apps with production quality.
 
@@ -619,7 +620,7 @@ With prompt flow, you will be able to:
 
 * Collaborate with your team by leveraging the cloud version of [Prompt flow in Azure AI](https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/overview-what-is-prompt-flow?view=azureml-api-2).
 
-Visualization of a [DAG flow](https://microsoft.github.io/promptflow/how-to-guides/develop-a-dag-flow/index.html) in [Promptflow using visual studio code](https://marketplace.visualstudio.com/items?itemName=prompt-flow.prompt-flow) 
+Visualization of a [DAG flow](https://microsoft.github.io/promptflow/how-to-guides/develop-a-dag-flow/index.html) in [Promptflow using visual studio code](https://marketplace.visualstudio.com/items?itemName=prompt-flow.prompt-flow)
 
 (Note: we want to use something similar to edit structured data (YAML-LD or DSL) for MTS machine rules)
 
@@ -627,24 +628,24 @@ Visualization of a [DAG flow](https://microsoft.github.io/promptflow/how-to-guid
 
 ## Bee
 
-I think this is a sort of LLM IDE (but I'm not sure).  Check that it's compatible with LangChain. 
+I think this is a sort of LLM IDE (but I'm not sure).  Check that it's compatible with LangChain.
 
 By IBM.
 
 [https://github.com/i-am-bee/bee-agent-framework](https://github.com/i-am-bee/bee-agent-framework): 1k stars, 19 contributors, 99 forks
 
-[https://i-am-bee.github.io/bee-agent-framework/](https://i-am-bee.github.io/bee-agent-framework/) 
+[https://i-am-bee.github.io/bee-agent-framework/](https://i-am-bee.github.io/bee-agent-framework/)
 
 ## SuperAnnotate
 
-[https://www.superannotate.com](https://www.superannotate.com) 
+[https://www.superannotate.com](https://www.superannotate.com)
 
-* [LLMs & GenAI Playground](https://www.superannotate.com/llms-genai-playground)  
+* [LLMs & GenAI Playground](https://www.superannotate.com/llms-genai-playground)
 * This doesn't seem to be open source, which is a deal-breaker
 
 ## Helicone
 
-* [Helicone / LLM-Observability for Developers](https://www.helicone.ai/)  
+* [Helicone / LLM-Observability for Developers](https://www.helicone.ai/)
 * [https://github.com/Helicone/helicone](https://github.com/Helicone/helicone) : 1.9k stars, 216 forks, 57 contributors
 
 * The open-source LLM-Observability Platform for Developers (logging, monitoring, and debugging).
@@ -657,6 +658,8 @@ By IBM.
 
 * Free tier: monthly 100k requests
 
+## Monocle
+
 ## Traceloop OpenLLMetry
 
 ## Neptune AI
@@ -665,7 +668,7 @@ By IBM.
 
 ## By GuyBuildingAI
 
-[https://dev.to/guybuildingai/-top-5-open-source-llm-evaluation-frameworks-in-2024-98m](https://dev.to/guybuildingai/-top-5-open-source-llm-evaluation-frameworks-in-2024-98m) 
+[https://dev.to/guybuildingai/-top-5-open-source-llm-evaluation-frameworks-in-2024-98m](https://dev.to/guybuildingai/-top-5-open-source-llm-evaluation-frameworks-in-2024-98m)
 
 it seems like every week there is a new open-source repo trying to do the same thing as the other 30+ frameworks that already exist
 
@@ -677,7 +680,7 @@ it seems like every week there is a new open-source repo trying to do the same t
 
 ## By DeepChecks
 
-DeepChecks Blog: [Best 10 LLM Evaluation Tools in 2024](https://www.deepchecks.com/best-llm-evaluation-tools/). 
+DeepChecks Blog: [Best 10 LLM Evaluation Tools in 2024](https://www.deepchecks.com/best-llm-evaluation-tools/).
 
 1. DeepChecks
 2. LLMbench
@@ -698,21 +701,21 @@ DeepChecks Blog: [Best 10 LLM Evaluation Tools in 2024](https://www.deepchecks.c
 
 This lists mostly commercial platforms:
 
-* Amazon Bedrock  
-* NVidia Nemo  
-* Azure AI Studio  
-* Google Vertex AI Studio  
+* Amazon Bedrock
+* NVidia Nemo
+* Azure AI Studio
+* Google Vertex AI Studio
 * LangSmith
 
 And some open source tools that were already listed:
 
-* TruLens  
-* DeepEval  
+* TruLens
+* DeepEval
 * Prompt Flow
 
 ## By LakeFS
 
-[LLM Observability Tools: 2024 Comparison](https://lakefs.io/blog/llm-observability-tools/) 
+[LLM Observability Tools: 2024 Comparison](https://lakefs.io/blog/llm-observability-tools/)
 
 LLM observability refers to gaining total visibility into all layers of an LLM-based software system, including the application, prompt, and answer.
 
@@ -727,7 +730,7 @@ Each response must be reviewed for cleanliness and relevance. To meet your monit
 
 * TruLens
 * Arize Phoenix
-* Traceloop OpenLLMetry  
+* Traceloop OpenLLMetry
 * [Datadog](https://www.datadoghq.com/)  
   Maybe that's not an eval tool: "an infrastructure and application monitoring software that has expanded its integrations into the world of LLMs and associated tools. It provides out-of-the-box dashboards for LLM observability. You can enable OpenAI usage tracing"
 
@@ -737,7 +740,7 @@ These are not evaluation tools, but other related resources.
 
 ## OpenAI Evals
 
-[https://github.com/openai/evals](https://github.com/openai/evals) 
+[https://github.com/openai/evals](https://github.com/openai/evals)
 
 14.7k stars, 459 contributors.
 
@@ -745,24 +748,24 @@ A framework for evaluating LLMs and LLM systems, and an open-source registry of 
 
 This was the first collection of very diverse LLM evaluation cases. At the beginning, OpenAI asked people to contribute to these evals in order to gain access to GPT+. I guess the depth/quality of evaluations differs by branch, but it's worth exploring the registry.
 
-* [modelgraded](https://github.com/openai/evals/tree/main/evals/registry/modelgraded) is a set of evals that are graded (evaluated) by LLM  
-* [modelgraded/closedqa](https://github.com/openai/evals/blob/main/evals/registry/modelgraded/closedqa.yaml) is the same for closed-answer (factual) Q\&A 
+* [modelgraded](https://github.com/openai/evals/tree/main/evals/registry/modelgraded) is a set of evals that are graded (evaluated) by LLM
+* [modelgraded/closedqa](https://github.com/openai/evals/blob/main/evals/registry/modelgraded/closedqa.yaml) is the same for closed-answer (factual) Q\&A
 
 ## LLMbench
 
 2.2k stars, 150 forks
 
-[https://github.com/THUDM/AgentBench](https://github.com/THUDM/AgentBench) 
+[https://github.com/THUDM/AgentBench](https://github.com/THUDM/AgentBench)
 
 [LLMbench](https://llmbench.ai) consists of 3 benchmarks where 25 LLMs are evaluated:
 
-* Agent: LLM capabilities  
-* Safety  
+* Agent: LLM capabilities
+* Safety
 * Alignment
 
 Here we describe only the first one.
 
-Home: [https://llmbench.ai/agent](https://llmbench.ai/agent) 
+Home: [https://llmbench.ai/agent](https://llmbench.ai/agent)
 
 A Comprehensive Benchmark to Evaluate LLMs as Agents (ICLR'24)
 
