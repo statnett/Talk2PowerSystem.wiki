@@ -13,6 +13,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Demo2]]: targeting 15 questions for milestone M2
 ** [[Demo3]]: targeting further 20 questions for milestone M2 or later
 * [[Talk2PowerSystem Chat]]
+** [[KGQA Corpus Generation]]
 ** [[Quality Evaluation]]
 *** [[LLM and KGQA Evaluation Tools]]
 ** [[Experiments]]
