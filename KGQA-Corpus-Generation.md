@@ -201,3 +201,14 @@ and the expected results are one important column with one row that contains the
 ## Output
 
 This is still being finished, the resultant KGQA dataset will be uploaded to the Talk2PowerSystem_LLM project by the end of the week.
+
+# Relevant Issues
+
+[1]: https://github.com/statnett/Talk2PowerSystem_PM/issues/64
+\[1\][https://github.com/statnett/Talk2PowerSystem_PM/issues/64](https://github.com/statnett/Talk2PowerSystem_PM/issues/64)
+
+[2]: https://github.com/statnett/Talk2PowerSystem_PM/issues/62 
+\[2\][https://github.com/statnett/Talk2PowerSystem_PM/issues/62](https://github.com/statnett/Talk2PowerSystem_PM/issues/62)
+
+[3]: https://github.com/statnett/Talk2PowerSystem_PM/issues/63
+\[3\][https://github.com/statnett/Talk2PowerSystem_PM/issues/63](https://github.com/statnett/Talk2PowerSystem_PM/issues/63)
