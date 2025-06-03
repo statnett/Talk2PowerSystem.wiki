@@ -23,8 +23,9 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[RSE IFC-CIM Work]]
 ** [[ICDD-as-CIM-Container]]
 * [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
-** [[Dissemination]]
 ** [[Related Repositories]]
 ** [[ModelOps, SchemaOps, MLOps]]
 ** [[Wiki Editing]]
-* [[Training Materials]]
+* [[Dissemination]]
+** [[Blog-Ontology Simplification for LLM]]
+** [[Training Materials]]
