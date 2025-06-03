@@ -1,8 +1,15 @@
 
-LLM's short term memory (token space) is limited, so a problem that often needs to be tackled is how to simplify an ontology to present it to the LLM.
+LLM's short term memory (token space) is limited, so a problem that often needs to be tackled is how to simplify an ontology to present it to an LLM.
+Even if it all fits in memory, long and badly presented ontologies run a high risk of the LLM getting confused or forgetting things in the middle.
+The shorter and "prettier" a schema is, the better its chance to be understood and used correctly in query answering.
+
+In this blog we share our experience with:
+- An `ERAbot` for the European Agency for Railways "ERA KG"
+- The `Talk2PowerSystem` project for Statnett, involving CIM/CGMES electrical data
 
 # GraphDB TTYG: ERAbot
-For example, when setting up an `ERAbot` by using the GraphDB Talk to Your Graph (TTYG) at https://rail.sandbox.ontotext.com/sparql ,
+
+When setting up an `ERAbot` by using the GraphDB Talk to Your Graph (TTYG) at https://rail.sandbox.ontotext.com/sparql ,
 I loaded the [ERA Vocabulary 3.0.1 (20240618)](https://data-interop.era.europa.eu/era-vocabulary/v3-20240618/) to a named graph `https://data-interop.era.europa.eu/era-vocabulary/v3-20240618/ontology.ttl`
 and set up the bot as follows:
 
@@ -11,7 +18,7 @@ and set up the bot as follows:
 But I got this error:
 > The size of all agent instructions must fit into 256,000 characters but was 256,597 characters.
 
-# Shortening Descriptions
+## Shorten Descriptions
 Let's cut ontology descriptions (`rdfs:comment`) at some fixed length, but after a space.
 
 Let's first find the distribution of lengths (in buckets of N chars):
@@ -68,7 +75,8 @@ This is a complex query that needs some explanation:
     - Replace with `$1`, which means with the first (and only) group
   - But running the above test query showed that the regex is wrong
     - The reason is that `.` in SPARQL regexes means "any char except newline"
-    - So I had to replace each `.` with `(.|\\n)`
+    - So I had to replace the first `.` with `(.|\\n)`
+    - I also replaced space with `( |\\n)`, i.e. "whitespace". Perhaps a better way to write this is `\\s` (which also includes tab, linefeed, etc) but I'm not sure whether SPARQL regexes support it
     - The double backslash is a SPARQL string escape: it results in `\n` which indicates newline in a regex
     - I cannot use a character class `[.\n]` because `.` is not a wildcard in `[...]` but a literal `.`
 
@@ -80,7 +88,7 @@ prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 select *
 where {{graph ?g {?x rdfs:comment ?old
   filter(strlen(?old)>400)
-  bind(replace(?old,"((.|\\n){400}(.|\\n)*?) (.|\\n)*","$1") as ?new)
+  bind(replace(?old,"((.|\\n){400}.*?)( |\\n)(.|\\n)*","$1") as ?new)
 }}}
 ```
 Examining the results shows they are correct.
@@ -113,10 +121,125 @@ And to call values being deleted `?old`, and values being inserted `?new`.
 
 Such simple discipline makes Updates easier to understand for the reader.
 
-# Ontology Subsetting
+## Simplify External Terms
+
+Shortening descriptions is useful, but it's not enough since the ERA ontology also imports external terms with all their accoutrements.
+Which sometimes include long descriptions in a 6-7 languages, including Japanese. For example:
+```ttl
+<http://www.w3.org/ns/org#identifier> rdfs:comment
+  "組織を一意に識別するために使用できる会社登録番号などの識別子を与えます。"@ja,
+  "Código o identificador, como por ejemplo el CIF de una empresa, que permite identificar de forma inequívoca a una organización. Existen muchos códigos de identificación tanto nacionales como internacionales. Esta ontología no obliga al uso de ningún esquema en concreto. Los códigos de identificación utilizados en cada caso se deberían indicar mediante el uso"@es,
+  "Donne un identifiant, comme par exemple le numéro d'enregistrement d'une entreprise, qui peut être utilisé comme identifiant unique pour l'Organisation. De nombreux schémas nationaux et internationaux sont disponibles. Cette ontologie reste neutre par rapport au schéma utilisé. Le schéma particulier utilisé devrait être indiqué par le `datatype` de la valeur"@fr,
+```
+
+We could delete all descriptions of external terms, or only the non-English descriptions as here:
+```sparql
+PREFIX era: <http://data.europa.eu/949/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+delete {graph ?g {?x rdfs:comment ?old}}
+where {{graph ?g {?x rdfs:comment ?old
+  filter(!strstarts(str(?x),str(era:)))
+  filter(lang(?old) not in ("en",""))
+}}}
+```
+
+The filter `!strstarts(str(?x),str(era:))` says "URLs that are not in the `era:` namespace".
+
+## Add Missing Prefixes
+
+The ontology includes a large number of triples like this:
+```ttl
+:eddyCurrentBrakingConditionsDocument 
+  rdfs:isDefinedBy <http://data.europa.eu/949/>;
+  <http://www.w3.org/2003/06/sw-vocab-status/ns#term_status> "stable" .
+```
+They don't use prefixes, which lengthens the ontology unnecessarily.
+
+We can add prefixes with an empty `insert data` update: then they are recorded as repository namespaces, and used on export:
+```sparql
+prefix era:  <http://data.europa.eu/949/>
+prefix vs:   <http://www.w3.org/2003/06/sw-vocab-status/ns#>
+prefix dc:   <http://purl.org/dc/elements/1.1/>
+prefix geo:  <http://www.opengis.net/ont/geosparql#>
+prefix org:  <http://www.w3.org/ns/org#>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+insert data {}
+```
+Notes:
+- I've added a few more prefixes for external terms.
+- The ontology uses the empty prefix `:` instead of `era:`. I hoped that by defining the latter prefix, the provenance statements will be shortened
+```
+# from 
+rdfs:isDefinedBy <http://data.europa.eu/949/>;
+# to
+rdfs:isDefinedBy era:
+```
+But for some reason, this doesn't happen.
+
+## Delete Inessential Bookkeeping Info
+
+The ERA ontology includes annotations stating which term came from which clause of the appendices of the RINF regulation, 
+and what is the corresponding XML element name.
+These are not needed for querying, so we can get rid of them:
+
+```sparql
+prefix : <http://data.europa.eu/949/>
+delete where {graph ?g {?x :XMLName ?y}};
+delete where {graph ?g {?x :appendixD2Index ?y}};
+delete where {graph ?g {?x :appendixD3Index ?y}};
+delete where {graph ?g {?x :rinfIndex ?y}};
+```
+
+We also delete `dct:created, dct:modified` that state when a term was created and last updated.
+However, we better be careful to do this only for ontology terms, since these props are often used with instance data as well.
+```sparql
+prefix dct: <http://purl.org/dc/terms/>
+delete where {graph ?g {?x dct:created  ?y}};
+delete where {graph ?g {?x dct:modified ?y}};
+```
+
+# Improve Ontology Presentation
+
+If you do `Examine agent instructions` in TTYG, the ontology looks like this:
+
+```ttl
+<http://data.europa.eu/949/> a owl:Ontology .
+
+# Much later
+<http://data.europa.eu/949/> owl:imports <http://www.opengis.net/ont/geosparql#>;
+  cc:license <https://creativecommons.org/licenses/by/4.0/>;
+  <http://purl.org/dc/elements/1.1/contributor> "Dragos Patru, (ERA)", "Ghislain Atemezing, (ERA)",
+    "Maarten Duhoux, (ERA)", "Marina Aguado, (ERA)", "Polymnia Vasilopoulou, (ERA)";
+  <http://purl.org/dc/elements/1.1/creator> "Edna Ruckhaus, (UPM)", "Oscar Corcho, (UPM)".
+
+# Much later
+<http://data.europa.eu/949/> dct:publisher "European Union Agency for Railways";
+  dct:title "ERA Ontology"@en;
+  rdfs:comment "This is the human and machine readable Ontology governed by the European Union Agency for Railways (https://www.era.europa.eu/). It represents the concepts and relationships linked to the sectorial legal framework and the use cases under the Agency´s remit, as described in the Commission Implementing Regulation (EU) [to be updated after publication] on the common specifications for the register of"@en;
+  # notice the cutting in the last sentence
+  rdfs:label "ERA Ontology"@en .
+  
+_:node448 a owl:Class .
+
+:minimumConcaveVerticalRadius a owl:FunctionalProperty, owl:DatatypeProperty .
+
+:hasAutomaticDroppingDevice rdfs:domain :VehicleType;
+  rdfs:range xsd:boolean .
+
+:SubsetWithCommonCharacteristics dct:modified "2023-03-14"^^xsd:date .
+
+:Track dct:modified "2022-07-07"^^xsd:date .
+```
+
+This has numerous defects, which make the ontology hard to understand for humans and LLMs alike:
+- The description of an ontology term is often split into several distant blocks
+- Terms are not ordered: neither alphabetically, nor in logical groups (Classes, Properties, Individuals)
+- OWL Restrictions are presented using Blank nodes
+
+# Subset the Ontology
 
 TODO
 
-# Conversion to SOML-Simple
+# Convert to SOML-Simple
 
 TODO
