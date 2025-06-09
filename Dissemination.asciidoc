@@ -62,11 +62,11 @@ Jun 2025:
 * DONE: Presentation at CIM IEC TC57 meeting, EDF R&D, Paris-Saclay, 6 June 2025. Vladimir Alexiev and Svein Harald Olsen. https://docs.google.com/presentation/d/1HjuO77pSiz2NhNjVA01Iit092d3Ex9GZ4QGASFp0ZlY/edit[Talk2PowerSystem: Democratizing power system analytics].
 And a call for collaboration with other electrical enterprises!
 
-image:img/Join-Talk2PowerSystem-NO.png[width=300]
-image:img/Join-Talk2PowerSystem-FR.png[width=300]
-image:img/Join-Talk2PowerSystem-US.png[width=300]
+image:img/Join-Talk2PowerSystem-NO.png[width=250]
+image:img/Join-Talk2PowerSystem-FR.png[width=250]
+image:img/Join-Talk2PowerSystem-US.png[width=250]
 
-* DONE: [Blog: Ontology Simplification for LLM]
+* DONE: https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Ontology-Simplification-for-LLM[Blog: Ontology Simplification for LLM]
   
 * Blog: Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM.
 
