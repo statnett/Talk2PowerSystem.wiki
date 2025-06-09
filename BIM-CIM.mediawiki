@@ -1,5 +1,3 @@
-[[RSE-IFC-CIM-Work]]
-
-[[ICDD as CIM Container]]
-
-[[BIM-data-for-CIM-components]]
+* [[RSE IFC CIM Work]]
+* [[ICDD as CIM Container]]
+* [[BIM data for CIM components]]
