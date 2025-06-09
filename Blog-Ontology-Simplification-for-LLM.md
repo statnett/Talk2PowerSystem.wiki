@@ -395,3 +395,9 @@ shows a size comparison of different schemas of a subset of CIM/CGMES 16 (`Equip
 While we have used SOML-simplified for GraphQL querying, 
 preliminary experiments show that it is also useful for SPARQL querying.
 But more work is needed to put this in production.
+
+You can see some examples in [owl2soml/eg](https://github.com/VladimirAlexiev/soml/blob/master/owl2soml/eg/), eg:
+
+- [dbo.ttl](https://github.com/VladimirAlexiev/soml/blob/master/owl2soml/eg/dbo.ttl) is a version of the DBpedia ontology, which is pretty large (1314kb)
+- [dbo.yaml](https://github.com/VladimirAlexiev/soml/blob/master/owl2soml/eg/dbo.yaml) is the respective SOML (625k)
+- [dbo-simplified.yaml](https://github.com/VladimirAlexiev/soml/blob/master/owl2soml/eg/dbo-simplified.yaml) is the SOML-simplified (103k)
