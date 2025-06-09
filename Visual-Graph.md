@@ -15,7 +15,7 @@ This leads to visual graphs which may differ from the original data.
 This is very useful for the purpose of illustration and simplification and is used here. 
 In  Both examples below, the `^cim:Terminal.ConnectivityNode/cim:Terminal.ConnectivityNode` property path
 between various equipment nodes and `cim:ConnectivityNode`,
-is shortened as `cimex:connectedTo`, effectively omitting `cim:Terminal` nodes from the visual graph.
+is shortened as `cimr:connectedTo`, effectively omitting `cim:Terminal` nodes from the visual graph.
 
 For CIM RDF this is the **node basics** query
 
@@ -56,9 +56,9 @@ where `?node` is bound to a node of type `cim:VoltageLevel`
 
 ```sparql
 PREFIX cim: <https://cim.ucaiug.io/ns#>
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
 construct {
-        ?cn cimex:connectedTo ?eq .
+        ?cn cimr:connectedTo ?eq .
 }
 where { 
 	?node a cim:VoltageLevel .
@@ -89,9 +89,9 @@ The graph is constructed using the following `CONSTRUCT` query:
 
 ```sparql
 PREFIX cim: <https://cim.ucaiug.io/ns#>
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
 construct {
-    ?line cimex:connectedTo ?vl.     
+    ?line cimr:connectedTo ?vl.     
 } where { 
 	?line a cim:ACLineSegment ; 
        cim:IdentifiedObject.name ?name ;

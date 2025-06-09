@@ -95,12 +95,12 @@ Ok, this is easier to **read**, but not easier to **understand or generate**, an
 # Derived Props
 
 The query can be simplified a lot if we add derived props.
-Assume a namespace `cimex:` (CIM Extensions):
-- `cim:EquipmentContainer.Equipments|cim:Substation.VoltageLevels|cim:VoltageLevel.Bays` -> `cimex:hasPart`; inverse `cimex:isPart`
-- `cim:Terminal.ConductingEquipment|cim:Terminal.AuxiliaryEquipment` -> `cimex:Terminal.Equipment`; inverse `cimex:Equipment.Terminals`
-- `cimex:hasPart+` -> `cimex:hasPartTransitive`; inverse `cimex:isPartTransitive`
-- `cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode / cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment` -> `cimex:connectedTo` (symmetric)
-- `cimex:hasPartTransitive / cimex:connectedTo / cimex:isPartTransitive` -> `cimex:connectedThroughPart` (symmetric)
+Assume a namespace `cimr:` (CIM Extensions):
+- `cim:EquipmentContainer.Equipments|cim:Substation.VoltageLevels|cim:VoltageLevel.Bays` -> `cimr:hasPart`; inverse `cimr:isPart`
+- `cim:Terminal.ConductingEquipment|cim:Terminal.AuxiliaryEquipment` -> `cimr:Terminal.Equipment`; inverse `cimr:Equipment.Terminals`
+- `cimr:hasPart+` -> `cimr:hasPartTransitive`; inverse `cimr:isPartTransitive`
+- `cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode / cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment` -> `cimr:connectedTo` (symmetric)
+- `cimr:hasPartTransitive / cimr:connectedTo / cimr:isPartTransitive` -> `cimr:connectedThroughPart` (symmetric)
 
 ## Aside: ASHRAE/Bricks Connections
 
@@ -123,10 +123,10 @@ How this could be implemented efficiently is discussed in [data-shapes#347](http
 - CIM defines `owl:inverseOf` (all CIM relations have inverses) but doesn't rely on it.
 
 Here we enable the above and add:
-- `rdfs:subPropertyOf`: needed for `cimex:hasPart, cimex:isPart`
-- `owl:TransitiveProperty`: needed for `cimex:hasPartTransitive, cimex:isPartTransitive`
-- `owl:propertyChainAxiom`: needed for `cimex:connectedTo, cimex:connectedThroughPart`
-- `owl:SymmetricProperty`: `cimex:connectedTo, cimex:connectedThroughPart` are declared symmetric,
+- `rdfs:subPropertyOf`: needed for `cimr:hasPart, cimr:isPart`
+- `owl:TransitiveProperty`: needed for `cimr:hasPartTransitive, cimr:isPartTransitive`
+- `owl:propertyChainAxiom`: needed for `cimr:connectedTo, cimr:connectedThroughPart`
+- `owl:SymmetricProperty`: `cimr:connectedTo, cimr:connectedThroughPart` are declared symmetric,
   but we don't need this reasoning since the respective property chains are already symmetric.
 
 We use a custom ruleset [owl2-rl-optimized](https://github.com/statnett/Talk2PowerSystem/blob/main/cim_owl2-rl-optimized.pie) 
@@ -222,19 +222,19 @@ Nevertheless, we could think about tightening up the derived subproperties to ex
 
 # Simplified Query
 
-After adding `cimex:` derived props, the query becomes much simpler (saved query `Q3-simple`):
+After adding `cimr:` derived props, the query becomes much simpler (saved query `Q3-simple`):
 
 ```sparql
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
 select ?sub1Name ?lineName ?sub2Name {
     values ?sub1Name {"ARENDAL"}
     ?sub1 a cim:Substation; cim:IdentifiedObject.name ?sub1Name;
-      cimex:connectedThroughPart ?line.
+      cimr:connectedThroughPart ?line.
     ?line a cim:Line; cim:IdentifiedObject.name ?lineName.
     ?sub2 a cim:Substation; cim:IdentifiedObject.name ?sub2Name;
-      cimex:connectedThroughPart ?line.
+      cimr:connectedThroughPart ?line.
     filter(?sub1 != ?sub2)
 }
 ```

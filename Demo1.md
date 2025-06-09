@@ -37,10 +37,10 @@ Decisions:
 ```sparql
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX onto: <http://www.ontotext.com/>
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
 construct {?x ?p ?o} from onto:explicit {
   {SELECT DISTINCT ?x {{[] ?x []} UNION {[] a ?x}}}
-  UNION {?x rdfs:isDefinedBy cimex:}
+  UNION {?x rdfs:isDefinedBy cimr:}
   ?x ?p ?o
 } order by ?x
 ```
@@ -111,18 +111,18 @@ shows that a substation is not directly connected to AC-lines but through a numb
 ![](img/Arendal-electric-diagram.png)
 
 As explained in [Inference](Inference): only with CIM properties, the correct query is very complex because it needs to drill down into parts, and drill across Terminals and ConnectivityNodes (saved query `Q3`).
-After adding `cimex:` derived props, the query becomes much simpler (saved query `Q3-simple`) and easier to generate:
+After adding `cimr:` derived props, the query becomes much simpler (saved query `Q3-simple`) and easier to generate:
 ```sparql
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
 select ?sub1Name ?lineName ?sub2Name {
     values ?sub1Name {"ARENDAL"}
     ?sub1 a cim:Substation; cim:IdentifiedObject.name ?sub1Name;
-      cimex:connectedThroughPart ?line.
+      cimr:connectedThroughPart ?line.
     ?line a cim:Line; cim:IdentifiedObject.name ?lineName.
     ?sub2 a cim:Substation; cim:IdentifiedObject.name ?sub2Name;
-      cimex:connectedThroughPart ?line.
+      cimr:connectedThroughPart ?line.
     filter(?sub1 != ?sub2)
 }
 ```
@@ -201,9 +201,9 @@ This query finds all such lines. Notice the "<" filter at the end: the two regio
 ```sparql
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
 select ?sub1Name ?reg1Name ?lineName ?sub2Name ?reg2Name {
-  ?line a cim:Line; cimex:connectedThroughPart ?sub1, ?sub2; cim:IdentifiedObject.name ?lineName.
+  ?line a cim:Line; cimr:connectedThroughPart ?sub1, ?sub2; cim:IdentifiedObject.name ?lineName.
   ?sub1 a cim:Substation; cim:Substation.Region ?reg1; cim:IdentifiedObject.name ?sub1Name.
   ?sub2 a cim:Substation; cim:Substation.Region ?reg2; cim:IdentifiedObject.name ?sub2Name.
   ?reg1 a cim:SubGeographicalRegion; cim:IdentifiedObject.name ?reg1Name.
@@ -216,13 +216,13 @@ We want it for 2 specific regions, which simplifies the query. Eg here it is for
 ```
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
 select ?sub1Name ?lineName ?sub2Name {
   ?reg1 a cim:SubGeographicalRegion; cim:IdentifiedObject.name "NO1 SGR".
   ?reg2 a cim:SubGeographicalRegion; cim:IdentifiedObject.name "NO5 SGR".
   ?sub1 a cim:Substation; cim:Substation.Region ?reg1; cim:IdentifiedObject.name ?sub1Name.
   ?sub2 a cim:Substation; cim:Substation.Region ?reg2; cim:IdentifiedObject.name ?sub2Name.
-  ?line a cim:Line; cimex:connectedThroughPart ?sub1, ?sub2; cim:IdentifiedObject.name ?lineName.
+  ?line a cim:Line; cimr:connectedThroughPart ?sub1, ?sub2; cim:IdentifiedObject.name ?lineName.
 }
 ```
 

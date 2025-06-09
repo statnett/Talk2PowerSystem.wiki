@@ -3,16 +3,16 @@ Task: https://github.com/statnett/Talk2PowerSystem_PM/issues/33
 ﻿[Demo1](Demo1) raises some questions about connectivity.
 [Q1.3 Substation Connectivity](Demo1#q13-substation-connectivity) asked about "OSLO":
 ```sparql
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
 select ?sub1Name ?lineName ?sub2Name {
     values ?sub1Name {"OSLO"}
     ?sub1 a cim:Substation; cim:IdentifiedObject.name ?sub1Name;
-      cimex:connectedThroughPart ?line.
+      cimr:connectedThroughPart ?line.
     ?line a cim:Line; cim:IdentifiedObject.name ?lineName.
     ?sub2 a cim:Substation; cim:IdentifiedObject.name ?sub2Name;
-      cimex:connectedThroughPart ?line.
+      cimr:connectedThroughPart ?line.
     filter(?sub1 != ?sub2)
 }
 ```
@@ -23,16 +23,16 @@ But I thought the `Line` with such name connects only SYLLING to HAGAFOSS??
 
 ## Substations Connected Directly
 
-This made me doubt whether [Inference](Inference) is correct, and maybe `cimex:connectedThroughPart` made too many connections.
+This made me doubt whether [Inference](Inference) is correct, and maybe `cimr:connectedThroughPart` made too many connections.
 After much digging, this query finds substation parts connected directly (not through a `Line`).
-Please note that `cimex:hasPartTransitive, cimex:isPartTransitive` are used only to find such parts, 
+Please note that `cimr:hasPartTransitive, cimr:isPartTransitive` are used only to find such parts, 
 but the connection is checked with explicit (non-inferred) props,
 and the part names clearly indicate to which substation they belong
 (saved query `part-conns`):
 
 ```sparql
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
 select ?name1 ?type1 ?part1 ?part1type ?connNode ?part2 ?part2type ?name2 ?type2 {
  values (?name1 ?name2) {("OSLO" "SYLLING")}
@@ -41,8 +41,8 @@ select ?name1 ?type1 ?part1 ?part1type ?connNode ?part2 ?part2type ?name2 ?type2
  ?p1 cim:IdentifiedObject.name ?part1; sesame:directType ?part1type.
  ?p2 cim:IdentifiedObject.name ?part2; sesame:directType ?part2type.
  ?cn cim:IdentifiedObject.name ?connNode.
- ?x1 cimex:hasPartTransitive ?p1.
- ?p2 cimex:isPartTransitive ?x2.
+ ?x1 cimr:hasPartTransitive ?p1.
+ ?p2 cimr:isPartTransitive ?x2.
  ?p1 cim:ConductingEquipment.Terminals/cim:Terminal.ConnectivityNode ?cn.
  ?cn cim:ConnectivityNode.Terminals/cim:Terminal.ConductingEquipment ?p2.
 }
@@ -65,9 +65,9 @@ This query finds 86 `Line-Line` connected pairs and 50 `Line-Substation` connect
 ```sparql
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
-PREFIX cimex: <https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex/>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
 select ?lineName ?regName ?otherName ?type ?otherRegName where {
-    ?line a cim:Line; cim:IdentifiedObject.name ?lineName; cimex:connectedThroughPart ?other.
+    ?line a cim:Line; cim:IdentifiedObject.name ?lineName; cimr:connectedThroughPart ?other.
     ?line (cim:Line.Region|cim:Substation.Region) ?reg.
     ?reg cim:IdentifiedObject.name ?regName.
     ?other sesame:directType ?type; cim:IdentifiedObject.name ?otherName
