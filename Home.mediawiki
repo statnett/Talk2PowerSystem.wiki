@@ -23,6 +23,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[RSE IFC CIM Work]]
 ** [[ICDD as CIM Container]]
 ** [[BIM data for CIM components]]
+** [[BIM‐CIM Semantic Interoperability]]
 * [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
 ** [[Related Repositories]]
 ** [[ModelOps, SchemaOps, MLOps]]
