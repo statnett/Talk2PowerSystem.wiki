@@ -1,3 +1,4 @@
 * [[RSE IFC CIM Work]]
 * [[ICDD as CIM Container]]
 * [[BIM data for CIM components]]
+* [[BIM‐CIM Semantic Interoperability]]
