@@ -8,7 +8,7 @@ Example search for the Trihal – Cast Resin dry type transformer IEC 60076 retu
 
 ## Vendor's sites and general online marketplaces
 
-* [Siemenns](https://siemens.partcommunity.com/3d-cad-models/)
+* [Siemens](https://siemens.partcommunity.com/3d-cad-models/)
 * [goujianwu](https://www-goujianwu-com.translate.goog/detail/1904333433670464?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp&_x_tr_hist=true) - in Chinese, but can be navigated in Google Chrome with translation plugin
 * [GrabCAD](https://grabcad.com/library/tag/hitachi) - can be used to find Hitachi models, in particular
 * [ABB Library](https://library.abb.com/r?q=cad)
