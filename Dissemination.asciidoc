@@ -26,7 +26,7 @@ https://github.com/statnett/Talk2PowerSystem_PM/wiki/Exploitation[Exploitation a
 
 Participation in events and quarterly blog posts about the project.
 
-Mar 2025:
+=== Mar 2025
 
 * DONE: https://graphwise.ai/news/graphwise-statnett-project-kicks-off/[Project kickoff Blogpost]. Graphwise website, 19 Mar 2025.
   https://www.linkedin.com/posts/valexiev_graphwise-statnett-llm-project-kicks-off-activity-7308401426005655553-1Ply[LinkedIn 1],
@@ -38,7 +38,7 @@ Mar 2025:
 * DONE: EDF's RDF Community Workshop. Nikola Tulechki. EDF, Paris, 27 Mar 2025.
   Graphwise attended this whole-day workshop and presented the project, with a view of attracting EDF as a collaborator.
 
-Apr 2025:
+=== Apr 2025
 
 * DONE: https://docs.google.com/presentation/d/1VX6ea3uqqj7jint_H7dBcJrYWqyqBio4-RVam4tozEY/edit[Statnett-LLM project: Talk2PowerSystem]. Vladimir Alexiev and Neli Hateva. Graphwise LastFriday meeting, 25 Apr 2025
 ** Abstract: Electricity is one of the early domains to use semantic technologies (starting in the 1990s). The IEC electrical CIM and ENTSO-E CGMES are comprehensive UML models of the electrical enterprise, from which RDFS/OWL ontologies and SHACL shapes are derived. They are the foundation of managing the electrical grid (Transmission System Operators), distribution (Distribution System Operators) and markets.
@@ -46,18 +46,17 @@ Statnett is the Norwegian TSO and a leader in applying and extending CIM/CGMES. 
 The Talk2PowerSystem project aims to "democratise power system analytics" by enabling Natural Language Querying (NLQ) over electrical KGs through SPARQL (and later GraphQL) generation, and related use cases such as integration with their enterprise systems, time-series processing, code generation for power system analytics libraries, etc. We are creating a comprehensive Q&A dataset for electricity, and will likely store it in RDF (e.g. by extending the QADO ontology). We are currently working with OpenAI models, but also plan to work with local LLMs, and perhaps train an Electricity-specific model.
 The project started in Feb 2025 and will continue until Mar 2026. Significant dissemination is planned (blogs but also research papers). We hope to continue it with large-scale EU funded projects, and extend it in other electrical enterprises, such as the Swedish TSO and EDF (largest French producer). 
 
-
-May 2025:
+=== May 2025
 
 * DONE: 4 slides from the above presentation were presented by Graphwise president Atanas Kiryakov at Knowledge Graph Conference (New York) and the Boston Data Summit
-* DONE: Blog [Supercharge Enterprise GenAI Applications with TTYG 2.0](https://graphwise.ai/blog/supercharge-enterprise-genai-applications-with-ttyg-2-0/) by Graphwise partner Zenia Graph.
-** TODO: this is the 3rd or 4th blog on `GraphDB TTYG` by Graphwise partners, find all of them and list here
+* DONE: https://graphwise.ai/blog/supercharge-enterprise-genai-applications-with-ttyg-2-0/[Supercharge Enterprise GenAI Applications with TTYG 2.0] by Graphwise partner Zenia Graph.
+* DONE: https://graphwise.ai/blog/how-talk-to-your-graph-transforms-ai-powered-knowledge-retrieval/[How Talk-To-Your-Graph Transforms AI-Powered Knowledge Retrieval]: about Enterprise Knowledge’s collaborative experience with GraphDB and its Talk to Your Graph interface. 27 May 2025
+** TODO: these are part of a blog post series on GraphDB TTYG by Graphwise partners, find all of them and list here
 * DONE: https://www.linkedin.com/posts/valexiev_cim-cgmes-activity-7328810157604229121-yOFM[LinkedIn Post] about ontology cleanup work:
 ** As part of "Talk2PowerSystem" project of Statnett SF, we at Graphwise are giving the ENTSO-E/IEC (International Electrotechnical Commission) electrical #CIM and #CGMES ontologies some very deep clean & wash.
-** See https://github.com/statnett/Nordic44/issues, https://github.com/sveino/Inst4CIM-KG/issues for details.
+** See https://github.com/statnett/Nordic44/issues , https://github.com/sveino/Inst4CIM-KG/issues for details.
 
-
-Jun 2025:
+=== Jun 2025
 
 * DONE: Presentation at CIM IEC TC57 meeting, EDF R&D, Paris-Saclay, 6 June 2025. Vladimir Alexiev and Svein Harald Olsen. https://docs.google.com/presentation/d/1HjuO77pSiz2NhNjVA01Iit092d3Ex9GZ4QGASFp0ZlY/edit[Talk2PowerSystem: Democratizing power system analytics].
 And a call for collaboration with other electrical enterprises!
@@ -66,15 +65,17 @@ image:img/Join-Talk2PowerSystem-NO.png[width=250]
 image:img/Join-Talk2PowerSystem-FR.png[width=250]
 image:img/Join-Talk2PowerSystem-US.png[width=250]
 
-* DONE: https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Ontology-Simplification-for-LLM[Blog: Ontology Simplification for LLM]
+* DONE: https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Ontology-Simplification-for-LLM[Blog: Ontology Simplification for LLM]. Vladimir Alexiev.
+
+* DONE: https://graphwise.ai/practical-approach-to-leveraging-iot-data-energy-sector/[Practical Approach to Leveraging IoT Data in Energy Sector]: shares insights from Tietoevry’s collaborative experience with GraphDB and its Talk to Your Graph interface provided by Graphwise. 20 June 2025
   
 * Blog: Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM.
 
-Jul 2025:
+=== Jul 2025
 
 * Present at NorwAI initiative (Statnett is a member)
 
-Oct 2025:
+=== Oct 2025
 
 * Talk2PowerSystem presentation at https://nfea.no/arrangementer/digitalization-in-the-automation-domain-2025/[Digitization in the Automation Domain].
   Svein Olsen. Oslo, Norway, 22-23 Oct 2025.
@@ -82,3 +83,4 @@ Oct 2025:
 
 == Dissemination
 
+Scientific contributions
