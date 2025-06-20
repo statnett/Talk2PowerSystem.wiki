@@ -203,3 +203,7 @@ domains. Domain experts can then build on these frameworks to define the concept
 Still relatively new - currently at OGC incubator stage in preparation for standardisation. Based on OGC CityGML 3.0. CityRDF Building module is lower level than BOT, but higher level than IFC or Brick Schema. It is OWL ontology and could be integrated with Sensor/Actuator ontologies to support operational building modelling use cases. There are also transformations from IFC to CityRDF available, which makes it a good candidate for use cases where operational BIM-CIM semantic interoperability capabilities are required.
 
 [cities-and-energy](https://www.asg.ed.tum.de/en/gis/research-areas/cities-and-energy/) describes how it could be used.
+
+## Other Links
+
+[BIM-CIM Integration - Workshop on 20/06/2025](https://docs.google.com/presentation/d/1pqu3V_QZuszVvtDAsFImRK3rwPODhlc4kXBU4TwQ35k/edit?slide=id.p#slide=id.p)
