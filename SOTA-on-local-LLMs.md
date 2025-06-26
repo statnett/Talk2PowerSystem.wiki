@@ -69,4 +69,69 @@ https://huggingface.co/ibm-granite
 
 # Fine-tuning
 
+Fine-tuning language models refers to taking a specific (open source) model with existing weights as a baseline and performing
+additional training to change it's behavior. It can be done in different ways and with a variety of purposes but there are a few
+important commonalities:
+
+* It requires significantly more computational power than simply running the model
+* It requires a relatively large dataset
+* It is aimed at a particular task and done with corresponding training technique
+* Requirements for a particular amount of improvement are not known ahead of time
+
+![image](https://github.com/user-attachments/assets/bc9e5d30-eb1a-484d-b13f-afe1737de2ff)
+
+Generally speaking, fine-tuning is the most complex and expensive step. It is only undertaken when prompt improvements and custom tools have reached their limit.
+
+As a note, it can be done on models of any size but for practical purposes, we are limited to considering only SLMs. The most likely use case for fine-tuning in our work is producing an advanced custom tool- for example, a specialized SLM that is capable of writing complex queries using a specific version of the CIM ontology. This tool would then be able to more reliably, more quickly and less expensively write queries that follow the ontology.
+
+## Low-rank parameterized update matrices (LoRA)
+
+A basic approach to fine-tuning a model is to basically continue its training on a new more specialized dataset. This means we feed it an input,
+compare the output it produces to the expected output and update all weights according to our training strategy.
+
+[Low-rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685) refers to a technique where the model is updated to have additional (relatively) small matrices (**LoRA adaptors**) which add new knowledge.
+In the course of training, only these newly added matrices are updated which reduces the computation requirements significantly and ensures
+the specialized knowledge is encoded separately from the general language knowledge. The LoRA approach is shown to match or exceed the results produced
+with basic fine-tuning.
+
+![image](https://github.com/user-attachments/assets/d5fdf4d7-1233-4bc9-9edd-f893557e28e2)
+
+**QLoRA** (i.e. Quantized LoRA) is a further optimization that quantizes the values of the model during training to further reduce the memory requirements. This does come at some cost in quality of the results but it would allows us to possibly fine-tune mid-sized language models whose baseline performance is closer to the flagship models than to SLMs.
+
+## Fine-tuning Techniques
+
+There are a variety of fine-tuning techniques that are appropriate under different circumstances
+
+### Continued Pre-training (CPT)
+
+This is a method that can produce a domain-adapted language model. It essentially continues the regular training but replacing the general world
+dataset with a large domain specific dataset. It is easy to implement, the data is easy to prepare, it has relatively small computation requirements and it can add knowledge to the model. The downside is that it continues to train the model on next token prediction so it can make it forget how to chat, reason, and do other more advanced interactions.
+
+### Supervised Fine-tuning (SFT)
+
+This is similar to CPT but in this case input data are paired with target outputs. This makes it harder to prepare the dataset but other than dataset
+availability, the approach shares all advantages of CPT and minimizes the downside- the model will respond as shown but it's general knowledge could be degraded.
+
+The main challenge here is that the required dataset is still quite large.
+
+### Direct Preference Optimization (DPO)
+
+A further extension of SFT, here the dataset consists of input and multiple ranked outputs. This can even more effectively teach the model what
+the desired outputs. The dataset doesn't need to be as large but it is even harder to collect/produce.
+
+### Reinforcement Learning (RL)
+
+The previous three techniques were all examples of supervised learning- for any given output, we can immediately calculate its desirability and
+adjust the model accordingly. RL is a type of semi-supervised learning where the training signals are provided to the model only occasionally. 
+
+![image](https://github.com/user-attachments/assets/b9cef508-231a-483c-85b8-d027bcc57e86)
+
+Similar to the CPT technique, the training dataset consists only of prompts. The important addition is a reward function that can rate
+the quality of answers. Much of the complexity in RL comes from this reward function as the results are determined entirely by the kind
+of behavior it rewards. In practice, this is best implemented by having access to a live environment that can give real time feedback during
+training and presents a realistic and consistent state of the world the model is expected to interact with in practice.
+
+This approach is core to teaching many of the more impressive feats LLMs demonstrate nowadays such as reasoning and performing complex multi-step tasks. 
+Unfortunately, it is the most computationally expensive approach and the reward functions are difficult to define and often produce unexpected behavior.
+
 # Summary
