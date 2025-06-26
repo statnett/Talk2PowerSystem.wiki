@@ -71,10 +71,10 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 
 * Blog: Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM.
 
-* The Graphwise Last Friday webinar on 27 June 2025 presented 3 aspects of the project to the whole company, with a potential audience of over 200 people:
-  * Q&A generation for NLQ evaluation
-  * Ontology Simplification for Easier NLQ
-  * Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM
+* DONE: The Graphwise Last Friday webinar on 27 June 2025 presented 3 aspects of the project to the whole company, with a potential audience of over 200 people:
+** Q&A generation for NLQ evaluation
+** Ontology Simplification for Easier NLQ
+** Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM
 
 === Jul 2025
 
