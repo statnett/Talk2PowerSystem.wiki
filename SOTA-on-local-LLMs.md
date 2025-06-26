@@ -38,34 +38,36 @@ Unsurprisingly, model size is crucial with proper LLMs outperforming SLMs across
 
 ## DeepSeek
 
-https://huggingface.co/deepseek-ai
+The [DeepSeek](https://huggingface.co/deepseek-ai) models include the currently best performing open source models on benchmarks. Most notably it includes DeepSeek-R1-0528 and DeepSeek-V3-0324 which are both 685B parameter models and are a reasoner released in May 2025 and chat model released in March 2025 respectively.
+
+The family also includes a series of **distilled** models ranging in size from 1.5B to 70B parameters. **Distillation **is the process of training a smaller LM to emulate the behavior of a larger and better LM. The final result should be a cheaper and quicker model with similar behavior and minimal loss of capability. These distilled models are various based on QWEN and LLama architectures.
 
 ## Mistral
 
-https://huggingface.co/mistralai
+[Mistral](https://huggingface.co/mistralai) is a French company specializing in creating open source models. Their models should be deployable in Azure in a similar fashion to OpenAI's models in addition to available for local hosting. Their current flagship model is Mistral-large-2411 from November 2024 available under [their license](https://mistral.ai/static/licenses/MRL-0.1.md). It is a 123B parameter model.
+
+Another model of interest is the Mistral-Small-3.2-24B-Instruct-2506 which is a 24B parameter model released in June 2025 and available under an Apache2 license. They also have smaller SLMs that are frequently updated.
 
 ## QWEN
 
-https://huggingface.co/Qwen
+[Qwen](https://huggingface.co/Qwen) is the family of open source language models released by Alibaba. They released their third generation of models in May 2025 including Qwen3-235B-A22B (235B parameters) and several SLMs in the sub-1B to 32B parameter range.
 
 ## Other
 
+There are many other families of models with new ones emerging all the time and others dropping out of popularity.
 
 ### MiniMax
 
-https://huggingface.co/MiniMaxAI
+[MiniMax-M1](https://huggingface.co/MiniMaxAI) is a 456B parameter new Chinese open source model by MiniMax AI released in June 2025. It seems to place
+near the top of most benchmarks but there are no smaller models in the family for now.
 
 ### Llama
 
-https://huggingface.co/meta-llama
+[Llama](https://huggingface.co/meta-llama) models by Meta used to be one of the top performers. The third generation vary in since from 1B to 70B, Llama-3.3-70B-Instruct being their current top performer. The 4th generation is expected soon with some 17B models released April and May 2025.
 
 ### Microsoft Phi
 
-https://huggingface.co/microsoft
-
-### IBM Granite
-
-https://huggingface.co/ibm-granite
+[Microsoft's Phi Family](https://huggingface.co/microsoft) got it's fourth generation in April to June 2025. The models vary in size from 3.8B to 14.7B parameters so they are good candidates for SLMs.
 
 # Fine-tuning
 
@@ -135,3 +137,9 @@ This approach is core to teaching many of the more impressive feats LLMs demonst
 Unfortunately, it is the most computationally expensive approach and the reward functions are difficult to define and often produce unexpected behavior.
 
 # Summary
+
+The application of locally hosted LLMs can come in two very distinct varieties.
+
+Replacements for OpenAI models as the central "brain" behind the agent can be done with some of the biggest flagship models. Current viable candidates are Mistral-large-2411, DeepSeek-V3-0324, and MiniMax-M1 but they require a dedicated cluster of powerful GPUs (recommended e.g. 8xH200 GPU cluster i.e. ~1200G vRAM).
+
+Alternatively, fine-tuned SLMs can be used in specialized tools. There is a wide variety of available models but there is significant degree of experimentation here and a large dataset and well selected training technique is probably more important than the baseline model. SLMs have much lower GPU requirements for day-to-day operation and even their fine-tuning can be carried out on a single H200 GPU or a cluster of less powerful GPUs.
