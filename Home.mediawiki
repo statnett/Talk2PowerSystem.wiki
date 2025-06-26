@@ -30,4 +30,5 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Wiki Editing]]
 * [[Dissemination]]
 ** [[Blog-Ontology Simplification for LLM]]
+** [[Blog: Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM]]
 ** [[Training Materials]]
