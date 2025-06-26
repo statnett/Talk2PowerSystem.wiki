@@ -9,7 +9,7 @@ Consider this [Demo1](Demo1) question:
 - **Q1.3 Substation Connectivity** "List all substations that are connected via an AC-line or a DC line to substation named XYZ".
 
 The query for it looks like this: (saved query `Q3`)
-at https://cim.ontotext.com/graphql, user "readonly", password "1234567890":
+at https://cim.ontotext.com/graphdb, user "readonly", password "1234567890":
 
 ```sparql
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
