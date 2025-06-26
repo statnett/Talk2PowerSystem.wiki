@@ -48,7 +48,7 @@ The project started in Feb 2025 and will continue until Mar 2026. Significant di
 
 === May 2025
 
-* DONE: 4 slides from the above presentation were presented by Graphwise president Atanas Kiryakov at Knowledge Graph Conference (New York) and the Boston Data Summit
+* DONE: 4 slides from the above presentation were presented by Graphwise president Atanas Kiryakov at the https://docs.google.com/presentation/d/1HjuO77pSiz2NhNjVA01Iit092d3Ex9GZ4QGASFp0ZlY/edit?slide=id.g3501ef98cd1_0_70#slide=id.g3501ef98cd1_0_70[Knowledge Graph Conference 2025] (New York) and https://docs.google.com/presentation/d/1q2_XnHY88tw0nYIQ9d4M7CUueu3ESegbNEWjEL6npIo/edit?slide=id.g304fb1da37f_0_134#slide=id.g304fb1da37f_0_134[Data Summit Boston 2025]
 * DONE: https://graphwise.ai/blog/supercharge-enterprise-genai-applications-with-ttyg-2-0/[Supercharge Enterprise GenAI Applications with TTYG 2.0] by Graphwise partner Zenia Graph.
 * DONE: https://graphwise.ai/blog/how-talk-to-your-graph-transforms-ai-powered-knowledge-retrieval/[How Talk-To-Your-Graph Transforms AI-Powered Knowledge Retrieval]: about Enterprise Knowledge’s collaborative experience with GraphDB and its Talk to Your Graph interface. 27 May 2025
 ** TODO: these are part of a blog post series on GraphDB TTYG by Graphwise partners, find all of them and list here
