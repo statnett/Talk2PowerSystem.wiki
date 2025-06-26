@@ -15,5 +15,6 @@ We have used standard OWL2 RL rules to add inferred relations, which make the ta
 
 This makes the query 3x simpler and allows the LLM to generate it confidently.
 It was also important to describe (document) the derived properties well, to allow the LLM to discover them and use them.
+This is a great case showcasing the benefits of using semantic reasoning to make a KG easier to use, therefore making the LLM's task easier.
 
 The wiki page [Inference](https://github.com/statnett/Talk2PowerSystem/wiki/Inference) explains this in more detail.
