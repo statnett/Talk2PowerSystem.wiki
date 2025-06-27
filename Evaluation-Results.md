@@ -1,7 +1,7 @@
 # M2 Evaluation Results
 
 We did a few cycles of generating a QA dataset and running the evaluation. The final results can be found in [this folder](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results/version_1).
-We split the templates from the QA dataset into 3 parts / splits - train(80%), dev(10%) and test(10%). 
+We randomly shuffle and split the templates from the QA dataset into 3 parts / splits - train(80%), dev(10%) and test(10%). 
 The dev split consists of 38 templates and 159 questions. 
 The test split consists of 38 templates and 147 questions.
 
