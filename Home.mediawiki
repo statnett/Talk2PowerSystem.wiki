@@ -18,6 +18,7 @@ Welcome to the Talk2PowerSystem wiki!
 *** [[Manual Templates for Questions]]
 ** [[Quality Evaluation]]
 *** [[LLM and KGQA Evaluation Tools]]
+*** [[Evaluation Results]]
 ** [[Experiments]]
 ** [[Code Generation]]
 ** [[SOTA on local LLMs]]
