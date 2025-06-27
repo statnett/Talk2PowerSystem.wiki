@@ -8,7 +8,7 @@ The test split consists of 38 templates and 147 questions.
 We have 3 experimental setups:
 - Using gpt-4.0 as a model
 - Using gpt-4.1 as a model
-- Using gpt-4.1 as a model and N-Shot tool
+- Using gpt-4.1 as a model and N-Shot tool. For the N-Shot tool we index in the vector store all questions from all templates from the train and dev split. The parameters in the questions are replaced with placeholders. For example, ```$ObjectIdentity(0, cim:SubGeographicalRegion)``` is replaced with ```<SubGeographicalRegion>``` and ```$ValueFilter(cim:GeneratingUnit, cim:GeneratingUnit.maxOperatingP, xsd:float)``` - with ```<float>```
 
 Below table summarizes the results from the 3 experiments
 
