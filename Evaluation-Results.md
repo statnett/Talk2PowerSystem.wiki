@@ -25,6 +25,8 @@ We see a significant improvement in the results with gpt-4.1 compared to gpt-4.0
 Additional analysis of the errors are required, and also exploring and evaluating different ways to index the data for the N-Shot tool.
 
 ## Error analysis
+
 ## Tasks to address issues
 
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/122
 
