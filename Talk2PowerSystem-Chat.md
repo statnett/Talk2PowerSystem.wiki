@@ -38,7 +38,7 @@ and GraphDB "magic" predicates (starting with `http://www.ontotext.com/owlim/RDF
 
 The ontology schema definition is added to the agent instructions upon creation of the agent. 
 If the ontology schema changes, the agent must be re-created / re-initialized. 
-The schema is configured using a turtle file TODO
+The schema is configured using a turtle file, which is the output of the procedure described [here](https://github.com/statnett/Talk2PowerSystem/blob/main/data/subset-ontology/README.md).
 
 #### Autocomplete search tool
 
