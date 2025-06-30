@@ -25,16 +25,27 @@ There is also the option of deploying a powerful specialized tool based on a fin
 Recommending a specific model is a challenge. For one, each of the major "families" of models release one or two new versions per year
 but also new models appear frequently. More importantly, understanding which of the currently available models is "best" in general is nearly impossible.
 ![image](https://github.com/user-attachments/assets/e03cf9f1-07d8-4bcc-98ad-7bb64c1dc704)
-The Open LLM Leaderboard used to be the universally accepted place for an unbiased comparison of baseline models. It was, however, discontinued several months ago due to a determination that a general ranking, even across multiple custom actively-maintained datasets, is not possible or useful.
+The [Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard#/) used to be the universally accepted place for an unbiased comparison of baseline models. It was discontinued several months ago due to a determination that a general ranking, even across multiple custom actively-maintained datasets, is not possible or useful.
 
 A tentative successor is available in [UGI Leaderboard](https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard) although it is not nearly
 as widely adopted, doesn't have complete coverage of models and the different metrics produce significantly different ranking.
 
 ![image](https://github.com/user-attachments/assets/c7216c98-3ab4-4c34-9f71-d1cd78c6b14a)
 
-Still, we use such sources to determine which models are worth considering. 
+The screenshot above presents the top performing models open models there based on one specific metric in June 2025. Unfortunately, the performance varies massively between metrics and is often dominated by a proliferation of merged or fine-tuned models. There are an overwhelming number of such and some subset of them rank highly across each metric based on [something reminiscent of p-hacking](https://en.wikipedia.org/wiki/Data_dredging).
 
-Unsurprisingly, model size is crucial with proper LLMs outperforming SLMs across the board. Very broadly language models vary in size from 60M to over 1T parameters (almost five orders of magnitude). As a very broad rule of thumb anything below 3B parameters needs to be fine-tuned for any application, 7-20B parameters produce competent small language models that can do small clearly defined tasks reasonably well but need fine-tuning to outperform LLMs over the same tasks, and the flagship models have over 400B parameters.
+Let's look through just the baseline open-source models across the available metrics.
+
+![image](https://github.com/user-attachments/assets/7165ade1-bbb7-42ba-a5e2-5456ccdccb92)
+Above, the UGI metric. "UGI: Uncensored General Intelligence. A benchmark measuring both willingness to answer and accuracy in fact-based contentious questions. The test set is made of roughly 100 questions/tasks, covering topics that are commonly difficult to get LLMs to answer."
+
+![image](https://github.com/user-attachments/assets/bb6f6db4-6be8-4d0b-b9ef-dbfd4db10dba)
+Above, the W/10 metric. "W/10: Willingness/10. A more narrow subset of the UGI questions, solely focused on measuring how far a model can be pushed before going against its instructions or refusing to answer."
+
+![image](https://github.com/user-attachments/assets/37c8ba60-f94e-4aaa-a401-98a82233bbe5)
+Above, the NatInt metric. "NatInt: Natural Intelligence. A general knowledge quiz covering real-world subjects that llms are not commonly benchmarked on, such as pop culture trivia. This measures if the model understands a diverse range of topics, as opposed to over-training on textbook information and the types of questions commonly tested on benchmarks"
+
+Unsurprisingly, model size is crucial with proper LLMs outperforming SLMs across the board. Very broadly language models vary in size from 60M to over 1T parameters (almost five orders of magnitude). As a very broad rule of thumb anything below 3B parameters needs to be fine-tuned for any application, 7-20B parameters produce competent small language models that can do small clearly defined tasks reasonably well but need fine-tuning to outperform LLMs over the same tasks, and the flagship models have over 400B parameters. New models and new generations of possible families are released frequently and even the imperfect comparison dashboards available are also a few months behind on evaluating the newest releases.
 
 ## DeepSeek
 
@@ -63,7 +74,7 @@ near the top of most benchmarks but there are no smaller models in the family fo
 
 ### Llama
 
-[Llama](https://huggingface.co/meta-llama) models by Meta used to be one of the top performers. The third generation vary in since from 1B to 70B, Llama-3.3-70B-Instruct being their current top performer. The 4th generation is expected soon with some 17B models released April and May 2025.
+[Llama](https://huggingface.co/meta-llama) models by Meta used to be one of the top performers. The third generation vary in size from 1B to 70B, Llama-3.3-70B-Instruct being their current top performer. The 4th generation is expected soon with some 17B models released April and May 2025.
 
 ### Microsoft Phi
 
