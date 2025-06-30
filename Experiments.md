@@ -238,3 +238,100 @@ To evaluate the ability of the LLM to properly resolve which properties to use w
   ```
 
 **Conclusion:** Judging by the above examples we think the LLM resolves the properties pretty well for questions, where we ask for specific resources (leaf classes or closer to leafs) . Asking questions for root classes or closer to roots leads to confusion and lack of union over multiple properties, but such questions shouldn't be expected.
+
+# `cims:pragmatics` custom instructions
+
+Comparing chatbot behaviour with and without `cims:pragmatics` 
+and speacial instructions in the prompt.
+
+The prompt instructions to use pragmatics are:
+```
+Pay special attention to ``cims:pragmatics`` from the ontology schema. You can find practical information for the classes and properties.
+Also, for some predicates you can find the unique object values for this predicate (``skos:example`` also gives all possible values).
+```
+
+`cims:pragmatics` for the test case are:
+```ttl
+cim:Measurement.measurementType cims:pragmatics "The range of this property can only be one of these values: CurrencyExchange-Actual, Price-Actual, ThreePhaseActivePower, ThreePhaseActivePower-Flow-Estimated" .
+```
+
+testing 3 scenarios:
+- with instructions, with pragmatics
+- without instructions, with pragmatics
+- without instructions, without pragmatics   
+
+Asking the same question to the chatbot in each scenario:
+
+```
+List five analogs of type active power
+```
+
+## Scenario 1: - with instructions, with pragmatics
+
+```
+================================ Human Message =================================
+List five analogs of type active power
+================================== Ai Message ==================================
+Tool Calls:
+  sparql_query (call_LEtlfsy7tPU42Lid96gy3VcH)
+ Call ID: call_LEtlfsy7tPU42Lid96gy3VcH
+  Args:
+    query: SELECT ?analog ?name WHERE {
+  ?analog a cim:Analog .
+  ?analog cim:Measurement.measurementType ?type .
+  FILTER(?type = "ThreePhaseActivePower" || ?type = "ThreePhaseActivePower-Flow-Estimated")
+  ?analog cim:IdentifiedObject.name ?name .
+} LIMIT 5
+```
+## Scenario 2: without instructions, with pragmatics
+
+```
+================================ Human Message =================================
+List five analogs of type active power
+================================== Ai Message ==================================
+Tool Calls:
+  sparql_query (call_KZdWU6r7lDKGOPnmaSxxe1Z2)
+ Call ID: call_KZdWU6r7lDKGOPnmaSxxe1Z2
+  Args:
+    query: SELECT ?analog ?name WHERE {
+  ?analog a cim:Analog .
+  ?analog cim:Measurement.measurementType ?type .
+  FILTER(CONTAINS(LCASE(?type), "activepower"))
+  ?analog cim:IdentifiedObject.name ?name .
+} LIMIT 5
+```
+
+## Scenario 3: without instructions, without pragmatics   
+
+```
+================================ Human Message =================================
+List five analogs of type active power
+================================== Ai Message ==================================
+Tool Calls:
+  sparql_query (call_7l1FKijjATnBawDHuzrq0iJj)
+ Call ID: call_7l1FKijjATnBawDHuzrq0iJj
+  Args:
+    query: SELECT ?analog ?name WHERE {
+  ?analog a cim:Analog .
+  ?analog cim:Measurement.measurementType ?type .
+  FILTER(CONTAINS(LCASE(?type), "activepower"))
+  ?analog cim:IdentifiedObject.name ?name .
+} LIMIT 5
+```
+
+## Conclusion
+
+the bot performs differntly in sceanrio 1. The query is more precise 
+and looks specificaly for the values states in the pargmatcsi
+
+```
+FILTER(?type = "ThreePhaseActivePower" || ?type = "ThreePhaseActivePower-Flow-Estimated")
+```
+
+This validates that it pays special attention to the instructions in `cims:pragmatics` 
+
+
+
+
+
+  
