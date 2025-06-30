@@ -242,7 +242,7 @@ To evaluate the ability of the LLM to properly resolve which properties to use w
 # `cims:pragmatics` custom instructions
 
 Comparing chatbot behaviour with and without `cims:pragmatics` 
-and speacial instructions in the prompt.
+and special instructions in the prompt.
 
 The prompt instructions to use pragmatics are:
 ```
@@ -321,8 +321,8 @@ Tool Calls:
 
 ## Conclusion
 
-the bot performs differntly in sceanrio 1. The query is more precise 
-and looks specificaly for the values states in the pargmatcsi
+the bot performs differently in scenario 1. The query is more precise 
+and looks specifically for the values states in the pragmatics
 
 ```
 FILTER(?type = "ThreePhaseActivePower" || ?type = "ThreePhaseActivePower-Flow-Estimated")
