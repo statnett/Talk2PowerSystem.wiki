@@ -66,11 +66,16 @@ You can see this in GraphDB> Explore> Class Hierarchy, e.g. here's the one for [
 
 Resources without `name` and `mRID` include enumerations and simpler "value objects" like `PositionPoint`, `DiagramPositionPoint`, `SvVoltage`, etc
 
-#### Retrieval_search (or N-Shot tool) TODO
-we index the train and de splits [GraphDB Retrieval Connector plugin](https://graphdb.ontotext.com/documentation/11.0/retrieval-graphdb-connector.html) we index the train and dev splits of the Q&A dataset into a vector store to allow the agent to query it for similar questions and SPARQL queries
-#### Retrieve time series TODO
-. The time series can be filtered using the `mrid` argument. The value can be a single mrid or a list of multiple mrids. The time series can also be limited using the `limit` parameter with default value of `25`. Limit of `-1` means to return all time series.
-#### Retrieve datapoints (or N-Shot tool) TODO
+#### Sample SPARQL queries (or N-Shot) tool
+
+We index all questions from all templates from the train and dev splits of the Q&A dataset into a vector store using [GraphDB Retrieval Connector plugin](https://graphdb.ontotext.com/documentation/11.0/retrieval-graphdb-connector.html).The parameters in the questions are replaced with placeholders. For example, `$ObjectIdentity(0, cim:SubGeographicalRegion)` is replaced with `<SubGeographicalRegion>` and `$ValueFilter(cim:GeneratingUnit, cim:GeneratingUnit.maxOperatingP, xsd:float)` - with `<float>`
+
+#### Retrieve time series tool
+
+The time series can be filtered using the `mrid` argument. The value can be a single mrid or a list of multiple mrids. The time series can also be limited using the `limit` parameter with default value of `25`. Limit of `-1` means to return all time series.
+
+#### Retrieve datapoints tool
+
 The `external_id` is a mandatory argument, and it value must be a single external ID or a list of multiple IDs. `start` and `end` arguments are used to filter datapoints based on the timestamp. `aggregates` and `granularity` allow for retrieving of aggregation statistics over the datapoints. `limit` can be used to limit the results, if the query is not an aggregate query.
 
 #### Now tool
