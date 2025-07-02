@@ -1,3 +1,7 @@
+---
+date: 6-Jun-2025
+author: Vladimir Alexiev
+---
 
 LLM's short term memory (token space) is limited, so a problem that often needs to be tackled is how to simplify an ontology to present it to an LLM.
 Even if it all fits in memory, long and badly presented ontologies run a high risk of the LLM getting confused or forgetting things in the middle.
@@ -193,6 +197,7 @@ prefix dc:   <http://purl.org/dc/elements/1.1/>
 prefix geo:  <http://www.opengis.net/ont/geosparql#>
 prefix org:  <http://www.w3.org/ns/org#>
 prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix unit: <http://qudt.org/vocab/unit/>
 insert data {}
 ```
 Notes:
