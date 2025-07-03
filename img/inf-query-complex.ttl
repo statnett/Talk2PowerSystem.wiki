@@ -1,0 +1,21 @@
+
+<sub1> a cim:Substation; cim:IdentifiedObject.name "ARENDAL".
+<sub1> cim:EquipmentContainer.Equipments _:b1.
+<sub1> cim:Substation.VoltageLevels      _:b1.
+<sub1> cim:VoltageLevel.Bays             _:b1.
+_:b1 :transitive _:b1.
+_:b1 cim:ConductingEquipment.Terminals [cim:Terminal.ConnectivityNode [cim:ConnectivityNode.Terminals [ cim:Terminal.ConductingEquipment [cim:Equipment.EquipmentContainer <line>]]]].
+
+<line> a cim:Line; cim:IdentifiedObject.name "lineName".
+
+<sub2> a cim:Substation; cim:IdentifiedObject.name "sub2Name".
+<sub2> cim:EquipmentContainer.Equipments _:b2.
+<sub2> cim:Substation.VoltageLevels      _:b2.
+<sub2> cim:VoltageLevel.Bays             _:b2.
+_:b2 :transitive _:b2.
+_:b2 cim:ConductingEquipment.Terminals [cim:Terminal.ConnectivityNode [cim:ConnectivityNode.Terminals [ cim:Terminal.ConductingEquipment [cim:Equipment.EquipmentContainer <line>]]]].
+
+<sub1> :different <sub2>.
+
+####################
+<sub1> puml:right-none <sub2>.

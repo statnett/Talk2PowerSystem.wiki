@@ -9,10 +9,10 @@ Consider this [Demo1](Demo1) question:
 - **Q1.3 Substation Connectivity** "List all substations that are connected via an AC-line or a DC line to substation named XYZ".
 
 The query for it looks like this: (saved query `Q3`)
-at https://cim.ontotext.com/graphdb, user "readonly", password "1234567890":
+at https://cim.ontotext.com/graphdb (no login required):
 
 ```sparql
-PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
 select ?sub1Name ?lineName ?sub2Name {
   {select distinct * {
@@ -56,7 +56,7 @@ I also asked it to simplify:
 - Reasoned for 15 seconds: Breaking down the query, Mapping connections, Simplifying the SPARQL query, Streamlining the query, Mapping connections, Refining the SPARQL query, Enhancing query clarity
 
 ```sparql
-PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
 SELECT DISTINCT ?sub1Name ?lineName ?sub2Name
 WHERE {
   ?sub1 a cim:Substation ;
@@ -104,10 +104,10 @@ Assume a namespace `cimr:` (CIM Extensions):
 
 ## Aside: ASHRAE/Bricks Connections
 
-If you think CIM has a complex connection model, 
+If you think CIM has a complex connection model,
 consider the [ASHRAE 223p standard](https://docs.open223.info/explanation/223_overview.html#topology) that has an even more elaborate connection model.
 The same is referenced in the [Bricks Schema](https://docs.brickschema.org/modeling/connections.html) that has a simpler model.
-ASHRAE 223p and Bricks are used in Building Management Systems to describe 
+ASHRAE 223p and Bricks are used in Building Management Systems to describe
 producers (eg a heater), consumers (eg a radiator), flows, sensors, actuators, and the connections between them.
 
 `cnx` is the basic asserted (symmetric) relation, and all relations on the following figure can be inferred from it:
@@ -129,10 +129,10 @@ Here we enable the above and add:
 - `owl:SymmetricProperty`: `cimr:connectedTo, cimr:connectedThroughPart` are declared symmetric,
   but we don't need this reasoning since the respective property chains are already symmetric.
 
-We use a custom ruleset [owl2-rl-optimized](https://github.com/statnett/Talk2PowerSystem/blob/main/cim_owl2-rl-optimized.pie) 
-(see [GDB doc](https://graphdb.ontotext.com/documentation/10.8/rules-optimisations.html#hints-on-optimizing-graphdb-s-rulesets))
+We use a custom ruleset [cim_owl2-rl-optimized](https://github.com/statnett/Talk2PowerSystem/blob/main/load/resources/cim_owl2-rl-optimized.pie)
+(see [GDB doc](https://graphdb.ontotext.com/documentation/11.0/rules-optimisations.html#consider-specialized-property-constructs))
 Which is:
-- optimised to remove tautologies (see [#93](https://github.com/statnett/Talk2PowerSystem_PM/issues/93)) 
+- optimised to remove tautologies (see [#93](https://github.com/statnett/Talk2PowerSystem_PM/issues/93))
 - uses a more efficient `transitiveOver` rule (see [here](https://graphdb.ontotext.com/documentation/11.0/rules-optimisations.html#transitiveover))
 - can further be optimized by using more custom rules (e.g. fixed-arity property chains, instead of chains represented with `rdf:List`).
 
@@ -142,11 +142,10 @@ This query can be used to load and use it directly.
 PREFIX sys: <http://www.ontotext.com/owlim/system#>
 INSERT DATA {
     <_:cim-owl-rl-optimised> sys:addRuleset <https://raw.githubusercontent.com/statnett/Talk2PowerSystem/refs/heads/main/cim_owl2-rl-optimized.pie> .
-    [] sys:defaultRuleset "cim-owl-rl-optimised". 
+    [] sys:defaultRuleset "cim-owl-rl-optimised".
     [] sys:reinfer [].
 }
-```            
-
+```
 
 ## Discussion and Prior Examples
 Statnett:
@@ -169,7 +168,7 @@ References:
 - [Large-scale Reasoning with a Complex Cultural Heritage Ontology (CIDOC CRM). ](https://ceur-ws.org/Vol-1117/paper8.pdf)[Alexiev, V.](https://rawgit2.com/VladimirAlexiev/my/master/index.html); Manov, D.; Parvanova, J.; and Petrov, S. In Workshop Practical Experiences with CIDOC CRM and its Extensions (CRMEX 2013) at TPDL 2013, volume 1117, Valetta, Malta, September 2013. CEUR WS [Paper](https://ceur-ws.org/Vol-1117/paper8.pdf)   [slides](https://rawgit2.com/VladimirAlexiev/my/master/pubs/Alexiev2013-CRM-reasoning-slides.ppt)   [preprint](https://rawgit2.com/VladimirAlexiev/my/master/pubs/Alexiev2013-CRM-reasoning.pdf)
 - [Implementing CIDOC CRM Search Based on Fundamental Relations and OWLIM Rules. ](https://rawgit2.com/VladimirAlexiev/my/master/pubs/Alexiev2012-CRM-FR-search.pdf)[Alexiev, V.](https://rawgit2.com/VladimirAlexiev/my/master/index.html) In Workshop on Semantic Digital Archives (SDA 2012), part of International Conference on Theory and Practice of Digital Libraries (TPDL 2012), volume 912, Paphos, Cyprus, September 2012. CEUR WS [Paper](https://rawgit2.com/VladimirAlexiev/my/master/pubs/Alexiev2012-CRM-FR-search.pdf)   [slides](https://rawgit2.com/VladimirAlexiev/my/master/pubs/Alexiev2012-CRM-Search-presentation.pdf)   [published](https://ceur-ws.org/Vol-912/paper8.pdf)
 - [FR Implementation](https://confluence.ontotext.com/display/ResearchSpace/FR+Implementation) (in an old Confluence, so don't mind the security warning).
-  In particular I extract the rules from the page, and implemented an expander from a shorthand form
+  In particular I extracted the rules from the text, and implemented an expander from a shorthand form
 ```
 p <ptop:transitiveOver> q; x p y; y q z => x p z
 ```
@@ -181,18 +180,18 @@ y q z
 --------
 x p z
 ```
-- [FR Dependency Graph](https://confluence.ontotext.com/display/ResearchSpace/FR+Implementation#FRImplementation-FRDependencyGraph) of relation dependencies (of course derived from the page!). It shows me that I don't have dependency loops, and have not mistyped a relation (no disconnected parts)
+- [FR Dependency Graph](https://github.com/VladimirAlexiev/my/blob/master/pubs/BritishMuseum-CRM-Fundamental-Relations/README.md#fr-dependency-graph) of relation dependencies (of course derived from the text!). It shows me that I don't have dependency loops, and have not mistyped a relation (no disconnected parts)
 
-What I learned since is that it's better to use more generic rule structures; and push the domain-specifics into axioms. 
+What I learned since is that it's better to use more generic rule structures; and push the domain-specifics into axioms.
 This gives various ideas how to use specialized rule constructs while keeping domain-specific stuff in axioms (not to overload the rules file with domain-specific terminology):
 - [Extending OWL2 Property Constructs with OWLIM Rules](https://rawgit2.com/VladimirAlexiev/my/master/pubs/extending-owl2/index.html). Alexiev, V. Technical Report Ontotext Corp, September 2014.
 
 The recent ASHRAE 233P standard has a lot of connectivity stuff (about buildings) that we can use as inspiration.
 
 ## Implementing Reasoning
-Load the [cimex.ttl](https://rawgit2.com/statnett/Talk2PowerSystem/main/demo1/cimex.ttl) ontology.
+Load the [cimr.ttl](https://github.com/statnett/Talk2PowerSystem/blob/main/load/resources/cimr.ttl) ontology.
 
-Since initially we had the default Graphdb reasoning (`rdfs-polus-optimized`), we use dynamic rule switching:
+Since initially we had the default Graphdb reasoning (`rdfs-plus-optimized`), we use dynamic rule switching:
 ```sparql
 prefix sys: <http://www.ontotext.com/owlim/system#>
 insert data {
@@ -213,10 +212,10 @@ We now check how much that increases inferred props (expansion ratio).
 Hover over the repo name (top-right corner) and check the triple counts:
 - The basic CIM ontologies use RDFS subclass, OWL inverse; CIM requires subclass but not inverse; but we had both.
   - triples: 63.5k explicit, 17.6k inferred, 81.2k total: 1.28x expansion
-- `cimex` uses RDFS subclass and subproperty, OWL inverse, transitive, propertyChainAxiom (`owl-rl2-optimized` reasoning).
+- `cimr` uses RDFS subclass and subproperty, OWL inverse, transitive, propertyChainAxiom (`owl-rl2-optimized` reasoning).
   - triples: 63.5k explicit, 60.4k inferred, 124k  total: 1.95x expansion
 
-Typical expansion ratios are 1.15-1.20, but 1.95 is not too much. 
+Typical expansion ratios are 1.15-1.20, but 1.95 is not too much.
 Doubling the KG size will add only a few percent to querying times.
 Nevertheless, we could think about tightening up the derived subproperties to exclude some inferences that we don't need.
 

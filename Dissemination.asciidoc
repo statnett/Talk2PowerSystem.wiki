@@ -76,9 +76,12 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 ** Ontology Simplification for Easier NLQ
 ** Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM
 
+* DONE: Project presentation at CORESO, Svein Olsen.
+  There are 2 major RCCs that may be interested to join the project
+
 === Jul 2025
 
-* Present at NorwAI initiative (Statnett is a member)
+* Present at NorwAI initiative (Statnett is a member). The Statnett rep is from the Data Science department. Contact: Till.Lech@sintef.no (NorwAI innovation manager)
 
 === Oct 2025
 

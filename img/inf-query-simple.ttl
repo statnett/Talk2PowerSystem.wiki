@@ -1,0 +1,7 @@
+<sub1> a cim:Substation; cim:IdentifiedObject.name "ARENDAL"; cimr:connectedThroughPart <line>.
+<line> a cim:Line; cim:IdentifiedObject.name "lineName".
+<sub2> a cim:Substation; cim:IdentifiedObject.name "sub2Name"; cimr:connectedThroughPart <line>.
+<sub1> :different <sub2>.
+
+####################
+<sub1> puml:right-none <sub2>.

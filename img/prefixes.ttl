@@ -1,0 +1,5 @@
+@base         <https://example.org/> .
+@prefix :     <https://example.org/ontology/> .
+@prefix cim:  <https://cim.ucaiug.io/ns#> .
+@prefix cimr: <https://cim.ucaiug.io/rules#> .
+@prefix puml: <http://plantuml.com/ontology#> .

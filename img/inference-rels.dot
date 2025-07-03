@@ -1,0 +1,15 @@
+digraph g {
+ node [shape=plain]
+
+{"cim:EquipmentContainer.Equipments" "cim:Substation.VoltageLevels" "cim:VoltageLevel.Bays"} -> "cimr:hasPart"
+"cimr:hasPart" -> "cimr:isPart"
+{"cim:Terminal.ConductingEquipment" "cim:Terminal.AuxiliaryEquipment"} -> "cimr:Terminal.Equipment"
+"cimr:Terminal.Equipment" -> "cimr:Equipment.Terminals"
+"cimr:hasPart" -> "cimr:hasPartTransitive"
+"cimr:hasPartTransitive" -> "cimr:isPartTransitive"
+{"cim:ConductingEquipment.Terminals" "cim:Terminal.ConnectivityNode" "cim:ConnectivityNode.Terminals" "cim:Terminal.ConductingEquipment"} -> "cimr:connectedTo"
+"cimr:connectedTo" -> "cimr:connectedTo"
+{"cimr:hasPartTransitive" "cimr:connectedTo" "cimr:isPartTransitive"} -> "cimr:connectedThroughPart"
+"cimr:connectedThroughPart" -> "cimr:connectedThroughPart"
+
+}

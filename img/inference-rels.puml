@@ -1,0 +1,64 @@
+﻿@startuml
+hide circles
+hide empty members
+hide stereotype
+left to right direction
+skinparam class {
+  BackgroundColor<<explicit>> white
+  BackgroundColor<<inferred>> lightgray
+}
+
+class cim_ConductingEquipment_Terminals   as "cim:ConductingEquipment.Terminals"
+class cim_ConnectivityNode_Terminals      as "cim:ConnectivityNode.Terminals"
+class cim_EquipmentContainer_Equipments   as "cim:EquipmentContainer.Equipments"
+class cim_Substation_VoltageLevels        as "cim:Substation.VoltageLevels"
+class cim_Terminal_AuxiliaryEquipment     as "cim:Terminal.AuxiliaryEquipment"
+class cim_Terminal_ConductingEquipment    as "cim:Terminal.ConductingEquipment"
+class cim_Terminal_ConnectivityNode       as "cim:Terminal.ConnectivityNode"
+class cim_VoltageLevel_Bays               as "cim:VoltageLevel.Bays"
+class cimr_Equipment_Terminals            as "cimr:Equipment.Terminals"
+class cimr_Terminal_Equipment             as "cimr:Terminal.Equipment"
+class cimr_connectedThroughPart           as "cimr:connectedThroughPart"
+class cimr_connectedTo                    as "cimr:connectedTo"
+class cimr_hasPart                        as "cimr:hasPart"
+class cimr_hasPartTransitive              as "cimr:hasPartTransitive"
+class cimr_isPart                         as "cimr:isPart"
+class cimr_isPartTransitive               as "cimr:isPartTransitive"
+
+class cim_ConductingEquipment_Terminals   <<explicit>> 
+class cim_ConnectivityNode_Terminals      <<explicit>> 
+class cim_EquipmentContainer_Equipments   <<explicit>> 
+class cim_Substation_VoltageLevels        <<explicit>> 
+class cim_Terminal_AuxiliaryEquipment     <<explicit>> 
+class cim_Terminal_ConductingEquipment    <<explicit>> 
+class cim_Terminal_ConnectivityNode       <<explicit>> 
+class cim_VoltageLevel_Bays               <<explicit>> 
+class cimr_Equipment_Terminals            <<inferred>> 
+class cimr_Terminal_Equipment             <<inferred>> 
+class cimr_connectedThroughPart           <<inferred>> 
+class cimr_connectedTo                    <<inferred>> 
+class cimr_hasPart                        <<inferred>> 
+class cimr_hasPartTransitive              <<inferred>> 
+class cimr_isPart                         <<inferred>> 
+class cimr_isPartTransitive               <<inferred>> 
+
+cim_EquipmentContainer_Equipments  --> cimr_hasPart              #blue  : sub
+cim_Substation_VoltageLevels       --> cimr_hasPart              #blue  : sub
+cim_VoltageLevel_Bays              --> cimr_hasPart              #blue  : sub
+cimr_hasPart                       -   cimr_isPart               #black : inv
+cim_Terminal_ConductingEquipment   --> cimr_Terminal_Equipment   #blue  : sub
+cim_Terminal_AuxiliaryEquipment    --> cimr_Terminal_Equipment   #blue  : sub
+cimr_Terminal_Equipment            -   cimr_Equipment_Terminals  #black : inv
+cimr_hasPart                       --> cimr_hasPartTransitive    #red   : sub+trans
+cimr_hasPartTransitive             -   cimr_isPartTransitive     #black : inv
+cim_ConductingEquipment_Terminals  --> cimr_connectedTo          #green : pp
+cim_Terminal_ConnectivityNode      --> cimr_connectedTo          #green : pp
+cim_ConnectivityNode_Terminals     --> cimr_connectedTo          #green : pp
+cim_Terminal_ConductingEquipment   --> cimr_connectedTo          #green : pp
+cimr_connectedTo                   -   cimr_connectedTo          #black : sym
+cimr_hasPartTransitive             --> cimr_connectedThroughPart #green : pp
+cimr_connectedTo                   --> cimr_connectedThroughPart #green : pp
+cimr_isPartTransitive              --> cimr_connectedThroughPart #green : pp
+cimr_connectedThroughPart          -   cimr_connectedThroughPart #black : sym
+
+@enduml
