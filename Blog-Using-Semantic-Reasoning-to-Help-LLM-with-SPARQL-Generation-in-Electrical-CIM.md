@@ -3,6 +3,7 @@ date: 27-Jun-2025
 author: Vladimir Alexiev
 title: Using Semantic Reasoning to Help LLM with SPARQL Generation in the Electrical CIM
 ---
+
 # Contents
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
@@ -52,7 +53,7 @@ This is a great case showcasing the benefits of using semantic reasoning to make
 # Difficult Query
 
 Consider the question "List all substations that are connected via an AC-line to substation ARENDAL".
-One way to implement it is with the following query (https://cim.ontotext.com/graphdb/sparql (no login required):
+One way to implement it is with the following query (https://cim.ontotext.com/graphdb/sparql, no login required):
 
 ```sparql
 PREFIX cim: <https://cim.ucaiug.io/ns#>
@@ -63,14 +64,16 @@ select ?sub1Name ?lineName ?sub2Name {
     ?sub1 a cim:Substation;
       cim:IdentifiedObject.name ?sub1Name;
       (cim:EquipmentContainer.Equipments|cim:Substation.VoltageLevels|cim:VoltageLevel.Bays)+ / # equipment in ?sub1
-      cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode / cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment / # connected to segment
+      cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode /
+        cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment / # connected to segment
       cim:Equipment.EquipmentContainer ?line. # part of ?line
     ?line a cim:Line; cim:IdentifiedObject.name ?lineName}}
   {select distinct * {
     ?sub2 a cim:Substation;
       cim:IdentifiedObject.name ?sub2Name;
       (cim:EquipmentContainer.Equipments|cim:Substation.VoltageLevels|cim:VoltageLevel.Bays)+ / # equipment in ?sub2
-      cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode / cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment / # connected to segment
+      cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode /
+        cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment / # connected to segment
       cim:Equipment.EquipmentContainer ?line}}
   filter(?sub1 != ?sub2)
 }
@@ -82,15 +85,15 @@ This is a correct and fast query (takes 0.1s) but it's overly complicated to be 
 
 I didn't dare try to ask an LLM to generate it, but LLM (GPT o1) is pretty good at explaining the query:
 - Q: what does this query do?
-  - **Highlighting the query's actions**
+  - **Highlighting the query's actions**:
     The SPARQL query starts by identifying `sub1` by the name "ARENDAL" and traces through its related equipment. Then, it finds lines connected to `sub1`, storing the line name. A similar process follows for `sub2`.
-    - **Synthesizing line connections**
+  - **Synthesizing line connections**:
     The query pairs `sub1` and `sub2` sharing the same `line`. It starts with "ARENDAL," finding all substations connected to lines associated with "ARENDAL" and then makes pairwise connections.
   - A: This query finds all transmission lines that connect the substation named "ARENDAL" to any other substation, returning the names of "ARENDAL", the shared line, and the second substation.
 
 ## Human Explanation
 
-When I was explaning the query, first I wrote things that are very similar to what the LLM explanation:
+When I was explaning the query, first I wrote things that are very similar to the LLM's explanation:
 - The first subquery finds equipment in substation `?sub1` that is connected to a segment of a `?line`
 - The second subquery finds another substation `?sub2` that is connected in the same way to `?line`
 
@@ -103,7 +106,8 @@ it would also provide deeper explanation.)
 - `Equipments` are connected through their `Terminals`, by using a `ConnectivityNode`.
   So we need a property path like this (CIM has inverses for every relation):
 ```
-cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode / cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment
+cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode /
+  cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment
 ```
 - We can use `sesame:directType` to access only the leaf-level (concrete) classes of resources.
   But in this case since we check with concrete classes, using `rdf:type` (aliased as `a`) gives the same result
@@ -159,7 +163,8 @@ It does DISTINCT at the end only, not for each subquery.
 ## Difficult Query Diagram
 
 The following shows the graph patterns of the complex query.
-The property paths navigate through some blank nodes (i.e. nodes that we don't care about).
+The property paths navigate through some blank nodes (i.e. nodes that we don't care about),
+and you see how deep are the graph patterns.
 
 ![](img/inf-query-complex.png)
 

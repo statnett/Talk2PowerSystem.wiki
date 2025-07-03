@@ -18,4 +18,6 @@ _:b2 cim:ConductingEquipment.Terminals [cim:Terminal.ConnectivityNode [cim:Conne
 <sub1> :different <sub2>.
 
 ####################
-<sub1> puml:right-none <sub2>.
+<sub1> puml:right-none-red <sub2>.
+_:b1   puml:red            _:b1.
+_:b2   puml:red            _:b2.

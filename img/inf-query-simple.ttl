@@ -4,4 +4,4 @@
 <sub1> :different <sub2>.
 
 ####################
-<sub1> puml:right-none <sub2>.
+<sub1> puml:right-none-red <sub2>.
