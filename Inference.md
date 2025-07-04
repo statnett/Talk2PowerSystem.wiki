@@ -117,7 +117,8 @@ producers (eg a heater), consumers (eg a radiator), flows, sensors, actuators, a
 ASHRAE inference is implemented using SHACL Rules (Triple and SPARQL rules) as discussed in [data-shapes#343](https://github.com/w3c/data-shapes/issues/343).
 How this could be implemented efficiently is discussed in [data-shapes#347](https://github.com/w3c/data-shapes/issues/347).
 
-## Inference
+# Inference
+
 [Inst4CIM-KG section Reasoning](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdfs-improved#reasoning) discusses what reasoning is appropriate with CIM.
 - CIM defines `rdfs:subClassOf` reasoning and SHACL should rely on it.
 - CIM defines `owl:inverseOf` (all CIM relations have inverses) but doesn't rely on it.
