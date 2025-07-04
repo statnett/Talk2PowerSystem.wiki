@@ -299,11 +299,54 @@ Of course, this is a matter of preference.
 Telemark-120 includes some useful data that unfortunately is not in RDF.
 
 ## Time-series Data
-[Schedule/2022/03/30](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/Schedule/2022/03/30)
-
+[Schedule/2022/03/30](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/Schedule/2022/03/30) are mere JSON, not JSONLD.
 
 ## GeoJson Data
-This includes Geospatial data, but not yet as GeoSPARQL (rather, as GeoJSON)
+
+Telemark-120 includes Geospatial data in GeoJSON:
+- `Telemark-120-MV1_GL.geojson`: point coordinates of medium-voltage Substations (eg L ARENDAL, L ENGENE-NEDENES, L T_ENGENE-ENGENE)
+- `Telemark-120-LV1_GL.geojson`: point coordinates of low-voltage Substations (eg "TELEMA2 04 CB4")
+- `Telemark-120-WattApp-GL.geojson`: Geospatial GridCapacity MAS1: 
+  geometry and CapacitySchedule of the "Sandefjord business and industry area", 
+  which is described as a [cim:Feeder](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61970/Base/Core/Feeder/) 
+  "A collection of equipment for organizational purposes, used for grouping distribution resources. The organization a feeder does not necessarily reflect connectivity or current operation state"
+
+In addition to GeoJSON, this is also valid JSON-LD, but it has a variety of problems:
+- [CIM4NoUtility#364 problems in geojson files and CapacitySchedule](https://github.com/3lbits/CIM4NoUtility/issues/364) shows how to convert, and describes the problems we found
+- [PR CIM4NoUtility#368](https://github.com/3lbits/CIM4NoUtility/pull/368/) converts all files to trig/ttl.
+  You can see the [3 ttl files in question in this commit](https://github.com/3lbits/CIM4NoUtility/pull/368/commits/163e9b216ac7447c0eb939da3cfba3603ba3b78e?file-filters%5B%5D=.ttl&show-viewed-files=true).
+
+A synthetic example assembled from `Telemark-120-LV1_GL.ttl` and `Telemark-120-WattApp-GL.ttl`:
+```ttl
+<urn:uuid:99790ba1-4bb2-4960-ade7-34d245740654> a dcat:Dataset, geojson:FeatureCollection ;
+  geojson:features [
+    a geojson:Feature ;
+    geojson:geometry <urn:uuid:0003ba83-a884-e74b-b89e-eb26079a7f57> ;
+    geojson:properties <urn:uuid:681a1e63-5a55-11eb-a658-74e5f963e191> ;
+  ],
+  <urn:uuid:58aee5a8-0cd9-467e-b5e7-180ac161d9b8>.
+
+<urn:uuid:0003ba83-a884-e74b-b89e-eb26079a7f57> a geojson:Point ;
+  geojson:coordinates ( 8.6423E0 5.8507E1 ) .
+
+<urn:uuid:58aee5a8-0cd9-467e-b5e7-180ac161d9b8> a geojson:Feature ;
+  geojson:geometry [
+    a geojson:Polygon ;
+    geojson:coordinates ( ( ( 1.0229E1 5.9247E1 ) ( 1.0184E1 5.92E1 ) ( 1.0143E1 5.9139E1 )
+      ( 1.0202E1 5.9138E1 ) ( 1.0276E1 5.9161E1 ) ( 1.0311E1 5.9229E1 ) ( 1.0229E1 5.9247E1 ) ) ) ;
+  ] ;
+  geojson:properties <urn:uuid:4e51e598-8948-4c85-b151-f44ffddc5545> .
+
+<urn:uuid:681a1e63-5a55-11eb-a658-74e5f963e191> a cim:Substation ;
+  cim:IdentifiedObject.name "L FROLAND" .
+
+<urn:uuid:4e51e598-8948-4c85-b151-f44ffddc5545> a cim:Feeder ;
+  cim:IdentifiedObject.description "Sandefjord business and industry area"@en .
+```
+
+It's not our job to fix these problems, but we need to fix 2 things:
+- Load the files to a named graphs, same as the `dcat:Dataset` URN
+- Convert to GeoSPARQL WKT. TODO: make a model how to do it
 
 # Data Statistics
 - https://cim.ontotext.com/graphdb/sparql
