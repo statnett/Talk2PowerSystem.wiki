@@ -129,6 +129,10 @@ Here we enable the above and add:
 - `owl:SymmetricProperty`: `cimr:connectedTo, cimr:connectedThroughPart` are declared symmetric,
   but we don't need this reasoning since the respective property chains are already symmetric.
 
+## Implementing Reasoning
+
+Load the [cimr.ttl](https://github.com/statnett/Talk2PowerSystem/blob/main/load/resources/cimr.ttl) ontology.
+
 We use a custom ruleset [cim_owl2-rl-optimized](https://github.com/statnett/Talk2PowerSystem/blob/main/load/resources/cim_owl2-rl-optimized.pie)
 (see [GDB doc](https://graphdb.ontotext.com/documentation/11.0/rules-optimisations.html#consider-specialized-property-constructs))
 Which is:
@@ -141,9 +145,48 @@ This query can be used to load and use it directly.
 ```sparql
 PREFIX sys: <http://www.ontotext.com/owlim/system#>
 INSERT DATA {
-    <_:cim-owl-rl-optimised> sys:addRuleset <https://raw.githubusercontent.com/statnett/Talk2PowerSystem/refs/heads/main/cim_owl2-rl-optimized.pie> .
-    [] sys:defaultRuleset "cim-owl-rl-optimised".
+    <_:cim-owl-rl-optimised> sys:addRuleset <https://raw.githubusercontent.com/statnett/Talk2PowerSystem/refs/heads/main/load/resources/cim_owl2-rl-optimized.pie> .
+    [] sys:defaultRuleset "cim-owl-rl-optimised". 
     [] sys:reinfer [].
+}
+```
+
+Check that the correct ruleset is activated:
+
+```sparql
+prefix sys: <http://www.ontotext.com/owlim/system#>
+SELECT ?state ?ruleset {
+    ?state sys:listRulesets ?ruleset
+}
+```
+
+We now check how much that increases inferred props (expansion ratio).
+Hover over the repo name (top-right corner) and check the triple counts:
+- The basic CIM ontologies use RDFS subclass, OWL inverse; CIM requires subclass but not inverse; but we had both.
+  - triples: 63.5k explicit, 17.6k inferred, 81.2k total: 1.28x expansion
+- `cimr` uses RDFS subclass and subproperty, OWL inverse, transitive, propertyChainAxiom (`owl-rl2-optimized` reasoning).
+  - triples: 63.5k explicit, 60.4k inferred, 124k  total: 1.95x expansion
+
+Typical expansion ratios are 1.15-1.20, but 1.95 is not too much.
+Doubling the KG size will add only a few percent to querying times.
+Nevertheless, we could think about tightening up the derived subproperties to exclude some inferences that we don't need.
+
+# Simplified Query
+
+After adding `cimr:` derived props, the query becomes much simpler (saved query `Q3-simple`):
+
+```sparql
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
+PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
+select ?sub1Name ?lineName ?sub2Name {
+    values ?sub1Name {"ARENDAL"}
+    ?sub1 a cim:Substation; cim:IdentifiedObject.name ?sub1Name;
+      cimr:connectedThroughPart ?line.
+    ?line a cim:Line; cim:IdentifiedObject.name ?lineName.
+    ?sub2 a cim:Substation; cim:IdentifiedObject.name ?sub2Name;
+      cimr:connectedThroughPart ?line.
+    filter(?sub1 != ?sub2)
 }
 ```
 
@@ -187,53 +230,3 @@ This gives various ideas how to use specialized rule constructs while keeping do
 - [Extending OWL2 Property Constructs with OWLIM Rules](https://rawgit2.com/VladimirAlexiev/my/master/pubs/extending-owl2/index.html). Alexiev, V. Technical Report Ontotext Corp, September 2014.
 
 The recent ASHRAE 233P standard has a lot of connectivity stuff (about buildings) that we can use as inspiration.
-
-## Implementing Reasoning
-Load the [cimr.ttl](https://github.com/statnett/Talk2PowerSystem/blob/main/load/resources/cimr.ttl) ontology.
-
-Since initially we had the default Graphdb reasoning (`rdfs-plus-optimized`), we use dynamic rule switching:
-```sparql
-prefix sys: <http://www.ontotext.com/owlim/system#>
-insert data {
-    [] sys:addRuleset "owl2-rl-optimized".
-    [] sys:defaultRuleset "owl2-rl-optimized".
-    [] sys:reinfer [].
-}
-```
-Check that the correct ruleset is activated:
-```sparql
-prefix sys: <http://www.ontotext.com/owlim/system#>
-SELECT ?state ?ruleset {
-    ?state sys:listRulesets ?ruleset
-}
-```
-
-We now check how much that increases inferred props (expansion ratio).
-Hover over the repo name (top-right corner) and check the triple counts:
-- The basic CIM ontologies use RDFS subclass, OWL inverse; CIM requires subclass but not inverse; but we had both.
-  - triples: 63.5k explicit, 17.6k inferred, 81.2k total: 1.28x expansion
-- `cimr` uses RDFS subclass and subproperty, OWL inverse, transitive, propertyChainAxiom (`owl-rl2-optimized` reasoning).
-  - triples: 63.5k explicit, 60.4k inferred, 124k  total: 1.95x expansion
-
-Typical expansion ratios are 1.15-1.20, but 1.95 is not too much.
-Doubling the KG size will add only a few percent to querying times.
-Nevertheless, we could think about tightening up the derived subproperties to exclude some inferences that we don't need.
-
-# Simplified Query
-
-After adding `cimr:` derived props, the query becomes much simpler (saved query `Q3-simple`):
-
-```sparql
-PREFIX cimr: <https://cim.ucaiug.io/rules#>
-PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
-PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
-select ?sub1Name ?lineName ?sub2Name {
-    values ?sub1Name {"ARENDAL"}
-    ?sub1 a cim:Substation; cim:IdentifiedObject.name ?sub1Name;
-      cimr:connectedThroughPart ?line.
-    ?line a cim:Line; cim:IdentifiedObject.name ?lineName.
-    ?sub2 a cim:Substation; cim:IdentifiedObject.name ?sub2Name;
-      cimr:connectedThroughPart ?line.
-    filter(?sub1 != ?sub2)
-}
-```
