@@ -69,7 +69,7 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 
 * DONE: https://graphwise.ai/practical-approach-to-leveraging-iot-data-energy-sector/[Practical Approach to Leveraging IoT Data in Energy Sector]: shares insights from Tietoevry’s collaborative experience with GraphDB and its Talk to Your Graph interface provided by Graphwise. 20 June 2025
 
-* Blog: Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM.
+* DONE Blog: [Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM](https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Using-Semantic-Reasoning-to-Help-LLM-with-SPARQL-Generation-in-Electrical-CIM)
 
 * DONE: The Graphwise Last Friday webinar on 27 June 2025 presented 3 aspects of the project to the whole company, with a potential audience of over 200 people:
 ** Q&A generation for NLQ evaluation
