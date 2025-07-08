@@ -243,8 +243,8 @@ I want to make sure that
 ```
 find . -iname Telemark-120-*.jsonld -printf "%f\n" | perl -pe 's{Telemark-120-(.*).jsonld}{$1}' |sort> files-Telemark-jsonld.txt
 find . -iname Telemark-120-*.xml    -printf "%f\n" | perl -pe 's{Telemark-120-(.*).xml}{$1}'    |sort> files-Telemark-xml.txt
-find . -iname DIGIN10-30-*.jsonld   -printf "%f\n" | perl -pe 's{DIGIN10-30-(.*).jsonld}{$1}'          > files-DIGIN-jsonld.txt
-find . -iname DIGIN10-30-*.xml      -printf "%f\n" | perl -pe 's{DIGIN10-30-(.*).xml}{$1}'             > files-DIGIN-xml.txt
+find . -iname DIGIN10-30-*.jsonld   -printf "%f\n" | perl -pe 's{DIGIN10-30-(.*).jsonld}{$1}'        > files-DIGIN-jsonld.txt
+find . -iname DIGIN10-30-*.xml      -printf "%f\n" | perl -pe 's{DIGIN10-30-(.*).xml}{$1}'           > files-DIGIN-xml.txt
 ```
 
 A comparison of the file lists shows that is indeed the case.
@@ -295,18 +295,56 @@ We use the `-j` option to junk (don't record) directory names.
 This flattens the archive and makes it easier to peruse.
 Of course, this is a matter of preference.
 
-# Non-RDF Files
-Telemark-120 includes some useful data that unfortunately is not in RDF.
+One more file needs to be loaded after converting from GeoJson to GeoSPARQL (see next):
+```
+Telemark-120-WattApp-GL.ttl
+```
 
-## Time-series Data
-[Schedule/2022/03/30](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/Schedule/2022/03/30) are mere JSON, not JSONLD.
+## Geospatial Data
+Telemark-120 includes 3 kinds of Geospatial data:
+
+CIM PositionPoint:
+```
+grep -c PositionPoint.xPosition */*/*.jsonld */*/*/*.jsonld | grep -v :0
+Grid/CIMJSON-LD/Telemark-120-LV1_GL.jsonld:7
+Grid/CIMJSON-LD/Telemark-120-MV1_GL.jsonld:13
+```
+- Convert to GeoSPARQL WKT using the same model as in [Nordic44#41 Convert Geographical Location to GeoSPAQL](https://github.com/statnett/Nordic44/issues/41#issuecomment-2783008522):
+
+GeoJSON:
+```
+grep -c '"geometry": {' */*/*.geojson | grep -v :0
+Grid/CIMJSON-LD/Telemark-120-LV1_GL.geojson:7
+Grid/CIMJSON-LD/Telemark-120-MV1_GL.geojson:13
+Grid/CIMJSON-LD/Telemark-120-WattApp-GL.geojson:1
+```
+- Ignore the first two files because they are present as CIM PositionPoint, see above
+- Convert `Telemark-120-WattApp-GL.geojson` to GeoSPARQL WKT as per next section
+
+GeoSPARQL:
+```
+grep -c asWKT */*/*.jsonld */*/*/*.jsonld | grep -v :0
+Asset/CIMJSON-LD/AviationObstacle/Telemark-120_AO.jsonld:3
+```
+- Use the values from `asGeoJSON` to overwrite `asWKT`, 
+  adding altitude and using types `POINT Z, LINESTRING Z, POLYGON Z`
+  (see comment in [CIM4NoUtility#337](https://github.com/3lbits/CIM4NoUtility/issues/337#issuecomment-3044664907))
+  - It's best to do this by hand
+  - For example:
+```
+geo:asWKT "LINESTRING Z (8.7007293714585 58.41467201058505 20, 8.7007293 58.414672 20)^^geo:wktLiteral
+```
+- Drop `asGML, asGeoJSON` since GraphDB doesn't support them
+- Load this file to a named graph (same URN as the `dcat:Dataset`)
+ 
 
 ## GeoJson Data
 
-Telemark-120 includes Geospatial data in GeoJSON:
-- `Telemark-120-MV1_GL.geojson`: point coordinates of medium-voltage Substations (eg L ARENDAL, L ENGENE-NEDENES, L T_ENGENE-ENGENE)
-- `Telemark-120-LV1_GL.geojson`: point coordinates of low-voltage Substations (eg "TELEMA2 04 CB4")
-- `Telemark-120-WattApp-GL.geojson`: Geospatial GridCapacity MAS1: 
+Telemark-120 includes some Geospatial data in GeoJSON:
+- We don't need these 2 files because they are also present in 
+- `Telemark-120-MV1_GL.geojson`: point coordinates of 13 medium-voltage Substations (eg L ARENDAL, L ENGENE-NEDENES, L T_ENGENE-ENGENE)
+- `Telemark-120-LV1_GL.geojson`: point coordinates of 7 low-voltage Substations (eg "TELEMA2 04 CB4")
+- `Telemark-120-WattApp-GL.geojson`: 1 Geospatial GridCapacity MAS1: 
   geometry and CapacitySchedule of the "Sandefjord business and industry area", 
   which is described as a [cim:Feeder](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61970/Base/Core/Feeder/) 
   "A collection of equipment for organizational purposes, used for grouping distribution resources. The organization a feeder does not necessarily reflect connectivity or current operation state"
@@ -316,18 +354,11 @@ In addition to GeoJSON, this is also valid JSON-LD, but it has a variety of prob
 - [PR CIM4NoUtility#368](https://github.com/3lbits/CIM4NoUtility/pull/368/) converts all files to trig/ttl.
   You can see the [3 ttl files in question in this commit](https://github.com/3lbits/CIM4NoUtility/pull/368/commits/163e9b216ac7447c0eb939da3cfba3603ba3b78e?file-filters%5B%5D=.ttl&show-viewed-files=true).
 
-A synthetic example assembled from `Telemark-120-LV1_GL.ttl` and `Telemark-120-WattApp-GL.ttl`:
+`Telemark-120-WattApp-GL.ttl` has this:
 ```ttl
-<urn:uuid:99790ba1-4bb2-4960-ade7-34d245740654> a dcat:Dataset, geojson:FeatureCollection ;
-  geojson:features [
-    a geojson:Feature ;
-    geojson:geometry <urn:uuid:0003ba83-a884-e74b-b89e-eb26079a7f57> ;
-    geojson:properties <urn:uuid:681a1e63-5a55-11eb-a658-74e5f963e191> ;
-  ],
-  <urn:uuid:58aee5a8-0cd9-467e-b5e7-180ac161d9b8>.
-
-<urn:uuid:0003ba83-a884-e74b-b89e-eb26079a7f57> a geojson:Point ;
-  geojson:coordinates ( 8.6423E0 5.8507E1 ) .
+<urn:uuid:971c4254-5365-4aaf-8fa6-02658b3f8e05> a dcat:Dataset, geojson:FeatureCollection ;
+  dcterms:description "Geospartial GridCapacity MAS1"@en ;
+  geojson:features <urn:uuid:58aee5a8-0cd9-467e-b5e7-180ac161d9b8> ;
 
 <urn:uuid:58aee5a8-0cd9-467e-b5e7-180ac161d9b8> a geojson:Feature ;
   geojson:geometry [
@@ -337,16 +368,32 @@ A synthetic example assembled from `Telemark-120-LV1_GL.ttl` and `Telemark-120-W
   ] ;
   geojson:properties <urn:uuid:4e51e598-8948-4c85-b151-f44ffddc5545> .
 
-<urn:uuid:681a1e63-5a55-11eb-a658-74e5f963e191> a cim:Substation ;
-  cim:IdentifiedObject.name "L FROLAND" .
-
 <urn:uuid:4e51e598-8948-4c85-b151-f44ffddc5545> a cim:Feeder ;
   cim:IdentifiedObject.description "Sandefjord business and industry area"@en .
 ```
 
-It's not our job to fix these problems, but we need to fix 2 things:
-- Load the files to a named graphs, same as the `dcat:Dataset` URN
-- Convert to GeoSPARQL WKT. TODO: make a model how to do it
+It's not our job to fix all problems, but we need to fix 2 things:
+- Load the file to a named graph (same URN as the `dcat:Dataset`)
+- Convert to GeoSPARQL WKT the same model as in [Nordic44#41 Convert Geographical Location to GeoSPAQL](https://github.com/statnett/Nordic44/issues/41#issuecomment-2783008522).
+  It may be easier to do this by hand, given that the GeoJson coordinates have been rounded off and mangled to scientific notation:
+```ttl
+<urn:uuid:971c4254-5365-4aaf-8fa6-02658b3f8e05> {
+  <urn:uuid:971c4254-5365-4aaf-8fa6-02658b3f8e05> a dcat:Dataset;
+    dcterms:description "Geospartial GridCapacity MAS1"@en.
+
+  <urn:uuid:4e51e598-8948-4c85-b151-f44ffddc5545> a cim:Feeder, geo:Feature ;
+    cim:IdentifiedObject.description "Sandefjord business and industry area"@en;
+    geo:hasGeometry <urn:uuid:58aee5a8-0cd9-467e-b5e7-180ac161d9b8> .
+
+  <urn:uuid:58aee5a8-0cd9-467e-b5e7-180ac161d9b8> a geo:Geometry ;
+    geo:asWKT "POLYGON (10.229020984659712 59.24698254345179, 10.18420614097019 59.19982925336586, 10.142883363023742 59.13888033657065, 10.202442484289662 59.13758660552921, 10.276357875828012 59.16126409167293, 10.310502518638259 59.22922084872761, 10.229020984659712 59.24698254345179)"^^geo:wktLiteral.
+}
+```
+
+## Time-series Data
+
+Telemark-120 includes some useful data that unfortunately is not in RDF.
+[Schedule/2022/03/30](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/Schedule/2022/03/30) are mere JSON, not JSONLD.
 
 # Data Statistics
 - https://cim.ontotext.com/graphdb/sparql
