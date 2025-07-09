@@ -1,7 +1,5 @@
----
-date: 6-Jun-2025
-author: Vladimir Alexiev
----
+Date: 6-Jun-2025.
+Author: Vladimir Alexiev
 
 LLM's short term memory (token space) is limited, so a problem that often needs to be tackled is how to simplify an ontology to present it to an LLM.
 Even if it all fits in memory, long and badly presented ontologies run a high risk of the LLM getting confused or forgetting things in the middle.
