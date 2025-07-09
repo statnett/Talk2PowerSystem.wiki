@@ -1,7 +1,6 @@
 
-- date: 2025-07-03
-- author: Vladimir Alexiev
-- title: Using Semantic Reasoning to Help LLM with SPARQL Generation in the Electrical CIM
+Date: 2025-07-03.
+Author: Vladimir Alexiev
 
 # Contents
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
