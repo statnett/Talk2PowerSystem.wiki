@@ -2,12 +2,10 @@
 Date: 2025-07-03.
 Author: Vladimir Alexiev
 
-# Contents
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
-- [Contents](#contents)
-    - [Abstract](#abstract)
+- [Intro](#intro)
     - [Graphical Abstract](#graphical-abstract)
 - [Difficult Query](#difficult-query)
     - [Difficult Query Diagram](#difficult-query-diagram)
@@ -29,7 +27,7 @@ Author: Vladimir Alexiev
 
 <!-- markdown-toc end -->
 
-## Abstract
+# Intro
 Electrical CIM is a complex ontology that can represent the complete electrical enterprise, including generation, transmission, distribution, client operations, asset management, market info and operations. One of the basic ontology modules (profiles) is about Equipment. It models Equipment (conducting and non-conducting) and Equipment Containers such as 
 - Electrical transformation `Substations` being buildings that hold subcontainers and ultimately `Equipments` such as `PowerTransformers`, `Switches` (`Breakers` and `Disconnectors`), `Busbars`, etc
 - `Bays` and `VoltageLevels`, which are optional subcontainers of substations
