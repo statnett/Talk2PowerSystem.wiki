@@ -414,6 +414,7 @@ PREFIX prov:    <http://www.w3.org/ns/prov#>
 
 Note: posted enhancement request [GDB-12329](https://graphwise.atlassian.net/browse/GDB-12329) ingest JSON-LD prefixes as repo namespaces.
 
+
 ## Classes
 ```sparql
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -431,8 +432,188 @@ select ?x (count(*) as ?c) {
 - GeoSPARQL: 4 `geo:Feature` with 3 `geo:Geometry` about AviationObstacles.
   - Please note this doesn't include [GeoJson Data](#geojson-data) that is not yet converted to RDF/GeoSPARQL.
   - Eg `urn:uuid:7d8a6fba-409a-4dc0-9b1b-f1d46668366e` has `geo:asWKT, geo:asGeoJSON, geo:asGML` geometry representations
-  - Raised issue https://github.com/3lbits/CIM4NoUtility/issues/362 Problems in GeoSPARQL geometry examples
+  - Raised [CIM4NoUtility#362 Problems in GeoSPARQL geometry examples](https://github.com/3lbits/CIM4NoUtility/issues/362) 
 
-# Correlation to Nordic44
+# Correlation to Nordic44 and CIM/NC
 
+## Classes Unique to Telemark-120
+
+32 classes in Telemark-120 are not in Nordic44 (run the query in `telemark-120`):
+```sparql
+select ?x (count(*) as ?c) {
+    [] a ?x
+   filter not exists {service <repository:nordic44> {[] a ?x}}
+} group by ?x order by ?x
+```
+TODO: add notes for each one
+| x                                                    |   c | Notes                                                                                                                                                                                                                                       |
+|------------------------------------------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| http://www.opengis.net/ont/geosparql#Feature         |   4 | Nordic44 doesn't have such but we'll convert PositionPoint to GeoSPARQL                                                                                                                                                                     |
+| http://www.opengis.net/ont/geosparql#Geometry        |   3 | --"--                                                                                                                                                                                                                                       |
+| https://cim.ucaiug.io/ns#AssetModelCatalogueItem     |   1 | Price ("Pricing for RTU skap for småkraftverk") for ProductAssetModel "RS5970P" with unitPrice                                                                                                                                              |
+| https://cim.ucaiug.io/ns#BasePower                   |   1 | basePower "1000"^^xsd:integer. Guess parallels BaseVoltage but is disconnected                                                                                                                                                              |
+| https://cim.ucaiug.io/ns#CommunicationLink           |   2 | Eg "Disruptive Technolgies 4G" that connects to RemoteUnit                                                                                                                                                                                  |
+| https://cim.ucaiug.io/ns#CurrentTransformer          |   4 | Parallels PowerTransformer                                                                                                                                                                                                                  |
+| https://cim.ucaiug.io/ns#DiagramObjectStyle          |  13 | Kind of DiagramObject (eg "ACLineSegment", "NeighborSubstation") or TextDiagramObject (eg "BusBarNameDisplay")                                                                                                                              |
+| https://cim.ucaiug.io/ns#Discrete                    |   1 | Measurement of "Arendal 132kV Trafo 1 Breaker Switch Position" with values 0..3                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#DiscreteValue               |   4 | Discrete Measurement readings with MeasurementValue.timeStamp                                                                                                                                                                               |
+| https://cim.ucaiug.io/ns#EquivalentInjection         |   3 | Generation or Load                                                                                                                                                                                                                          |
+| https://cim.ucaiug.io/ns#Fuse                        |  30 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#LoadBreakSwitch             |   2 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#Meter                       |   2 | SmartMeters (eg "Nedenes 400 Volt Meter 2") with aspects Asset and EndDevice                                                                                                                                                                |
+| https://cim.ucaiug.io/ns#Name                        |  10 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#NameType                    |   2 | Extra identifier/name types: "companyNis", "source" and "heightReference"="base"                                                                                                                                                            |
+| https://cim.ucaiug.io/ns#NameTypeAuthority           |   2 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#PetersenCoil                |   2 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#PotentialTransformer        |   4 | Parallels PowerTransformer                                                                                                                                                                                                                  |
+| https://cim.ucaiug.io/ns#ReadingQualityType          |  27 | Attributes like systemId "Metering system (data collection) network", subCategory "KnownMissingRead", category "Failed reasonability testing". Maps to eg http://energy.referencedata.eu/ReadingQualityType/2.5.259 (which doesn't resolve) |
+| https://cim.ucaiug.io/ns#ReadingType                 | 183 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#RemoteSource                |   1 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#RemoteUnit                  |   1 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#StationSupply               |   1 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#UsagePoint                  |  14 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns/eu#BoundaryPoint            |   2 |                                                                                                                                                                                                                                             |
+| https://cim4.eu/ns/nc-no#ACLineSegmentSpan           |   1 | AviationObstacle classes                                                                                                                                                                                                                    |
+| https://cim4.eu/ns/nc-no#ACLineSegmentSpanDeployment |   1 | --"--                                                                                                                                                                                                                                       |
+| https://cim4.eu/ns/nc-no#Guy                         |   1 | --"--                                                                                                                                                                                                                                       |
+| https://cim4.eu/ns/nc-no#OverheadStructure           |   1 | --"--                                                                                                                                                                                                                                       |
+| https://cim4.eu/ns/nc-no#StructureDeployment         |   1 | --"--                                                                                                                                                                                                                                       |
+| https://cim4.eu/ns/nc-no#StructureSupportDeployment  |   1 | --"--                                                                                                                                                                                                                                       |
+| https://cim4.eu/ns/nc-no#Zone                        |   1 | Has GeoSPARQL geometry and zoneKind eg `nc-no:ZoneKind.substation`                                                                                                                                                                          |
+
+DiagramObjectStyle query:
+```sparql
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+select ?type ?style (count(*) as ?c) where {
+   ?x a ?type; cim:DiagramObject.DiagramObjectStyle/cim:IdentifiedObject.name ?style
+   filter (?type != owl:Thing)
+} group by ?type ?style order by ?type ?style
+```
+
+### Other Classes 
+
+Conversely, 204 classes are in Nordic44 (with reasoning) but not in Telemark-120 (without reasoning):
+```sparql
+select ?x (count(*) as ?c) {
+    service <repository:nordic44> {[] a ?x}
+    filter not exists {[] a ?x}
+} group by ?x order by ?x
+```
+About 95 are `cim` and 105 are `nc`. This includes:
+- Ontology annotations like `cims:ClassCategory`
+- Different styles of representing Models like `rdfg:Graph, md:Model, dcat:Distribution`
+- Enumerations like `cim:AsynchronousMachineKind, cim:IfdBaseKind`
+- Superclasses like `cim:IdentifiedObject, cim:ConductingEquipment`
+- Electrical classes like `Analog` (analog measurements; whereas Telemark-120 has `Discrete` measurements)
+
+55 classes are shared between the two datasets:
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+select ?x (count(*) as ?c) {
+    [] a ?x
+    filter exists {service <repository:nordic44> {[] a ?x}}
+    filter(!strstarts(str(?x),str(rdf:)))
+    filter(!strstarts(str(?x),str(rdfs:)))
+    filter(!strstarts(str(?x),str(owl:)))
+} group by ?x order by ?x
+```
+
+## Resource Diff
 Svein: Yes, there is correlation between mRIDs in Nordic44 and Telemark-120. I already put out a model that integrates Nordic44 and Telemark-120
+
+## Ontology
+https://cim.ucaiug.io/ns/eu#BoundaryPoint
+https://cim4.eu/ns/nc-no#Zone
+
+# Data Problems
+
+This section describes general data problems wiht Telemark-120
+
+## Missing Prefixes
+Issue [#369](https://github.com/3lbits/CIM4NoUtility/issues/369): Prefixes for these namespaces are not specified in Telemark-120:
+- http://cim4.eu/ns/nc# as in http://cim4.eu/ns/nc#NameType.NameTypeAuthority
+- http://entsoe.eu/ns/nc# as in http://entsoe.eu/ns/nc#NameType.NameTypeAuthority
+
+Issue [#371](https://github.com/3lbits/CIM4NoUtility/issues/371): in fact the latter is wrong and should be replaced with the former.
+There are 6 terms that use this namespace, shown with counts:
+```sparql
+PREFIX eunc: <http://entsoe.eu/ns/nc#>
+select ?x (count(*) as ?c) where {
+    {[] a ?x} union {[] ?x []}
+    filter(strstarts(str(?x),str(eunc:)))
+} group by ?x
+```
+| x                                                 | c |
+|---------------------------------------------------|---|
+| http://entsoe.eu/ns/nc#Name.NameType              | 6 |
+| http://entsoe.eu/ns/nc#Name.mRID                  | 6 |
+| http://entsoe.eu/ns/nc#NameTypeAuthority.mRID     | 1 |
+| http://entsoe.eu/ns/nc#NameType.NameTypeAuthority | 1 |
+| http://entsoe.eu/ns/nc#NameType.mRID              | 1 |
+
+
+## Conflicting NameTypes
+Issue [#370](https://github.com/3lbits/CIM4NoUtility/issues/370).
+
+urn:uuid:3868b80f-7e64-4fc0-a851-ce6835676a6e (cim:NameTypeAuthority) has conflicting data:
+- In model urn:uuid:2e4ac4ff-692d-48e5-9837-cc0db61ee3dd it has cim:NameTypeAuthority.name "companyNis"
+- In model urn:uuid:f1d9a88d-0ff5-4e4b-9d6a-c353fe8232c3 it has cim:NameTypeAuthority.name "source"
+
+urn:uuid:d56ca01d-7801-4e1b-ac69-c2059143475f (cim:NameType) has conflicting data:
+- In model urn:uuid:2e4ac4ff-692d-48e5-9837-cc0db61ee3dd it has cim:NameType.name "companyNisId"
+- In model urn:uuid:f1d9a88d-0ff5-4e4b-9d6a-c353fe8232c3 it has cim:NameType.name "sourceId"
+
+This problem together with Issue [#371](https://github.com/3lbits/CIM4NoUtility/issues/371) is illustrated by this query:
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX nc:   <http://cim4.eu/ns/nc#>
+PREFIX eunc: <http://entsoe.eu/ns/nc#>
+
+select *  {
+    ?x a cim:Name
+    optional {?x   nc:Name.NameType/cim:NameType.name ?type1}
+    optional {?x eunc:Name.NameType/cim:NameType.name ?type2}
+    optional {?x cim:Name.name ?name}
+}
+```
+| x                                             | type1           | type2        |      name |
+|-----------------------------------------------|-----------------|--------------|-----------|
+| urn:uuid:1fb68b4a-5705-435d-9f28-1a70154181bb | sourceId        |              |   6573456 |
+| urn:uuid:1fb68b4a-5705-435d-9f28-1a70154181bb | companyNisId    |              |   6573456 |
+| urn:uuid:25d820b5-f930-42c7-809a-0c1706dd62fe | sourceId        |              |    454613 |
+| urn:uuid:25d820b5-f930-42c7-809a-0c1706dd62fe | companyNisId    |              |    454613 |
+| urn:uuid:57ae9503-f0f0-4498-bf9f-a7d4e77b4b74 | sourceId        |              |  65745245 |
+| urn:uuid:57ae9503-f0f0-4498-bf9f-a7d4e77b4b74 | companyNisId    |              |  65745245 |
+| urn:uuid:fd353b3b-bb97-498d-bdcc-2c8ce9b01378 | heightReference |              |      base |
+| urn:uuid:12ba87f6-d635-41a8-add4-c917db73953d |                 | sourceId     |   6573456 |
+| urn:uuid:12ba87f6-d635-41a8-add4-c917db73953d |                 | companyNisId |   6573456 |
+| urn:uuid:a5cd373a-70b5-4c49-baa1-5bd21a2816b2 |                 | sourceId     |   6534512 |
+| urn:uuid:a5cd373a-70b5-4c49-baa1-5bd21a2816b2 |                 | companyNisId |   6534512 |
+| urn:uuid:ba68a6ec-a706-465b-8c36-7a875de5d3c9 |                 | sourceId     |   8345723 |
+| urn:uuid:ba68a6ec-a706-465b-8c36-7a875de5d3c9 |                 | companyNisId |   8345723 |
+| urn:uuid:c229b6a8-03ef-499b-9b3d-f661a92b8d6a |                 | sourceId     | 653497324 |
+| urn:uuid:c229b6a8-03ef-499b-9b3d-f661a92b8d6a |                 | companyNisId | 653497324 |
+| urn:uuid:cd0ec51f-f672-48e0-b1fd-5a0c65be4aee |                 | sourceId     |  65767234 |
+| urn:uuid:cd0ec51f-f672-48e0-b1fd-5a0c65be4aee |                 | companyNisId |  65767234 |
+| urn:uuid:e08e14be-3cb2-4f79-a54a-62b54085aa06 |                 | sourceId     |  27785734 |
+| urn:uuid:e08e14be-3cb2-4f79-a54a-62b54085aa06 |                 | companyNisId |  27785734 |
+
+- The same name appears as both `companyNisId` and `sourceId`
+- `?type1` (the correct namespace) should be populated in all rows, `?type2` (the wrong namespace) should not be populated
+
+## Questionable Modeling of OverheadStructure
+Issue [#372](https://github.com/3lbits/CIM4NoUtility/issues/372).
+
+urn:uuid:1f521353-04da-47f7-bcc9-17e1aefb7beb is `nc-no:OverheadStructure`
+with `nc-no:OverheadStructure.height` 20.04 and `nc-no:OverheadStructure.maxHeight` 21.04.
+- It also has "heightReference"="base".
+  - This is expressed as a `cim:Name` with `cim:Name.name` "base" and `nc:Name.NameType/cim:NameType.name` "heightReference".
+  - However, "base" is not a name or identifier of that `OverheadStructure`!
+    It is a qualifier for its two attributes `height` and `maxHeight`
+  - So this is an improper use of `cim:Name`
+  - As per [AviationObstacleReporting.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/AviationObstacleReporting.adoc), this comes from original field `referanse.komponentkodeverdi` 
+  - But you should use a dedicated field such as `OverheadStructure.heightReference`, with an appropriate enum
+- Nothing says that the unit of measurement is Meters.
