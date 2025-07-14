@@ -524,6 +524,50 @@ select ?x (count(*) as ?c) {
 ## Resource Diff
 Svein: Yes, there is correlation between mRIDs in Nordic44 and Telemark-120. I already put out a model that integrates Nordic44 and Telemark-120
 
+17 resources are shared between Nordic44 and Telemark120
+
+run this query on `telemark-120` 
+
+```sparql
+PREFIX onto: <http://www.ontotext.com/>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+select * 
+from onto:explicit
+where {
+    ?x_t cim:IdentifiedObject.mRID ?mrid ;
+    cim:IdentifiedObject.name ?name_t ;
+    a ?type_t
+    .
+    service <repository:nordic44> {
+        select * 
+        where {
+            ?x_n cim:IdentifiedObject.mRID ?mrid ;
+            cim:IdentifiedObject.name ?name_n ;
+            sesame:directType ?type_n .
+        }
+    }
+}
+```
+| x_t                                           | type                      | name_no44      | name_t120      |
+|:----------------------------------------------|:--------------------------|:---------------|:---------------|
+| urn:uuid:2dd90159-bdfb-11e5-94fa-c8f73332c8f4 | cim:BaseVoltage           | 420kV          | AC-420kV       |
+| urn:uuid:2dd90169-bdfb-11e5-94fa-c8f73332c8f4 | cim:BaseVoltage           | 300kV          | AC-300kV       |
+| urn:uuid:2dd90174-bdfb-11e5-94fa-c8f73332c8f4 | cim:BaseVoltage           | 135kV          | AC-132kV       |
+| urn:uuid:cb837454-5c66-d341-be63-d0c044e5fd3c | cim:ConnectivityNode      | ARENDAL CN 015 | XARE1_XARE2 CN |
+| urn:uuid:2dd9048c-bdfb-11e5-94fa-c8f73332c8f4 | cim:GeographicalRegion    | NO             | NO             |
+| urn:uuid:f1769619-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | NO5 SGR        | NO5 SGR        |
+| urn:uuid:f17696b3-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | FI1 SGR        | FI1 SGR        |
+| urn:uuid:f1769699-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | NO3 SGR        | NO3 SGR        |
+| urn:uuid:f1769609-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | NO1 SGR        | NO1 SGR        |
+| urn:uuid:f17695af-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | SE3 SGR        | SE3 SGR        |
+| urn:uuid:f17695c3-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | SE2 SGR        | SE2 SGR        |
+| urn:uuid:f176965f-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | NO2 SGR        | NO2 SGR        |
+| urn:uuid:f17696cf-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | SE4 SGR        | SE4 SGR        |
+| urn:uuid:f17695cd-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | SE1 SGR        | SE1 SGR        |
+| urn:uuid:f17696a3-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | NO4 SGR        | NO4 SGR        |
+| urn:uuid:f1769670-9aeb-11e5-91da-b8763fd99c5f | cim:Substation            | ARENDAL        | ARENDAL        |
+| urn:uuid:1f4fabd4-8c57-c245-b107-4e64c9007ae3 | cim:VoltageLevel          | ARENDAL 420    | ARENDAL 420    |
+
 ## Ontology
 https://cim.ucaiug.io/ns/eu#BoundaryPoint
 https://cim4.eu/ns/nc-no#Zone
