@@ -13,6 +13,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Demo1]]: 5 questions before kickoff
 ** [[Demo2]]: targeting 15 questions for milestone M2
 ** [[Demo3]]: targeting further 20 questions for milestone M2 or later
+** [[Demo4 Telemark 120]]
 * [[Talk2PowerSystem Chat]]
 ** [[KGQA Corpus Generation]]
 *** [[Manual Templates for Questions]]
@@ -22,7 +23,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[User interface]]
 ** [[Experiments]]
 ** [[Code Generation]]
-** [[SOTA on local LLMs]]
+** [[SOTA on Local LLMs]]
 * [[BIM-CIM]]: BIM-CIM integration about Substation data
 ** [[RSE IFC CIM Work]]
 ** [[ICDD as CIM Container]]
@@ -35,4 +36,5 @@ Welcome to the Talk2PowerSystem wiki!
 * [[Dissemination]]
 ** [[Blog-Ontology Simplification for LLM]]
 ** [[Blog-Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM]]
+** [[Blog Trying ChatGPT for Electrical CIM Data Validation]]
 ** [[Training Materials]]
