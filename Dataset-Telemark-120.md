@@ -1,29 +1,83 @@
-﻿
-Task: https://github.com/statnett/Talk2PowerSystem_PM/issues/56
-- Statnett to describe queries that can be answered only by Telemark-120
-- Graphwise to analyse and describe (variety of data and volumetrics)
-- Post issues that might need to be fixed, and give some estimates.
-- Statnett/Graphwise to look if there's correlation of resources between Nordic44 and Telemark-120, 
-  because cross-dataset questions maybe most interesting
+﻿<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Intro](#intro)
+    - [Tasks](#tasks)
+- [Scope](#scope)
+    - [Folders and Files](#folders-and-files)
+    - [Docs](#docs)
+    - [Diagrams](#diagrams)
+- [JSON-LD Representation](#json-ld-representation)
+    - [JSON-LD Pros](#json-ld-pros)
+    - [JSON-LD Cons](#json-ld-cons)
+    - [Round-tripping](#round-tripping)
+    - [XML vs JSON-LD Files](#xml-vs-json-ld-files)
+- [RDF Files to Load](#rdf-files-to-load)
+    - [Geospatial Data](#geospatial-data)
+    - [GeoJson Data](#geojson-data)
+    - [Time-series Data](#time-series-data)
+- [Data Statistics](#data-statistics)
+    - [Prefixes](#prefixes)
+    - [Classes](#classes)
+- [Correlation to Nordic44 and CIM/NC](#correlation-to-nordic44-and-cimnc)
+    - [Classes Unique to Telemark-120](#classes-unique-to-telemark-120)
+        - [Other Classes](#other-classes)
+    - [Shared Resources](#shared-resources)
+    - [Resources That Should be Merged](#resources-that-should-be-merged)
+- [Ontology Terms](#ontology-terms)
+    - [Missing CIM/NC Ontology Terms](#missing-cimnc-ontology-terms)
+    - [Missing External Terms](#missing-external-terms)
+    - [Missing NC-NO Ontology](#missing-nc-no-ontology)
+    - [Missing Asset-Related Ontology Terms](#missing-asset-related-ontology-terms)
+- [Telemark-120 Errors](#telemark-120-errors)
+    - [Missing/Wrong Prefixes](#missingwrong-prefixes)
+    - [Conflicting NameTypes](#conflicting-nametypes)
+    - [Questionable Modeling of OverheadStructure](#questionable-modeling-of-overheadstructure)
+    - [Obstacles to Aviation is not well modeled ](#obstacles-to-aviation-is-not-well-modeled)
+    - [Ontology-related Errors](#ontology-related-errors)
+
+<!-- markdown-toc end -->
 
 # Intro
 
-[Telemark-120](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120) (formerly CIM4NoUtility and DIGIN10 Grunnprofil) is another dataset of the NO grid 
+[Telemark-120](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120) (formerly CIM4NoUtility and DIGIN10 Grunnprofil) is another dataset of the NO grid
 It includes extra kinds of data:
 - Aviation obstacles
 - Geospatial data
 - Timeseries data ("schedules")
 
-**TODO: the main problem is where to obtain ontologies for all the novel data in this dataset**
+**The main problem is where to obtain ontologies for all the novel data in this dataset**, 
+see [Missing Ontology Terms](#missing-ontology-terms) and its subsections
 
-## Scope
+## Tasks
+
+Tasks:
+- [x] Graphwise to analyse and describe the dataset: variety of data and volumetrics
+- [x] Graphwise to post issues that might need to be fixed
+- [x] Graphwise/Statnett to describe queries that can be answered only by Telemark-120: [Demo4 Telemark-120] (first cut)
+- [ ] Graphwise/Statnett to look if there's correlation of resources between Nordic44 and Telemark-120, because cross-dataset questions may be most interesting
+- [ ] Elbits to provide `nc-no` ontology and any other classes/props/enums appearing in Telemark-120 data
+
+Posted issues:
+- https://github.com/3lbits/CIM4NoUtility/issues/373 : coordination issue between Telemark120, Nordic44 and Talk2PowerSystem
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/56 : analysis of Telemark120 (done)
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/132 : finish analysis of Telemark120 (nearly done)
+- https://github.com/statnett/Nordic44/issues/62 : increase correlation between Telemark120 and Nordic44
+- https://github.com/3lbits/CIM4NoUtility/pulls?author:VladimirAlexiev : two PRs to add Trig/Turtle to Telemark120
+
+Telemark-120 issues (stats as of 14-Jul-2025):
+- [all](https://github.com/3lbits/CIM4NoUtility/issues?q=is:issue) 201, [open](https://github.com/3lbits/CIM4NoUtility/issues?q=is:issue+state:open) 80
+- by Svein Olsen: [all](https://github.com/3lbits/CIM4NoUtility/issues?q=is:issue+author:Sveino) 73, [open](https://github.com/3lbits/CIM4NoUtility/issues?q=is:issue+state:open+author:Sveino) 17
+- by Vladimir Alexiev: [all](https://github.com/3lbits/CIM4NoUtility/issues?q=is:issue+author:VladimirAlexiev) 21, [open](https://github.com/3lbits/CIM4NoUtility/issues?q=is:issue+state:open+author:VladimirAlexiev) 17
+
+# Scope
 "Map of the territory" from [FileNameStandard.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/FileNameStandard.adoc), and complemented with actual files found (see [RDF Files to Load](#rdf-files-to-load))
 
 "Roles"
 - `HV1`: High Voltage
 - `MV1`: Medium Voltage
-- `LV1`: Low Voltage 
-- `M1`: Manufacture 
+- `LV1`: Low Voltage
+- `M1`: Manufacture
 
 Usual profiles (also found in ENTSO-E Conformance and Nordic44):
 - `DL`: Diagram Layout
@@ -45,17 +99,17 @@ Less usual profiles
 - `AO`: Aviation Obstacle
 - Boundary Models:
   - `HV1-MV1_BM`: High Voltage - Medium Voltage
-  - `MV1-LV1_BM`: Medium Voltage - Low Voltage 
+  - `MV1-LV1_BM`: Medium Voltage - Low Voltage
 
 Reference Data
 - `BaseVoltage_RD`: Base Voltage
-- `GeographicalRegion_RD`: Geographical Region 
+- `GeographicalRegion_RD`: Geographical Region
 - `MeasurementValueSource_RD`: Measurement Value Source
 - `ReadingQualityType_RD`: Reading Quality Type
 - `ReadingType_RD`: Reading Type
 
 ## Folders and Files
-Clone the repo 
+Clone the repo
 ```
 git clone git@github.com:3lbits/CIM4NoUtility.git
 cd CIM4NoUtility
@@ -115,9 +169,9 @@ find . -type d
 Important [docs](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/docs) that I list in subjective order of importance.
 
 Modeling
-- `Telemark-120ModelingNamingStandard.adoc`: 
-- `Telemark-120ModelOverview.adoc`: 
-- `AviationObstacleReporting.adoc`: lists all classes related to this model, 
+- `Telemark-120ModelingNamingStandard.adoc`:
+- `Telemark-120ModelOverview.adoc`:
+- `AviationObstacleReporting.adoc`: lists all classes related to this model,
   uses diagrams [ExtStructure_251024.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/ExtStructure_251024.png) and [ExtAviationObstacle_050924.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/ExtAviationObstacle_050924.png)
 
 File manipulation
@@ -127,12 +181,12 @@ File manipulation
 - [ChangeManagement.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/ChangeManagement.adoc): minor
 - [ConvertingToCGMES30.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/ConvertingToCGMES30.adoc): minor and maybe obsolete
 
-- `KnownIssues.adoc`: 
-- `mainReleaseNote.adoc`: 
-- `MeasurementAndMeterReadingSpecification.adoc`: 
-- `MeasurementType.adoc`: 
-- `ModelingGuide.adoc`: 
-- `StandardReferences.adoc`: 
+- `KnownIssues.adoc`:
+- `mainReleaseNote.adoc`:
+- `MeasurementAndMeterReadingSpecification.adoc`:
+- `MeasurementType.adoc`:
+- `ModelingGuide.adoc`:
+- `StandardReferences.adoc`:
 
 
 ## Diagrams
@@ -144,21 +198,21 @@ File manipulation
       with physical characteristics (`maxHeight, maxWidth`)
       and `aviationObstackeLightingKind, aviationObstackeMarkingKind` enums
   - Examples
-    - [Measurement-modeling-example-AssetInfo.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Measurement-modeling-example-AssetInfo.png): 
+    - [Measurement-modeling-example-AssetInfo.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Measurement-modeling-example-AssetInfo.png):
       temperature monitoring of underground cable by using external sensor directly connected to the outside of the cable.
       Uses classes `MeasurementValueSource, Analog, AnalogValue, ACLineSegment, CableInfo`
       and `TemperatureSensor, RemoteSource, RemoteUnit, CommunicationLink`
     - [Measurement-modeling-example.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Measurement-modeling-example.png): RDF diagram of the same, shows ConnectivityNodes and Terminals
     - [MeterReading-modeling-example.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/MeterReading-modeling-example.png): not sure
   - Whole network electrical diagrams
-    - [Telemark-120-LV1_EQ.drawio.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Telemark-120-LV1_EQ.drawio.png): Low-Voltage Equipment 
-    - [Telemark-120-MV1_EQ.drawio.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Telemark-120-MV1_EQ.drawio.png): Medium-Voltage Equipment 
+    - [Telemark-120-LV1_EQ.drawio.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Telemark-120-LV1_EQ.drawio.png): Low-Voltage Equipment
+    - [Telemark-120-MV1_EQ.drawio.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Telemark-120-MV1_EQ.drawio.png): Medium-Voltage Equipment
     - [Telemark-120-Network-Model-Overview.drawio](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Telemark-120-Network-Model-Overview.drawio): I imported it to [Lucid Chart](https://lucid.app/lucidchart/112e96f6-10dd-4f98-b590-dfd2f26e8289/edit?viewport_loc=-758%2C225%2C4396%2C1984%2CC1n5o7tXGtGxl&invitationId=inv_297ed124-00a0-485c-a70f-7b281059b38c)
       and saved it as [Telemark-120-Network-Model-Overview.png](img/Telemark-120-Network-Model-Overview.png)
       and [Telemark-120-Network-Model-Overview.svg](img/Telemark-120-Network-Model-Overview.svg)
 - [png](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/diagrams/png) and [svg](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/diagrams/svg) electrical diagrams
- - [NeighborhoodDiagram.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/png/NeighborhoodDiagram.png): 
-   shows the overall topological layout of `T_ENGENE, ENGENE, NEDENES` 
+ - [NeighborhoodDiagram.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/png/NeighborhoodDiagram.png):
+   shows the overall topological layout of `T_ENGENE, ENGENE, NEDENES`
    and then `TELEMA2 04 CB1..7` (`cim:Substation` "Telemarkstien2 400 Volt Cable Box 1..7")
  - [Maps.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/png/Maps.png): same, but geospatial layout on a map
  - [ARENDAL.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/png/ARENDAL.png), `ENGENE, FROLAND, NEDENES`: electrical diagrams of these substations
@@ -193,8 +247,8 @@ PREFIX eu:      <https://cim.ucaiug.io/ns/eu#>
 ```
 
 ## JSON-LD Cons
-- There are still a number of [open json issues](https://github.com/3lbits/CIM4NoUtility/issues?q=is%3Aissue%20json%20state%3Aopen) 
-  (see all [json issues](https://github.com/3lbits/CIM4NoUtility/issues?q=is%3Aissue%20json))
+- There are still a number of [open json issues](https://github.com/3lbits/CIM4NoUtility/issues?q=is:issue+json+state:open)
+  (see all [json issues](https://github.com/3lbits/CIM4NoUtility/issues?q=is:issue+json))
 - `Lexical form '2022-10-28T13:37:00Z' not valid for datatype XSD date`:
   Reported as [JSON-LD dct:issued: wrong datatype #361](https://github.com/3lbits/CIM4NoUtility/issues/361)
 - Dataset metadata (model header) is in the default graph.
@@ -236,7 +290,7 @@ I diffed a few files and here are some problems:
 - Numbers like `50` are converted to `50.0` (but that's very minor)
 
 ## XML vs JSON-LD Files
-I want to make sure that 
+I want to make sure that
 - All XML files are also available as JSON-LD
 - All round-trip test files (DIGIN10-30) are also available in the official distribution (Telemark-120)
 
@@ -326,7 +380,7 @@ GeoSPARQL:
 grep -c asWKT */*/*.jsonld */*/*/*.jsonld | grep -v :0
 Asset/CIMJSON-LD/AviationObstacle/Telemark-120_AO.jsonld:3
 ```
-- Use the values from `asGeoJSON` to overwrite `asWKT`, 
+- Use the values from `asGeoJSON` to overwrite `asWKT`,
   adding altitude and using types `POINT Z, LINESTRING Z, POLYGON Z`
   (see comment in [CIM4NoUtility#337](https://github.com/3lbits/CIM4NoUtility/issues/337#issuecomment-3044664907))
   - It's best to do this by hand
@@ -336,17 +390,17 @@ geo:asWKT "LINESTRING Z (8.7007293714585 58.41467201058505 20, 8.7007293 58.4146
 ```
 - Drop `asGML, asGeoJSON` since GraphDB doesn't support them
 - Load this file to a named graph (same URN as the `dcat:Dataset`)
- 
+
 
 ## GeoJson Data
 
 Telemark-120 includes some Geospatial data in GeoJSON:
-- We don't need these 2 files because they are also present in 
+- We don't need these 2 files because they are also present in
 - `Telemark-120-MV1_GL.geojson`: point coordinates of 13 medium-voltage Substations (eg L ARENDAL, L ENGENE-NEDENES, L T_ENGENE-ENGENE)
 - `Telemark-120-LV1_GL.geojson`: point coordinates of 7 low-voltage Substations (eg "TELEMA2 04 CB4")
-- `Telemark-120-WattApp-GL.geojson`: 1 Geospatial GridCapacity MAS1: 
-  geometry and CapacitySchedule of the "Sandefjord business and industry area", 
-  which is described as a [cim:Feeder](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61970/Base/Core/Feeder/) 
+- `Telemark-120-WattApp-GL.geojson`: 1 Geospatial GridCapacity MAS1:
+  geometry and CapacitySchedule of the "Sandefjord business and industry area",
+  which is described as a [cim:Feeder](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61970/Base/Core/Feeder/)
   "A collection of equipment for organizational purposes, used for grouping distribution resources. The organization a feeder does not necessarily reflect connectivity or current operation state"
 
 In addition to GeoJSON, this is also valid JSON-LD, but it has a variety of problems:
@@ -432,7 +486,7 @@ select ?x (count(*) as ?c) {
 - GeoSPARQL: 4 `geo:Feature` with 3 `geo:Geometry` about AviationObstacles.
   - Please note this doesn't include [GeoJson Data](#geojson-data) that is not yet converted to RDF/GeoSPARQL.
   - Eg `urn:uuid:7d8a6fba-409a-4dc0-9b1b-f1d46668366e` has `geo:asWKT, geo:asGeoJSON, geo:asGML` geometry representations
-  - Raised [CIM4NoUtility#362 Problems in GeoSPARQL geometry examples](https://github.com/3lbits/CIM4NoUtility/issues/362) 
+  - Raised [CIM4NoUtility#362 Problems in GeoSPARQL geometry examples](https://github.com/3lbits/CIM4NoUtility/issues/362)
 
 # Correlation to Nordic44 and CIM/NC
 
@@ -445,34 +499,33 @@ select ?x (count(*) as ?c) {
    filter not exists {service <repository:nordic44> {[] a ?x}}
 } group by ?x order by ?x
 ```
-TODO: add notes for each one
 | x                                                    |   c | Notes                                                                                                                                                                                                                                       |
 |------------------------------------------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | http://www.opengis.net/ont/geosparql#Feature         |   4 | Nordic44 doesn't have such but we'll convert PositionPoint to GeoSPARQL                                                                                                                                                                     |
 | http://www.opengis.net/ont/geosparql#Geometry        |   3 | --"--                                                                                                                                                                                                                                       |
-| https://cim.ucaiug.io/ns#AssetModelCatalogueItem     |   1 | Price ("Pricing for RTU skap for småkraftverk") for ProductAssetModel "RS5970P" with unitPrice                                                                                                                                              |
+| https://cim.ucaiug.io/ns#AssetModelCatalogueItem     |   1 | Price ("Pricing for RTU skap for småkraftverk") for ProductAssetModel "RS5970P" with unitCost                                                                                                                                               |
 | https://cim.ucaiug.io/ns#BasePower                   |   1 | basePower "1000"^^xsd:integer. Guess parallels BaseVoltage but is disconnected                                                                                                                                                              |
-| https://cim.ucaiug.io/ns#CommunicationLink           |   2 | Eg "Disruptive Technolgies 4G" that connects to RemoteUnit                                                                                                                                                                                  |
+| https://cim.ucaiug.io/ns#CommunicationLink           |   2 | Eg "Disruptive Technolgies 4G" that connects to a RemoteUnit                                                                                                                                                                                |
 | https://cim.ucaiug.io/ns#CurrentTransformer          |   4 | Parallels PowerTransformer                                                                                                                                                                                                                  |
 | https://cim.ucaiug.io/ns#DiagramObjectStyle          |  13 | Kind of DiagramObject (eg "ACLineSegment", "NeighborSubstation") or TextDiagramObject (eg "BusBarNameDisplay")                                                                                                                              |
 | https://cim.ucaiug.io/ns#Discrete                    |   1 | Measurement of "Arendal 132kV Trafo 1 Breaker Switch Position" with values 0..3                                                                                                                                                             |
 | https://cim.ucaiug.io/ns#DiscreteValue               |   4 | Discrete Measurement readings with MeasurementValue.timeStamp                                                                                                                                                                               |
 | https://cim.ucaiug.io/ns#EquivalentInjection         |   3 | Generation or Load                                                                                                                                                                                                                          |
-| https://cim.ucaiug.io/ns#Fuse                        |  30 |                                                                                                                                                                                                                                             |
-| https://cim.ucaiug.io/ns#LoadBreakSwitch             |   2 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#Fuse                        |  30 | Eg 400 Volt Fuse in a Low Voltage Cable Bay                                                                                                                                                                                                 |
+| https://cim.ucaiug.io/ns#LoadBreakSwitch             |   2 | Load break switch (for Nedenes 22kV Transformer in Transformer Bay 1)                                                                                                                                                                       |
 | https://cim.ucaiug.io/ns#Meter                       |   2 | SmartMeters (eg "Nedenes 400 Volt Meter 2") with aspects Asset and EndDevice                                                                                                                                                                |
-| https://cim.ucaiug.io/ns#Name                        |  10 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#Name                        |  10 | Extra name or identifier for a PSR                                                                                                                                                                                                          |
 | https://cim.ucaiug.io/ns#NameType                    |   2 | Extra identifier/name types: "companyNis", "source" and "heightReference"="base"                                                                                                                                                            |
-| https://cim.ucaiug.io/ns#NameTypeAuthority           |   2 |                                                                                                                                                                                                                                             |
-| https://cim.ucaiug.io/ns#PetersenCoil                |   2 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#NameTypeAuthority           |   2 | Used with NameType: some Network Information System; Norwegian Mapping Authority                                                                                                                                                            |
+| https://cim.ucaiug.io/ns#PetersenCoil                |   2 | PetersenCoil in 132kV Voltage Level                                                                                                                                                                                                         |
 | https://cim.ucaiug.io/ns#PotentialTransformer        |   4 | Parallels PowerTransformer                                                                                                                                                                                                                  |
 | https://cim.ucaiug.io/ns#ReadingQualityType          |  27 | Attributes like systemId "Metering system (data collection) network", subCategory "KnownMissingRead", category "Failed reasonability testing". Maps to eg http://energy.referencedata.eu/ReadingQualityType/2.5.259 (which doesn't resolve) |
-| https://cim.ucaiug.io/ns#ReadingType                 | 183 |                                                                                                                                                                                                                                             |
-| https://cim.ucaiug.io/ns#RemoteSource                |   1 |                                                                                                                                                                                                                                             |
-| https://cim.ucaiug.io/ns#RemoteUnit                  |   1 |                                                                                                                                                                                                                                             |
-| https://cim.ucaiug.io/ns#StationSupply               |   1 |                                                                                                                                                                                                                                             |
-| https://cim.ucaiug.io/ns#UsagePoint                  |  14 |                                                                                                                                                                                                                                             |
-| https://cim.ucaiug.io/ns/eu#BoundaryPoint            |   2 |                                                                                                                                                                                                                                             |
+| https://cim.ucaiug.io/ns#ReadingType                 | 183 | Eg "fifteenMinute bulkQuantity forward electricitySecondaryMetered energy (kWh)" skos:exactMatch http://data.europa.eu/energy/ReadingType/0.0.2.1.1.1.12.0.0.0.0.0.0.0.0.3.72.0, not used                                                   |
+| https://cim.ucaiug.io/ns#RemoteSource                |   1 | Remote source (akin to sensor: scanInterval, sensorMinimum, sensorMaximum)                                                                                                                                                                  |
+| https://cim.ucaiug.io/ns#RemoteUnit                  |   1 | Remote units (akin to sensors) connected by CommunicationLinks                                                                                                                                                                              |
+| https://cim.ucaiug.io/ns#StationSupply               |   1 | Power supply for a substation, with cim:EnergyConsumer attributes                                                                                                                                                                           |
+| https://cim.ucaiug.io/ns#UsagePoint                  |  14 | End-user usage point with a lot of details. Connects to equipment such as ConformLoad (in a VoltageLevel in a small Substation, and belongs to a ConformLoadGroup), StationSupply, PotentialTransformer, CurrentTransformer        |
+| https://cim.ucaiug.io/ns/eu#BoundaryPoint            |   2 | Boundary point from TSO to DSO (Arendal, Nedenes)                                                                                                                                                                                           |
 | https://cim4.eu/ns/nc-no#ACLineSegmentSpan           |   1 | AviationObstacle classes                                                                                                                                                                                                                    |
 | https://cim4.eu/ns/nc-no#ACLineSegmentSpanDeployment |   1 | --"--                                                                                                                                                                                                                                       |
 | https://cim4.eu/ns/nc-no#Guy                         |   1 | --"--                                                                                                                                                                                                                                       |
@@ -481,17 +534,9 @@ TODO: add notes for each one
 | https://cim4.eu/ns/nc-no#StructureSupportDeployment  |   1 | --"--                                                                                                                                                                                                                                       |
 | https://cim4.eu/ns/nc-no#Zone                        |   1 | Has GeoSPARQL geometry and zoneKind eg `nc-no:ZoneKind.substation`                                                                                                                                                                          |
 
-DiagramObjectStyle query:
-```sparql
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX cim: <https://cim.ucaiug.io/ns#>
-select ?type ?style (count(*) as ?c) where {
-   ?x a ?type; cim:DiagramObject.DiagramObjectStyle/cim:IdentifiedObject.name ?style
-   filter (?type != owl:Thing)
-} group by ?type ?style order by ?type ?style
-```
+Note: This is the basis of competency questions in [Demo4 Telemark-120].
 
-### Other Classes 
+### Other Classes
 
 Conversely, 204 classes are in Nordic44 (with reasoning) but not in Telemark-120 (without reasoning):
 ```sparql
@@ -521,62 +566,357 @@ select ?x (count(*) as ?c) {
 } group by ?x order by ?x
 ```
 
-## Resource Diff
-Svein: Yes, there is correlation between mRIDs in Nordic44 and Telemark-120. I already put out a model that integrates Nordic44 and Telemark-120
-
-17 resources are shared between Nordic44 and Telemark120
-
+## Shared Resources
+Only 17 resources are shared between Nordic44 and Telemark120:
 run this query on `telemark-120` 
 
 ```sparql
+PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
 PREFIX onto: <http://www.ontotext.com/>
 PREFIX cim: <https://cim.ucaiug.io/ns#>
-select * 
-from onto:explicit
+select ?same ?mrid ?name_t ?name_n ?type_t ?type_n 
 where {
-    ?x_t cim:IdentifiedObject.mRID ?mrid ;
+  ?x_t cim:IdentifiedObject.mRID ?mrid ;
     cim:IdentifiedObject.name ?name_t ;
-    a ?type_t
-    .
-    service <repository:nordic44> {
-        select * 
-        where {
-            ?x_n cim:IdentifiedObject.mRID ?mrid ;
-            cim:IdentifiedObject.name ?name_n ;
+    sesame:directType ?type_t .
+  service <repository:nordic44> {
+    ?x_n cim:IdentifiedObject.mRID ?mrid ;
+      cim:IdentifiedObject.name ?name_n ;
+      sesame:directType ?type_n .
+  }
+  bind(?x_t=?x_n && ?name_t=?name_n && ?type_t=?type_n as ?same)
+} order by ?same
+```
+| same  | mrid                                 | name_t         | name_n         | type_t                    | type_n                    |
+|-------|--------------------------------------|----------------|----------------|---------------------------|---------------------------|
+| false | 2dd90159-bdfb-11e5-94fa-c8f73332c8f4 | AC-420kV       | 420kV          | cim:BaseVoltage           | cim:BaseVoltage           |
+| false | 2dd90169-bdfb-11e5-94fa-c8f73332c8f4 | AC-300kV       | 300kV          | cim:BaseVoltage           | cim:BaseVoltage           |
+| false | 2dd90174-bdfb-11e5-94fa-c8f73332c8f4 | AC-132kV       | 135kV          | cim:BaseVoltage           | cim:BaseVoltage           |
+| false | cb837454-5c66-d341-be63-d0c044e5fd3c | XARE1_XARE2 CN | ARENDAL CN 015 | cim:ConnectivityNode      | cim:ConnectivityNode      |
+| true  | f1769670-9aeb-11e5-91da-b8763fd99c5f | ARENDAL        | ARENDAL        | cim:Substation            | cim:Substation            |
+| true  | 1f4fabd4-8c57-c245-b107-4e64c9007ae3 | ARENDAL 420    | ARENDAL 420    | cim:VoltageLevel          | cim:VoltageLevel          |
+| true  | f1769619-9aeb-11e5-91da-b8763fd99c5f | NO5 SGR        | NO5 SGR        | cim:SubGeographicalRegion | cim:SubGeographicalRegion |
+| true  | f17696b3-9aeb-11e5-91da-b8763fd99c5f | FI1 SGR        | FI1 SGR        | cim:SubGeographicalRegion | cim:SubGeographicalRegion |
+| true  | 2dd9048c-bdfb-11e5-94fa-c8f73332c8f4 | NO             | NO             | cim:GeographicalRegion    | cim:GeographicalRegion    |
+| true  | f1769699-9aeb-11e5-91da-b8763fd99c5f | NO3 SGR        | NO3 SGR        | cim:SubGeographicalRegion | cim:SubGeographicalRegion |
+| true  | f1769609-9aeb-11e5-91da-b8763fd99c5f | NO1 SGR        | NO1 SGR        | cim:SubGeographicalRegion | cim:SubGeographicalRegion |
+| true  | f17695af-9aeb-11e5-91da-b8763fd99c5f | SE3 SGR        | SE3 SGR        | cim:SubGeographicalRegion | cim:SubGeographicalRegion |
+| true  | f17695c3-9aeb-11e5-91da-b8763fd99c5f | SE2 SGR        | SE2 SGR        | cim:SubGeographicalRegion | cim:SubGeographicalRegion |
+| true  | f176965f-9aeb-11e5-91da-b8763fd99c5f | NO2 SGR        | NO2 SGR        | cim:SubGeographicalRegion | cim:SubGeographicalRegion |
+| true  | f17696cf-9aeb-11e5-91da-b8763fd99c5f | SE4 SGR        | SE4 SGR        | cim:SubGeographicalRegion | cim:SubGeographicalRegion |
+| true  | f17695cd-9aeb-11e5-91da-b8763fd99c5f | SE1 SGR        | SE1 SGR        | cim:SubGeographicalRegion | cim:SubGeographicalRegion |
+| true  | f17696a3-9aeb-11e5-91da-b8763fd99c5f | NO4 SGR        | NO4 SGR        | cim:SubGeographicalRegion | cim:SubGeographicalRegion |
+
+- For all of them the URI & type are the same.
+- For all except 4, the name is also the same.
+- Of these 4 differences, [urn:uuid:2dd90174-bdfb-11e5-94fa-c8f73332c8f4](https://cim.ontotext.com/graphdb/resource?uri=urn:uuid:2dd90174-bdfb-11e5-94fa-c8f73332c8f4&role=subject) is significant:
+  it's defined as 132kV in Telemark120 but 135kV in Nordic44: [Nordic44#64](https://github.com/statnett/Nordic44/issues/64)
+
+## Resources That Should be Merged
+Conversely to the previous section,
+this query looks for objects with the same name but different mRID in the two datasets,
+which possibly should be merged to the same URN.
+
+```sparql
+PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+select ?name ?mrid_t ?type_t ?mrid_n ?type_n {
+  ?x_t cim:IdentifiedObject.mRID ?mrid_t ;
+    cim:IdentifiedObject.name ?name ;
+    sesame:directType ?type_t.
+  service <repository:nordic44> {
+          ?x_n cim:IdentifiedObject.mRID ?mrid_n ;
+            cim:IdentifiedObject.name ?name ;
             sesame:directType ?type_n .
-        }
+  }
+  filter(?mrid_n != ?mrid_t)
+} order by ?name
+```
+Notes:
+- run in repo `telemark120`
+- the `<repository:nordic44>` federated call is run against Nordic44 data
+- `?mrid_t ?type_t` are Telemark120, `?mrid_n ?type_n` are Nordic44
+
+| ?name          | ?mrid_t                              | ?type_t                        | ?mrid_n                              | ?type_n                        |
+|----------------|--------------------------------------|--------------------------------|--------------------------------------|--------------------------------|
+| ARENDAL        | f1769670-9aeb-11e5-91da-b8763fd99c5f | cim:Substation                 | 47eb7c24-d0f6-11e7-9f7b-b46d83638f70 | cim:TopologicalNode            |
+| ARENDAL        | f1769670-9aeb-11e5-91da-b8763fd99c5f | cim:Substation                 | 47eb7c29-d0f6-11e7-9f7b-b46d83638f70 | cim:TopologicalNode            |
+| ARENDAL        | f1769670-9aeb-11e5-91da-b8763fd99c5f | cim:Substation                 | 47eb7c28-d0f6-11e7-9f7b-b46d83638f70 | cim:TopologicalNode            |
+| ARENDAL        | f1769670-9aeb-11e5-91da-b8763fd99c5f | cim:Substation                 | 47eb7c27-d0f6-11e7-9f7b-b46d83638f70 | cim:TopologicalNode            |
+| ARENDAL        | f1769670-9aeb-11e5-91da-b8763fd99c5f | cim:Substation                 | 47eb7c26-d0f6-11e7-9f7b-b46d83638f70 | cim:TopologicalNode            |
+| ARENDAL CN 007 | 681a1e80-5a55-11eb-a658-74e5f963e191 | cim:ConnectivityNode           | 6b8e0ffe-1129-e541-9ba1-65e69ebff7a4 | cim:ConnectivityNode           |
+| ARENDAL CN 008 | 1aea01d1-2f09-1a4d-a2b1-872e3f11457f | cim:ConnectivityNode           | 20c2eb92-4ef1-204b-9054-c1baaba29845 | cim:ConnectivityNode           |
+| ARENDAL CN 009 | d33115d5-f70a-7543-818c-f15f9b7d4501 | cim:ConnectivityNode           | 2751922a-47e7-714b-a611-b90281f72c7e | cim:ConnectivityNode           |
+| ARENDAL CN 010 | 517ac677-7ac0-dd4d-ac94-a191b7c05b13 | cim:ConnectivityNode           | 4fdd3c67-0b4a-5145-b123-8404da4b4c37 | cim:ConnectivityNode           |
+| ARENDAL CN 011 | 8f69bfc5-3f5a-7f49-aeab-7df584878465 | cim:ConnectivityNode           | 634c0b31-4fe8-2545-b189-6afde342600e | cim:ConnectivityNode           |
+| ARENDAL CN 012 | 734aa236-9549-11ec-b226-48ba4eadba68 | cim:TopologicalNode            | b20d8f4b-ad02-ff4e-bd3f-f34a841f2432 | cim:ConnectivityNode           |
+| ARENDAL CN 012 | 730d0140-2cfb-1046-a131-fe4022d80e95 | cim:ConnectivityNode           | b20d8f4b-ad02-ff4e-bd3f-f34a841f2432 | cim:ConnectivityNode           |
+| ARENDAL T1     | 681a2fdd-5a55-11eb-a658-74e5f963e191 | cim:PowerTransformer           | f1769e1e-9aeb-11e5-91da-b8763fd99c5f | cim:PowerTransformer           |
+| Allocated      | 27b2f26a-1444-4d4f-99ae-93d31bb935cf | cim:MeasurementValueSource     | 6a4237ae-327d-5a4c-9c10-167725983c17 | cim:MeasurementValueSource     |
+| CONST_P_Q LRC  | 6963e27e-9aaa-df42-a71c-1268f02e472f | cim:LoadResponseCharacteristic | f1769759-9aeb-11e5-91da-b8763fd99c5f | cim:LoadResponseCharacteristic |
+| Calculated     | 6c0bb43a-91b3-4543-8fed-f423ed9124f8 | cim:MeasurementValueSource     | d9c67735-2e2b-7746-9d00-145c4905db86 | cim:MeasurementValueSource     |
+| Forecasted     | 4f620500-e428-4a6c-b3f9-96089de113ee | cim:MeasurementValueSource     | 8432a0f5-0640-e34f-b811-331e8bb3712f | cim:MeasurementValueSource     |
+| Forecasted     | 4f620500-e428-4a6c-b3f9-96089de113ee | cim:MeasurementValueSource     | 3b167a19-ddea-ec45-98be-8a1c2c021457 | cim:MeasurementValueSource     |
+| Forecasted     | 4f620500-e428-4a6c-b3f9-96089de113ee | cim:MeasurementValueSource     | 817254d6-0199-244f-9bc9-0fd730e1d337 | cim:MeasurementValueSource     |
+| Forecasted     | 4f620500-e428-4a6c-b3f9-96089de113ee | cim:MeasurementValueSource     | f2f7ec5a-de86-5742-9e75-4a7143b837c8 | cim:MeasurementValueSource     |
+| Forecasted     | 4f620500-e428-4a6c-b3f9-96089de113ee | cim:MeasurementValueSource     | 5693dfbd-c51e-e343-b1d7-e2d3faa3db5d | cim:MeasurementValueSource     |
+| Forecasted     | 4f620500-e428-4a6c-b3f9-96089de113ee | cim:MeasurementValueSource     | daf31d05-411f-984e-96d7-560183e1ec67 | cim:MeasurementValueSource     |
+| Operator       | e5048824-2bc1-4b72-810b-750981000b6f | cim:MeasurementValueSource     | 343ca58a-714a-41e5-8920-5cad9a1b4a94 | cim:MeasurementValueSource     |
+| PATL           | a7d9b42e-0f87-4882-903d-1cf454f85df4 | cim:OperationalLimitType       | f1769a3e-9aeb-11e5-91da-b8763fd99c5f | cim:OperationalLimitType       |
+| PATL           | 681a2679-5a55-11eb-a658-74e5f963e191 | cim:OperationalLimitType       | f1769a3e-9aeb-11e5-91da-b8763fd99c5f | cim:OperationalLimitType       |
+| PowerFlow      | 793bb713-6c01-46ae-b2d0-2977a4981e70 | cim:MeasurementValueSource     | 4c0436b7-532d-a34e-b2ee-a46a5e151536 | cim:MeasurementValueSource     |
+| SCADA          | b1a076df-b20d-490d-81a5-6e55efbf403c | cim:MeasurementValueSource     | 5d0f3607-8bac-4f08-94e2-c230387560df | cim:MeasurementValueSource     |
+| TATL           | 681a267a-5a55-11eb-a658-74e5f963e191 | cim:OperationalLimitType       | f1769a3f-9aeb-11e5-91da-b8763fd99c5f | cim:OperationalLimitType       |
+| TATL           | 681a267a-5a55-11eb-a658-74e5f963e191 | cim:OperationalLimitType       | f1769a40-9aeb-11e5-91da-b8763fd99c5f | cim:OperationalLimitType       |
+
+The issue [Nordic44#62](https://github.com/statnett/Nordic44/issues/62) proposes a disposition of the above results, eg:
+- `MeasurementValueSource` and `OperationalLimitType` could remain different
+- "ARENDAL T1" must be merged
+
+# Ontology Terms
+
+This query finds all ontology terms (properties, classes and enumeration values) that are used by Telemark-120: there are 539.
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+select distinct ?x {
+  {         # properties
+    [] ?x []
+    filter(!strstarts(str(?x),str(rdf:)))
+  } UNION { # classes
+    [] a ?x
+  } UNION { # enumeration values
+    [] ?prop ?x
+    filter(isIri(?x) && regex(str(?x),"cim|entsoe") &&
+      ?prop not in (dcterms:conformsTo, dcterms:spatial, dcterms:accessRights, dcat:isVersionOf, skos:exactMatch))
+  }
+} order by ?x
+```
+
+This query finds ontology terms used in Telemark-120 but not defined in CIM/NC ontologies. There are 217.
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+select * {
+  {select distinct ?x {
+    {         # properties
+      [] ?x []
+      filter(!strstarts(str(?x),str(rdf:)))
+    } UNION { # classes
+      [] a ?x
+    } UNION { # enumeration values
+      [] ?prop ?x
+      filter(isIri(?x) && regex(str(?x),"cim|entsoe") &&
+        ?prop not in (dcterms:conformsTo, dcterms:spatial, dcterms:accessRights, dcat:isVersionOf, skos:exactMatch))
     }
+  } order by ?x}
+  filter not exists {
+    service <repository:nordic44> {
+      ?x a []
+    }
+  }
 }
 ```
-| x_t                                           | type                      | name_no44      | name_t120      |
-|:----------------------------------------------|:--------------------------|:---------------|:---------------|
-| urn:uuid:2dd90159-bdfb-11e5-94fa-c8f73332c8f4 | cim:BaseVoltage           | 420kV          | AC-420kV       |
-| urn:uuid:2dd90169-bdfb-11e5-94fa-c8f73332c8f4 | cim:BaseVoltage           | 300kV          | AC-300kV       |
-| urn:uuid:2dd90174-bdfb-11e5-94fa-c8f73332c8f4 | cim:BaseVoltage           | 135kV          | AC-132kV       |
-| urn:uuid:cb837454-5c66-d341-be63-d0c044e5fd3c | cim:ConnectivityNode      | ARENDAL CN 015 | XARE1_XARE2 CN |
-| urn:uuid:2dd9048c-bdfb-11e5-94fa-c8f73332c8f4 | cim:GeographicalRegion    | NO             | NO             |
-| urn:uuid:f1769619-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | NO5 SGR        | NO5 SGR        |
-| urn:uuid:f17696b3-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | FI1 SGR        | FI1 SGR        |
-| urn:uuid:f1769699-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | NO3 SGR        | NO3 SGR        |
-| urn:uuid:f1769609-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | NO1 SGR        | NO1 SGR        |
-| urn:uuid:f17695af-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | SE3 SGR        | SE3 SGR        |
-| urn:uuid:f17695c3-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | SE2 SGR        | SE2 SGR        |
-| urn:uuid:f176965f-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | NO2 SGR        | NO2 SGR        |
-| urn:uuid:f17696cf-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | SE4 SGR        | SE4 SGR        |
-| urn:uuid:f17695cd-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | SE1 SGR        | SE1 SGR        |
-| urn:uuid:f17696a3-9aeb-11e5-91da-b8763fd99c5f | cim:SubGeographicalRegion | NO4 SGR        | NO4 SGR        |
-| urn:uuid:f1769670-9aeb-11e5-91da-b8763fd99c5f | cim:Substation            | ARENDAL        | ARENDAL        |
-| urn:uuid:1f4fabd4-8c57-c245-b107-4e64c9007ae3 | cim:VoltageLevel          | ARENDAL 420    | ARENDAL 420    |
+## Missing CIM/NC Ontology Terms
+The complete list of undefined terms is [Telemark-120-missing-ontology-terms.txt](img/Telemark-120-missing-ontology-terms.txt).
+This and following subsections include an analysis of these omissions.
+- [Talk2PowerSystem#37](https://github.com/statnett/Talk2PowerSystem/issues/37) missing ontology terms used in Telemark-120 
 
-## Ontology
-https://cim.ucaiug.io/ns/eu#BoundaryPoint
-https://cim4.eu/ns/nc-no#Zone
+Classes and Props. In some cases we also include links to online CIM documentation:
+- 3 `cim:Analog` props (first 3 at [IEC61970/Base/Meas/Analog](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61970/Base/Meas/Analog/))
+- 2 `cim:BasePower`
+- 2 `cim:CommunicationLink`
+- 5 `cim:CurrentTransformer`
+- 3 `cim:Discrete` (all 3 at [IEC61970/Base/Meas/Discrete](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61970/Base/Meas/Discrete/))
+- 1 `cim:DiscreteValue.value` (at [IEC61970/Base/Meas/DiscreteValue](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61970/Base/Meas/DiscreteValue/))
+- 6 `cim:EndDevice` (no such props at [IEC61968/Metering/EndDevice](https://zepben.github.io/evolve/docs/cim/ewb/IEC61968/Metering/EndDevice))
+- 3 `cim:GeneratingUnit` (all at [IEC61970/Base/Generation/Production/GeneratingUnit](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61970/Base/Generation/Production/GeneratingUnit/))
+- 2 `cim:Measurement` (`Measurement.Asset` not found on [IEC61970/Base/Meas/Measurement](https://zepben.github.io/evolve/docs/cim/ewb/IEC61970/Base/Meas/Measurement/))
+- 1 `cim:Meter` class
+- 1 `cim:Name.IdentifiedObject`
+- 3 `cim:NameTypeAuthority`
+- 3 `cim:PotentialTransformer`
+- 1 `cim:RatioTapChanger.tculControlMode`
+- 4 `cim:ReadingQualityType`
+- 11 `cim:ReadingType`
+- 5 `cim:RemoteSource`
+- 2 `cim:RemoteUnit`
+- 2 `cim:SynchronousMachine`
+- 20 `cim:UsagePoint`
+- 1 `nc:BaseTimeSeries.method`
+- 1 `nc:CapacitySchedule.CapacityTimePoint`
+- 9 `nc:CapacityTimePoint`
+- 1 `Feeder.CapacitySchedule`
 
-# Data Problems
+Enum values and Enumeration Classes (shown as "+1" below).
+- 3+1 `cim:AccumulationKind` (all are at [IEC61968/Metering/AccumulationKind](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61968/Metering/AccumulationKind/))
+- 1+1 `cim:AggregateKind`
+- 2+1 `cim:AmiBillingReady`
+- 1+1 `cim:CommodityKind`
+- 1+1 `cim:ConnectionState`
+- 1 `cim:InUseStateKind.inUse`. This is also used in Nordic44 but not defined?
+- 1 `cim:MacroPeriodKind.sixtyMinute` (not found on [IEC61968/Metering/MacroPeriodKind](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61968/Metering/MacroPeriodKind)?)
+- 3 `cim:MeasurementKind` (only last one found on [IEC61968/Metering/MeasurementKind](https://zepben.github.io/evolve/docs/cim/cim100/TC57CIM/IEC61968/Metering/MeasurementKind))
+- 1 `cim:PotentialTransformerKind.capacitiveCoupling`
+- 1 `cim:RemoteUnitType.IED`
+- 1 `cim:TransformerControlMode.volt`
 
-This section describes general data problems wiht Telemark-120
+## Missing External Terms
 
-## Missing Prefixes
+External terms:
+- 1 `dcterms:PeriodOfTime`: need to copy definition from DCT
+- 6 GeoSPARQL: need to copy definitions from GeoSPARQL. 
+```
+geo:Feature
+geo:Geometry
+geo:asGML
+geo:asGeoJSON
+geo:asWKT
+geo:hasGeometry
+```
+  - Furthermore, need to define GeoSPARQL magic predicates and/or functions, and describe which to use in `cims:pragmatics`
+```
+geo:sfWithin vs geof:sfWithin
+# etc
+```
+- 7 geojson: will be converted as per 
+  [Talk2PowerSystem_PM#141](https://github.com/statnett/Talk2PowerSystem_PM/issues/141) convert Telemark-120 geojson to GeoSPARQL
+
+## Missing NC-NO Ontology
+- 38 `nc-no:` terms:
+  [CIM4NoUtility#374](https://github.com/3lbits/CIM4NoUtility/issues/374) Where is the nc-no: ontology 
+
+## Missing Asset-Related Ontology Terms
+A number of terms are related to Assets.
+- https://github.com/statnett/CIM4Enterprise/tree/main/profile/merge-owl has
+  Asset Management (AS), Asset Catalogue (AC) and CDPSM ontologies, but they need to be modernized.
+- [Nordic44#35](https://github.com/statnett/Nordic44/issues/35) fixes needed to new ontologies (AS, AC, CDPSM)
+- [Talk2PowerSystem_PM#109](https://github.com/statnett/Talk2PowerSystem_PM/issues/109) missing ontology terms
+- The latter lists these:
+  `Asset*, Manufacturer*, Organization*, Ownership*, ProductAssetModel*`
+  and `(BusbarSection|Cable|OverheadWire|PowerTransformer|ShuntCompensator|Switch|TapChanger|TransformerEnd|TransformerTank|Wire)Info*`
+
+The full list of asset terms used in Telemark-120 is as follows:
+- Asset
+- Asset.PowerSystemResources
+- Asset.baselineCondition
+- Asset.baselineLossOfLife
+- Asset.lifecycleState
+- Asset.lotNumber
+- Asset.position
+- Asset.purchasePrice
+- Asset.type
+- Asset.utcNumber
+- AssetDeployment.BaseVoltage
+- AssetDeployment.deploymentState
+- AssetKind.other
+- AssetKind.transformer
+- AssetLifeCycleStateKind.received
+- AssetModelCatalogueItem  <<< This is unique to Telemark-120
+- AssetModelCatalogueItem.unitCost
+- CableInfo
+- CableInfo.constructionKind
+- CableInfo.outerJacketKind
+- CableOuterJacketKind.pvc
+- CableShieldMaterialKind.aluminum
+- CableConstructionKind.stranded
+- Manufacturer
+- Manufacturer.ProductAssetModel
+- PowerSystemResource.AssetDatasheet
+- PowerTransformerInfo
+- ProductAssetModel
+- ProductAssetModel.AssetModelCatalogueItem
+- ProductAssetModel.drawingNumber
+- ProductAssetModel.instructionMnaual
+- ProductAssetModel.modelVersion
+- ProductAssetModel.weightTotal
+- WireInfo.radius
+- WireInfo.ratedCurrent
+- WireInsulationKind.other
+- WireMaterialKind.aluminum
+
+I wrote a script in [CIM4Enterprise/pull/6/commit](https://github.com/statnett/CIM4Enterprise/pull/6/commits/00d79be169476f0548c54b5b616fef4e90e8481d)
+to count term definitions of Telemark-120 across CIM4Enterprise ontologies.
+TODO: move to some better location.
+
+Here is the count by descending number of definitions:
+
+| term                                      | Asset.ttl | AssetCatalogue.ttl | ElectricalProperties.ttl | Functional.ttl | Statnett_CDPSM_ED2.ttl | TOTAL |
+|-------------------------------------------|-----------|--------------------|--------------------------|----------------|------------------------|-------|
+| CableOuterJacketKind.pvc                  |         1 |                  1 |                        1 |              1 |                      1 |     5 |
+| CableShieldMaterialKind.aluminum          |         1 |                  1 |                        1 |              1 |                      1 |     5 |
+| CableConstructionKind.stranded            |         1 |                  1 |                        1 |              1 |                      1 |     5 |
+| WireInsulationKind.other                  |         1 |                  1 |                        1 |              1 |                      1 |     5 |
+| WireMaterialKind.aluminum                 |         1 |                  1 |                        1 |              1 |                      1 |     5 |
+| Asset                                     |         1 |                    |                          |                |                      1 |     2 |
+| Asset.PowerSystemResources                |         1 |                    |                          |                |                      1 |     2 |
+| Asset.lotNumber                           |         1 |                    |                          |                |                      1 |     2 |
+| Asset.type                                |         1 |                    |                          |                |                      1 |     2 |
+| CableInfo                                 |           |                  1 |                          |                |                      1 |     2 |
+| CableInfo.constructionKind                |           |                  1 |                          |                |                      1 |     2 |
+| Manufacturer                              |           |                  1 |                          |                |                      1 |     2 |
+| PowerSystemResource.AssetDatasheet        |           |                    |                          |              1 |                      1 |     2 |
+| PowerTransformerInfo                      |           |                  1 |                          |                |                      1 |     2 |
+| ProductAssetModel                         |           |                  1 |                          |                |                      1 |     2 |
+| ProductAssetModel.modelVersion            |           |                  1 |                          |                |                      1 |     2 |
+| WireInfo.radius                           |           |                  1 |                          |                |                      1 |     2 |
+| WireInfo.ratedCurrent                     |           |                  1 |                          |                |                      1 |     2 |
+| Manufacturer.ProductAssetModel            |           |                  1 |                          |                |                        |     1 |
+| Asset.baselineCondition                   |           |                    |                          |                |                        |       |
+| Asset.baselineLossOfLife                  |           |                    |                          |                |                        |       |
+| Asset.lifecycleState                      |           |                    |                          |                |                        |       |
+| Asset.position                            |           |                    |                          |                |                        |       |
+| Asset.purchasePrice                       |           |                    |                          |                |                        |       |
+| Asset.utcNumber                           |           |                    |                          |                |                        |       |
+| AssetDeployment.BaseVoltage               |           |                    |                          |                |                        |       |
+| AssetDeployment.deploymentState           |           |                    |                          |                |                        |       |
+| AssetKind.other                           |           |                    |                          |                |                        |       |
+| AssetKind.transformer                     |           |                    |                          |                |                        |       |
+| AssetLifeCycleStateKind.received          |           |                    |                          |                |                        |       |
+| AssetModelCatalogueItem                   |           |                    |                          |                |                        |       |
+| AssetModelCatalogueItem.unitCost          |           |                    |                          |                |                        |       |
+| CableInfo.outerJacketKind                 |           |                    |                          |                |                        |       |
+| ProductAssetModel.AssetModelCatalogueItem |           |                    |                          |                |                        |       |
+| ProductAssetModel.drawingNumber           |           |                    |                          |                |                        |       |
+| ProductAssetModel.instructionMnaual       |           |                    |                          |                |                        |       |
+| ProductAssetModel.weightTotal             |           |                    |                          |                |                        |       |
+| TOTAL                                     |         9 |                 14 |                        5 |              6 |                     18 |       |
+
+As you can see, about half the terms are not yet defined:
+- Asset.baselineCondition
+- Asset.baselineLossOfLife
+- Asset.lifecycleState
+- Asset.position
+- Asset.purchasePrice
+- Asset.utcNumber
+- AssetDeployment.BaseVoltage
+- AssetDeployment.deploymentState
+- AssetKind.other
+- AssetKind.transformer
+- AssetLifeCycleStateKind.received
+- AssetModelCatalogueItem
+- AssetModelCatalogueItem.unitCost
+- CableInfo.outerJacketKind
+- ProductAssetModel.AssetModelCatalogueItem
+- ProductAssetModel.drawingNumber
+- ProductAssetModel.instructionMnaual
+- ProductAssetModel.weightTotal
+
+There is also one misspelling: `ProductAssetModel.instructionMnaual`
+
+# Telemark-120 Errors
+
+This section describes general data problems with Telemark-120
+
+## Missing/Wrong Prefixes
 Issue [#369](https://github.com/3lbits/CIM4NoUtility/issues/369): Prefixes for these namespaces are not specified in Telemark-120:
 - http://cim4.eu/ns/nc# as in http://cim4.eu/ns/nc#NameType.NameTypeAuthority
 - http://entsoe.eu/ns/nc# as in http://entsoe.eu/ns/nc#NameType.NameTypeAuthority
@@ -598,6 +938,7 @@ select ?x (count(*) as ?c) where {
 | http://entsoe.eu/ns/nc#NameType.NameTypeAuthority | 1 |
 | http://entsoe.eu/ns/nc#NameType.mRID              | 1 |
 
+There are also 4 terms with wrong namespace `http://cim4.eu/ns/nc#` (should be `https`).
 
 ## Conflicting NameTypes
 Issue [#370](https://github.com/3lbits/CIM4NoUtility/issues/370).
@@ -658,6 +999,56 @@ with `nc-no:OverheadStructure.height` 20.04 and `nc-no:OverheadStructure.maxHeig
   - However, "base" is not a name or identifier of that `OverheadStructure`!
     It is a qualifier for its two attributes `height` and `maxHeight`
   - So this is an improper use of `cim:Name`
-  - As per [AviationObstacleReporting.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/AviationObstacleReporting.adoc), this comes from original field `referanse.komponentkodeverdi` 
+  - As per [AviationObstacleReporting.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/AviationObstacleReporting.adoc), this comes from original field `referanse.komponentkodeverdi`
   - But you should use a dedicated field such as `OverheadStructure.heightReference`, with an appropriate enum
 - Nothing says that the unit of measurement is Meters.
+
+##  Obstacles to Aviation is not well modeled 
+[CIM4NoUtility#383](https://github.com/3lbits/CIM4NoUtility/issues/383) Obstacles to Aviation is not well modeled (need superclass AviationObstacle).
+
+For this question:
+> List all obstacles to aviation, with name, description, lighting and marking kind, dimensions (length, width, height etc), WKT coordinates, location method
+
+I had to write this query:
+```sparql
+PREFIX cim:     <https://cim.ucaiug.io/ns#>
+PREFIX nc-no:   <https://cim4.eu/ns/nc-no#>
+PREFIX geo:     <http://www.opengis.net/ont/geosparql#>
+
+select ?name ?descr ?lighting ?marking ?length ?spanLength ?maxWidth ?height ?maxHeight ?coords ?wkt ?locationMethod {
+  ?x cim:IdentifiedObject.name ?name;
+    nc-no:Guy.aviationObstacleLightingKind|nc-no:ACLineSegmentSpan.aviationObstacleLightingKind|nc-no:OverheadStructure.aviationObstacleLightingKind ?lighting;
+    nc-no:Guy.aviationObstacleMarkingKind|nc-no:ACLineSegmentSpan.aviationObstacleMarkingKind|nc-no:OverheadStructure.aviationObstacleMarkingKind ?marking;
+    geo:hasGeometry/geo:asWKT ?wkt.
+  optional {?x cim:IdentifiedObject.description ?descr}
+  optional {?x nc-no:Guy.length ?length}
+  optional {?x nc-no:OverheadStructure.height ?height}
+  optional {?x nc-no:Guy.maxHeight|nc-no:ACLineSegmentSpan.maxHeight|nc-no:OverheadStructure.maxHeight ?maxHeight}
+  optional {?x nc-no:Guy.maxWidth|nc-no:ACLineSegmentSpan.maxWidth ?maxWidth}
+  optional {?x nc-no:ACLineSegmentSpan.spanWireLength ?spanLength}
+  optional {?x nc-no:PowerSystemResource.locationMethod|nc-no:LocationResource.locationMethod ?locationMethod}
+}
+```
+Problems:
+- there's no superclass `AviationObstacle` so the query resorts to finding them by the presence of props `aviationObstacleLightingKind, aviationObstacleMarkingKind`
+- the descriptive props have the same meaning, but different per-class URLs: see all the alternate prop paths `|` above.
+Another way of saying this is: many things can have a `maxHeight`. You want to use the same prop, rather than a gazillion props per class
+
+This proposed superclass may need to be a secondary parent of the respective classes.
+RDF supports multiple inheritance, though I haven't seen it used in CIM.
+
+
+## Ontology-related Errors
+Wrong terms in Telemark-120 data:
+- `ActivePower.value, ReactivePower.value`:
+  [CIM4NoUtility#364](https://github.com/3lbits/CIM4NoUtility/issues/364) parasitic blank nodes with attributes like `cim:ReactivePower.value, cim:ActivePower.value`
+- Wrong use of `cim:FlowDirectionKind.forward` as enum value? 
+  [CIM4NoUtility#375](https://github.com/3lbits/CIM4NoUtility/issues/375) 
+- wrong enum value `PhaseCode.phaseA`, should be  `cim:PhaseCode.A`:
+  [CIM4NoUtility#377](https://github.com/3lbits/CIM4NoUtility/issues/377) 
+- prop `cim:RemotePoint.RemoteUnit` should be `cim:RemoteSource.RemoteUnit`:
+  [CIM4NoUtility#378](https://github.com/3lbits/CIM4NoUtility/issues/378)
+- wrong units `UnitSymbol.Deg, UnitSymbol.VAR`. The correct spelling is `cim:UnitSymbol.deg, cim:UnitSymbol.VAr`:
+  [CIM4NoUtility#379](https://github.com/3lbits/CIM4NoUtility/issues/379)
+- Feeder's `CapacitySchedule` uses wrong props, lacks URI and type:
+  [CIM4NoUtility#380](https://github.com/3lbits/CIM4NoUtility/issues/380)
