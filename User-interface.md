@@ -317,9 +317,6 @@ Response Status Codes:
 
 ## Troubleshooting endpoints
 
-We have a few endpoints that can check the health of the service, return About info etc.  
-They strictly follow our internal standard for [service templates](https://gitlab.ontotext.com/ontotext/standards/-/tree/master/templates).
-
 ### GET /\_\_health
 
 Returns the health status of the application
