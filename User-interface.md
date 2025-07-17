@@ -1,5 +1,23 @@
 # Initial requirements
 
+Features:
+1. Users can ask questions and get responses from the chat bot. Consecutive questions can be asked meaning the chat bot has memory. The chat bot memory will be persisted in Redis.
+2. Support these buttons (explained left to right):
+<img width="659" height="74" alt="unnamed" src="https://github.com/user-attachments/assets/0cb4f6cb-18f9-467e-8fe1-ebea16d12166" />
+
+  * Re-send a question - sends the last user question to the chat bot again
+  * Copy answer to the clipboard
+  * Cost - show the number of consumed tokens
+  * Explain - show the SPARQL query, and any other tools with their arguments that were used
+  * Open the SPARQL query in GraphDB Workbench editor
+  * Copy query to clipboard 
+3. Sample conversation view
+<img width="869" height="809" alt="unnamed (1)" src="https://github.com/user-attachments/assets/1485f2d8-2b48-4973-aa2e-05fe9390e28f" />
+
+Limitations:
+1. No new agents are created from the UI. There is only one existing agent, which can’t be modified or deleted from the UI. The agent instructions and configuration is also not visible in the UI.
+2. While there is memory, there is no full history for the chats, i.e. the chats and all of their messages are not persisted. When a user starts a new chat, upon refresh of the browser - the chat is gone.
+
 # REST API
 
 ## POST /rest/chat/conversations
@@ -543,3 +561,8 @@ Response Headers:
 Response Status Codes:
 
 * 200 \- Successful Response
+
+# Backend application
+
+The application is implemented in Python and uses Fast API. It's served with the uvicorn server.
+A docker image is also provided.
