@@ -1,3 +1,16 @@
+<!-- TOC -->
+* [Initial requirements](#initial-requirements)
+* [REST API](#rest-api)
+  * [POST /rest/chat/conversations](#post-restchatconversations)
+  * [POST /rest/chat/conversations/explain/](#post-restchatconversationsexplain)
+  * [Troubleshooting endpoints](#troubleshooting-endpoints)
+    * [GET /\_\_health](#get-__health)
+    * [GET /\_\_gtg](#get-__gtg)
+    * [GET /\_\_about](#get-__about)
+    * [GET /\_\_trouble](#get-__trouble)
+* [Backend application](#backend-application)
+<!-- TOC -->
+
 # Initial requirements
 
 Features:
