@@ -81,7 +81,13 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 
 === Jul 2025
 
+* DONE: https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Trying-ChatGPT-for-Electrical-CIM-Data-Validation[Blog: Trying ChatGPT for Electrical CIM Data Validation]
+
 * Present at NorwAI initiative (Statnett is a member). The Statnett rep is from the Data Science department. Contact: Till.Lech@sintef.no (NorwAI innovation manager)
+
+=== Aug 2025
+* Blog: Mapping Electrical Resources with GeoSPARQL
+// https://github.com/statnett/Talk2PowerSystem_pm/issues/145
 
 === Oct 2025
 
