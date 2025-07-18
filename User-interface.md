@@ -14,7 +14,7 @@
 # Initial requirements
 
 Features:
-1. Users can ask questions and get responses from the chat bot. Consecutive questions can be asked meaning the chat bot has memory.
+1. Users can ask questions and get responses from the chat bot. Consecutive questions can be asked meaning the chat bot has [memory](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#history-vs-memory).
 2. List of sample questions in the front end - Users are provided with sample questions for the chat bot
 3. Support these buttons (explained left to right):
 <img width="659" height="74" alt="unnamed" src="https://github.com/user-attachments/assets/0cb4f6cb-18f9-467e-8fe1-ebea16d12166" />
@@ -30,7 +30,7 @@ Features:
 
 Limitations:
 1. No new agents are created from the UI. There is only one existing agent, which can’t be modified or deleted from the UI. The agent instructions and configuration is also not visible in the UI.
-2. While there is memory, there is no full history for the chats, i.e. the chats and all of their messages are not persisted. When a user starts a new chat, upon refresh of the browser - the chat is gone.
+2. While there is memory, there is no full [history](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#history-vs-memory) for the chats, i.e. the chats and all of their messages are not persisted. When a user starts a new chat, upon refresh of the browser - the chat is gone.
 3. Inactive conversations for a configurable time period (by default 1 hour) are deleted. 
 
 # REST API
