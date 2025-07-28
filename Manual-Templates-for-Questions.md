@@ -46,7 +46,7 @@ Here is a list of potentially interesting questions with potential solutions, pr
 **Example Question 1**: What is the substation at 59.9186, 10.5884?
 
 **Example Query 1**:
-```
+```sparql
 PREFIX cim: <https://cim.ucaiug.io/ns#>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
@@ -68,7 +68,7 @@ WHERE {
 **Example Question 2**: Which lines come within 200 meters of 59.9186, 10.5884?
 
 **Example Query 2**:
-```
+```sparql
 PREFIX cim: <https://cim.ucaiug.io/ns#>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
@@ -88,7 +88,7 @@ WHERE {
 **Example Question 3**: Which is the closest substation to latitude 64.15, longitude 13.7?
 
 **Example Query 3**:
-```
+```sparql
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
 PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
@@ -113,7 +113,7 @@ LIMIT 1
 **Example Question 1**: Which lines cross through my custom area <pass area polygon>?
 
 **Example Query 1**:
-```
+```sparql
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
 
@@ -134,7 +134,7 @@ WHERE {
 **Example Question 2**: Which substations are within the square defined by 62.208737, 5.765184 and 71.061346, 26.727097? 
 
 **Example Query 2**:
-```
+```sparql
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
 
@@ -162,7 +162,7 @@ WHERE {
 **Example Question 1**: What is north of urn:uuid:64003f65-4313-f04f-85de-4202479ba890?
 
 **Wrong Query 1**:
-```
+```sparql
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
 PREFIX sf: <http://www.opengis.net/ont/sf#>
@@ -183,7 +183,7 @@ WHERE {
 **Problem**: This was the first attempt for an LLM to find a solution. The geof:sfBeyond looks reasonable except I couldn't find any mention to it existing in the GeoSPARQL documentation so I think it is entirely hallucinated. If it existed, it would be a great solution...
 
 **Wrong Query 2**:
-```
+```sparql
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -211,7 +211,7 @@ WHERE {
 **Problem**: This was the second attempt at an LLM solution. This time based on the geof:x and geof:y functions which don't exist in GraphDB. I saw some mentions of them online but they don't seem to be part of the actual specification. In either case, we cannot use them either.
 
 **Right(ish) Query 3**:
-```
+```sparql
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
