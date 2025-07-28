@@ -243,5 +243,5 @@ This query actually solves the issue but only by parsing the coordinates as a li
 **Considerations and Problems**:
 * Is this actually an interesting question?
 * Is this a well-defined question i.e. does east of non-point object mean east of the easternmost point?
-* Is this a question we're interested in supporting? GeoSPARQL seems to provide no solution and the LLM is making up functions that doesn't exist.
+* Is this a question we're interested in supporting? GeoSPARQL seems to provide no solution and the LLM is making up functions that don't exist. Processing coordinates with REGEXes seems like a bad idea.
 
