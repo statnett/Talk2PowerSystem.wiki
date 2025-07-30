@@ -2,17 +2,17 @@ This page describes the high-level architecture and infrastructure for Statnett'
 
 ## Overview
 
-The Talk2PowerSystem provides a solution for performing power system analysis by building complex queries from a natural language input and retrieving CIM-based power system models and data using these queries.
+The Talk2PowerSystem provides a solution for simplifying power system analysis by enabling users to construct complex queries from natural language inputs. These queries are used to retrieve data and models based on the Common Information Model (CIM), stored in RDF format.
 
-The system exposes a chatbot API with a user interface where power system engineers and other stakeholders can converse with the system by simply asking questions and analyzing the responses. To accomplish this, the chatbot is powered by a Large Language Model which is integrated via a lang chain with other components of the system, including GraphDB, OpenAI GPT and with external systems that can enrich the responses, such as Cognite timeseries. 
+The system provides a chatbot API with a user interface where power system engineers and other stakeholders can converse with the system by simply asking questions and analyzing the responses. To accomplish this, the chatbot is powered by a Large Language Model, integrated via LangChain. This orchestration connects the LLM with other components of the system or with external systems that can enrich the responses, such as Cognite timeseries. 
 
-The chatbot and the LLM are responsible for generating and executing the queries, making them a crucial part of the Talk2PowerSystem.
+The chatbot and the LLM are responsible for interpreting user input, generating queries and executing them - making them a crucial part of the Talk2PowerSystem.
 
 The high-level goals of the system are:
 
-* Generate complex queries for complex power system models
-* Provide reliable and transparent answers
-* Integrate with additional systems for enriching the capabilities of the LLM and the quality of the answers
+* Generate complex queries for complex power system models via natural language inputs
+* Provide reliable and transparent answers by leveraging RDF
+* Integrate with additional systems to enrich the capabilities of the LLM and the quality of the answers
 
 The key technologies used in the project are:
 
