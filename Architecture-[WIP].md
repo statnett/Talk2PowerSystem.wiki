@@ -25,3 +25,26 @@ The following GitHub repositories are part of the Talk2PowerSystem project:
 * https://github.com/statnett/Talk2PowerSystem - Main project repository that outlines the purpose of Talk2PowerSystem, the architecture and used datasets
 * https://github.com/statnett/Talk2PowerSystem_LLM - Repository for the chatbot's backend service and its LLM integrations via LangChain
 * https://github.com/statnett/Talk2PowerSystem_UI - Frontend application enabling users to interact with the Talk2PowerSystem through a conversational interface
+
+## Context
+
+<p align="center">
+<img width="800" alt="C4 Context" src="https://github.com/user-attachments/assets/70c295b8-4baa-424b-8fc5-3b1f991b468d" />
+</p>
+
+## Components
+
+<p align="center">
+<img width="1000" alt="C4 Container" src="https://github.com/user-attachments/assets/391af56c-19ed-4156-8ea2-503faf992d1d" />
+</p>
+
+
+
+## Data Flow
+
+
+## Infrastructure & Deployment
+
+
+
+
