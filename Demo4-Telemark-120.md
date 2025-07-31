@@ -342,7 +342,7 @@ Show them on the map
 
 Objects within a given area
 
-```spaqrl
+```sparql
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX cim: <https://cim.ucaiug.io/ns#>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
@@ -359,4 +359,16 @@ SELECT * WHERE {
 } 
 ```
 
+```sparql
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+SELECT * WHERE {
+  bind("POLYGON((9.781351089477539 60.718296868537124,9.816219806671143 59.94741379052206,12.15358257293701 59.92807630232278,12.245099544525145 60.7278039605813,9.781351089477539 60.718296868537124))"^^geo:wktLiteral as ?wkt) .
+   ?psr2 geo:hasGeometry/geo:asWKT ?wkt2 ; cim:IdentifiedObject.name ?name2
+    filter(geof:sfIntersects(?wkt,?wkt2))
+}
+```
 
