@@ -340,9 +340,10 @@ image.png
  )
 
 NOTE that:
+* GD supports two modes of geometrical computations ijn sparql - functions and magic predicates. The predicates emulate the existance of a relation between objects for which a function is true.
 * functions use prefix `geof:` (`<http://www.opengis.net/def/function/geosparql/>`)
 * magic predicates use `geo:` (`<http://www.opengis.net/ont/geosparql#>`) 
-* functions operate on WKT litearls
+* functions operate on WKT literals
 * magic predicates operate on `geo:Geometry` nodes
 * it is however possible to use magic predicates wuth a WKT litteral stated in the SPAQRL quey (see example) 
 
