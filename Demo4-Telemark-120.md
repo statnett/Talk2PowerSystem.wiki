@@ -314,13 +314,17 @@ select ?name ?type ?descr ?psrWkt {
 
 [Doc GeoSPARQL support](https://graphdb.ontotext.com/documentation/11.0/geosparql-support.html)
 
-[Query](PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
+Query to see object with geometries
+
+```sparql
+PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX cim: <https://cim.ucaiug.io/ns#>
 select ?t (count(*) as ?c) {
     ?x sesame:directType ?t ; cim:IdentifiedObject.name ?name ; geo:hasGeometry []
     filter(!sameTerm(?t,geo:Feature))
 } group by ?t) for objects with geometry in CIM 
+```
 
 ### Display with YASGui
 
