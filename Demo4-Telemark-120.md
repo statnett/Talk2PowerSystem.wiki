@@ -286,7 +286,7 @@ TODO:
 - [#145](https://github.com/statnett/Talk2PowerSystem_PM/issues/145) Blog: Mapping Electrical Resources with GeoSPARQL: add the question here
 - more geospatial queries
 
-## Geometries in RDF
+## Geometries in RDF using WKT 
 
 Geometry of [urn:uuid:f1769c68-9aeb-11e5-91da-b8763fd99c5f](https://cim.ontotext.com/graphdb/resource?uri=urn:uuid:f1769c68-9aeb-11e5-91da-b8763fd99c5f&role=subject)
 
@@ -299,13 +299,10 @@ geo:hasGeometry urn:uuid:0ecda9c5-8ead-4a46-9c85-0ee083cff821 ;
 a cim:Location, geo:Geometry .
 geo:asWKT "LINESTRING(10.5884369676798 59.9186412503614, 10.7850931467799 59.9405454311513)"^^geo:wktLiteral
 ```
-## PSRs in Geospatial region
-
-
 * [WKT Playground](https://clydedacruz.github.io/openstreetmap-wkt-playground/) for decodeing and constructing WKT literals.
 * GDB [documentation](https://graphdb.ontotext.com/documentation/11.0/geosparql-support.html) on GeoSPARQL support
 
-Query to see object with geometries
+Query to see all objects with geometries in CIM 
 
 ```sparql
 PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
@@ -319,6 +316,9 @@ select ?t (count(*) as ?c) {
 
 ### Display with YASGui
 
+* We use a opensource external SPARQL client for visualisations
+* Works only with public repos
+* for CIM, point to `
 [Query](https://api.triplydb.com/s/d1-VjjzzJ)
 
 ### Computations with GEO SPARQL
@@ -331,11 +331,13 @@ Show them on the map using [yasGUI](https://api.triplydb.com/s/UDGcvkPDh)
 
 ### Objects within a given area
 
-
 Notes:
 - The area should be identified using autocomplete (Identify object tool).
   We don't expect the LLM to find it by the precise name `"Sandefjord_business_and_industry_area"@en` as below.
 - Using YasGUI, how can we color the PSRs by type? If there are only Substations then color by Kind (see above)
+- YasGUI [documentation](https://docs.triply.cc/yasgui/#geo-triplydb-plugin
+image.png
+ )
 
 NOTE that:
 * functions use prefix `geof:` (`<http://www.opengis.net/def/function/geosparql/>`)
