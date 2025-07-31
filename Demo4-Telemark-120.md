@@ -275,6 +275,19 @@ TODO:
 - [#145](https://github.com/statnett/Talk2PowerSystem_PM/issues/145) Blog: Mapping Electrical Resources with GeoSPARQL: add the question here
 - more geospatial queries
 
+## Geometries in RDF
+
+Geometry of [urn:uuid:f1769c68-9aeb-11e5-91da-b8763fd99c5f](https://cim.ontotext.com/graphdb/resource?uri=urn:uuid:f1769c68-9aeb-11e5-91da-b8763fd99c5f&role=subject)
+
+```turtle
+<urn:uuid:f1769c68-9aeb-11e5-91da-b8763fd99c5f> a cim:ACLineSegment, geo:Feature ;
+cim:IdentifiedObject.name "300OSLO-ASKER" ;
+geo:hasGeometry urn:uuid:0ecda9c5-8ead-4a46-9c85-0ee083cff821 ;
+.
+<urn:uuid:0ecda9c5-8ead-4a46-9c85-0ee083cff821>
+a cim:Location, geo:Geometry .
+geo:asWKT "LINESTRING(10.5884369676798 59.9186412503614, 10.7850931467799 59.9405454311513)"^^geo:wktLiteral
+```
 ## PSRs in Geospatial region
 
 > Find PRSs in the Sandefjord business and industry area. List with type, name, description and WKT coordinates
@@ -296,3 +309,50 @@ select ?name ?type ?descr ?psrWkt {
   optional {?psr cim:IdentifiedObject.description ?descr}
 }
 ```
+
+[WKT Playground](https://clydedacruz.github.io/openstreetmap-wkt-playground/) for 
+
+[Doc GeoSPARQL support](https://graphdb.ontotext.com/documentation/11.0/geosparql-support.html)
+
+[Query](PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+select ?t (count(*) as ?c) {
+    ?x sesame:directType ?t ; cim:IdentifiedObject.name ?name ; geo:hasGeometry []
+    filter(!sameTerm(?t,geo:Feature))
+} group by ?t) for objects with geometry in CIM 
+
+### Display with YASGui
+
+[Query](https://api.triplydb.com/s/d1-VjjzzJ)
+
+### Computations with GEO SPARQL
+
+objects within 50 km of Sandefjord
+
+[GDB](https://cim.ontotext.com/graphdb/sparql?name=Unnamed%203&query=PREFIX%20xsd%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23%3E%0APREFIX%20cim%3A%20%3Chttps%3A%2F%2Fcim.ucaiug.io%2Fns%23%3E%0APREFIX%20geo%3A%20%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E%0APREFIX%20geof%3A%20%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E%0APREFIX%20uom%3A%20%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Fuom%2FOGC%2F1.0%2F%3E%0ASELECT%20*%20WHERE%20%7B%0A%20%20%3Fpsr%20a%20geo%3AFeature%20%3B%20%0A%20%20%09%09geo%3AhasGeometry%20%3Floc%20%3B%0A%20%20%20%20%20%20%20%20cim%3AIdentifiedObject.name%20%3FwktLabel%20.%0A%20%20%3Floc%20a%20geo%3AGeometry%3B%20geo%3AasWKT%20%3Fwkt%20.%0A%20%20%0A%23bind(%22POINT(10.424652099609375%2063.41934085913516)%22%5E%5Egeo%3AwktLiteral%20as%20%3Fmy_pos)%20%23Trondheim%0Abind(%22POINT(10.221405029296875%2059.129453854784)%22%5E%5Egeo%3AwktLiteral%20as%20%3Fmy_pos)%20%23Sandefjord%0A%20%20%0A%20%20bind(geof%3Adistance(%3Fmy_pos%2C%20%3Fwkt%2C%20uom%3Ametre)%20as%20%3Fdistance)%0A%20%20%20%20%20%20%20%20%20%20%0A%7D%20order%20by%20%3Fdistance&infer=true&sameAs=true)
+
+Show them on the map
+
+[On YAS](https://api.triplydb.com/s/UDGcvkPDh)
+
+Objects within a given area
+
+```spaqrl
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+SELECT * WHERE {
+  bind(<urn:uuid:4e51e598-8948-4c85-b151-f44ffddc5545> as ?psr)
+  ?psr a geo:Feature ; 
+  		geo:hasGeometry ?loc ;
+        cim:IdentifiedObject.name ?wktLabel .
+  ?loc a geo:Geometry; geo:asWKT ?wkt .
+   ?psr2 geo:hasGeometry/geo:asWKT ?wkt2 ; cim:IdentifiedObject.name ?name2
+    filter(geof:sfIntersects(?wkt,?wkt2))
+} 
+```
+
+
