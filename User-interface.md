@@ -8,7 +8,8 @@
     * [GET /\_\_gtg](#get-__gtg)
     * [GET /\_\_about](#get-__about)
     * [GET /\_\_trouble](#get-__trouble)
-* [Backend application](#backend-application)
+* [Backend Application](#backend-application)
+* [Web Application](#web-application)
 <!-- TOC -->
 
 # Initial requirements
@@ -577,7 +578,7 @@ Response Status Codes:
 
 * 200 \- Successful Response
 
-# Backend application
+# Backend Application
 
 - The application is implemented in [Python](https://www.python.org/) and [Fast API](https://fastapi.tiangolo.com/). It's served with the [uvicorn](https://www.uvicorn.org/) server.
 - A [docker](https://www.docker.com/) image is also provided.
