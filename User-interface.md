@@ -582,3 +582,9 @@ Response Status Codes:
 - The application is implemented in [Python](https://www.python.org/) and [Fast API](https://fastapi.tiangolo.com/). It's served with the [uvicorn](https://www.uvicorn.org/) server.
 - A [docker](https://www.docker.com/) image is also provided.
 - The chat bot memory is persisted in [Redis](https://redis.io/).
+
+# Web Application
+
+- The application is implemented using [AngularJS](https://angularjs.org/). The web pages are served as static content using [Nginx](https://nginx.org/en/) web server.
+- The application is released as [Docker](https://www.docker.com/) image and it has [Helm](https://helm.sh/) chart for easier deployment on [Kubernetes](https://kubernetes.io/) environment(s).
+- The source code repository is [Talk2PowerSystem_UI](https://github.com/statnett/Talk2PowerSystem_UI).
