@@ -36,35 +36,51 @@ The following C4 context diagram provides a high-level view of the Talk2PowerSys
 
 ### Breakdown
 
-Core Systems
+<u>Core Systems</u>
 
 * Talk2PowerSystem - The central software system that enables power system analytics over CIM-based RDF data, enhanced by Large Language Models (LLMs). Users can interact with the system through a chatbot interface to ask questions and retrieve insights.
 
-Primary Actors and Key Interactions
+<u>Primary Actors and Key Interactions</u>
 
-* Talk2PowerSystem Developer - A developer from Graphwise responsible for the full software development lifecycle (SDLC), including development and deployment of the LLM-based services.
-* Talk2PowerSystem Stakeholder - Users from Statnett or Graphwise who interact with the system to perform evaluations or conduct analysis using public data through the chatbot interface
-* Statnett Administrator - An administrator from Statnett who manages the infrastructure supporting the deployment and operation of Talk2PowerSystem
+* **Talk2PowerSystem Developer** - A developer from Graphwise responsible for the full software development lifecycle (SDLC), including development and deployment of the LLM-based services.
+* **Talk2PowerSystem Stakeholder** - Users from Statnett or Graphwise who interact with the system to perform evaluations or conduct analysis using public data through the chatbot interface
+* **Statnett Administrator** - An administrator from Statnett who manages the infrastructure supporting the deployment and operation of Talk2PowerSystem
 
-External Systems
+<u>External Systems</u>
 
-* OpenAI - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries and generate corresponding SPARQL requests
-* Statnett Timeseries - Supporting system that provides timeseries data for more comprehensive power system analytics
+* **OpenAI** - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries and generate corresponding SPARQL requests
+* **Statnett Timeseries** - Supporting system that provides timeseries data for more comprehensive power system analytics
 
 ## Components
 
 The next C4 Container Diagram represents the internal architecture of the Talk2PowerSystem, showing how various software containers and external systems interact to deliver power system analytics via natural language interfaces. It breaks down the system into deployable units (containers), highlighting their responsibilities, communication paths, and the key actors involved.
 
 <p align="center">
-<img width="1200" alt="C4 Container" src="https://github.com/user-attachments/assets/d2124ef8-4939-45b5-bf04-46c370275957" />
+<img width="1200" alt="C4 Container" src="https://github.com/user-attachments/assets/bb7257e1-6c8c-40a7-bf28-6656496a09ed" />
 </p>
-
 
 ### Breakdown
 
+<u>Primary Actors</u>
 
+* **Talk2PowerSystem Developer** - A developer from Graphwise responsible for the full software development lifecycle (SDLC), including development and deployment of the LLM-based services.
+* **Talk2PowerSystem Stakeholder** - Users from Statnett or Graphwise who interact with the system to perform evaluations or conduct analysis using public data through the chatbot interface
+* **Statnett Administrator** - An administrator from Statnett who manages the infrastructure supporting the deployment and operation of Talk2PowerSystem
 
+<u>Core Containers</u>
 
+* **Chatbot UI**: 
+  * Container: NGINX serving static files over HTTP(S)
+  * Purpose: A user-facing web interface that enables stakeholders to engage with the LLM system via natural language queries. Communicates with the Chatbot Agent over HTTP.
+  
+
+* **Chatbot Agent**
+  * Container: Python service exposing a REST API 
+  * Purpose: Core component of the Talk2PowerSystem, built using LangChain, which processes incoming requests from the UI. It integrates with:
+    *  OpenAI for LLM interactions
+    *  RDF Data sources via SPARQL/GraphQL
+    *  Statnett Timeseries for enriched data
+    *  Chatbot Memory (Redis) for storing temporary session data
 
 
 
