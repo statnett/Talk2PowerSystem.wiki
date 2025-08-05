@@ -31,7 +31,7 @@ The following GitHub repositories are part of the Talk2PowerSystem project:
 The following C4 context diagram provides a high-level view of the Talk2PowerSystem, illustrating its purpose, key actors, and how the system interacts with external systems.
 
 <p align="center">
-<img width="800" alt="C4 Context" src="https://github.com/user-attachments/assets/70c295b8-4baa-424b-8fc5-3b1f991b468d" />
+<img width="800" alt="C4 Context" src="https://github.com/user-attachments/assets/4ec0e134-ffca-446d-94fe-74e866051a1e" />
 </p>
 
 ### Breakdown
@@ -56,8 +56,9 @@ External Systems
 The next C4 Container Diagram represents the internal architecture of the Talk2PowerSystem, showing how various software containers and external systems interact to deliver power system analytics via natural language interfaces. It breaks down the system into deployable units (containers), highlighting their responsibilities, communication paths, and the key actors involved.
 
 <p align="center">
-<img width="1200" alt="C4 Container" src="https://github.com/user-attachments/assets/391af56c-19ed-4156-8ea2-503faf992d1d" />
+<img width="1200" alt="C4 Container" src="https://github.com/user-attachments/assets/d2124ef8-4939-45b5-bf04-46c370275957" />
 </p>
+
 
 ### Breakdown
 
