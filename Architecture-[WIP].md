@@ -101,8 +101,9 @@ The next C4 Container Diagram represents the internal architecture of the Talk2P
 
 ## Data Flow
 
-TODO: Explain how data moves through the system during a typical user interaction
-TODO: Sequence/activity diagram(s)
+<p align="center">
+<img width="1200" alt="C4 Container" src="https://github.com/user-attachments/assets/5e1546e7-4059-4522-b69e-1b9740207a09" />
+</p>
 
 ## Infrastructure & Deployment
 
