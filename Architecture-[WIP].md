@@ -36,26 +36,34 @@ The following C4 context diagram provides a high-level view of the Talk2PowerSys
 
 ### Breakdown
 
-Core systems
+Core Systems
 
 * Talk2PowerSystem - The central software system that enables power system analytics over CIM-based RDF data, enhanced by Large Language Models (LLMs). Users can interact with the system through a chatbot interface to ask questions and retrieve insights.
 
-Primary actors
+Primary Actors and Key Interactions
 
 * Talk2PowerSystem Developer - A developer from Graphwise responsible for the full software development lifecycle (SDLC), including development and deployment of the LLM-based services.
 * Talk2PowerSystem Stakeholder - Users from Statnett or Graphwise who interact with the system to perform evaluations or conduct analysis using public data through the chatbot interface
 * Statnett Administrator - An administrator from Statnett who manages the infrastructure supporting the deployment and operation of Talk2PowerSystem
 
-External systems
+External Systems
 
 * OpenAI - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries and generate corresponding SPARQL requests
 * Statnett Timeseries - Supporting system that provides timeseries data for more comprehensive power system analytics
 
 ## Components
 
+The next C4 Container Diagram represents the internal architecture of the Talk2PowerSystem, showing how various software containers and external systems interact to deliver power system analytics via natural language interfaces. It breaks down the system into deployable units (containers), highlighting their responsibilities, communication paths, and the key actors involved.
+
 <p align="center">
-<img width="1000" alt="C4 Container" src="https://github.com/user-attachments/assets/391af56c-19ed-4156-8ea2-503faf992d1d" />
+<img width="1200" alt="C4 Container" src="https://github.com/user-attachments/assets/391af56c-19ed-4156-8ea2-503faf992d1d" />
 </p>
+
+### Breakdown
+
+
+
+
 
 
 
