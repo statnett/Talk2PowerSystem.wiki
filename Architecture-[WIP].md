@@ -36,20 +36,20 @@ The following C4 context diagram provides a high-level view of the Talk2PowerSys
 
 ### Breakdown
 
-<u>Core Systems</u>
+**Core Systems**
 
-* Talk2PowerSystem - The central software system that enables power system analytics over CIM-based RDF data, enhanced by Large Language Models (LLMs). Users can interact with the system through a chatbot interface to ask questions and retrieve insights.
+* <u>Talk2PowerSystem</u> - The central software system that enables power system analytics over CIM-based RDF data, enhanced by Large Language Models (LLMs). Users can interact with the system through a chatbot interface to ask questions and retrieve insights.
 
-<u>Primary Actors and Key Interactions</u>
+**Primary Actors and Key Interactions**
 
-* **Talk2PowerSystem Developer** - A developer from Graphwise responsible for the full software development lifecycle (SDLC), including development and deployment of the LLM-based services.
-* **Talk2PowerSystem Stakeholder** - Users from Statnett or Graphwise who interact with the system to perform evaluations or conduct analysis using public data through the chatbot interface
-* **Statnett Administrator** - An administrator from Statnett who manages the infrastructure supporting the deployment and operation of Talk2PowerSystem
+* <u>Talk2PowerSystem Developer</u> - A developer from Graphwise responsible for the full software development lifecycle (SDLC), including development and deployment of the LLM-based services.
+* <u>Talk2PowerSystem Stakeholder</u> - Users from Statnett or Graphwise who interact with the system to perform evaluations or conduct analysis using public data through the chatbot interface
+* <u>Statnett Administrator</u> - An administrator from Statnett who manages the infrastructure supporting the deployment and operation of Talk2PowerSystem
 
-<u>External Systems</u>
+**External Systems**
 
-* **OpenAI** - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries, create corresponding SPARQL requests, and generate meaningful, context-aware responses.
-* **Statnett Timeseries** - Supporting system that provides timeseries data for more comprehensive power system analytics
+* <u>OpenAI</u> - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries, create corresponding SPARQL requests, and generate meaningful, context-aware responses.
+* <u>Statnett Timeseries</u> - Supporting system that provides timeseries data for more comprehensive power system analytics
 
 ## Components
 
@@ -61,19 +61,19 @@ The next C4 Container Diagram represents the internal architecture of the Talk2P
 
 ### Breakdown
 
-<u>Primary Actors</u>
+**Primary Actors**
 
-* **Talk2PowerSystem Developer** - A developer from Graphwise responsible for the full software development lifecycle (SDLC), including development and deployment of the LLM-based services.
-* **Talk2PowerSystem Stakeholder** - Users from Statnett or Graphwise who interact with the system to perform evaluations or conduct analysis using public data through the chatbot interface
-* **Statnett Administrator** - An administrator from Statnett who manages the infrastructure supporting the deployment and operation of Talk2PowerSystem
+* <u>Talk2PowerSystem Developer</u> - A developer from Graphwise responsible for the full software development lifecycle (SDLC), including development and deployment of the LLM-based services.
+* <u>Talk2PowerSystem Stakeholder</u> - Users from Statnett or Graphwise who interact with the system to perform evaluations or conduct analysis using public data through the chatbot interface
+* <u>Statnett Administrator</u> - An administrator from Statnett who manages the infrastructure supporting the deployment and operation of Talk2PowerSystem
 
-<u>Core Containers</u>
+**Core Containers**
 
-* **Chatbot UI**: 
+* <u>Chatbot UI</u> 
   * Container: NGINX
   * Purpose: A user-facing web interface that enables stakeholders to engage with the LLM system via natural language queries. Communicates with the Chatbot Agent over HTTP.
 
-* **Chatbot Agent**
+* <u>Chatbot Agent</u>
   * Container: Python
   * Purpose: Core component of the Talk2PowerSystem, built using LangChain, which processes incoming requests from the UI via a REST API. It integrates with:
     *  OpenAI for LLM interactions
@@ -81,25 +81,23 @@ The next C4 Container Diagram represents the internal architecture of the Talk2P
     *  Statnett Timeseries for enriched data
     *  Chatbot Memory (Redis) for storing temporary session data
 
-* **Python Environment**
+* <u>Python Environment</u>
   * Container: JupyterHub
-  *  Purpose: Used by developers for local experimentation, development, and automation of deployment tasks by creating Python Notebooks. It accesses code from GitHub and interacts with other containers via HTTPS.
+  * Purpose: Used by developers for local experimentation, development, and automation of deployment tasks by creating Python Notebooks. It accesses code from GitHub and interacts with other containers via HTTPS.
 
-* **RDF Data**
+* <u>RDF Data</u>
   * Container: GraphDB 11
   * Purpose: A triplestore that holds structured datasets (e.g., Nordic44 KG) in RDF format. Exposes SPARQL and GraphQL endpoints for querying. The Chatbot Agent pulls data from here to formulate accurate answers.
 
-* **Chatbot Memory**
+* <u>Chatbot Memory</u>
   * Container: Redis
   * Purpose: Stores active and temporary chatbot session data to maintain conversational context.
 
-<u>External Systems</u>
+**External Systems**
 
-* **GitHub** - Source control system storing public data and deployment manifests. Developers push/pull code here, and use it in the Python Environment
-* **OpenAI** - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries, create corresponding SPARQL requests, and generate meaningful, context-aware responses.
-* **Statnett Timeseries** - Provides power system timeseries data which is queried by the Chatbot Agent to enrich analytical responses
-
-
+* <u>GitHub</u> - Source control system storing public data and deployment manifests. Developers push/pull code here, and use it in the Python Environment
+* <u>OpenAI</u> - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries, create corresponding SPARQL requests, and generate meaningful, context-aware responses.
+* <u>Statnett Timeseries</u> - Provides power system timeseries data which is queried by the Chatbot Agent to enrich analytical responses
 
 
 ## Data Flow
