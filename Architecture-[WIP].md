@@ -28,9 +28,28 @@ The following GitHub repositories are part of the Talk2PowerSystem project:
 
 ## Context
 
+The following C4 context diagram provides a high-level view of the Talk2PowerSystem, illustrating its purpose, key actors, and how the system interacts with external systems.
+
 <p align="center">
 <img width="800" alt="C4 Context" src="https://github.com/user-attachments/assets/70c295b8-4baa-424b-8fc5-3b1f991b468d" />
 </p>
+
+### Breakdown
+
+Core systems
+
+* Talk2PowerSystem - The central software system that enables power system analytics over CIM-based RDF data, enhanced by Large Language Models (LLMs). Users can interact with the system through a chatbot interface to ask questions and retrieve insights.
+
+Primary actors
+
+* Talk2PowerSystem Developer - A developer from Graphwise responsible for the full software development lifecycle (SDLC), including development and deployment of the LLM-based services.
+* Talk2PowerSystem Stakeholder - Users from Statnett or Graphwise who interact with the system to perform evaluations or conduct analysis using public data through the chatbot interface
+* Statnett Administrator - An administrator from Statnett who manages the infrastructure supporting the deployment and operation of Talk2PowerSystem
+
+External systems
+
+* OpenAI - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries and generate corresponding SPARQL requests
+* Statnett Timeseries - Supporting system that provides timeseries data for more comprehensive power system analytics
 
 ## Components
 
