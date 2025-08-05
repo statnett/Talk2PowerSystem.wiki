@@ -99,12 +99,29 @@ The next C4 Container Diagram represents the internal architecture of the Talk2P
 * <u>OpenAI</u> - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries, create corresponding SPARQL requests, and generate meaningful, context-aware responses.
 * <u>Statnett Timeseries</u> - Provides power system timeseries data which is queried by the Chatbot Agent to enrich analytical responses
 
-
 ## Data Flow
 
+TODO: Explain how data moves through the system during a typical user interaction
+TODO: Sequence/activity diagram(s)
 
 ## Infrastructure & Deployment
 
+### Azure Infrastructure
 
+<p align="center">
+<img width="640" alt="Azure Overview" src="https://github.com/user-attachments/assets/cf803e97-cb57-4123-ab76-61ba30eddbc1" />
+</p>
+
+### RNDP Overview
+
+<p align="center">
+<img width="800" alt="Azure Overview" src="https://github.com/user-attachments/assets/681f4e1b-b75e-4d3d-a755-e9e288330880" />
+</p>
+
+### GraphDB Deployment
+
+<p align="center">
+<img width="1200" alt="Azure Overview" src="https://github.com/user-attachments/assets/7a65f571-6b37-4d94-b1c6-18dc41a21fdb" />
+</p>
 
 
