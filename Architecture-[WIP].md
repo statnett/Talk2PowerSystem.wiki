@@ -48,7 +48,7 @@ The following C4 context diagram provides a high-level view of the Talk2PowerSys
 
 <u>External Systems</u>
 
-* **OpenAI** - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries and generate corresponding SPARQL requests
+* **OpenAI** - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries, create corresponding SPARQL requests, and generate meaningful, context-aware responses.
 * **Statnett Timeseries** - Supporting system that provides timeseries data for more comprehensive power system analytics
 
 ## Components
@@ -70,17 +70,35 @@ The next C4 Container Diagram represents the internal architecture of the Talk2P
 <u>Core Containers</u>
 
 * **Chatbot UI**: 
-  * Container: NGINX serving static files over HTTP(S)
+  * Container: NGINX
   * Purpose: A user-facing web interface that enables stakeholders to engage with the LLM system via natural language queries. Communicates with the Chatbot Agent over HTTP.
-  
 
 * **Chatbot Agent**
-  * Container: Python service exposing a REST API 
-  * Purpose: Core component of the Talk2PowerSystem, built using LangChain, which processes incoming requests from the UI. It integrates with:
+  * Container: Python
+  * Purpose: Core component of the Talk2PowerSystem, built using LangChain, which processes incoming requests from the UI via a REST API. It integrates with:
     *  OpenAI for LLM interactions
     *  RDF Data sources via SPARQL/GraphQL
     *  Statnett Timeseries for enriched data
     *  Chatbot Memory (Redis) for storing temporary session data
+
+* **Python Environment**
+  * Container: JupyterHub
+  *  Purpose: Used by developers for local experimentation, development, and automation of deployment tasks by creating Python Notebooks. It accesses code from GitHub and interacts with other containers via HTTPS.
+
+* **RDF Data**
+  * Container: GraphDB 11
+  * Purpose: A triplestore that holds structured datasets (e.g., Nordic44 KG) in RDF format. Exposes SPARQL and GraphQL endpoints for querying. The Chatbot Agent pulls data from here to formulate accurate answers.
+
+* **Chatbot Memory**
+  * Container: Redis
+  * Purpose: Stores active and temporary chatbot session data to maintain conversational context.
+
+<u>External Systems</u>
+
+* **GitHub** - Source control system storing public data and deployment manifests. Developers push/pull code here, and use it in the Python Environment
+* **OpenAI** - Provides Generative Pre-trained Transformer LLM models (GPT) used to interpret natural language queries, create corresponding SPARQL requests, and generate meaningful, context-aware responses.
+* **Statnett Timeseries** - Provides power system timeseries data which is queried by the Chatbot Agent to enrich analytical responses
+
 
 
 
