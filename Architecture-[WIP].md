@@ -111,17 +111,19 @@ The next sequence diagram illustrates the full flow of a user query through the 
 <img width="1200" alt="C4 Container" src="https://github.com/user-attachments/assets/5e1546e7-4059-4522-b69e-1b9740207a09" />
 </p>
 
-**Key Behaviours**
+**Key Behaviours and Clarifications**
 
-* The Chatbot Agent orchestrates:
-  * Conversation memory management, either in-memory or via Redis
-  * Context handling - the agent is preconfigured with instructions that are provided to OpenAI as a context
-  * Parsing natural language queries via OpenAI, where it decides which tools to use
-  * Executing queries via its tools - GraphDB, Cognite timeseries and others, see https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#tools for the full set of available tooling
-  * Response composition via OpenAI
-* The Chatbot Agent is not generating any of the queries for GraphDB or Cognite, it relies on OpenAI to do that.
-* The timeseries data from Cognite is optionally queries, based on the questions from the users
+The Chatbot Agent orchestrates:
 
+* Conversation memory management, either in-memory or via Redis
+* Context handling - the agent is preconfigured with instructions that are provided to OpenAI as a context
+* Parsing natural language queries via OpenAI, where it decides which tools to use and what queries to provide to them
+  * The Chatbot Agent is not generating any of the queries for GraphDB or Cognite, it relies on OpenAI to do that based on the context and the questions
+* Executing queries via its tools - GraphDB, Cognite timeseries, and others
+* Response composition via OpenAI 
+* The timeseries data from Cognite is optionally queried, based on the questions from the users
+
+See https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#tools for the full set of available tooling
 
 ## Infrastructure & Deployment
 
