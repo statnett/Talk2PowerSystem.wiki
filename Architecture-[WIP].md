@@ -72,6 +72,7 @@ The next C4 Container Diagram represents the internal architecture of the Talk2P
 * **Chatbot UI**
   * Container: NGINX
   * Purpose: A user-facing web interface that enables stakeholders to engage with the LLM system via natural language queries. Communicates with the Chatbot Agent over HTTP.
+  * See https://github.com/statnett/Talk2PowerSystem_UI for more information
 
 * **Chatbot Agent**
   * Container: Python
@@ -80,6 +81,7 @@ The next C4 Container Diagram represents the internal architecture of the Talk2P
     *  RDF Data sources via SPARQL/GraphQL
     *  Statnett Timeseries for enriched data
     *  Chatbot Memory (Redis) for storing temporary session data
+  * See https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat for more information
 
 * **Python Environment**
   * Container: JupyterHub
@@ -101,9 +103,25 @@ The next C4 Container Diagram represents the internal architecture of the Talk2P
 
 ## Data Flow
 
+### User Queries
+
+The next sequence diagram illustrates the full flow of a user query through the Talk2PowerSystem — from natural language input to a data-enriched natural language response.
+
 <p align="center">
 <img width="1200" alt="C4 Container" src="https://github.com/user-attachments/assets/5e1546e7-4059-4522-b69e-1b9740207a09" />
 </p>
+
+**Key Behaviours**
+
+* The Chatbot Agent orchestrates:
+  * Conversation memory management, either in-memory or via Redis
+  * Context handling - the agent is preconfigured with instructions that are provided to OpenAI as a context
+  * Parsing natural language queries via OpenAI, where it decides which tools to use
+  * Executing queries via its tools - GraphDB, Cognite timeseries and others, see https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#tools for the full set of available tooling
+  * Response composition via OpenAI
+* The Chatbot Agent is not generating any of the queries for GraphDB or Cognite, it relies on OpenAI to do that.
+* The timeseries data from Cognite is optionally queries, based on the questions from the users
+
 
 ## Infrastructure & Deployment
 
