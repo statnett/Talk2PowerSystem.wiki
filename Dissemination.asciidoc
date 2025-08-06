@@ -94,7 +94,7 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 * Talk2PowerSystem presentation at https://nfea.no/arrangementer/digitalization-in-the-automation-domain-2025/[Digitization in the Automation Domain].
   Svein Olsen. Oslo, Norway, 22-23 Oct 2025.
 // https://github.com/statnett/Talk2PowerSystem_PM/issues/107
-* Talk2PowerSystem presentation at Graphwise Summit. Sofia, Bulgaria and Vienna, Austria. 22-23 Oct 2025
+* Talk2PowerSystem presentation at https://graphwise.ai/event/graphwise-ai-summit-2025/[Graphwise AI Summit]. Sofia, Bulgaria and Vienna, Austria. 22-23 Oct 2025
 // see chat in #res-marketing-sync
 
 == Dissemination
