@@ -127,11 +127,25 @@ See https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#tool
 
 ## Infrastructure & Deployment
 
+The Talk2PowerSystem is deployed on Microsoft Azure, leveraging its robust cloud-native services to ensure scalability, security, and operational efficiency. The system is hosted on Azure Kubernetes Service (AKS), which orchestrates containerized workloads such as GraphDB, the Chatbot Agent together with its user interface, and supporting APIs. This architecture enables rapid deployment via Helm charts, simplifies infrastructure management, and provides a resilient foundation for delivering power system analytics using RDF data and advanced language models.
+
 ### Azure Infrastructure
+
+The following diagram presents a high-level architecture of the Talk2PowerSystem infrastructure deployed on Microsoft Azure:
 
 <p align="center">
 <img width="640" alt="Azure Overview" src="https://github.com/user-attachments/assets/cf803e97-cb57-4123-ab76-61ba30eddbc1" />
 </p>
+
+### Breakdown
+
+* **Azure Kubernetes Service** - A managed Kubernetes platform that orchestrates and scales containerized applications across a cluster of virtual machines
+  * **VM Scale Sets** - Compute resources in AKS that automatically scale and manage a group of identical virtual machines used to run Kubernetes node pools
+  * **Helm releases** - Package deployments that simplify the installation and management of Kubernetes applications within AKS through reusable configuration charts
+* **Azure Application Gateway** - Web traffic load balancer that provides application-level routing, SSL termination, and Web Application Firewall (WAF) protection
+* **Azure NAT Gateway** - Network resource that enables outbound internet connectivity for Azure virtual networks while keeping internal resources private
+* **Azure Managed Disks** - High-performance, durable block storage volumes automatically managed by Azure, used for persistent data storage in virtual machines or Kubernetes pods
+* **Azure Storage Account** - Unified storage resource that provides scalable and secure storage for blobs, files, queues, and tables within Azure-based applications
 
 ### RNDP Overview
 
