@@ -155,11 +155,14 @@ The next diagram illustrates the deployment model of the Research and Developmen
 <img width="800" alt="Azure Overview" src="https://github.com/user-attachments/assets/681f4e1b-b75e-4d3d-a755-e9e288330880" />
 </p>
 
-* **Users**
-  * **Statnett Administrators** - Manage shared infrastructure, platform services, and RBAC (Role-Based Access Control) across all research projects.
-  * **Graphwise Developers** - Deploy and configure workloads within dedicated namespaces of the RNDP environment.
+Key actors are as follows:
+
+* **Statnett Administrators** - Manage shared infrastructure, platform services, and RBAC (Role-Based Access Control) across all research projects.
+* **Graphwise Developers** - Deploy and configure workloads within dedicated namespaces of the RNDP environment.
 
 ### GraphDB Deployment
+
+This diagram illustrates the deployment architecture of GraphDB within the Research and Development Platform (RNDP) using a Helm chart on Azure Kubernetes Service (AKS). The deployment consists of core Kubernetes resources for configuration, persistent storage, secure communication, and scalable service management. Integration with Azure components, such as Application Gateway, NAT Gateway, and Managed Disks, provides production-grade ingress, networking, and durable storage. This setup enables projects such as Talk2PowerSystem to query and manage RDF data efficiently within an isolated, self-contained Kubernetes namespace.
 
 <p align="center">
 <img width="1200" alt="Azure Overview" src="https://github.com/user-attachments/assets/7a65f571-6b37-4d94-b1c6-18dc41a21fdb" />
