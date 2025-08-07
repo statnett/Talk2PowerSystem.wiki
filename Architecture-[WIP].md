@@ -137,7 +137,7 @@ The following diagram presents a high-level architecture of the Talk2PowerSystem
 <img width="640" alt="Azure Overview" src="https://github.com/user-attachments/assets/cf803e97-cb57-4123-ab76-61ba30eddbc1" />
 </p>
 
-### Breakdown
+#### Breakdown
 
 * **Azure Kubernetes Service** - A managed Kubernetes platform that orchestrates and scales containerized applications across a cluster of virtual machines
   * **VM Scale Sets** - Compute resources in AKS that automatically scale and manage a group of identical virtual machines used to run Kubernetes node pools
@@ -149,9 +149,15 @@ The following diagram presents a high-level architecture of the Talk2PowerSystem
 
 ### RNDP Overview
 
+The next diagram illustrates the deployment model of the Research and Development Platform (RNDP) hosted on Azure Kubernetes Service (AKS). The RNDP serves as a shared, secure, and scalable foundation for multiple research projects, such as Talk2PowerSystem. 
+
 <p align="center">
 <img width="800" alt="Azure Overview" src="https://github.com/user-attachments/assets/681f4e1b-b75e-4d3d-a755-e9e288330880" />
 </p>
+
+* **Users**
+  * **Statnett Administrators** - Manage shared infrastructure, platform services, and RBAC (Role-Based Access Control) across all research projects.
+  * **Graphwise Developers** - Deploy and configure workloads within dedicated namespaces of the RNDP environment.
 
 ### GraphDB Deployment
 
