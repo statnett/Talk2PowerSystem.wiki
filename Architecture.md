@@ -1,4 +1,4 @@
-This page describes the high-level architecture and infrastructure for Statnett's Talk2PowerSystem https://github.com/statnett/Talk2PowerSystem.
+This page describes the high-level architecture and infrastructure for Statnett's [Talk2PowerSystem](https://github.com/statnett/Talk2PowerSystem) project.
 
 ## Overview
 
@@ -123,7 +123,7 @@ The Chatbot Agent orchestrates:
 * Response composition via OpenAI 
 * The timeseries data from Cognite is optionally queried, based on the questions from the users
 
-See https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#tools for the full set of available tooling
+See [Talk2PowerSystem-Chat#tools](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#tools) for the full set of available tooling
 
 ## Infrastructure & Deployment
 
