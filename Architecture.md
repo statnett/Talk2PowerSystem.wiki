@@ -22,9 +22,10 @@ The key technologies used in the project are:
 
 The following GitHub repositories are part of the Talk2PowerSystem project:
 
-* https://github.com/statnett/Talk2PowerSystem - Main project repository that outlines the purpose of Talk2PowerSystem, the architecture and used datasets
-* https://github.com/statnett/Talk2PowerSystem_LLM - Repository for the chatbot's backend service and its LLM integrations via LangChain
-* https://github.com/statnett/Talk2PowerSystem_UI - Frontend application enabling users to interact with the Talk2PowerSystem through a conversational interface
+* [Talk2PowerSystem](https://github.com/statnett/Talk2PowerSystem) - Main project repository that outlines the purpose of Talk2PowerSystem, the architecture and used datasets
+* [Talk2PowerSystem_LLM](https://github.com/statnett/Talk2PowerSystem_LLM) - Repository for the chatbot's backend service and its LLM integrations via LangChain
+* [Talk2PowerSystem_UI](https://github.com/statnett/Talk2PowerSystem_UI) - Frontend application enabling users to interact with the Talk2PowerSystem through a conversational interface
+* [Talk2PowerSystem_PM](https://github.com/statnett/Talk2PowerSystem_PM) - tasks and project board
 
 ## Context
 
