@@ -72,7 +72,7 @@ The next C4 Container Diagram represents the internal architecture of the Talk2P
 * **Chatbot UI**
   * Container: NGINX
   * Purpose: A user-facing web interface that enables stakeholders to engage with the LLM system via natural language queries. Communicates with the Chatbot Agent over HTTP.
-  * See https://github.com/statnett/Talk2PowerSystem_UI for more information
+  * See the [Talk2PowerSystem_UI](https://github.com/statnett/Talk2PowerSystem_UI) repository for more information
 
 * **Chatbot Agent**
   * Container: Python
@@ -81,7 +81,7 @@ The next C4 Container Diagram represents the internal architecture of the Talk2P
     *  RDF Data sources via SPARQL/GraphQL
     *  Statnett Timeseries for enriched data
     *  Chatbot Memory (Redis) for storing temporary session data
-  * See https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat for more information
+  * See the [Talk2PowerSystem-Chat](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat) repository for more information
 
 * **Python Environment**
   * Container: JupyterHub
