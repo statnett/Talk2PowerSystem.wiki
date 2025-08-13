@@ -138,7 +138,8 @@ The result keeps only “valid” line segments:
 
 Overall, this produces a clean, one-row-per-ACLineSegment table with electrical characteristics, topology endpoints, operational status, optional limits, and a deterministic loss allocation to one of the two terminals.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 ```sparql
 # Name: AC Lines
@@ -239,7 +240,8 @@ Finds, per non-switch ConductingEquipment, all connected switches that have at l
     - `GROUP_CONCAT(?switch_mrid)` and `GROUP_CONCAT(?switch_name)` aggregate all associated switches’ identifiers and names into comma‑separated strings.
 - **Result:** One row per non-switch conducting equipment, listing all co‑located (same node) operational switches with at least two terminals.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -290,7 +292,8 @@ The query is structured in two parts:
 
 **Result semantics:** Each result row corresponds to a single `cim:BaseVoltage` resource: its unique `mRID`, its nominal voltage `Un`, and the average of positive `SvVoltage.v` values observed on all topological nodes that reference that BaseVoltage.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -381,7 +384,8 @@ Find ACLineSegments whose two terminals lie in **different** top-level regions, 
 
 Overall, the query returns AC inter-regional tie-lines (borders) relevant to a given `${region}`, with helpful terminal and market context.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -480,7 +484,8 @@ Filters to ACLineSegment / SeriesCompensator / PowerTransformer terminals in a t
 
 **Net effect:** The query “withdraws”/extracts branch-end (terminal-level) injections for specified branch equipment in a region, mapped to the operative topological nodes, constrained to equipment that is both analysis-enabled (or unspecified) and electrically connected.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -641,7 +646,8 @@ BIND (COALESCE(?island_name, "Unknown") AS ?island)
 - The federation pattern assumes your dataset exposes a triple that maps to a valid EQ `SERVICE` target; without it, the `SERVICE ?eq_repo { ... }` block would not execute.
 - The filter uses a regex over `?area`; tune it (e.g., anchors / case‑insensitive flag) as needed for your region strings.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -734,7 +740,8 @@ The query identifies **active connectivity nodes** in the CIM model and collects
 Overall, this query is useful for network analysis and market integration, as it links the physical network topology (connectivity nodes) with market and voltage information.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -872,7 +879,8 @@ SELECT DISTINCT ?mrid ?bidzone_1 ?bidzone_2
 * Directionality is taken from `SN:Line.FromMarketDeliveryPoint` → `SN:Line.ToMarketDeliveryPoint`. If the dataset also models the reverse direction or multiple lines per delivery point, you may see multiple `?bidzone_2` values (still deduplicated).
 * The union on ALG properties makes the query resilient to different converter modelling styles (LCC vs VSC).
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -962,7 +970,8 @@ Then it uses a `SERVICE` call to query that repository for the actual converter 
     * Control: `controller_factor`
     * Status: `status`
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -1132,7 +1141,8 @@ ORDER BY ?mrid xsd:integer(?nr)
 
 This preserves the intent, avoids the typo, and ensures a stable, numeric ordering of points per resource.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -1257,7 +1267,8 @@ Looks up terminals of selected equipment in a target region, joins them to `SvPo
 
 In summary, the query ties **equipment geometry (region & container)** to **network terminals**, joins those terminals to the **state variable active power**, and emits a **signed** terminal power based on a consistent terminal-order convention, restricted to a **caller-provided region**.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -1332,7 +1343,8 @@ The use of `UNION` means the final result set will include:
 
 This provides a combined view of components that break network continuity—either by open switching devices or by unconnected terminals.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -1444,7 +1456,8 @@ This query stitches together **state variables**, **equipment data** (via a fede
 **Net effect:** for a template variable `${region}`, the query lists **cross‑boundary AC lines (non‑HVDC)** that connect the region to elsewhere, including their **flow**, **IDs**, **market code**, and a **status** derived from either explicit `inService` or both‑ends connectivity.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -1603,7 +1616,8 @@ UNION {
 * Output columns are harmonized as `?model ?time ?profile ?version ?description`.
 * Practical effect: you get a “full model list” view that prioritizes dependency integrity for local models, while still surfacing equipment-layer models directly from their source when needed.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -1686,7 +1700,8 @@ The query uses the CIM ontology to connect a **GeneratingUnit** to its physical 
 
 Effectively, this query creates a **logical link between the conceptual generating unit and the physical synchronous machine** it is implemented by, using their CIM-defined relationships.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -1768,7 +1783,8 @@ Finds VSC–VSC pairs linked by the **same DC line segment(s)** at terminal sequ
 **Result semantics**
 Each output row represents a pair of VSC endpoints (`?converter_mrid_1`, `?converter_mrid_2`) connected through a DC line composed of at least two segments. The `?name` field lists those segment names (joined by `--`), and `?r` is the numeric sum of their resistances.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -1913,7 +1929,8 @@ meaning: use `in_service` if available; otherwise fall back to the terminal’s 
 - **Status precedence**: `in_service` overrides `connected` when both exist, offering a higher-level operational view if available.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -1993,7 +2010,8 @@ The `SELECT` clause returns the three variables:
 
 Effectively, this query lists all market definition sets along with their ID, name, and when they took effect.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -2068,7 +2086,8 @@ The `SELECT` returns, per tap changer:
 
 In short, the query cross‑links equipment and control domains to present a compact, operational snapshot of each **PhaseTapChangerLinear**: how it steps, what it targets, which winding it monitors, and whether it’s actually active.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -2174,7 +2193,8 @@ SELECT ?mrid ?p ?q ?in_service
 * Sign conventions for `p`/`q` follow the CIM `SvPowerFlow` definition (typically positive from the terminal into the equipment/network, depending on the implementation).
 * The use of `SERVICE` means execution depends on the availability and authorization of the remote equipment endpoint (`?eq_repo`).
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -2244,7 +2264,8 @@ So each solution row contains:
 - The query does **not** constrain `?rpact` by explicit RDF type; the use of the ALG properties effectively scopes matches to protective action-like nodes, assuming predicate domains are respected in the data.
 - No `DISTINCT` is used; if the data contains duplicate links or repeated `mRID` values, duplicates may appear in the results.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -2300,7 +2321,8 @@ The query targets CIM geography classes using the `cim` and `SN` prefixes.
 
 Because the optional blocks are non‑binding when data is missing, each row is guaranteed to at least include the sub‑region’s `mRID`, its `name`, and its parent region’s `name`. Where alias/short names exist, the corresponding columns are filled; otherwise they remain unbound (typically shown as empty/null in results).
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -2489,7 +2511,8 @@ HAVING (
   then use `SUM(?p1_num)`/`SUM(?p2_num)` or `MAX` on numeric variables, avoiding string casts and empty strings.
 * **Ratings by name:** the limit is selected by `cim:IdentifiedObject.name '${rate}'`. Ensure the `${rate}` parameter matches the naming convention in your data (e.g., “Continuous”, “Summer”, etc.).
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -2607,7 +2630,8 @@ is shorthand for
 
 Overall, the query lists schedule-related resources defined via the Statnett extension, reporting their market grouping (`station_group`), canonical name, and an optional alias if present.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -2693,7 +2717,8 @@ For each scheduling resource with a market code, the query:
 * The query uses only mandatory patterns. If a unit lacks a link to a resource or a physical object via the specified predicates, that record will not appear.
 * Multiple physical objects tied to the same unit/resource will yield multiple rows (one per physical object).
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -2772,7 +2797,8 @@ The query works in two layers:
 * Variable scoping ensures that `?v` from the inner subquery is the aggregated maximum, and the outer pattern’s `?v` (the actual level’s voltage) must match it to survive the join.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -2946,7 +2972,8 @@ SELECT
 This combined view is suitable for side‑by‑side checks of SE outputs (voltages/angles and terminal P/Q) against the modeled branch parameters and connectivity/state status.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -3070,7 +3097,8 @@ The output will be a table with columns:
 
 Effectively, the query links steady-state injection records to their topological node IDs and retrieves both P and Q injection values for each.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -3190,7 +3218,8 @@ Each result row corresponds to a `TopologicalNode`:
 * **Comparing the two** highlights **power deviations** between bottom-up terminal sums and top-down node injection, useful for validation, estimation errors, or data gaps.
 * **`?connectivity_nodes`/`?terminal_names`** give provenance for auditing which parts of the network and which terminals contributed to the aggregate.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -3299,7 +3328,8 @@ Returns one row per switch (from a set of switch-like equipment types) with: mRI
     - Each row fully identifies a switch, its class, its readable name, where it sits in the network (via the two endpoint connectivity node mRIDs), and whether it is open or closed according to the most authoritative available profile (SSH > EQ). For single‑terminal anomalies, both endpoints resolve to the same node, reflecting no connective capability.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -3442,7 +3472,8 @@ This query returns one row per synchronous machine (or its generating unit) that
 - `${region}` is a template parameter inserted into a regex filter against the substation’s area name.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -3680,7 +3711,8 @@ The top-level `SELECT` returns:
 Each row describes one transformer end as a branch from the real connectivity node to a per-transformer dummy node, carrying per-end impedance/admittance, status, and tap-influenced ratio/angle. This shape is convenient for building branch lists in power-flow tools, especially when transformers are modeled by their individual ends.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -3890,7 +3922,8 @@ One row per power transformer end-1 connectivity node that is “network-analysi
 - Consider guarding the federated `SERVICE` with error handling (engine-specific) if `?eq_repo` can be missing.
 - Ensure the island OPTIONAL either runs after `?con_node` is guaranteed bound (or rely on the engine’s join semantics as-is).
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -4006,7 +4039,8 @@ SELECT ?mrid ?angle
 * **Explicit numeric casting** to ensure reliable arithmetic across differently typed literals.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -4064,7 +4098,8 @@ The query is structured to extract details about **power transformers** and thei
 Essentially, this query gives a mapping of **each transformer** to **each winding**, with enough data to identify both uniquely and understand their connection points.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -4155,7 +4190,8 @@ Return one row per transformer winding within the selected region, including win
 9. **Parameters and templating**
     - `${region}` and `${rate}` appear to be template placeholders injected by the calling application. Ensure `${region}` is a safe regex (escape special characters when needed) and `${rate}` matches the exact `IdentifiedObject.name` used for the active power limit you want.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -4232,7 +4268,8 @@ This SPARQL query identifies power transformers connected to converters by:
 In essence, the query walks the network model to find transformers directly connected to specific types of DC converters, filters them by region and network-analysis-enabled status, and outputs both transformer and terminal identifiers.
 
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -4317,7 +4354,8 @@ Finally, `SELECT DISTINCT` deduplicates results in case the same mapping is disc
 **Why this matters:**
 CIM profiles often model attributes via metaclasses where `rdfs:domain` and `cims:dataType` sit on a “slot” class rather than directly on the property. This query normalizes both modeling styles—direct primitives and wrapper CIMDatatypes—into a single, usable mapping from SPARQL attribute properties to concrete literal types.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -4433,7 +4471,8 @@ OPTIONAL { ?wind_gen_unit SN:Equipment.networkAnalysisEnable ?_network_analysis 
 FILTER (BOUND(?_network_analysis) && ?_network_analysis)
 ```
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -4607,7 +4646,8 @@ WHERE {
 GROUP BY ?p_transformer
 ```
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
@@ -4721,7 +4761,8 @@ GROUP BY ?mrid
 * Sign conventions for `SvPowerFlow.p` matter (positive injection vs. consumption). The sum should reflect the chosen convention where the transformer's net terminal sum approximates losses.
 * The mandatory `?terminal cim:ACDCTerminal.connected ?connected` triple excludes terminals lacking an explicit connectivity value; if you want to include them as connected by default, make it `OPTIONAL` and default with `COALESCE`.
 
-##  ORIGINAL SPARQL
+##  Original SPARQL
+
 
 
 ```sparql
