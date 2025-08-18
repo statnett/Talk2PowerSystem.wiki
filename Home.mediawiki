@@ -13,7 +13,8 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Demo1]]: 5 questions before kickoff
 ** [[Demo2]]: targeting 15 questions for milestone M2
 ** [[Demo3]]: targeting further 20 questions for milestone M2 or later
-** [[Demo4 Telemark 120]]
+** [[Demo4 Telemark 120]]: queries that are unique to some classes found in Telemark-120 but not in Nordic-44
+** [[Demo5 CimSparql]]: complex real-world queries used in production
 * [[Talk2PowerSystem Chat]]
 ** [[KGQA Corpus Generation]]
 *** [[Manual Templates for Questions]]
