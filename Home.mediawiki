@@ -1,5 +1,6 @@
 Welcome to the Talk2PowerSystem wiki!
 * Our mission
+** [[Project-Description-(Short)]]
 * [[Datasets]] and data understanding:
 ** [[Dataset Telemark-120]]
 ** [[CIM Primer]]
