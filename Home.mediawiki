@@ -1,6 +1,9 @@
 Welcome to the Talk2PowerSystem wiki!
-* Our mission
-** [[Project-Description-(Short)]]
+* [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
+** [[Project Description (Short)]]: our mission
+** [[Related Repositories]]
+** [[ModelOps, SchemaOps, MLOps]]
+** [[Wiki Editing]]
 * [[Datasets]] and data understanding:
 ** [[Dataset Telemark-120]]
 ** [[CIM Primer]]
@@ -32,10 +35,6 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[ICDD as CIM Container]]
 ** [[BIM data for CIM components]]
 ** [[BIM‐CIM Semantic Interoperability]]
-* [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
-** [[Related Repositories]]
-** [[ModelOps, SchemaOps, MLOps]]
-** [[Wiki Editing]]
 * [[Dissemination]]
 ** [[Blog-Ontology Simplification for LLM]]
 ** [[Blog-Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM]]
