@@ -308,6 +308,37 @@ The only differences are:
 - The test files are older
 
 # RDF Files to Load
+| Area  | Instance file                          | Profile                                         |
+|-------|----------------------------------------|-------------------------------------------------|
+| Grid  | Telemark-120-HV1-MV1_BM                | Border Model                                    |
+| Grid  | Telemark-120-LV1_DL                    | DiagramLayout-EU                                |
+| Grid  | Telemark-120-LV1_EQ                    | CoreEquipment-EU, CoreEquipment                 |
+| Grid  | Telemark-120-LV1_GL                    | GeographicalLocation-EU, Geographical           |
+| Grid  | Telemark-120-LV1_OP                    | Operation-EU, Operation                         |
+| Grid  | Telemark-120-LV1_OR                    | ObjectRegistry-EU                               |
+| Grid  | Telemark-120-LV1_SC                    | ShortCircuit-EU, ShortCircuit                   |
+| Grid  | Telemark-120-LV1_SSH                   | SteadyStateHypothesis, SteadyStateHypothesis-EU |
+| Grid  | Telemark-120-MV1-LV1_SV                | StateVariables-EU, StateVariables               |
+| Grid  | Telemark-120-MV1-LV1_TP                | Topology-EU, Topology                           |
+| Grid  | Telemark-120-MV1_DL                    | DiagramLayout-EU                                |
+| Grid  | Telemark-120-MV1_EQ                    | CoreEquipment-EU, CoreEquipment                 |
+| Grid  | Telemark-120-MV1_GL                    | GeographicalLocation-EU, Geographical           |
+| Grid  | Telemark-120-MV1_OP                    | Operation-EU, Operation                         |
+| Grid  | Telemark-120-MV1_SC                    | ShortCircuit-EU, ShortCircuit                   |
+| Grid  | Telemark-120-MV1_SSH                   | SteadyStateHypothesis, SteadyStateHypothesis-EU |
+| Grid  | Telemark-120-WattApp-GL                | GeoJSON                                         |
+| Grid  | Telemark-120-MeasurementValueSource_RD | Reference Data                                  |
+| Asset | Telemark-120-LV1_AS                    | Asset                                           |
+| Asset | Telemark-120-LV1_CU                    | Customers                                       |
+| Asset | Telemark-120-M1_AC                     | AssetCatalogue                                  |
+| Asset | Telemark-120-MV1_AS                    | Asset                                           |
+| Asset | Telemark-120-MV1_CU                    | Customers                                       |
+| Asset | Telemark-120_AO                        | AviationObstacle                                |
+| Asset | Telemark-120-ReadingQualityType_RD     | Reference Data                                  |
+| Asset | Telemark-120-ReadingType_RD            | Reference Data                                  |
+| Asset | Telemark-120-BaseVoltage_RD            | Reference Data                                  |
+| Asset | Telemark-120-GeographicalRegion_RD     | Reference Data                                  |
+
 Given the checking we did in the previous section, the files to load are:
 ```
 find . -iname Telemark-120*.jsonld
