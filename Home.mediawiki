@@ -10,9 +10,9 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Connection Questions]]
 ** [[Areas and Zones]] and [[Bidding Zone]]
 ** [[Visual Graph]]
+** [[Inference]]
 ** [[Named Graphs]]
 ** [[Data Checks]]
-* [[Inference]]
 * Demos (question batches)
 ** [[Demo0]]: in proposal
 ** [[Demo1]]: 5 questions before kickoff
@@ -21,6 +21,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Demo4 Telemark 120]]: queries that are unique to some classes found in Telemark-120 but not in Nordic-44
 ** [[Demo5 CimSparql]]: complex real-world queries used in production
 * [[Talk2PowerSystem Chat]]
+** [[Architecture]]
 ** [[KGQA Corpus Generation]]
 *** [[Manual Templates for Questions]]
 ** [[Quality Evaluation]]
