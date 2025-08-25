@@ -75,7 +75,7 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 ** Q&A generation for NLQ evaluation
 ** Ontology Simplification for Easier NLQ
 ** Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM
-* DONE: Project presentation at CORESO. Svein Olsen, 26 June 2026.
+* DONE: https://drive.google.com/file/d/1ESudm23i6h4zOLPUBIoj11GzPdMQ75J1/view[Project presentation at CORESO]. Svein Olsen, 26 June 2026.
   There are 2 major RCCs that may be interested to join the project
 
 === Jul 2025
