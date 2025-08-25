@@ -4697,7 +4697,7 @@ Group terminals by their parent transformer, sum terminal active power `SvPowerF
 
 **Core data paths**
 - Start from each **terminal** that has a connection state:
-  ```sparql
+```sparql
   ?terminal cim:ACDCTerminal.connected ?connected .
 ```
 
@@ -4707,6 +4707,7 @@ Group terminals by their parent transformer, sum terminal active power `SvPowerF
   OPTIONAL { ?terminal ^cim:SvPowerFlow.Terminal/cim:SvPowerFlow.p ?_sv_p . }
   OPTIONAL { ?winding  ^cim:SvStatus.ConductingEquipment/cim:SvStatus.inService ?_in_service . }
   ```
+
 * Federate into the **equipment** repository to relate windings/terminals to their transformer and fetch the transformer mRID (and area):
 
   ```sparql
