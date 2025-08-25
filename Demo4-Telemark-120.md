@@ -1,6 +1,6 @@
-﻿Competency questions that can be answered from [Dataset Telemark 120], in particular [Classes Unique to Telemark-120](Dataset-Telemark-120#classes-unique-to-telemark-120).
+﻿Competency questions that can be answered from [Dataset Telemark 120](Dataset-Telemark-120], in particular [Classes Unique to Telemark-120](Dataset-Telemark-120#classes-unique-to-telemark-120).
 
-Important note: we cannot answer any questions before this is resolved:
+**Important note**: we cannot answer many of the questions below, before this is resolved:
 [Talk2PowerSystem#37](https://github.com/statnett/Talk2PowerSystem/issues/37) missing ontology terms used in Telemark-120.
 
 # Find product models with price
