@@ -4697,6 +4697,7 @@ Group terminals by their parent transformer, sum terminal active power `SvPowerF
 
 **Core data paths**
 - Start from each **terminal** that has a connection state:
+
 ```sparql
   ?terminal cim:ACDCTerminal.connected ?connected .
 ```
