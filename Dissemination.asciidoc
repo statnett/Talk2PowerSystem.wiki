@@ -1,4 +1,4 @@
-Current status: 25-Apr-2025.
+Current status: Jul 2025.
 
 == Introduction
 // https://github.com/statnett/Talk2PowerSystem_PM/issues/40
@@ -75,19 +75,22 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 ** Q&A generation for NLQ evaluation
 ** Ontology Simplification for Easier NLQ
 ** Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM
-
-* DONE: Project presentation at CORESO, Svein Olsen.
+* DONE: Project presentation at CORESO. Svein Olsen, 26 June 2026.
   There are 2 major RCCs that may be interested to join the project
 
 === Jul 2025
 
 * DONE: https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Trying-ChatGPT-for-Electrical-CIM-Data-Validation[Blog: Trying ChatGPT for Electrical CIM Data Validation]
 
-* Present at NorwAI initiative (Statnett is a member). The Statnett rep is from the Data Science department. Contact: Till.Lech@sintef.no (NorwAI innovation manager)
-
 === Aug 2025
-* Blog: Mapping Electrical Resources with GeoSPARQL
+* TODO Present at NorwAI initiative (Statnett is a member). The Statnett rep is from the Data Science department. Contact: Till.Lech@sintef.no (NorwAI innovation manager)
+* TODO Blog: Mapping Electrical Resources with GeoSPARQL
 // https://github.com/statnett/Talk2PowerSystem_pm/issues/145
+* DONE Mid-term Project Public Webinars (TODO: link to presentations and recordings)
+** CIM Fundamentals. Svein Olsen. Oslo, Norway, 21 Aug 2025
+** Knowledge Graph and LLM Fundamentals. Arkadiusz Chadzynsky, Vladimir Alexiev, Helmut Nagy. Sofia, Bulgaria, 21 Aug 2025
+** Talk2PowerSystem Executive Summary. Andreas Kimsas. Oslo, Norway, 25 Aug 2025
+** Talk2PowerSystem Detailed Project Presentation. Vladimir Alexiev, Andrey Tagarev, Nikola Tulechki, Arkadiusz Chadzynski. Sofia, Bulgaria, 21 Aug 2025
 
 === Oct 2025
 
