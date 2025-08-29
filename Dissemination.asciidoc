@@ -68,29 +68,35 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 * DONE: https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Ontology-Simplification-for-LLM[Blog: Ontology Simplification for LLM]. Vladimir Alexiev.
 
 * DONE: https://graphwise.ai/practical-approach-to-leveraging-iot-data-energy-sector/[Practical Approach to Leveraging IoT Data in Energy Sector]: shares insights from Tietoevry’s collaborative experience with GraphDB and its Talk to Your Graph interface provided by Graphwise. 20 June 2025
-
 * DONE https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Using-Semantic-Reasoning-to-Help-LLM-with-SPARQL-Generation-in-Electrical-CIM[Blog: Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM]
-
 * DONE: The Graphwise Last Friday webinar on 27 June 2025 presented 3 aspects of the project to the whole company, with a potential audience of over 200 people:
 ** Q&A generation for NLQ evaluation
 ** Ontology Simplification for Easier NLQ
 ** Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM
-* DONE: https://drive.google.com/file/d/1ESudm23i6h4zOLPUBIoj11GzPdMQ75J1/view[Project presentation at CORESO]. Svein Olsen, 26 June 2026.
+* DONE: https://drive.google.com/file/d/1ESudm23i6h4zOLPUBIoj11GzPdMQ75J1/view[Project presentation at CORESO]. Svein Olsen, 26 June 2026. 28 slides.
   There are 2 major RCCs that may be interested to join the project
 
 === Jul 2025
 
-* DONE: https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Trying-ChatGPT-for-Electrical-CIM-Data-Validation[Blog: Trying ChatGPT for Electrical CIM Data Validation]
+* DONE: https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Trying-ChatGPT-for-Electrical-CIM-Data-Validation[Blog: Trying ChatGPT for Electrical CIM Data Validation]. Vladimir Alexiev, Jul 2025
 
 === Aug 2025
-* TODO Present at NorwAI initiative (Statnett is a member). The Statnett rep is from the Data Science department. Contact: Till.Lech@sintef.no (NorwAI innovation manager)
+* TODO Present at NorwAI initiative (Statnett is a member). The Statnett rep is from the Data Science department. Contact: Till Lech from SINTEF (NorwAI innovation manager)
+* DONE Mid-term Project Public Webinars. Below are links to presentations, and we're working on publishing the recordings and transcripts as well.
+** https://drive.google.com/file/d/1MJvHWVRvSYKkepudh9Eh2uHAiG661naY/view[CIM Fundamentals]. Svein Olsen. Oslo, Norway, 21 Aug 2025. 66 slides
+** https://docs.google.com/presentation/d/1UmLg_3GXuTtUw1hGMiUJ1_EJP9MLu2zOHeCO8Di7Ukc/edit[Knowledge Graph and LLM Fundamentals]. Arkadiusz Chadzynsky, Vladimir Alexiev, Helmut Nagy. Manchester, Sofia, Vienna, 21 Aug 2025. 74 slides
+** https://docs.google.com/presentation/d/1vk1yMV4CZfip0dKOFxKZbtlaxgAZ_WCIhj9_gkGHleo/edit[Talk2PowerSystem Executive Summary]. Andreas Kimsas. Oslo, Norway, 25 Aug 2025. 14 slides
+** https://docs.google.com/presentation/d/1b5tH1rLoiTrKaZ2BrSIEO-7a71nr4CWb1HO49A3jtTI/edit[Talk2PowerSystem Detailed Project Presentation]. Vladimir Alexiev, Andrey Tagarev, Nikola Tulechki, Arkadiusz Chadzynski. Sofia, Bulgaria, 21 Aug 2025. 100 slides
+* https://graphwise.ai/blog/efficient-discovery-of-identifiers-with-the-autocomplete-tool-in-graphwise-graphdb/[Efficient Discovery of Identifiers with the Autocomplete Tool in Graphwise GraphDB].
+  Graphwise blog post. Andrey Tagarev, 29 Aug 2025. 
+  This tool was pioneered by the Talk2PowerSystem project and is now part of GraphDB's "Talk to Your Graph" toolbox.
+* Europower.no interview, 30 Aug 2025.
+  This is a Norwegian newspaper for the power industry, and most companies in the industry subscribe to it.
+  It helps to raise awareness about the project to other Norwegian companies.
+
+=== Sep 2025
 * TODO Blog: Mapping Electrical Resources with GeoSPARQL
 // https://github.com/statnett/Talk2PowerSystem_pm/issues/145
-* DONE Mid-term Project Public Webinars (TODO: link to presentations and recordings)
-** CIM Fundamentals. Svein Olsen. Oslo, Norway, 21 Aug 2025
-** Knowledge Graph and LLM Fundamentals. Arkadiusz Chadzynsky, Vladimir Alexiev, Helmut Nagy. Sofia, Bulgaria, 21 Aug 2025
-** Talk2PowerSystem Executive Summary. Andreas Kimsas. Oslo, Norway, 25 Aug 2025
-** Talk2PowerSystem Detailed Project Presentation. Vladimir Alexiev, Andrey Tagarev, Nikola Tulechki, Arkadiusz Chadzynski. Sofia, Bulgaria, 21 Aug 2025
 
 === Oct 2025
 
