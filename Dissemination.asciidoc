@@ -1,4 +1,4 @@
-Current status: Jul 2025.
+Current status: August 2025.
 
 == Introduction
 // https://github.com/statnett/Talk2PowerSystem_PM/issues/40
