@@ -1,8 +1,13 @@
 <!-- TOC -->
-* [Initial requirements](#initial-requirements)
+* [Requirements](#requirements)
+  * [Functional](#functional)
+  * [Non-Functional](#non-functional)
+  * [Sample conversation view](#sample-conversation-view)
+  * [Limitations](#limitations)
 * [REST API](#rest-api)
   * [POST /rest/chat/conversations](#post-restchatconversations)
   * [POST /rest/chat/conversations/explain/](#post-restchatconversationsexplain)
+  * [GET /rest/authentication/config](#get-restauthenticationconfig)
   * [Troubleshooting endpoints](#troubleshooting-endpoints)
     * [GET /\_\_health](#get-__health)
     * [GET /\_\_gtg](#get-__gtg)
@@ -12,9 +17,10 @@
 * [Web Application](#web-application)
 <!-- TOC -->
 
-# Initial requirements
+# Requirements
 
-Features:
+## Functional
+
 1. Users can ask questions and get responses from the chat bot. Consecutive questions can be asked meaning the chat bot has [memory](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#history-vs-memory).
 2. List of sample questions in the front end - Users are provided with sample questions for the chat bot
 3. Support these buttons (explained left to right):
@@ -25,11 +31,17 @@ Features:
   * Cost - show the number of consumed tokens
   * Explain - show the SPARQL query, and any other tools with their arguments that were used
   * Open the SPARQL query in GraphDB Workbench editor
-  * Copy query to clipboard 
-4. Sample conversation view
-<img width="869" height="809" alt="unnamed (1)" src="https://github.com/user-attachments/assets/1485f2d8-2b48-4973-aa2e-05fe9390e28f" />
+  * Copy query to clipboard
 
-Limitations:
+## Non-Functional
+
+1. The chat bot can be secured using OpenID
+
+## Sample conversation view
+<img width="1848" height="1005" alt="Screenshot from 2025-09-04 08-56-04" src="https://github.com/user-attachments/assets/e6a0ddd2-38a4-4d88-85ac-c0f35428b3b8" />
+
+## Limitations
+
 1. No new agents are created from the UI. There is only one existing agent, which can’t be modified or deleted from the UI. The agent instructions and configuration is also not visible in the UI.
 2. While there is memory, there is no full [history](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#history-vs-memory) for the chats, i.e. the chats and all of their messages are not persisted. When a user starts a new chat, upon refresh of the browser - the chat is gone.
 3. Inactive conversations for a configurable time period (by default 1 hour) are deleted. 
@@ -45,6 +57,7 @@ Request Headers:
 * X-Request-Id \- version 4 UUID, which can be used to correlate HTTP requests between clients, services and service dependencies; optional, if not provided, it will be automatically generated and returned as a response header  
 * Content-Type: "application/json"  
 * Accept: "application/json"
+* Authorization: "Bearer <token\>"
 
 Response Headers:
 
@@ -196,6 +209,7 @@ Response Status Codes:
 
 * 200 \- Successful Response  
 * 400 \- Conversation not found  
+* 401 \- Unauthorized
 * 422 \- Validation Error
 
 ## POST /rest/chat/conversations/explain/
@@ -207,6 +221,7 @@ Request Headers:
 * X-Request-Id \- version 4 UUID, which can be used to correlate HTTP requests between clients, services and service dependencies; optional, if not provided, it will be automatically generated and returned as a response header  
 * Content-Type: "application/json"  
 * Accept: "application/json"
+* Authorization: "Bearer <token\>"
 
 Response Headers:
 
@@ -347,7 +362,71 @@ Response Status Codes:
 
 * 200 \- Successful Response   
 * 400 \- Conversation or message not found  
+* 401 \- Unauthorized
 * 422 \- Validation error
+
+## GET /rest/authentication/config
+
+Exposes authentication configuration settings used by the UI
+
+Request Headers:
+
+* X-Request-Id \- version 4 UUID, which can be used to correlate HTTP requests between clients, services and service dependencies; optional, if not provided, it will be automatically generated and returned as a response header  
+* Accept: "application/json"
+
+Response Headers:
+
+* X-Request-Id - Same as the Request Header "X-Request-Id"; auto generated version 4 UUID, if the request didn't include it
+* Content-Type - "application/json"
+
+Response Status Codes:
+
+* 200 \- Successful Response   
+
+Response Body JSON Schema:
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "type": "boolean"
+    },
+    "clientId": {
+      "type": "string"
+    },
+    "authority": {
+      "type": "string"
+    },
+    "logout": {
+      "type": "string"
+    },
+    "loginRedirect": {
+      "type": "string"
+    },
+    "logoutRedirect": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "enabled"
+  ]
+}
+```
+
+Sample Response Body:
+
+```json
+{
+  "enabled": true,
+  "clientId": "6f8c5e30-b4b4-4b78-bdba-0ac5f5947fb6",
+  "authority": "https://login.microsoftonline.com/519ed184-e4d5-4431-97e5-fb4410a3f875",
+  "logout": "https://login.microsoftonline.com/519ed184-e4d5-4431-97e5-fb4410a3f875/oauth2/logout",
+  "loginRedirect": "http://localhost:3000",
+  "logoutRedirect": "http://localhost:3000/login"
+}
+```
 
 ## Troubleshooting endpoints
 
