@@ -95,6 +95,7 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
   It helps to raise awareness about the project to other Norwegian companies.
 
 === Sep 2025
+* https://graphwise.ai/blog/the-power-of-model-context-protocol-using-natural-language-to-query-graphdb/[The Power of Model Context Protocol: Using Natural Language to Query GraphDB]. Sava Savov. Graphwise blogpost, 4 Sep 2025
 * TODO Blog: Mapping Electrical Resources with GeoSPARQL
 // https://github.com/statnett/Talk2PowerSystem_pm/issues/145
 
