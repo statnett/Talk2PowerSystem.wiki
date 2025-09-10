@@ -90,7 +90,7 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 * https://graphwise.ai/blog/efficient-discovery-of-identifiers-with-the-autocomplete-tool-in-graphwise-graphdb/[Efficient Discovery of Identifiers with the Autocomplete Tool in Graphwise GraphDB].
   Graphwise blog post. Andrey Tagarev, 29 Aug 2025. 
   This tool was pioneered by the Talk2PowerSystem project and is now part of GraphDB's "Talk to Your Graph" toolbox.
-* Europower.no interview, 30 Aug 2025.
+* https://www.europower.no/digitalisering/tilpasser-kraftsystemdata-for-a-kunne-bruke-naturlig-sprak-i-ki-agentene/2-1-1865369[Tilpasser kraftsystemdata for å kunne bruke naturlig språk i KI-agentene]. Europower.no interview, Andreas Kimsas. 30 Aug 2025.
   This is a Norwegian newspaper for the power industry, and most companies in the industry subscribe to it.
   It helps to raise awareness about the project to other Norwegian companies.
 
