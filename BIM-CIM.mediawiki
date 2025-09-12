@@ -2,4 +2,4 @@
 * [[ICDD as CIM Container]]
 * [[BIM data for CIM components]]
 * [[BIM‐CIM Semantic Interoperability]]
-* [[BIM-CIM Integration Requirements and Technical Design]]
+* [[BIM‐CIM Integration Requirements and Technical Design]]
