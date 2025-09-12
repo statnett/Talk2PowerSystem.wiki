@@ -24,3 +24,4 @@ The list of requirements corresponds to some of the gaps in [BIM-CIM Semantic In
 11. Map IFC to CIM and back
 12. This is individual product data - the expectation is that this is shared, but in our case CIM would be the master.
 
+<img width="1335" height="747" alt="bim_cim_bsdd" src="https://github.com/user-attachments/assets/5d9ec016-af20-45ff-a52f-081e1f3d0a8f" />
