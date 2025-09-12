@@ -25,3 +25,19 @@ The list of requirements corresponds to some of the gaps in [BIM-CIM Semantic In
 12. This is individual product data - the expectation is that this is shared, but in our case CIM would be the master.
 
 <img width="1335" height="747" alt="bim_cim_bsdd" src="https://github.com/user-attachments/assets/5d9ec016-af20-45ff-a52f-081e1f3d0a8f" />
+
+## Technical Design
+
+## References
+
+[Semantic bSDD: Improving the GraphQL, JSON and RDF Representations of buildingSmart Data Dictionary.](https://linkedbuildingdata.net/ldac2023/files/papers/papers/LDAC2023_paper_1547.pdf)  Alexiev, V.; Radkov, M.; and Keberle, N. In Linked Data in Architecture and Construction (LDAC 2023), Matera, Italy, June 2023. 
+
+https://bsdd.ontotext.com/
+
+https://bsdd.ontotext.com/README.html
+
+https://github.com/Accord-Project/bsdd
+
+https://bsdd.ontotext.com/paper/paper.pdf
+
+https://bsdd.ontotext.com/presentation/presentation.html
