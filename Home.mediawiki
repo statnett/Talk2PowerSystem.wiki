@@ -2,7 +2,7 @@ Welcome to the Talk2PowerSystem wiki!
 * [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
 ** [[Project Description (Short)]]: our mission
 ** [[Related Repositories]]
-** [[ModelOps, SchemaOps, MLOps]]
+** [[ModelOps-SchemaOps-MLOps]]
 ** [[Wiki Editing]]
 * [[Datasets]] and data understanding:
 ** [[Dataset Telemark-120]]
