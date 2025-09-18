@@ -55,13 +55,14 @@ https://search.bsdd.buildingsmart.org/uri/etim/etim/10.0/prop/EF017178
 <img width="469" height="889" alt="Screenshot 2025-09-12 at 14 06 47" src="https://github.com/user-attachments/assets/7e6d5114-2678-4f95-bbd6-32175963c627" />
 
 Mapping SwitchInfo information into bSDD Dictionary based on - CIM17 model. We just need to create a very basic:
+```
 IdentifiedObject.mRID
 IdentifiedObject.name
 IdentifiedObject.description
 SwitchInfo.breakingCapaicty
 SwithcInfo.ratedCurrent
 SwitchInfo.ratedVoltage
-
+```
 
 We should then have two manufacture example:
 
@@ -70,13 +71,14 @@ Hitachi Energy GAS- INSULATED SWITCHGEAR:
 
 <img width="1275" height="556" alt="Screenshot 2025-09-12 at 14 07 57" src="https://github.com/user-attachments/assets/6b88b27b-b67a-4481-a00e-878fb4c23b8a" />
 
+```
 IdentifiedObject.mRID = UUID (map to compressed UUID for BIM)
 IdentifiedObject.name = "ELK-14, 300 kV"
 IdentifiedObject.description
 SwitchInfo.breakingCapaicty = 63 kA
 SwithcInfo.ratedCurrent = 4000 A
 SwitchInfo.ratedVoltage = 300 kV
-
+```
 
 ### IfcSwitchingDevice 4.3.2
 
