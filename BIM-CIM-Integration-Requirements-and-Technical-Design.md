@@ -28,6 +28,9 @@ The list of requirements corresponds to some of the gaps in [BIM-CIM Semantic In
 
 ## Technical Design
 
+<img width="563" height="396" alt="bSDD_technical_design" src="https://github.com/user-attachments/assets/1e87c618-d999-4f6f-b25f-5ffa320986bb" />
+
+
 ## References
 
 [Semantic bSDD: Improving the GraphQL, JSON and RDF Representations of buildingSmart Data Dictionary.](https://linkedbuildingdata.net/ldac2023/files/papers/papers/LDAC2023_paper_1547.pdf)  Alexiev, V.; Radkov, M.; and Keberle, N. In Linked Data in Architecture and Construction (LDAC 2023), Matera, Italy, June 2023. 
