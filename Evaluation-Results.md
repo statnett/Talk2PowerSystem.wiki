@@ -1,3 +1,48 @@
+# Evaluation iteration #2 (M3, September 2025)
+
+This evaluation is based on the second major version of the automatically generated KGQA dataset as described [here](https://github.com/statnett/Talk2PowerSystem/wiki/KGQA-Corpus-Generation). The second version of the dataset contains a much fuller coverage of the extended ontology and asks questions about 107 classes of objects in the graph. It contains over 1600 templates and 5600 unique questions. For practical limitations, the evaluation was carried out over 100 randomly selected templates (i.e. ~6% of the full dataset) split into a dev and test set.
+
+So the dataset is split in the following way:
+- 1500+ templates and 5300 questions for the train split (used for the dynamic n-shot tool)
+- 50 templates and 190 questions for the dev split (used for error analysis and iterative improvement of the agent)
+- 50 templates and 180 questions for the test split (used to independently measure improvements in agent performance)
+
+The experimental setups considered is a combination of the following:
+- Model used with gpt-4.0, gpt-4.1 and gpt-5.0 as possible options
+- System version, mostly focused on comparing the effectiveness of the dynamic n-shot learning tool
+
+## Results
+
+As mentioned, evaluation was carried out over the dev and test splits. Results are presented independently for the two splits.
+
+Below the table summarizes the results from the evaluations:
+
+| System         | Model     | Micro Score (Dev) | Macro Score (Dev) | Tokens (Dev) | Micro Score (Test) | Macro Score (Test) | Tokens (Test) |
+|:---------------|----------:|------------------:|------------------:|-------------:|-------------------:|-------------------:|--------------:|
+| M3, no n-shot  | gpt-4.0   |        0.41       |        0.43       | 225876.5     |        0.44        |       0.44         | 229390.7      |
+| M3, no n-shot  | gpt-4.1   |                   |                   |              |                    |                    |               |
+| M3 with n-shot | gpt-4.0   |                   |                   |              |                    |                    |               |
+| M3 with n-shot | gpt-4.1   |                   |                   |              |                    |                    |               |
+| GDB TTYG (Base)| gpt-4.0   |                   |                   |              |                    |                    |               |
+| GDB TTYG (M3)  | gpt-4.1   |                   |                   |              |                    |                    |               |
+
+The columns are:
+- **System**: Shows what underlying version of the agent is used. 
+    - *M3* means the project developed chatbot with fully developed instructions
+    - *n-shot* is the use of the dynamic n-shot learning tool which gives example queries to the agent on request. It is a custom tool developed for our project and not available in GDB TTYG.
+    - *GDB TTYG (Base)* emulates the capabilities of the chatbot at the start of the project i.e. the demo presented at the launch.
+    - *GDB TTYG (M3)* uses the GDB TTYG development but with the instructions and new tools incorporated in GDB over the last nine months.
+and optimized ontology as available at the end of Milestone 3.
+- **Model**: Currently, experiments are using gpt-4.0 and gpt-4.1 with an eye towards also testing the performance of gpt-5.0 (currently blocked
+by rate limits of the deployed model).
+- **Micro Score (Dev)**: The Micro Mean Answer Score over the dev set
+- **Macro Score (Dev)**: The Macro Mean Answer Score over the dev set
+- **Tokens (Dev)**: The mean token usage per question over the dev set
+
+## Error Analysis
+
+
+
 # Evaluation iteration #1
 
 We did a few cycles of generating a QA dataset and running the evaluation. The final results can be found in [this folder](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results/version_1).
