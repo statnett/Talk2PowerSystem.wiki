@@ -17,14 +17,14 @@ As mentioned, evaluation was carried out over the dev and test splits. Results a
 
 Below the table summarizes the results from the evaluations:
 
-| System         | Model     | Micro Score (Dev) | Macro Score (Dev) | Tokens (Dev) | Micro Score (Test) | Macro Score (Test) | Tokens (Test) |
-|:---------------|----------:|------------------:|------------------:|-------------:|-------------------:|-------------------:|--------------:|
-| M3, no n-shot  | gpt-4.0   |        0.41       |        0.43       | 225876.5     |        0.44        |       0.44         | 229390.7      |
-| M3, no n-shot  | gpt-4.1   |                   |                   |              |                    |                    |               |
-| M3 with n-shot | gpt-4.0   |                   |                   |              |                    |                    |               |
-| M3 with n-shot | gpt-4.1   |                   |                   |              |                    |                    |               |
-| GDB TTYG (Base)| gpt-4.0   |                   |                   |              |                    |                    |               |
-| GDB TTYG (M3)  | gpt-4.1   |                   |                   |              |                    |                    |               |
+| System         | Model     | Micro (Dev) | Macro (Dev) | Tokens (Dev) | Micro (Test) | Macro (Test) | Tokens (Test) |
+|:---------------|----------:|------------:|------------:|-------------:|-------------:|-------------:|--------------:|
+| M3, no n-shot  | gpt-4.0   |  0.41       |  0.43       | 225876.5     |  0.44        | 0.44         | 229390.7      |
+| M3, no n-shot  | gpt-4.1   |             |             |              |              |              |               |
+| M3 with n-shot | gpt-4.0   |             |             |              |              |              |               |
+| M3 with n-shot | gpt-4.1   |             |             |              |              |              |               |
+| GDB TTYG (Base)| gpt-4.0   |             |             |              |              |              |               |
+| GDB TTYG (M3)  | gpt-4.1   |             |             |              |              |              |               |
 
 The columns are:
 - **System**: Shows what underlying version of the agent is used. 
@@ -35,13 +35,20 @@ The columns are:
 and optimized ontology as available at the end of Milestone 3.
 - **Model**: Currently, experiments are using gpt-4.0 and gpt-4.1 with an eye towards also testing the performance of gpt-5.0 (currently blocked
 by rate limits of the deployed model).
-- **Micro Score (Dev)**: The Micro Mean Answer Score over the dev set
-- **Macro Score (Dev)**: The Macro Mean Answer Score over the dev set
+- **Micro (Dev)**: The Micro Mean Answer Score over the dev set
+- **Macro (Dev)**: The Macro Mean Answer Score over the dev set
 - **Tokens (Dev)**: The mean token usage per question over the dev set
+- **Micro (Test)**: The Micro Mean Answer Score over the test set
+- **Macro (Test)**: The Macro Mean Answer Score over the test set
+- **Tokens (Test)**: The mean token usage per question over the test set
+
+### Summary/Analysis
+
+<Need to finish more tests>
 
 ## Error Analysis
 
-
+<To be carried out on the best available configuration at the end of M3, likely M3 with n-shot>
 
 # Evaluation iteration #1
 
