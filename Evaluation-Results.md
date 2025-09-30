@@ -17,14 +17,14 @@ As mentioned, evaluation was carried out over the dev and test splits. Results a
 
 Below the table summarizes the results from the evaluations:
 
-| System         | Model     | Micro (Dev) | Macro (Dev) | Tokens (Dev) | Micro (Test) | Macro (Test) | Tokens (Test) |
-|:---------------|----------:|------------:|------------:|-------------:|-------------:|-------------:|--------------:|
-| M3, no n-shot  | gpt-4.0   |  0.41       |  0.43       | 225876.5     |  0.44        | 0.44         | 229390.7      |
-| M3, no n-shot  | gpt-4.1   |             |             |              |              |              |               |
-| M3 with n-shot | gpt-4.0   |             |             |              |              |              |               |
-| M3 with n-shot | gpt-4.1   |             |             |              |              |              |               |
-| GDB TTYG (Base)| gpt-4.0   |             |             |              |              |              |               |
-| GDB TTYG (M3)  | gpt-4.1   |             |             |              |              |              |               |
+| System         | Model     | Micro (Dev) | Macro (Dev) | Tokens (Dev) | Time (Dev) |
+|:---------------|----------:|------------:|------------:|-------------:|-----------:|
+| M3, no n-shot  | gpt-4.0   |  0.4105     |  0.4310     | 225876.5     |   34.67    |
+| M3, no n-shot  | gpt-4.1   |  0.5210     |  0.5406     | 250740.4     |   64.11    |
+| M3 with n-shot | gpt-4.0   |  0.7053     |  0.7133     | 307488.3     |   280.97   |
+| M3 with n-shot | gpt-4.1   |             |             |              |            |
+| GDB TTYG (Base)| gpt-4.0   |             |             |              |            |
+| GDB TTYG (M3)  | gpt-4.1   |             |             |              |            |
 
 The columns are:
 - **System**: Shows what underlying version of the agent is used. 
@@ -38,9 +38,19 @@ by rate limits of the deployed model).
 - **Micro (Dev)**: The Micro Mean Answer Score over the dev set
 - **Macro (Dev)**: The Macro Mean Answer Score over the dev set
 - **Tokens (Dev)**: The mean token usage per question over the dev set
-- **Micro (Test)**: The Micro Mean Answer Score over the test set
-- **Macro (Test)**: The Macro Mean Answer Score over the test set
-- **Tokens (Test)**: The mean token usage per question over the test set
+- **Time (Dev)**: The mean time spent to answer a question over the dev set
+
+| System         | Model     | Micro (Test) | Macro (Test) | Tokens (Test) | Time (Test) |
+|:---------------|----------:|-------------:|-------------:|--------------:|------------:|
+| M3, no n-shot  | gpt-4.0   |  0.4444      |  0.4433      | 229390.7      |     35.36   |
+| M3, no n-shot  | gpt-4.1   |  0.5111      |  0.5320      | 235645.6      |     61.06   |
+| M3 with n-shot | gpt-4.0   |  0.6611      |  0.6820      | 308537.0      |     360.65  |
+| M3 with n-shot | gpt-4.1   |              |              |               |             |
+| GDB TTYG (Base)| gpt-4.0   |              |              |               |             |
+| GDB TTYG (M3)  | gpt-4.1   |              |              |               |             |
+
+Columns in this second table are the same as over the first, except the numbers are calculated over the 50 templates/180 questions in the test set
+rather than the 50 templates/190 questions in the dev set.
 
 ### Summary/Analysis
 
