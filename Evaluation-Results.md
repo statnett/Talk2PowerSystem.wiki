@@ -21,8 +21,8 @@ Below the table summarizes the results from the evaluations:
 |:---------------|----------:|------------:|------------:|-------------:|-----------:|
 | M3, no n-shot  | gpt-4.0   |  0.4105     |  0.4310     | 225876.5     |   34.67    |
 | M3, no n-shot  | gpt-4.1   |  0.5210     |  0.5406     | 250740.4     |   64.11    |
-| M3 with n-shot | gpt-4.0   |  0.7053     |  0.7133     | 307488.3     |   280.97   |
-| M3 with n-shot | gpt-4.1   |             |             |              |            |
+| M3 with n-shot | gpt-4.0   |             |             |              |            |  
+| M3 with n-shot | gpt-4.1   |  0.7053     |  0.7133     | 307488.3     |   280.97   |
 | GDB TTYG (Base)| gpt-4.0   |             |             |              |            |
 | GDB TTYG (M3)  | gpt-4.1   |             |             |              |            |
 
@@ -44,8 +44,8 @@ by rate limits of the deployed model).
 |:---------------|----------:|-------------:|-------------:|--------------:|------------:|
 | M3, no n-shot  | gpt-4.0   |  0.4444      |  0.4433      | 229390.7      |     35.36   |
 | M3, no n-shot  | gpt-4.1   |  0.5111      |  0.5320      | 235645.6      |     61.06   |
-| M3 with n-shot | gpt-4.0   |  0.6611      |  0.6820      | 308537.0      |     360.65  |
-| M3 with n-shot | gpt-4.1   |              |              |               |             |
+| M3 with n-shot | gpt-4.0   |              |              |               |             |
+| M3 with n-shot | gpt-4.1   |  0.6611      |  0.6820      | 308537.0      |     360.65  |
 | GDB TTYG (Base)| gpt-4.0   |              |              |               |             |
 | GDB TTYG (M3)  | gpt-4.1   |              |              |               |             |
 
