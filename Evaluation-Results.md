@@ -21,7 +21,7 @@ Below the table summarizes the results from the evaluations:
 |:---------------|----------:|------------:|------------:|-------------:|-----------:|
 | M3, no n-shot  | gpt-4.0   |  0.4105     |  0.4310     | 225876.5     |   34.67    |
 | M3, no n-shot  | gpt-4.1   |  0.5210     |  0.5406     | 250740.4     |   64.11    |
-| M3 with n-shot | gpt-4.0   |             |             |              |            |  
+| M3 with n-shot | gpt-4.0   |  0.7526     |  0.7690     | 339039.8     |   50.25    |  
 | M3 with n-shot | gpt-4.1   |  0.7053     |  0.7133     | 307488.3     |   280.97   |
 | GDB TTYG (Base)| gpt-4.0   |             |             |              |            |
 | GDB TTYG (M3)  | gpt-4.1   |             |             |              |            |
@@ -44,7 +44,7 @@ by rate limits of the deployed model).
 |:---------------|----------:|-------------:|-------------:|--------------:|------------:|
 | M3, no n-shot  | gpt-4.0   |  0.4444      |  0.4433      | 229390.7      |     35.36   |
 | M3, no n-shot  | gpt-4.1   |  0.5111      |  0.5320      | 235645.6      |     61.06   |
-| M3 with n-shot | gpt-4.0   |              |              |               |             |
+| M3 with n-shot | gpt-4.0   |  0.6500      |  0.7190      | 330016.5      |     49.22   |
 | M3 with n-shot | gpt-4.1   |  0.6611      |  0.6820      | 308537.0      |     360.65  |
 | GDB TTYG (Base)| gpt-4.0   |              |              |               |             |
 | GDB TTYG (M3)  | gpt-4.1   |              |              |               |             |
@@ -54,7 +54,15 @@ rather than the 50 templates/190 questions in the dev set.
 
 ### Summary/Analysis
 
-<Need to finish more tests>
+The best performing system of the currently tested is an agent using the latest instructions and ontology, using gpt-4.1 and with access to the dynamic n-shot learning tool providing SPARQL examples. We can expect this agent to provide fully accurate answer to about 70% of questions similar to our automatically generated KGQA corpus. The cause for the other 30% is not necessarily failure of the agent but a more detailed breakdown is available in the next section on Error Analysis. But we can discuss the major factors contributing to the performance of the different agents.
+
+To see the effect of the improved instructions and ontology over the course of the project, we compare the GDB TTYG (Base) model to the gpt-4.0 agent with no n-shot. As mentioned earlier, the baseline provided here is not a perfect match to the demo shown at the project launch but it is the closest approximation with model and API drift.
+
+To see the effect of model, we compare gpt-4.0 with gpt-4.1. While gpt-4.1 is a more expensive model and should outperform gpt-4.0 handily, gpt-4.0 is actually faster most of the time and with the addition of reliable n-shot learning at query time the difference between models is almost removed.
+
+The biggest effect is by the dynamic n-shot learning tool loaded with over 5000 sample question-SPARQL query pairs. At the cost of increased token usage (20-50% depending on the situation) and somewhat slower run times, the performance gets a major boost as seen in both tables.
+
+The one open question is why the gpt-4.1+n-shot tool run took so long to answer questions (we can see times per question of five to six minutes on average). This is not due to the tool, the Azure API was just inexplicably at responding over the course of almost 24 hours. In other tests with the same setup (e.g. in July), the agent only took an average of 45 seconds to answer a question. In fact, all agent setup were **quicker in the July run by between 2 and 8 times**. 
 
 ## Error Analysis
 
