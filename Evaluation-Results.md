@@ -66,7 +66,92 @@ The one open question is why the gpt-4.1+n-shot tool run took so long to answer 
 
 ## Error Analysis
 
-<To be carried out on the best available configuration at the end of M3, likely M3 with n-shot>
+This error analysis is performed based on the agent version from the end of M3 using gpt-4.1 as LLM and with access to a dynamic n-shot learning tool fed the train portion of the KGQA dataset from the end of M3.
+
+The full KGQA dataset version is available [here](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_2/question_instances_full_M3_202509.yaml)
+
+The full results are available [here](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results/version_2/gpt-4.1%2Bn-shot)
+
+The automatic evaluation procedure determined that the agent failed to provide the expected answer on 56 of the 190 questions in the dev set. We are only analyzing the mistakes in the dev set to inform improvements on the agent in order to keep the test set as an independent metric of quality i.e. to ensure our fixes are addressing general problems and not specific mistakes only. The analysis determined several categories of errors and we'll examine each individually before giving a summary.
+
+### Autocomplete Tool Not Used
+
+**Related Errors**: 22
+
+**Description**: The agent very frequently chooses not to use the autocomplete tool and instead uses SPARQL to retrieve parameter URIs. While it is successful in doing so much of the time, it's success when using the autocomplete tool is still higher. Besides, the autocomplete tool uses fewer tokens
+and is much less error prone. Note that while this is related to 22 errors, it is not the cause of all of them but is however a more broad note on the agent behavior.
+
+**Solution**: Examine whether something in the instructions is causing the agent to prefer SPARQL queries over using the autocomplete tool and address it.
+
+### KGQA Corpus Generation Problem
+
+**Related Errors**: 19
+
+**Description**: There are a few different issues here and some of them are too broad to address definitely. They include things such as
+
+* Awkwardly/incorrectly worded natural language questions- much rarer than in the previous version but still present in a few cases.
+* Overlap in parameter values, specifically using cimr:hasPart and cimr:hasPartTransitive to point at the same object in a question.
+* Queries returning duplicate values because they do not use distinct.
+* Looped question where the desired output and a parameter are the same object.
+
+**Solution**: 
+1. Make it so each set of parameters does not contain duplicated URIs.
+2. Include distinct in final SPARQL queries.
+3. Ensure outputs don't match any of the parameter values (i.e. looped questions)
+
+### Evaluation Framework Erroneously Detects an Error
+
+**Related Errors**: 11
+
+**Description**: Sometimes a corpus query and agent query return the same set of answers but one (or both) has duplicate values. There is perfect overlap in the actual set but the SPARQL query metric right now demands match in not just the returned URIs but the number of times they are returned.
+
+**Solution**: Use the metric for sets of values rather than demanding exact match. The LLM is capable of removing the duplicated information when required.
+
+### Autocomplete Tool Fails
+
+**Related Errors**: 7
+
+**Description**: Sometimes the autocomplete tool fails to return the desired object and not because the LLM has input incorrect filters. While this is related to 7 error instances it is really only decisive in causing 3-4 errors so it's a minor but present issue.
+
+**Solution**: Examine specific mistakes and determine if tool can be improved.
+
+### Data Problems in the Knowledge Graph
+
+**Related Errors**: 7
+
+**Description**: A relatively minor factor but analysis revealed that some objects in the graph have MRIDs in their URI but do not have the corresponding property. This includes cim:DiagramObjectPoint and cim:SvPowerFlow.
+
+**Solution**: Add mrid and mridSignificantPart to all objects that have an mrid in their URI.
+
+### Problem with Ontology Understanding/Use
+
+**Related Errors**: 37
+
+**Description**: This is the largest category but comes in last because it is also the broadest and is used as a catch all for all instances where
+the agent produced a query that failed to obtain the desired result. There are some lessons here but most fixes would only address individual class or property issues.
+
+**Solution**: Rough notes from individual templates:
+* The agent frequently confuses use of cimr:hasPartTransitive- either not using it when expected or trying to use it to cover properties which it does not span
+* Template expects cim:AuxiliaryEquipment.Terminal but agent used cim:ConductingEquipment.Terminals
+* Template expects cim:VoltageLevel.Bays/cimr:hasPartTransitive to be used but the agent only uses cimr:hasPartTransitive which does not return any results. According to the ontology cim:VoltageLevel.Bays is a kind of cimr:hasPart so is the agent wrong or is the ontology?
+* Agent refuses to write a query that uses cim:DiagromObjectPoint
+* Agent refuses to write a query that uses cim:SvPowerFlow
+* Template expects cimr:connectedThroughPart but agent usually tries to use ConductingEquipment.BaseVoltage
+* Template asks the agent to connect cim:ConformLoad to cim:NonConformLoad using cimr:connectedTo. It is either a bad question or the agent doesn't understand how to do it most of the time (but does succeed once).
+* Template expects tries use of cim:PowerSystemResource.Assets but agent tries to use cimr:connectedThroughPart instead
+* Significant misunderstanding in GridStateAlteration class and corresponding properties/neighbouring classes 
+* Agent used cim:ConductivityNodeContainer (class) in place of cim:ConnectivityNode.ConnectivityNodeContainer (property)
+
+### Summary
+
+The highest level recommendations are:
+* Instruct the agent to use autocomplete more consistently
+* Some improvements for KGQA generation code before next iteration of the dataset
+* Change the way the evaluation framework calculates SPARQL result matches to compare sets
+* Explore improvements of autocomplete tool setup
+* Add mrid and mridSignificantPart to KG objects that are missing it
+* Explore ways to clarify some classes and properties that confuse the agent
+     * Especially which properties are and are not spanned by cimr:hasPartTransitive and cimr:connectedThroughPart
 
 # Evaluation iteration #1
 
