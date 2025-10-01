@@ -171,15 +171,15 @@ Below tables summarize the results from the 3 experiments
 
 |                  | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
 |:-----------------|------------:|------------:|--------------------------:|------------------------:|
-| gpt-4.0          |   0.4151    | 0.4671      |                           |                         |
-| gpt-4.1          |   0.6226    | 0.6118      |                           |                         |
-| gpt-4.1 + n-shot |   0.6415    | 0.6789      |                           |                         |
+| gpt-4.0          |   0.4151    | 0.4671      | 162510.9                  | 24.65                   |
+| gpt-4.1          |   0.6226    | 0.6118      | 190690.86                 | 41.72                   |
+| gpt-4.1 + n-shot |   0.6415    | 0.6789      | 207942.5                  | 45.55                   |
 
 |                  | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
-|:-----------------|------------:|------------:|--------------------------:|------------------------:|
-| gpt-4.0          |   0.5170    | 0.5382      |                           |                         |
-| gpt-4.1          |   0.6395    | 0.6504      |                           |                         |
-| gpt-4.1 + n-shot |  0.7279     | 0.7434      |                           |                         |
+|:-----------------|------------:|--------------:|---------------------------:|-------------------------:|
+| gpt-4.0          |   0.5170    | 0.5382        | 164333.5                   | 25.29                    |
+| gpt-4.1          |   0.6395    | 0.6504        | 181748.3                   | 39.55                    |
+| gpt-4.1 + n-shot |   0.7279    | 0.7434        | 216394.4                   | 46.36                    |
 
 We see a significant improvement in the results with gpt-4.1 compared to gpt-4.0. However, the improvement from using the N-shot tool is lower than expected, especially on the dev split, since all of the questions from the it are actually indexed in the vector store and the LLM can use the tool to fetch them and generate the expected SPARQL queries.
 
