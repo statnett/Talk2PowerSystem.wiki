@@ -17,14 +17,14 @@ As mentioned, evaluation was carried out over the dev and test splits. Results a
 
 Below the table summarizes the results from the evaluations:
 
-| System         | Model     | Micro (Dev) | Macro (Dev) | Tokens (Dev) | Time (Dev) |
-|:---------------|----------:|------------:|------------:|-------------:|-----------:|
-| M3, no n-shot  | gpt-4.0   |  0.4105     |  0.4310     | 225876.5     |   34.67    |
-| M3, no n-shot  | gpt-4.1   |  0.5210     |  0.5406     | 250740.4     |   64.11    |
-| M3 with n-shot | gpt-4.0   |  0.7526     |  0.7690     | 339039.8     |   50.25    |  
-| M3 with n-shot | gpt-4.1   |  0.7053     |  0.7133     | 307488.3     |   280.97   |
-| GDB TTYG (Base)| gpt-4.0   |             |             |              |            |
-| GDB TTYG (M3)  | gpt-4.1   |  0.5421     |  0.5657     |              |            |
+| System         | Model     | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
+|:---------------|----------:|------------:|------------:|--------------------------:|------------------------:|
+| M3, no n-shot  | gpt-4.0   |  0.4105     |  0.4310     | 226078.4                  |   34.67                 |
+| M3, no n-shot  | gpt-4.1   |  0.5210     |  0.5406     | 250740.4                  |   64.11                 |
+| M3 with n-shot | gpt-4.0   |  0.7526     |  0.7690     | 339039.8                  |   50.25                 |  
+| M3 with n-shot | gpt-4.1   |  0.7053     |  0.7133     | 307488.3                  |   280.97                |
+| GDB TTYG (Base)| gpt-4.0   |             |             |                           |                         |
+| GDB TTYG (M3)  | gpt-4.1   |  0.5421     |  0.5657     |                           |                         |
 
 The columns are:
 - **System**: Shows what underlying version of the agent is used. 
