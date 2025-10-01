@@ -136,6 +136,7 @@ key actors involved.
   create corresponding SPARQL requests, and generate meaningful, context-aware responses.
 * **Statnett Timeseries** - Provides power system timeseries data, which is queried by the Chatbot Agent to enrich
   analytical responses
+* **EntraID** - Provides user authentication and authorization to the system via OpenID Connect
 
 ## Data Flow
 
@@ -163,6 +164,40 @@ The Chatbot Agent orchestrates:
 
 See [Talk2PowerSystem-Chat#tools](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#tools) for the
 full set of available tooling
+
+### Authentication and Authorization
+
+The Chatbot UI and the Chatbot Agent are secured via
+the [OpenID Connect](https://openid.net/developers/how-connect-works/) protocol and Microsoft's EntraID which is an
+OpenID Connect provider. The system uses the standard authorization code flow which issues JWT tokens to the
+Chatbot UI and are later validated by the Chatbot Agent API. The next diagram shows the process:
+
+<p align="center">
+<img alt="OpenID authentication sequence" src="img/architecture-openid-sequence.svg" />
+</p>
+
+**Key Behaviours and Clarifications**
+
+Authentication
+
+* Upon initialization, the Chatbot UI checks for an active user session. If there is none or it has expired, it:
+    * Generates a code challenge for a Proof of Key Code Exchange (PKCE). This is an extra layer of security needed
+      because the Chatbot UI is a public OpenID client which cannot hold any secrets
+    * Redirects the user browser to the Microsoft sign-in process
+* Microsoft prompts the user to select an account and sign in after which EntraID redirects back to the Chatbot UI with
+  an authorization code
+* The Chatbot UI uses the authorization code and the code challenge to request JWT tokens
+* EntraID validates the payload and issues JWT tokens, specifically an ID token encoding the users public information
+  such as the email, first and last name and others
+* The Chatbot UI can now use the ID token as an Authorization header in the requests to the Chatbot Agent
+
+Authorization
+
+* The Chatbot Agent retrieves the public signing keys from EntraID's JWKS endpoint
+* For all secure API endpoints, the Chatbot Agent uses these keys to require and validate JWT tokens provided in the
+  HTTP requests
+    * If the JWT token is valid, the request is executed as normal
+    * If the JWT token is missing, invalid or simply expired, the request is rejected with a 401 HTTP error
 
 ## Infrastructure & Deployment
 
