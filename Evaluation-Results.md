@@ -40,14 +40,14 @@ by rate limits of the deployed model).
 - **Tokens (Dev)**: The mean token usage per question over the dev set
 - **Time (Dev)**: The mean time spent to answer a question over the dev set
 
-| System         | Model     | Micro (Test) | Macro (Test) | Tokens (Test) | Time (Test) |
-|:---------------|----------:|-------------:|-------------:|--------------:|------------:|
-| M3, no n-shot  | gpt-4.0   |  0.4444      |  0.4433      | 229390.7      |     35.36   |
-| M3, no n-shot  | gpt-4.1   |  0.5111      |  0.5320      | 235645.6      |     61.06   |
-| M3 with n-shot | gpt-4.0   |  0.6500      |  0.7190      | 330016.5      |     49.22   |
-| M3 with n-shot | gpt-4.1   |  0.6611      |  0.6820      | 308537.0      |     360.65  |
-| GDB TTYG (Base)| gpt-4.0   |              |              |               |             |
-| GDB TTYG (M3)  | gpt-4.1   |              |              |               |             |
+| System         | Model     | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
+|:---------------|----------:|-------------:|-------------:|---------------------------:|-------------------------:|
+| M3, no n-shot  | gpt-4.0   |  0.4444      |  0.4433      | 229658.5                   |     35.36                |
+| M3, no n-shot  | gpt-4.1   |  0.5111      |  0.5320      | 236040.3                   |     61.06                |
+| M3 with n-shot | gpt-4.0   |  0.6500      |  0.7190      | 332144.0                   |     49.22                |
+| M3 with n-shot | gpt-4.1   |  0.6611      |  0.6820      | 308897.6                   |     77.78                |
+| GDB TTYG (Base)| gpt-4.0   |              |              |                            |                          |
+| GDB TTYG (M3)  | gpt-4.1   |              |              |                            |                          |
 
 Columns in this second table are the same as over the first, except the numbers are calculated over the 50 templates/180 questions in the test set
 rather than the 50 templates/190 questions in the dev set.
