@@ -172,7 +172,7 @@ Below tables summarize the results from the 3 experiments
 |                  | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
 |:-----------------|------------:|------------:|--------------------------:|------------------------:|
 | gpt-4.0          |   0.4151    | 0.4671      | 162510.9                  | 24.65                   |
-| gpt-4.1          |   0.6226    | 0.6118      | 190690.86                 | 41.72                   |
+| gpt-4.1          |   0.6226    | 0.6118      | 190690.9                  | 41.72                   |
 | gpt-4.1 + n-shot |   0.6415    | 0.6789      | 207942.5                  | 45.55                   |
 
 |                  | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
