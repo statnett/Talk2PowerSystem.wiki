@@ -24,7 +24,7 @@ Below the table summarizes the results from the evaluations:
 | M3 with n-shot | gpt-4.0   |  0.7526     |  0.7690     | 339335.5                  |   50.25                 |  
 | M3 with n-shot | gpt-4.1   |  0.7053     |  0.7133     | 307769.2                  |   77.58                 |
 | GDB TTYG (Base)| gpt-4.0   |             |             |                           |                         |
-| GDB TTYG (M3)  | gpt-4.1   |  0.5421     |  0.5657     |                           |                         |
+| GDB TTYG (M3)  | gpt-4.1   |  0.5421     |  0.5657     | 219732.0                  |   45.28                 |
 
 The columns are:
 - **System**: Shows what underlying version of the agent is used. 
