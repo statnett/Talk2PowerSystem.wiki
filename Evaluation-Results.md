@@ -167,13 +167,19 @@ We have 3 experimental setups:
 
 ## Results 
 
-Below table summarizes the results from the 3 experiments
+Below tables summarize the results from the 3 experiments
 
-|                  | Micro Mean Answer Score Dev | Macro Mean Answer Score Dev | Micro Mean Answer Score Test | Macro Mean Answer Score Test |
-|:-----------------|----------------------------:|----------------------------:|-----------------------------:|-----------------------------:|
-| gpt-4.0          |                      0.4151 |                      0.4671 |                       0.5170 |                       0.5382 |
-| gpt-4.1          |                      0.6226 |                      0.6118 |                       0.6395 |                       0.6504 |
-| gpt-4.1 + n-shot |                      0.6415 |                      0.6789 |                       0.7279 |                       0.7434 |
+|                  | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
+|:-----------------|------------:|------------:|--------------------------:|------------------------:|
+| gpt-4.0          |   0.4151    | 0.4671      |                           |                         |
+| gpt-4.1          |   0.6226    | 0.6118      |                           |                         |
+| gpt-4.1 + n-shot |   0.6415    | 0.6789      |                           |                         |
+
+|                  | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
+|:-----------------|------------:|------------:|--------------------------:|------------------------:|
+| gpt-4.0          |   0.5170    | 0.5382      |                           |                         |
+| gpt-4.1          |   0.6395    | 0.6504      |                           |                         |
+| gpt-4.1 + n-shot |  0.7279     | 0.7434      |                           |                         |
 
 We see a significant improvement in the results with gpt-4.1 compared to gpt-4.0. However, the improvement from using the N-shot tool is lower than expected, especially on the dev split, since all of the questions from the it are actually indexed in the vector store and the LLM can use the tool to fetch them and generate the expected SPARQL queries.
 
