@@ -47,7 +47,7 @@ by rate limits of the deployed model).
 | M3 with n-shot | gpt-4.0   |  0.6500      |  0.7190      | 332144.0                   |     49.22                |
 | M3 with n-shot | gpt-4.1   |  0.6611      |  0.6820      | 308897.6                   |     77.78                |
 | GDB TTYG (Base)| gpt-4.0   |              |              |                            |                          |
-| GDB TTYG (M3)  | gpt-4.1   |              |              |                            |                          |
+| GDB TTYG (M3)  | gpt-4.1   | 0.5611       | 0.5650       | 210608.4                   |  43.52                   |
 
 Columns in this second table are the same as over the first, except the numbers are calculated over the 50 templates/180 questions in the test set
 rather than the 50 templates/190 questions in the dev set.
