@@ -17,14 +17,16 @@ As mentioned, evaluation was carried out over the dev and test splits. Results a
 
 Below the table summarizes the results from the evaluations:
 
-| System         | Model     | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
-|:---------------|----------:|------------:|------------:|--------------------------:|------------------------:|
-| M3, no n-shot  | gpt-4.0   |  0.4105     |  0.4310     | 226078.4                  |   34.67                 |
-| M3, no n-shot  | gpt-4.1   |  0.5211     |  0.5407     | 251042.5                  |   64.11                 |
-| M3 with n-shot | gpt-4.0   |  0.7526     |  0.7690     | 339335.5                  |   50.25                 |  
-| M3 with n-shot | gpt-4.1   |  0.7053     |  0.7133     | 307769.2                  |   77.58                 |
-| GDB TTYG (Base)| gpt-4.0   |             |             |                           |                         |
-| GDB TTYG (M3)  | gpt-4.1   |  0.5421     |  0.5657     | 219732.0                  |   45.28                 |
+| System           | Model     | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
+|:-----------------|----------:|------------:|------------:|--------------------------:|------------------------:|
+| M3, no n-shot    | gpt-4.0   |  0.4105     |  0.4310     | 226078.4                  |   34.67                 |
+| M3, no n-shot    | gpt-4.1   |  0.5211     |  0.5407     | 251042.5                  |   64.11                 |
+| M3 with n-shot   | gpt-4.0   |  0.7526     |  0.7690     | 339335.5                  |   50.25                 |  
+| M3 with n-shot   | gpt-4.1   |  0.7053     |  0.7133     | 307769.2                  |   77.58                 |
+| GDB TTYG (Base)* | gpt-4.0   |  0.2021     |  0.2277     | 173960.8                  |   31.57                 |
+| GDB TTYG (M3)    | gpt-4.1   |  0.5421     |  0.5657     | 219732.0                  |   45.28                 |
+
+\* 2 of the questions always hit the rate limits of the LLM deployment.
 
 The columns are:
 - **System**: Shows what underlying version of the agent is used. 
@@ -40,14 +42,16 @@ by rate limits of the deployed model).
 - **Tokens (Dev)**: The mean token usage per question over the dev set
 - **Time (Dev)**: The mean time spent to answer a question over the dev set
 
-| System         | Model     | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
-|:---------------|----------:|-------------:|-------------:|---------------------------:|-------------------------:|
-| M3, no n-shot  | gpt-4.0   |  0.4444      |  0.4433      | 229658.5                   |     35.36                |
-| M3, no n-shot  | gpt-4.1   |  0.5111      |  0.5320      | 236040.3                   |     61.06                |
-| M3 with n-shot | gpt-4.0   |  0.6500      |  0.7190      | 332144.0                   |     49.22                |
-| M3 with n-shot | gpt-4.1   |  0.6611      |  0.6820      | 308897.6                   |     77.78                |
-| GDB TTYG (Base)| gpt-4.0   |              |              |                            |                          |
-| GDB TTYG (M3)  | gpt-4.1   | 0.5611       | 0.5650       | 210608.4                   |  43.52                   |
+| System           | Model     | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
+|:-----------------|----------:|-------------:|-------------:|---------------------------:|-------------------------:|
+| M3, no n-shot    | gpt-4.0   | 0.4444       | 0.4433       | 229658.5                   | 35.36                    |
+| M3, no n-shot    | gpt-4.1   | 0.5111       | 0.5320       | 236040.3                   | 61.06                    |
+| M3 with n-shot   | gpt-4.0   | 0.6500       | 0.7190       | 332144.0                   | 49.22                    |
+| M3 with n-shot   | gpt-4.1   | 0.6611       | 0.6820       | 308897.6                   | 77.78                    |
+| GDB TTYG (Base)* | gpt-4.0   | 0.2584       | 0.2957       | 182650.4                   | 33.11                    |
+| GDB TTYG (M3)    | gpt-4.1   | 0.5611       | 0.5650       | 210608.4                   | 43.52                    |
+
+\* 2 of the questions always hit the rate limits of the LLM deployment. 
 
 Columns in this second table are the same as over the first, except the numbers are calculated over the 50 templates/180 questions in the test set
 rather than the 50 templates/190 questions in the dev set.
