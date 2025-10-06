@@ -32,7 +32,7 @@ The columns are:
 - **System**: Shows what underlying version of the agent is used. 
     - *M3* means the project developed chatbot with fully developed instructions
     - *n-shot* is the use of the dynamic n-shot learning tool which gives example queries to the agent on request. It is a custom tool developed for our project and not available in GDB TTYG.
-    - *GDB TTYG (Base)* emulates the capabilities of the chatbot at the start of the project i.e. the demo presented at the launch.
+    - *GDB TTYG (Base)* shows the capabilities of an LLM with access to the knowledge graph but no custom work on instructions and ontology presentation.
     - *GDB TTYG (M3)* uses the GDB TTYG development but with the instructions and new tools incorporated in GDB over the last nine months.
 and optimized ontology as available at the end of Milestone 3.
 - **Model**: Currently, experiments are using gpt-4.0 and gpt-4.1 with an eye towards also testing the performance of gpt-5.0 (currently blocked
@@ -58,15 +58,15 @@ rather than the 50 templates/190 questions in the dev set.
 
 ### Summary/Analysis
 
-The best performing system of the currently tested is an agent using the latest instructions and ontology, using gpt-4.1 and with access to the dynamic n-shot learning tool providing SPARQL examples. We can expect this agent to provide fully accurate answer to about 70% of questions similar to our automatically generated KGQA corpus. The cause for the other 30% is not necessarily failure of the agent but a more detailed breakdown is available in the next section on Error Analysis. But we can discuss the major factors contributing to the performance of the different agents.
+The best performing system of the currently tested is an agent with the latest instructions and ontology, using gpt-4.1 and with access to the dynamic n-shot learning tool providing SPARQL examples. We can expect this agent to provide fully accurate answer to at least 70% of questions similar to our automatically generated KGQA corpus. The cause for the other 30% is not necessarily failure of the agent, sometimes the problem is in the evaluation or in the generated questions themselves. A more detailed breakdown is available in the next section on Error Analysis.
 
-To see the effect of the improved instructions and ontology over the course of the project, we compare the GDB TTYG (Base) model to the gpt-4.0 agent with no n-shot. As mentioned earlier, the baseline provided here is not a perfect match to the demo shown at the project launch but it is the closest approximation with model and API drift.
+To see the effect of the improved instructions and ontology over the course of the project, we compare the GDB TTYG (Base) model to the gpt-4.0 agent with no n-shot. As mentioned earlier, the baseline provided here is not a match for the demo shown at the project launch. Instead, it presents an LLM's ability to deal with the data without additional work. Ultimately, we see the addition of the autocomplete tool combined with improvements in ontology presentation and detailed instructions account for an increase of answer success from 20% to 41%.
 
-To see the effect of model, we compare gpt-4.0 with gpt-4.1. While gpt-4.1 is a more expensive model and should outperform gpt-4.0 handily, gpt-4.0 is actually faster most of the time and with the addition of reliable n-shot learning at query time the difference between models is almost removed.
+To see the effect of model, we compare gpt-4.0 with gpt-4.1. While gpt-4.1 is a more expensive model and should outperform gpt-4.0 handily, gpt-4.0 is actually faster most of the time and with the addition of reliable n-shot learning at query time the difference between models is virtually removed. In fact, the 4.0-powered agent outperformed the 4.1-powered agent on the dev set but that is within the scope of regular variability in publicly hosted models.
 
-The biggest effect is by the dynamic n-shot learning tool loaded with over 5000 sample question-SPARQL query pairs. At the cost of increased token usage (20-50% depending on the situation) and somewhat slower run times, the performance gets a major boost as seen in both tables.
+The dynamic n-shot learning tool proves to be the biggest factor here. Loaded with over 5000 sample question-SPARQL query pairs, it not only massively improves the performance of the chatbots but it also narrows down the difference in model capability by allowing GPT-4.0 to match the performance of the more powerful GPT-4.1.
 
-The one open question is why the gpt-4.1+n-shot tool run took so long to answer questions (we can see times per question of five to six minutes on average). This is not due to the tool, the Azure API was just inexplicably at responding over the course of almost 24 hours. In other tests with the same setup (e.g. in July), the agent only took an average of 45 seconds to answer a question. In fact, all agent setup were **quicker in the July run by between 2 and 8 times**. 
+An open question is why all models are slower to answer questions in this set of tests than they were in the M2 tests at the end of June. The ontology is larger this time which leads to higher input token usage but that alone cannot account for the 40%-70% longer response times observed. We also observe  difference in response times on different days with the "GDB TTYG (M3)" and "M3, no n-shot, GPT-4.1" setups being virtually identical but the latter responding significantly faster.
 
 ## Error Analysis
 
