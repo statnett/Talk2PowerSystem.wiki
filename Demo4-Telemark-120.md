@@ -406,6 +406,30 @@ SELECT * WHERE {
     filter(geof:sfIntersects(?wkt,?wkt2))
 }
 ```
+same using federation to OSM2RDF ([more info](https://osm2rdf.cs.uni-freiburg.de/))
+
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX osmrel: <https://www.openstreetmap.org/relation/>
+SELECT * WHERE {
+  service <https://qlever.cs.uni-freiburg.de/api/osm-planet> {
+    select ?wkt {
+#      osmrel:1059668 geo:hasGeometry  ?geo .      #norway (country)
+       osmrel:10155539 geo:hasGeometry  ?geo . #viken ADM1
+#      osmrel:10143487 geo:hasGeometry  ?geo . #trondheim ADM3
+      ?geo geo:asWKT ?wkt .
+    }
+  }
+  ?psr2 geo:hasGeometry ?geo2 ;
+        cim:IdentifiedObject.name ?name2 .
+  ?geo2 geo:asWKT ?wkt2 .
+  filter(geof:sfIntersects(?wkt,?wkt2))
+}
+``` 
+on [yasGUI](https://api.triplydb.com/s/nSOP4DUlA)
+
 using the predicate `geo:sfIntersects`
 
 ```sparql
