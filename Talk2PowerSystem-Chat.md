@@ -13,7 +13,7 @@ The Talk2PowerSystem ReAct agent has access to the following tools:
 * `sample_sparql_queries` (or N-Shot tool): given a user question, the tool fetches similar questions, indexed in a vector store, and their corresponding SPARQL queries, and provides them as examples to the LLM agent.
 * `retrieve_time_series`: retrieves time series from Cognite
 * `retrieve_data_points`: retrieves datapoints for one or more time series from Cognite. 
-* `now_tool`: returns the current UTC date time in `yyyy-mm-ddTHH:MM:SS` format.
+* `now_tool`: returns the local user date time in `yyyy-mm-ddTHH:MM:SS <Timezone><UTC offset>` format.
 
 ### History vs memory
 
@@ -80,8 +80,9 @@ The `external_id` is a mandatory argument, and it value must be a single externa
 
 #### Now tool
 
-The tool returns the current UTC date time in `yyyy-mm-ddTHH:MM:SS` format. 
+The tool returns the user's local date time and zone in `yyyy-mm-ddTHH:MM:SS <Timezone><UTC offset>` format. 
 This is useful for users' questions involving some sort of temporality relative to the time the question is posed.
+When the chat bot is running as a REST API, this information is provided by a header from the UI component. When the chat bot is running in a Jupyter notebook, the date time and zone from the Jupyter server are used.
 
 ## Relevant issues
 
