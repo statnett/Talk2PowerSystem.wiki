@@ -13,7 +13,7 @@ The Talk2PowerSystem ReAct agent has access to the following tools:
 * `sample_sparql_queries` (or N-Shot tool): given a user question, the tool fetches similar questions, indexed in a vector store, and their corresponding SPARQL queries, and provides them as examples to the LLM agent.
 * `retrieve_time_series`: retrieves time series from Cognite
 * `retrieve_data_points`: retrieves datapoints for one or more time series from Cognite. 
-* `now_tool`: returns the local user date time in `yyyy-mm-ddTHH:MM:SS <Timezone><UTC offset>` format.
+* `now`: returns the local user date time in `yyyy-mm-ddTHH:MM:SS <Timezone><UTC offset>` format.
 
 ### History vs memory
 
