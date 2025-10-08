@@ -50,7 +50,7 @@
 
 ## POST /rest/chat/conversations
 
-Starts a new conversation or adds message to an existing conversation
+Starts a new conversation or adds a message to an existing conversation.
 
 Request Headers:
 
@@ -58,6 +58,7 @@ Request Headers:
 * Content-Type: "application/json"  
 * Accept: "application/json"
 * Authorization: "Bearer <token\>"
+* X-User-Datetime - the local date time and zone at which the request was originated in the format ``yyyy-mm-ddTHH:MM:SS <Timezone><UTC offset>``
 
 Response Headers:
 
