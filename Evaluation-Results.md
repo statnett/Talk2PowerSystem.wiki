@@ -102,6 +102,7 @@ and is much less error prone. Note that while this is related to 22 errors, it i
 1. Make it so each set of parameters does not contain duplicated URIs.
 2. Include distinct in final SPARQL queries.
 3. Ensure outputs don't match any of the parameter values (i.e. looped questions)
+4. Ensure multi-step queries do not involve inverse properties.
 
 ### Evaluation Framework Erroneously Detects an Error
 
