@@ -186,7 +186,7 @@ Below tables summarize the results from the 3 experiments
 | gpt-4.1          |   0.6395    | 0.6504        | 181748.3                   | 39.55                    |
 | gpt-4.1 + n-shot |   0.7279    | 0.7434        | 216394.4                   | 46.36                    |
 
-We see a significant improvement in the results with gpt-4.1 compared to gpt-4.0. However, the improvement from using the N-shot tool is lower than expected, especially on the dev split, since all of the questions from the it are actually indexed in the vector store and the LLM can use the tool to fetch them and generate the expected SPARQL queries.
+We see a significant improvement in the results with gpt-4.1 compared to gpt-4.0. However, the improvement from using the N-shot tool is lower than expected, especially on the dev split, since all of the questions from it are actually indexed in the vector store and the LLM can use the tool to fetch them and generate the expected SPARQL queries.
 
 Additional analysis of the errors are required, and also exploring and evaluating different ways to index the data for the N-Shot tool.
 
