@@ -58,7 +58,7 @@ Request Headers:
 * Content-Type: "application/json"  
 * Accept: "application/json"
 * Authorization: "Bearer <token\>"
-* X-User-Datetime - the local date time and zone at which the request was originated in the format ``yyyy-mm-ddTHH:MM:SS <Timezone><UTC offset>``
+* X-User-Datetime - The date and time at which the message was originated, in ISO 8601 format: ``yyyy-mm-ddTHH:MM:SS±hhmm``
 
 Response Headers:
 
