@@ -80,7 +80,7 @@ The `external_id` is a mandatory argument, and it value must be a single externa
 
 #### Now tool
 
-The tool returns the user's current date time in yyyy-mm-ddTHH:MM:SS±hhmm format (ISO 8601).
+The tool returns the user's current date time in `yyyy-mm-ddTHH:MM:SS±hhmm` format (ISO 8601).
 This is useful for users' questions involving some sort of temporality relative to the time the question is posed.
 When the chat bot is running as a REST API, this information is provided by a header from the UI component. When the chat bot is running in a Jupyter notebook, the date time and zone from the Jupyter server are used.
 
