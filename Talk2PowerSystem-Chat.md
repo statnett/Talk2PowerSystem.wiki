@@ -39,6 +39,8 @@ The ontology schema definition is added to the agent instructions upon creation 
 If the ontology schema changes, the agent must be re-created / re-initialized. 
 The schema is configured using a turtle file, which is the output of the procedure described [here](https://github.com/statnett/Talk2PowerSystem/blob/main/data/subset-ontology/README.md).
 
+Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/sparql_query_tool.py
+
 #### Autocomplete search tool
 
 The tool provides means to the LLM agent to identify named entities mentioned in the users' question. 
@@ -66,23 +68,33 @@ You can see this in GraphDB> Explore> Class Hierarchy, e.g. here's the one for [
 
 Resources without `name` and `mRID` include enumerations and simpler "value objects" like `PositionPoint`, `DiagramPositionPoint`, `SvVoltage`, etc
 
+Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/autocomplete_search_tool.py
+
 #### Sample SPARQL queries (or N-Shot) tool
 
 We index all questions from all templates from the train and dev splits of the Q&A dataset into a vector store using [GraphDB Retrieval Connector plugin](https://graphdb.ontotext.com/documentation/11.0/retrieval-graphdb-connector.html).The parameters in the questions are replaced with placeholders. For example, `$ObjectIdentity(0, cim:SubGeographicalRegion)` is replaced with `<SubGeographicalRegion>` and `$ValueFilter(cim:GeneratingUnit, cim:GeneratingUnit.maxOperatingP, xsd:float)` - with `<float>`
+
+Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/retrieval_query_tool.py
 
 #### Retrieve time series tool
 
 The time series can be filtered using the `mrid` argument. The value can be a single mrid or a list of multiple mrids. The time series can also be limited using the `limit` parameter with default value of `25`. Limit of `-1` means to return all time series.
 
+Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/cognite/retrieve_time_series.py
+
 #### Retrieve datapoints tool
 
 The `external_id` is a mandatory argument, and it value must be a single external ID or a list of multiple IDs. `start` and `end` arguments are used to filter datapoints based on the timestamp. `aggregates` and `granularity` allow for retrieving of aggregation statistics over the datapoints. `limit` can be used to limit the results, if the query is not an aggregate query.
+
+Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/cognite/retrieve_data_points.py
 
 #### Now tool
 
 The tool returns the user's current date time in `yyyy-mm-ddTHH:MM:SS±hhmm` format (ISO 8601).
 This is useful for users' questions involving some sort of temporality relative to the time the question is posed.
 When the chat bot is running as a REST API, this information is provided by a header from the UI component. When the chat bot is running in a Jupyter notebook, the date time and zone from the Jupyter server are used.
+
+Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/now_tool.py
 
 ## Relevant issues
 
