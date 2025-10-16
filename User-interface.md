@@ -103,9 +103,8 @@ Sample Request Bodies:
  "question": "List all transformers within substation OSLO."
 }
 ```
-<details>
 
-<summary>Response Body JSON Schema:</summary>
+Response Body JSON Schema:
 
 ```json
 {
@@ -182,7 +181,6 @@ Sample Request Bodies:
  ]
 }
 ```
-</details>
 
 Sample Response Body:
 
