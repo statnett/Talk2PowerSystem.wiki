@@ -1392,6 +1392,67 @@ Sample Response Body:
 }
 ```
 
+The `ontologies`, `datasets` and `graphdb` sections are updated on a scheduled basis (30 seconds by default). The `agent` and `backend` sections are static and initialized at the start of the application, since the data don't change at run time.
+The SPARQL query, which fetches the `ontologies` data is
+```
+PREFIX onto: <http://www.ontotext.com/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT ?uri ?name ?version ?date
+FROM onto:explicit {
+    ?uri a owl:Ontology.
+    OPTIONAL {
+        ?uri dct:title ?title
+    }
+    OPTIONAL {
+        ?uri rdfs:label ?label
+    }
+    OPTIONAL {
+        ?uri owl:versionInfo ?version
+    }
+    OPTIONAL {
+        ?uri dct:modified ?date
+    }
+    BIND(COALESCE(?title, ?label) AS ?name)
+}
+ORDER BY ?name
+```
+The SPARQL query, which fetches the `datasets` data is
+```
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX onto: <http://www.ontotext.com/>
+PREFIX dct: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT ?uri ?name ?date
+FROM onto:explicit {
+    ?uri a dcat:Dataset
+    OPTIONAL {
+        SELECT ?uri (SAMPLE(SUBSTR(STR(?dateTime), 1, 10)) AS ?date) {
+            ?uri a dcat:Dataset;
+            dct:issued ?dateTime
+        }
+        GROUP BY ?uri
+    }
+    OPTIONAL {
+        ?uri dct:title ?title
+    }
+    OPTIONAL {
+        ?uri dct:description ?descr
+    }
+    BIND(COALESCE(?title, ?descr) AS ?name)
+}
+ORDER BY ?name
+```
+The number of triples and explicit triples as well as GraphDB version are collected with the following SPARQL query
+```
+PREFIX onto: <http://www.ontotext.com/>
+
+DESCRIBE onto:SYSINFO
+FROM onto:SYSINFO
+```
+
 Response Status Codes:
 
 * 200 \- Successful Response
