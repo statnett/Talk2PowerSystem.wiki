@@ -3,6 +3,7 @@
   * [Functional](#functional)
   * [Non-Functional](#non-functional)
   * [Sample conversation view](#sample-conversation-view)
+  * [Sample components information view](#sample-components-information-view)
   * [Limitations](#limitations)
 * [REST API](#rest-api)
   * [POST /rest/chat/conversations](#post-restchatconversations)
@@ -32,13 +33,26 @@
   * Explain - show the SPARQL query, and any other tools with their arguments that were used
   * Open the SPARQL query in GraphDB Workbench editor
   * Copy query to clipboard
+4. Users can view components information data in the UI like versions of ontologies and datasets loaded in GraphDB, the chat bot agent instructions and available tools, etc.
 
 ## Non-Functional
 
 1. The chat bot can be secured using OpenID
 
 ## Sample conversation view
+
 <img width="1848" height="1005" alt="Screenshot from 2025-09-04 08-56-04" src="https://github.com/user-attachments/assets/e6a0ddd2-38a4-4d88-85ac-c0f35428b3b8" />
+
+## Sample components information view
+
+<img width="1910" height="903" alt="1" src="https://github.com/user-attachments/assets/71822391-f160-41c2-a35f-0d64401c553b" />
+<img width="1910" height="903" alt="2" src="https://github.com/user-attachments/assets/eed4f2e7-c087-452a-8eec-6c518a74bddd" />
+<img width="1910" height="903" alt="3" src="https://github.com/user-attachments/assets/784a725b-ecb2-4dfe-a47f-e6eb97a5b0d3" />
+<img width="1910" height="903" alt="4" src="https://github.com/user-attachments/assets/8f1106b4-c041-4bed-be1c-874a9cd385dc" />
+<img width="1910" height="903" alt="5" src="https://github.com/user-attachments/assets/bb18ce8b-018f-40ad-b1e7-611de49c4e2a" />
+<img width="1910" height="903" alt="6" src="https://github.com/user-attachments/assets/15c2a5ed-3623-4ba8-ad02-52ca8b87d175" />
+<img width="1910" height="903" alt="7" src="https://github.com/user-attachments/assets/8258a11d-d4e1-4ebd-be46-e1245136d15c" />
+<img width="1910" height="903" alt="8" src="https://github.com/user-attachments/assets/afa885fd-b55f-4f71-89f4-978ae5dbb1fb" />
 
 ## Limitations
 
