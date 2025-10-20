@@ -8,7 +8,7 @@ So the dataset is split in the following way:
 - 50 templates and 180 questions for the test split (used to independently measure improvements in agent performance)
 
 The experimental setups considered is a combination of the following:
-- Model used with gpt-4.0, gpt-4.1 and gpt-5.0 as possible options
+- Model used with gpt-4o, gpt-4.1 and gpt-5.0 as possible options
 - System version, mostly focused on comparing the effectiveness of the dynamic n-shot learning tool
 
 ## Results
@@ -19,11 +19,11 @@ Below the table summarizes the results from the evaluations:
 
 | System           | Model     | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
 |:-----------------|----------:|------------:|------------:|--------------------------:|------------------------:|
-| M3, no n-shot    | gpt-4.0   |  0.4105     |  0.4310     | 226078.4                  |   34.67                 |
+| M3, no n-shot    | gpt-4o    |  0.4105     |  0.4310     | 226078.4                  |   34.67                 |
 | M3, no n-shot    | gpt-4.1   |  0.5211     |  0.5407     | 251042.5                  |   64.11                 |
-| M3 with n-shot   | gpt-4.0   |  0.7526     |  0.7690     | 339335.5                  |   50.25                 |  
+| M3 with n-shot   | gpt-4o    |  0.7526     |  0.7690     | 339335.5                  |   50.25                 |  
 | M3 with n-shot   | gpt-4.1   |  0.7053     |  0.7133     | 307769.2                  |   77.58                 |
-| GDB TTYG (Base)* | gpt-4.0   |  0.2021     |  0.2277     | 173960.8                  |   31.57                 |
+| GDB TTYG (Base)* | gpt-4o    |  0.2021     |  0.2277     | 173960.8                  |   31.57                 |
 | GDB TTYG (M3)    | gpt-4.1   |  0.5421     |  0.5657     | 219732.0                  |   45.28                 |
 
 \* 2 of the questions always hit the rate limits of the LLM deployment.
@@ -35,7 +35,7 @@ The columns are:
     - *GDB TTYG (Base)* shows the capabilities of an LLM with access to the knowledge graph but no custom work on instructions and ontology presentation.
     - *GDB TTYG (M3)* uses the GDB TTYG development but with the instructions and new tools incorporated in GDB over the last nine months.
 and optimized ontology as available at the end of Milestone 3.
-- **Model**: Currently, experiments are using gpt-4.0 and gpt-4.1 with an eye towards also testing the performance of gpt-5.0 (currently blocked
+- **Model**: Currently, experiments are using gpt-4o and gpt-4.1 with an eye towards also testing the performance of gpt-5.0 (currently blocked
 by rate limits of the deployed model).
 - **Micro (Dev)**: The Micro Mean Answer Score over the dev set
 - **Macro (Dev)**: The Macro Mean Answer Score over the dev set
@@ -44,11 +44,11 @@ by rate limits of the deployed model).
 
 | System           | Model     | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
 |:-----------------|----------:|-------------:|-------------:|---------------------------:|-------------------------:|
-| M3, no n-shot    | gpt-4.0   | 0.4444       | 0.4433       | 229658.5                   | 35.36                    |
+| M3, no n-shot    | gpt-4o    | 0.4444       | 0.4433       | 229658.5                   | 35.36                    |
 | M3, no n-shot    | gpt-4.1   | 0.5111       | 0.5320       | 236040.3                   | 61.06                    |
-| M3 with n-shot   | gpt-4.0   | 0.6500       | 0.7190       | 332144.0                   | 49.22                    |
+| M3 with n-shot   | gpt-4o    | 0.6500       | 0.7190       | 332144.0                   | 49.22                    |
 | M3 with n-shot   | gpt-4.1   | 0.6611       | 0.6820       | 308897.6                   | 77.78                    |
-| GDB TTYG (Base)* | gpt-4.0   | 0.2584       | 0.2957       | 182650.4                   | 33.11                    |
+| GDB TTYG (Base)* | gpt-4o    | 0.2584       | 0.2957       | 182650.4                   | 33.11                    |
 | GDB TTYG (M3)    | gpt-4.1   | 0.5611       | 0.5650       | 210608.4                   | 43.52                    |
 
 \* 2 of the questions always hit the rate limits of the LLM deployment. 
@@ -60,11 +60,11 @@ rather than the 50 templates/190 questions in the dev set.
 
 The best performing system of the currently tested is an agent with the latest instructions and ontology, using gpt-4.1 and with access to the dynamic n-shot learning tool providing SPARQL examples. We can expect this agent to provide fully accurate answer to at least 70% of questions similar to our automatically generated KGQA corpus. The cause for the other 30% is not necessarily failure of the agent, sometimes the problem is in the evaluation or in the generated questions themselves. A more detailed breakdown is available in the next section on Error Analysis.
 
-To see the effect of the improved instructions and ontology over the course of the project, we compare the GDB TTYG (Base) model to the gpt-4.0 agent with no n-shot. As mentioned earlier, the baseline provided here is not a match for the demo shown at the project launch. Instead, it presents an LLM's ability to deal with the data without additional work. Ultimately, we see the addition of the autocomplete tool combined with improvements in ontology presentation and detailed instructions account for an increase of answer success from 20% to 41%.
+To see the effect of the improved instructions and ontology over the course of the project, we compare the GDB TTYG (Base) model to the gpt-4o agent with no n-shot. As mentioned earlier, the baseline provided here is not a match for the demo shown at the project launch. Instead, it presents an LLM's ability to deal with the data without additional work. Ultimately, we see the addition of the autocomplete tool combined with improvements in ontology presentation and detailed instructions account for an increase of answer success from 20% to 41%.
 
-To see the effect of model, we compare gpt-4.0 with gpt-4.1. While gpt-4.1 is a more expensive model and should outperform gpt-4.0 handily, gpt-4.0 is actually faster most of the time and with the addition of reliable n-shot learning at query time the difference between models is virtually removed. In fact, the 4.0-powered agent outperformed the 4.1-powered agent on the dev set but that is within the scope of regular variability in publicly hosted models.
+To see the effect of model, we compare gpt-4o with gpt-4.1. While gpt-4.1 is a more expensive model and should outperform gpt-4o handily, gpt-4o is actually faster most of the time and with the addition of reliable n-shot learning at query time the difference between models is virtually removed. In fact, the 4.0-powered agent outperformed the 4.1-powered agent on the dev set but that is within the scope of regular variability in publicly hosted models.
 
-The dynamic n-shot learning tool proves to be the biggest factor here. Loaded with over 5000 sample question-SPARQL query pairs, it not only massively improves the performance of the chatbots but it also narrows down the difference in model capability by allowing GPT-4.0 to match the performance of the more powerful GPT-4.1.
+The dynamic n-shot learning tool proves to be the biggest factor here. Loaded with over 5000 sample question-SPARQL query pairs, it not only massively improves the performance of the chatbots but it also narrows down the difference in model capability by allowing gpt-4o to match the performance of the more powerful GPT-4.1.
 
 An open question is why all models are slower to answer questions in this set of tests than they were in the M2 tests at the end of June. The ontology is larger this time which leads to higher input token usage but that alone cannot account for the 40%-70% longer response times observed. We also observe  difference in response times on different days with the "GDB TTYG (M3)" and "M3, no n-shot, GPT-4.1" setups being virtually identical but the latter responding significantly faster.
 
@@ -166,7 +166,7 @@ The dev split consists of 38 templates and 159 questions.
 The test split consists of 38 templates and 147 questions.
 
 We have 3 experimental setups:
-- Using gpt-4.0 as a model
+- Using gpt-4o as a model
 - Using gpt-4.1 as a model
 - Using gpt-4.1 as a model and N-Shot tool. For the N-Shot tool we index in the vector store all questions from all templates from the train and dev split. The parameters in the questions are replaced with placeholders. For example, ```$ObjectIdentity(0, cim:SubGeographicalRegion)``` is replaced with ```<SubGeographicalRegion>``` and ```$ValueFilter(cim:GeneratingUnit, cim:GeneratingUnit.maxOperatingP, xsd:float)``` - with ```<float>```
 
@@ -176,17 +176,17 @@ Below tables summarize the results from the 3 experiments
 
 |                  | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
 |:-----------------|------------:|------------:|--------------------------:|------------------------:|
-| gpt-4.0          |   0.4151    | 0.4671      | 162510.9                  | 24.65                   |
+| gpt-4o           |   0.4151    | 0.4671      | 162510.9                  | 24.65                   |
 | gpt-4.1          |   0.6226    | 0.6118      | 190690.9                  | 41.72                   |
 | gpt-4.1 + n-shot |   0.6415    | 0.6789      | 207942.5                  | 45.55                   |
 
 |                  | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
 |:-----------------|------------:|--------------:|---------------------------:|-------------------------:|
-| gpt-4.0          |   0.5170    | 0.5382        | 164333.5                   | 25.29                    |
+| gpt-4o           |   0.5170    | 0.5382        | 164333.5                   | 25.29                    |
 | gpt-4.1          |   0.6395    | 0.6504        | 181748.3                   | 39.55                    |
 | gpt-4.1 + n-shot |   0.7279    | 0.7434        | 216394.4                   | 46.36                    |
 
-We see a significant improvement in the results with gpt-4.1 compared to gpt-4.0. However, the improvement from using the N-shot tool is lower than expected, especially on the dev split, since all of the questions from it are actually indexed in the vector store and the LLM can use the tool to fetch them and generate the expected SPARQL queries.
+We see a significant improvement in the results with gpt-4.1 compared to gpt-4o. However, the improvement from using the N-shot tool is lower than expected, especially on the dev split, since all of the questions from it are actually indexed in the vector store and the LLM can use the tool to fetch them and generate the expected SPARQL queries.
 
 Additional analysis of the errors are required, and also exploring and evaluating different ways to index the data for the N-Shot tool.
 
