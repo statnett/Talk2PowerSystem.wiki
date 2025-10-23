@@ -1,4 +1,26 @@
-# Evaluation iteration #2 (M3, September 2025)
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Evaluation iteration #2 (M3, Sep 2025: GPT 40, 4.1, 5)](#evaluation-iteration-2-m3-sep-2025-gpt-40-41-5)
+    - [Results](#results)
+        - [Summary/Analysis](#summaryanalysis)
+    - [Error Analysis](#error-analysis)
+        - [Autocomplete Tool Not Used](#autocomplete-tool-not-used)
+        - [KGQA Corpus Generation Problem](#kgqa-corpus-generation-problem)
+        - [Evaluation Framework Erroneously Detects an Error](#evaluation-framework-erroneously-detects-an-error)
+        - [Autocomplete Tool Fails](#autocomplete-tool-fails)
+        - [Data Problems in the Knowledge Graph](#data-problems-in-the-knowledge-graph)
+        - [Problem with Ontology Understanding/Use](#problem-with-ontology-understandinguse)
+        - [Summary](#summary)
+    - [Open-source LLMs evaluations results](#open-source-llms-evaluations-results)
+- [Evaluation iteration #1 (M2, Jun 2025: GPT 4o, 4.1)](#evaluation-iteration-1-m2-jun-2025-gpt-4o-41)
+    - [Results](#results-1)
+    - [Error analysis](#error-analysis)
+    - [Tasks to address issues](#tasks-to-address-issues)
+
+<!-- markdown-toc end -->
+
+# Evaluation iteration #2 (M3, Sep 2025: GPT 40, 4.1, 5)
 
 This evaluation is based on the second major version of the automatically generated KGQA dataset as described [here](https://github.com/statnett/Talk2PowerSystem/wiki/KGQA-Corpus-Generation). The second version of the dataset contains a much fuller coverage of the extended ontology and asks questions about 107 classes of objects in the graph. It contains over 1600 templates and 5600 unique questions. For practical limitations, the evaluation was carried out over 100 randomly selected templates (i.e. ~6% of the full dataset) split into a dev and test set.
 
@@ -22,7 +44,7 @@ Below the table summarizes the results from the evaluations:
 | M3, no n-shot    | gpt-4o    |  0.4105     |  0.4310     | 226078.4                  |   34.67                 |
 | M3, no n-shot    | gpt-4.1   |  0.5211     |  0.5407     | 251042.5                  |   64.11                 |
 | M3, no n-shot    | gpt-5     |  0.6632     |  0.7087     | 295300.4                  |   69.63                 |
-| M3 with n-shot   | gpt-4o    |  0.7526     |  0.7690     | 339335.5                  |   50.25                 |  
+| M3 with n-shot   | gpt-4o    |  0.7526     |  0.7690     | 339335.5                  |   50.25                 |
 | M3 with n-shot   | gpt-4.1   |  0.7053     |  0.7133     | 307769.2                  |   77.58                 |
 | M3 with n-shot   | gpt-5     |  0.7684     |  0.8133     | 370230.9                  |   89.28                 |
 | GDB TTYG (Base)* | gpt-4o    |  0.2021     |  0.2277     | 173960.8                  |   31.57                 |
@@ -31,7 +53,7 @@ Below the table summarizes the results from the evaluations:
 \* 2 of the questions always hit the rate limits of the LLM deployment.
 
 The columns are:
-- **System**: Shows what underlying version of the agent is used. 
+- **System**: Shows what underlying version of the agent is used.
     - *M3* means the project developed chatbot with fully developed instructions
     - *n-shot* is the use of the dynamic n-shot learning tool which gives example queries to the agent on request. It is a custom tool developed for our project and not available in GDB TTYG.
     - *GDB TTYG (Base)* shows the capabilities of an LLM with access to the knowledge graph but no custom work on instructions and ontology presentation.
@@ -55,7 +77,7 @@ by rate limits of the deployed model).
 | GDB TTYG (Base)* | gpt-4o    | 0.2584       | 0.2957       | 182650.4                   | 33.11                    |
 | GDB TTYG (M3)    | gpt-4.1   | 0.5611       | 0.5650       | 210608.4                   | 43.52                    |
 
-\* 2 of the questions always hit the rate limits of the LLM deployment. 
+\* 2 of the questions always hit the rate limits of the LLM deployment.
 
 Columns in this second table are the same as over the first, except the numbers are calculated over the 50 templates/180 questions in the test set
 rather than the 50 templates/190 questions in the dev set.
@@ -102,7 +124,7 @@ and is much less error prone. Note that while this is related to 22 errors, it i
 * Queries returning duplicate values because they do not use distinct.
 * Looped question where the desired output and a parameter are the same object.
 
-**Solution**: 
+**Solution**:
 1. Make it so each set of parameters does not contain duplicated URIs.
 2. Include distinct in final SPARQL queries.
 3. Ensure outputs don't match any of the parameter values (i.e. looped questions)
@@ -148,7 +170,7 @@ the agent produced a query that failed to obtain the desired result. There are s
 * Template expects cimr:connectedThroughPart but agent usually tries to use ConductingEquipment.BaseVoltage
 * Template asks the agent to connect cim:ConformLoad to cim:NonConformLoad using cimr:connectedTo. It is either a bad question or the agent doesn't understand how to do it most of the time (but does succeed once).
 * Template expects tries use of cim:PowerSystemResource.Assets but agent tries to use cimr:connectedThroughPart instead
-* Significant misunderstanding in GridStateAlteration class and corresponding properties/neighbouring classes 
+* Significant misunderstanding in GridStateAlteration class and corresponding properties/neighbouring classes
 * Agent used cim:ConductivityNodeContainer (class) in place of cim:ConnectivityNode.ConnectivityNodeContainer (property)
 
 ### Summary
@@ -184,11 +206,11 @@ The highest level recommendations are:
 | Qwen3-Coder-30B-A3B-Instruct-FP8 Local evaluation + n-shot tool  | 0.58        | 0.62        | 1 * 80              |
 | Qwen3-Coder-480B-A35B-Instruct                                   | 0.61        | 0.62        | 36 * 80             |
 
-# Evaluation iteration #1
+# Evaluation iteration #1 (M2, Jun 2025: GPT 4o, 4.1)
 
 We did a few cycles of generating a QA dataset and running the evaluation. The final results can be found in [this folder](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results/version_1).
-We randomly shuffle and split the templates from the QA dataset into 3 parts / splits - train(80%), dev(10%) and test(10%). 
-The dev split consists of 38 templates and 159 questions. 
+We randomly shuffle and split the templates from the QA dataset into 3 parts / splits - train(80%), dev(10%) and test(10%).
+The dev split consists of 38 templates and 159 questions.
 The test split consists of 38 templates and 147 questions.
 
 We have 3 experimental setups:
@@ -196,7 +218,7 @@ We have 3 experimental setups:
 - Using gpt-4.1 as a model
 - Using gpt-4.1 as a model and N-Shot tool. For the N-Shot tool we index in the vector store all questions from all templates from the train and dev split. The parameters in the questions are replaced with placeholders. For example, ```$ObjectIdentity(0, cim:SubGeographicalRegion)``` is replaced with ```<SubGeographicalRegion>``` and ```$ValueFilter(cim:GeneratingUnit, cim:GeneratingUnit.maxOperatingP, xsd:float)``` - with ```<float>```
 
-## Results 
+## Results
 
 Below tables summarize the results from the 3 experiments
 
@@ -221,4 +243,3 @@ Additional analysis of the errors are required, and also exploring and evaluatin
 ## Tasks to address issues
 
 - https://github.com/statnett/Talk2PowerSystem_PM/issues/122
-
