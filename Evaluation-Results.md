@@ -162,6 +162,28 @@ The highest level recommendations are:
 * Explore ways to clarify some classes and properties that confuse the agent
      * Especially which properties are and are not spanned by cimr:hasPartTransitive and cimr:connectedThroughPart
 
+## Open-source LLMs evaluations results
+
+| Model                                                            | Micro (Dev) | Macro (Dev) | GPU memory required (GB) |
+|------------------------------------------------------------------|-------------|-------------|---------------------|
+| GPT-oss 120B Reasoning High                                      | 0.22        | 0.26        | 8 * 80              |
+| GPT-oss 120B Reasoning Medium                                    | 0.23        | 0.27        | 8 * 80              |
+| GPT-oss 120B Reasoning Low                                       | 0.32        | 0.38        | 8 * 80              |
+| GPT-oss 20B Reasoning Low                                        | 0.26        | 0.21        | 2 * 80              |
+| Qwen3-Next-80B-A3B-Thinking                                      | 0.12        | 0.18        | 6 * 80              |
+| Qwen3-Next-80B-A3B-Instruct                                      | 0.59        | 0.60        | 6 * 80              |
+| Qwen3-Next-80B-A3B-Instruct Local Evaluation                     | 0.59        | 0.61        | 6 * 80              |
+| Qwen3-Next-80B-A3B-Instruct Local evaluation + n-shot tool       | 0.58        | 0.60        | 6 * 80              |
+| Qwen3-235B-A22B-Instruct-2507                                    | 0.61        | 0.65        | 18 * 80             |
+| Qwen3-235B-A22B-Instruct-2507-FP8 Local evaluation               | 0.64        | 0.67        | 18 * 80             |
+| Qwen3-235B-A22B-Instruct-2507-FP8 Local evaluation + n-shot tool | 0.32        | 0.38        | 18 * 80             |
+| Qwen3-Coder-30B-A3B-Instruct                                     | 0.53        | 0.55        | 2 * 80              |
+| Qwen3-Coder-30B-A3B-Instruct Local evaluation                    | **0.68**    | **0.72**    | 2 * 80              |
+| Qwen3-Coder-30B-A3B-Instruct Local evaluation + n-shot tool      | 0.57        | 0.58        | 2 * 80              |
+| Qwen3-Coder-30B-A3B-Instruct-FP8 Local evaluation                | 0.55        | 0.58        | 1 * 80              |
+| Qwen3-Coder-30B-A3B-Instruct-FP8 Local evaluation + n-shot tool  | 0.58        | 0.62        | 1 * 80              |
+| Qwen3-Coder-480B-A35B-Instruct                                   | 0.61        | 0.62        | 36 * 80             |
+
 # Evaluation iteration #1
 
 We did a few cycles of generating a QA dataset and running the evaluation. The final results can be found in [this folder](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results/version_1).
