@@ -24,6 +24,7 @@ Below the table summarizes the results from the evaluations:
 | M3, no n-shot    | gpt-5     |  0.6632     |  0.7087     | 295300.4                  |   69.63                 |
 | M3 with n-shot   | gpt-4o    |  0.7526     |  0.7690     | 339335.5                  |   50.25                 |  
 | M3 with n-shot   | gpt-4.1   |  0.7053     |  0.7133     | 307769.2                  |   77.58                 |
+| M3 with n-shot   | gpt-5     |  0.7684     |  0.8133     | 370230.9                  |   89.28                 |
 | GDB TTYG (Base)* | gpt-4o    |  0.2021     |  0.2277     | 173960.8                  |   31.57                 |
 | GDB TTYG (M3)    | gpt-4.1   |  0.5421     |  0.5657     | 219732.0                  |   45.28                 |
 
