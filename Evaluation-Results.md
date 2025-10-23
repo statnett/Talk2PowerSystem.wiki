@@ -51,6 +51,7 @@ by rate limits of the deployed model).
 | M3, no n-shot    | gpt-5     | 0.7611       | 0.7893       | 292257.6                   | 80.61                    |
 | M3 with n-shot   | gpt-4o    | 0.6500       | 0.7190       | 332144.0                   | 49.22                    |
 | M3 with n-shot   | gpt-4.1   | 0.6611       | 0.6820       | 308897.6                   | 77.78                    |
+| M3 with n-shot   | gpt-5     | 0.8056       | 0.8570       | 378367.4                   | 96.74                    |
 | GDB TTYG (Base)* | gpt-4o    | 0.2584       | 0.2957       | 182650.4                   | 33.11                    |
 | GDB TTYG (M3)    | gpt-4.1   | 0.5611       | 0.5650       | 210608.4                   | 43.52                    |
 
