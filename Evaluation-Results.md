@@ -15,7 +15,7 @@
     - [Open-source LLMs evaluations results](#open-source-llms-evaluations-results)
 - [Evaluation iteration #1 (M2, Jun 2025: GPT 4o, 4.1)](#evaluation-iteration-1-m2-jun-2025-gpt-4o-41)
     - [Results](#results-1)
-    - [Error analysis](#error-analysis)
+    - [Error analysis](#error-analysis-1)
     - [Tasks to address issues](#tasks-to-address-issues)
 
 <!-- markdown-toc end -->
