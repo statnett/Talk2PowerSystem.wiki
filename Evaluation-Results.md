@@ -230,7 +230,6 @@ In short:
 * The two best candidates for locally hosted models are Qwen3-235B-A22B-Instruct-2507 and Qwen3-Coder-30B-A3B-Instruct.
 * They would provide much quicker answers (<30s vs ~90s for GPT-5).
 * Their answers would be more consistent and predictable.
-* Their performance could be further improved with fine-tuning.
 * While the coder model is great at generating SPARQL queries, the larger general model should be more flexible.
 * The coder model can be run on two 80GB GPUs, while the larger would require 18.
 * There is a problem with the tests of the dynamic n-shot tool. It doesn't seem to improve performance but we need to examine what is going wrong.
