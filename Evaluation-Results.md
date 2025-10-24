@@ -189,6 +189,17 @@ The highest level recommendations are:
 
 ## Open-source LLMs evaluations results
 
+We ran a series of tests with open source models to evaluate their suitability as local replacements to the GPT models previously evaluated. For quicker results, not all models were run locally but all models presented in the table below are open, available for download and can be used for commercial purposes when hosted locally.
+
+Advantages of locally hosted models:
+* Much more predictable and reliable performance
+* Quicker response times (depending on specific model and GPU allocation but **15-30s per question** in tests depending on model)
+* Possibility to adapt model to our particular requirements with fine-tuning
+* Predictability in cost
+* Guaranteed control over all data
+
+A final thing to consider is how much infrastructure is required to run these models locally. The last column shows the number of 80GB GPUs required to run each of the models and varies from 1 GPU (for 8-bit precision small coder model) to 36 GPUs (for the largest QWEN3 model). These requirements are for simply running the models, fine-tuning them requires significantly more resources.
+
 | Model                                                            | Micro (Dev) | Macro (Dev) | GPU memory required (GB) |
 |------------------------------------------------------------------|-------------|-------------|---------------------|
 | GPT-oss 120B Reasoning High                                      | 0.22        | 0.26        | 8 * 80              |
@@ -208,6 +219,21 @@ The highest level recommendations are:
 | Qwen3-Coder-30B-A3B-Instruct-FP8 Local evaluation                | 0.55        | 0.58        | 1 * 80              |
 | Qwen3-Coder-30B-A3B-Instruct-FP8 Local evaluation + n-shot tool  | 0.58        | 0.62        | 1 * 80              |
 | Qwen3-Coder-480B-A35B-Instruct                                   | 0.61        | 0.62        | 36 * 80             |
+
+The evaluation focused on the gpt-oss and Qwen3 family of models. The former are the open source models released by OpenAI a few months ago. They come in two sizes (20B and 120B parameters), both significantly smaller than even the GPT-4o generation (>1T parameters). Unfortunately, tests with them indicate sub-optimal performance. The larger model running with low reasoning achieved the best results with a F1 Micro score of *0.32* on the dev set which falls well short of even GPT-4o with it's *0.41*. The model actually answers less than half as many questions as GPT-5 without the n-shot tool with it's F1 Micro of *0.66*.
+
+The Qwen3 generation is much more varied but exploration of some of their available models has identified some promising candidates. The mid-sized Qwen3-235B-A22B-Instruct-2507 and especially coding-focused Qwen3-Coder-30B-A3B-Instruct are the most promising. The most promising test result is obtained from running the coder model locally where it produced *0.68* F1 Micro over the dev set which is better than GPT-4.1 with the n-shot tool. While GPT-5 obtains *0.80* under the same circumstances, the difference is small enough that it might be overcome with adaptation of the agent. While the Coder model is great at SPARQL generaiton, the larger general model comes very close in performance and the expectation is it should be able to handle more varied and complex input from the user.
+
+Surprisingly, providing Qwen3 models with the n-shot tool has proven underwhelming. It either makes minimal difference or in one case results in significant degradation of the results. These are preliminary results and we have yet to examine the cause. Theoretically, the input of the n-shot tool should be just as helpful to the Qwen models as it is for GPT ones so we need to examine what is causing this issue.
+
+In short:
+* The two best candidates for locally hosted models are Qwen3-235B-A22B-Instruct-2507 and Qwen3-Coder-30B-A3B-Instruct.
+* They would provide much quicker answers (<30s vs ~90s for GPT-5).
+* Their answers would be more consistent and predictable.
+* Their performance could be further improved with fine-tuning.
+* While the coder model is great at generating SPARQL queries, the larger general model should be more flexible.
+* The coder model can be run on two 80GB GPUs, while the larger would require 18.
+* There is a problem with the tests of the dynamic n-shot tool. It doesn't seem to improve performance but we need to examine what is going wrong.
 
 # Evaluation iteration #1 (M2, Jun 2025: GPT 4o, 4.1)
 
