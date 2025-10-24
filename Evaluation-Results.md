@@ -1,7 +1,7 @@
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
-- [Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5)](#evaluation-iteration-2-m3-sep-2025-gpt-4o-41-5)
+- [Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5, GPT-oss, Qwen3)](#evaluation-iteration-2-m3-sep-2025-gpt-4o-41-5)
     - [Results](#results)
         - [Summary/Analysis](#summaryanalysis)
     - [Error Analysis](#error-analysis)
@@ -20,7 +20,7 @@
 
 <!-- markdown-toc end -->
 
-# Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5)
+# Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5, GPT-oss, Qwen3)
 
 This evaluation is based on the second major version of the automatically generated KGQA dataset as described [here](https://github.com/statnett/Talk2PowerSystem/wiki/KGQA-Corpus-Generation). The second version of the dataset contains a much fuller coverage of the extended ontology and asks questions about 107 classes of objects in the graph. It contains over 1600 templates and 5600 unique questions. For practical limitations, the evaluation was carried out over 100 randomly selected templates (i.e. ~6% of the full dataset) split into a dev and test set.
 
