@@ -12,7 +12,7 @@
         - [Data Problems in the Knowledge Graph](#data-problems-in-the-knowledge-graph)
         - [Problem with Ontology Understanding/Use](#problem-with-ontology-understandinguse)
         - [Summary](#summary)
-    - [Open-source LLMs evaluations results](#open-source-llms-evaluations-results)
+    - [Open-source LLMs](#open-source-llms)
 - [Evaluation iteration #1 (M2, Jun 2025: GPT 4o, 4.1)](#evaluation-iteration-1-m2-jun-2025-gpt-4o-41)
     - [Results](#results-1)
     - [Error analysis](#error-analysis-1)
@@ -187,7 +187,7 @@ The highest level recommendations are:
 * Explore ways to clarify some classes and properties that confuse the agent
      * Especially which properties are and are not spanned by cimr:hasPartTransitive and cimr:connectedThroughPart
 
-## Open-source LLMs evaluations results
+## Open-source LLMs
 
 We ran a series of tests with open source models to evaluate their suitability as local replacements to the GPT models previously evaluated. For quicker results, not all models were run locally but all models presented in the table below are open, available for download and can be used for commercial purposes when hosted locally.
 
