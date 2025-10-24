@@ -84,6 +84,9 @@ rather than the 50 templates/190 questions in the dev set.
 
 ### Summary/Analysis
 
+Edit (24.10.2025): After tests with GPT-5 were carried out, it has shown to result in an agent with a significantly higher performance. It still benefits
+from the dynamic n-shot tool to a significant degree but even without it, it outperforms the previously best configuration of GPT-4.1 + n-shot. As a note, it is both notably slower and more expensive than the alternatives. In fact, we never managed to get the token limits raised on the Azure-deployed GPT-5 so the test was run with the public OpenAI API endpoint. This can present a hurdle with deployment in practice.
+
 The best performing system of the currently tested is an agent with the latest instructions and ontology, using gpt-4.1 and with access to the dynamic n-shot learning tool providing SPARQL examples. We can expect this agent to provide fully accurate answer to at least 70% of questions similar to our automatically generated KGQA corpus. The cause for the other 30% is not necessarily failure of the agent, sometimes the problem is in the evaluation or in the generated questions themselves. A more detailed breakdown is available in the next section on Error Analysis.
 
 To see the effect of the improved instructions and ontology over the course of the project, we compare the GDB TTYG (Base) model to the gpt-4o agent with no n-shot. As mentioned earlier, the baseline provided here is not a match for the demo shown at the project launch. Instead, it presents an LLM's ability to deal with the data without additional work. Ultimately, we see the addition of the autocomplete tool combined with improvements in ontology presentation and detailed instructions account for an increase of answer success from 20% to 41%.
