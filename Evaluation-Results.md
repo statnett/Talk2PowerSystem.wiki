@@ -226,6 +226,8 @@ The Qwen3 generation is much more varied in size and purpose. After testing a se
 
 Surprisingly, providing Qwen3 models with the n-shot tool has proven underwhelming. It either makes minimal difference or in one case results in significant degradation of the results. These are preliminary results and we have yet to examine the cause. Theoretically, the input of the n-shot tool should be just as helpful to the Qwen models as it is for GPT ones so we need to examine what is causing this issue.
 
+As a side note, one aspect of the variability in performance of externally hosted models (including Azure deployment) is that we have no control on the load the service provider is experiencing. During times of high load, model response times could be higher and we expect that sometimes the model are run at higher quantization (i.e. 8-bit or even 4-bit precision) which leads to worse performance.
+
 In short:
 * The two best candidates for locally hosted models are Qwen3-235B-A22B-Instruct-2507 and Qwen3-Coder-30B-A3B-Instruct.
 * They would provide much quicker answers (<30s vs ~90s for GPT-5).
