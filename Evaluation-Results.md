@@ -210,9 +210,9 @@ A final thing to consider is how much infrastructure is required to run these mo
 | Qwen3-Next-80B-A3B-Instruct                                      | 0.59        | 0.60        | 6 * 80              |
 | Qwen3-Next-80B-A3B-Instruct Local Evaluation                     | 0.59        | 0.61        | 6 * 80              |
 | Qwen3-Next-80B-A3B-Instruct Local evaluation + n-shot tool       | 0.58        | 0.60        | 6 * 80              |
-| Qwen3-235B-A22B-Instruct-2507                                    | 0.61        | 0.65        | 18 * 80             |
-| Qwen3-235B-A22B-Instruct-2507-FP8 Local evaluation               | 0.64        | 0.67        | 18 * 80             |
-| Qwen3-235B-A22B-Instruct-2507-FP8 Local evaluation + n-shot tool | 0.32        | 0.38        | 18 * 80             |
+| Qwen3-235B-A22B-Instruct-2507                                    | 0.61        | 0.65        | 16 * 80             |
+| Qwen3-235B-A22B-Instruct-2507-FP8 Local evaluation               | 0.64        | 0.67        | 8 * 80              |
+| Qwen3-235B-A22B-Instruct-2507-FP8 Local evaluation + n-shot tool | 0.32        | 0.38        | 8 * 80              |
 | Qwen3-Coder-30B-A3B-Instruct                                     | 0.53        | 0.55        | 2 * 80              |
 | Qwen3-Coder-30B-A3B-Instruct Local evaluation                    | **0.68**    | **0.72**    | 2 * 80              |
 | Qwen3-Coder-30B-A3B-Instruct Local evaluation + n-shot tool      | 0.57        | 0.58        | 2 * 80              |
