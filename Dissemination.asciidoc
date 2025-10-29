@@ -96,12 +96,15 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 
 === Oct 2025
 
-* TODO: Talk2PowerSystem presentation at https://nfea.no/arrangementer/digitalization-in-the-automation-domain-2025/[Digitization in the Automation Domain].
+* https://docs.google.com/presentation/d/1ktXSCo3akYUnZH2ZKGs8CfpmnMWYtnui[Talk2PowerSystem presentation] at https://nfea.no/arrangementer/digitalization-in-the-automation-domain-2025/[Digitization in the Automation Domain].
   Svein Olsen. Oslo, Norway, 22-23 Oct 2025.
 // https://github.com/statnett/Talk2PowerSystem_PM/issues/107
 
 * Talk2PowerSystem presentation for the Machine Learning Forum in Trondheim (ML-Forum) 
 Olav Westeng Alstad, Trondheim, Norway, 22 Oct 2025.  
+
+* https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Using-Double-Optional-to-Select-Preferred-Value-in-SPARQL[Blog: Using Double Optional to Select Preferred Value in SPARQL].
+  Vladimir Alexiev, 29 Oct 2025
 
 * TODO Blog: Mapping Electrical Resources with GeoSPARQL
 // https://github.com/statnett/Talk2PowerSystem_pm/issues/145
