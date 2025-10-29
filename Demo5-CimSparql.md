@@ -1,16 +1,21 @@
-# Intro 
+# Intro
 
 Task [#131](https://github.com/statnett/Talk2PowerSystem_PM/issues/131)
 
 The [statnett/CimSparql](https://github.com/statnett/cimsparql) project includes [complex real-world queries](https://github.com/statnett/cimsparql/tree/master/src/cimsparql/sparql) that were implemented to provide data scientists with convenient access to CIM data.
 
-This wiki page contains AI-generated analysis of each query. 
-The analysis is automatically produced by ChatGPT 5, instructed to provide:
+This wiki page contains AI-generated analysis of each query.
+The analysis is automatically produced by ChatGPT 5 (using [a custom GPT](https://chatgpt.com/g/g-689c59d3883c8191a63362cad9e79bff-cim-sparql-assistant)), instructed to provide:
 - a natural language question that bes summarises the query
-- a very brief explanation of what the query does (TLDR) 
+- a very brief explanation of what the query does (TLDR)
 - a detailed explanation of the way the query works
 
-The custom GPT is available [here](https://chatgpt.com/g/g-689c59d3883c8191a63362cad9e79bff-cim-sparql-assistant)
+Each `Original SPARQL` is followed by a subsection `Fixed SPARQL` that:
+- Rationalizes/simplifies when possible
+- Adapts the query for Nordic+Telemark (which e.g. don't keep different profiles in different repos and don't use SPARQL Federation).
+- Replaces each external param (eg `cim:IdentifiedObject.name '${rate}'`)
+  with an uppercase variable (eg  `cim:IdentifiedObject.name '$RATE'`).
+  This is used during query development, then we will parameterize before adding to our Q&A dataset
 
 # TOC
 
@@ -66,7 +71,7 @@ Which AC line segments (with electrical parameters, connectivity, status, limits
 Returns one row per `cim:ACLineSegment` in the selected `${region}` with R/X/B/G, base voltage, length, connectivity nodes, terminal-connected flags, service status, optional active power limit named `${rate}`, and assigns total active power losses to the terminal with the lower export (via `SvPowerFlow.p`). Filters out self-loops, incomplete terminals, disabled-for-analysis equipment, and lines with fewer than two terminals.
 
 ## Explanation
-**Scope & prefixes.**  
+**Scope & prefixes.**
 The query operates on IEC CIM v16 plus a Statnett extension (`SN:`) and XSD. It expects equipment data to be reachable via an ENTSO-E equipment graph IRI obtained from `?_eq_subject <http://entsoe.eu/CIM/EquipmentCore/3/1> ?eq_repo` and then accessed in a federated `SERVICE ?eq_repo { ... }` block.
 
 **Core extraction (`SERVICE` block).**
@@ -109,7 +114,7 @@ Using `BIND` with the terminal sequence number `?nr`:
 
 **Aggregation & computed outputs.**
 Grouping key is `?acline`, so results collapse to one row per line segment. The `SELECT` uses extensive `MAX()` aggregation to pick the single meaningful value from each group:
-- Scalar picks: `?mrid`, `?name`, `?r`, `?x`, `?b`, `?g`, `?un`, `?length`, `?rate`, `?connectivity_node_1`, `?connectivity_node_2`.
+- Scalar picks: `?mrid`, `?name`, `?r`, `?x`, `?b`, `?g`, `?un`, `?length`, `?rate`, `?connectivity_node_1`, `?connectivity_node_ 2`.
 - Status: `?status` is `COALESCE(MAX(?in_service), MAX(?connected_1) && MAX(?connected_2), True)`:
     1) Prefer explicit `SvStatus.inService`;
     2) Else, both terminals must be connected;
@@ -139,7 +144,6 @@ The result keeps only “valid” line segments:
 Overall, this produces a clean, one-row-per-ACLineSegment table with electrical characteristics, topology endpoints, operational status, optional limits, and a deterministic loss allocation to one of the two terminals.
 
 ##  Original SPARQL
-
 
 ```sparql
 # Name: AC Lines
@@ -217,6 +221,90 @@ GROUP BY ?acline
 HAVING ((MAX(?connectivity_node_1) != MAX(?connectivity_node_2)) && (MAX(?connectivity_node_1) != "") && (MAX(?connectivity_node_2) != "") && (COUNT(*) > 1) && COALESCE(MAX(?analysis_enabled), True))```
 ```
 
+## Query Rationalization
+Posted as https://github.com/statnett/cimsparql/issues/369
+
+The original query can be simplified significantly:
+- It selects both terminals of `acline` and their params in one set of variables (`?terminal, ?p` etc)
+- Then dispatches each to separate variables:
+> **Terminal-specific splitting (node 1 vs. node 2).**
+> Using `BIND` with the terminal sequence number `?nr`:
+> For `?nr = 1`, populate `?p_1` (as string), `?connected_1`, and `?connectivity_node_1`; otherwise set empty string (`''`) or `False`...
+- then does an ugly hack: MAX aggregation on strings and booleans
+
+The simplified query below simply selects `?terminal1` with `sequenceNumber=1` and `?terminal2 with sequenceNumber=2`,
+and their characteristics in similarly numbered variables. No GROUP, HAVING, or MAX is needed.
+
+- Fixed prop name from `SN:Equipment.networkAnalysisEnable` to `cim:Equipment.networkAnalysisEnabled`
+
+## Fixed SPARQL
+```sparql
+# Name: AC Lines
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT
+  # Rather than using max aggregation, we pick two terminals by sequenceNumber=1,2
+  ?mrid ?name ?area
+  # If SvPower at node 1 is smaller than SvPower at node 2, we assign the loss (sum of the two) to node1.
+  # In case SvPower at node 1 is larger than on node 2, the loss is assigned to node 2
+  (IF(?p1<?p2, ?p1+?p2, "0"^^xsd:float) AS ?ploss1)
+  (IF(?p1>?p2, ?p1+?p2, "0"^^xsd:float) AS ?ploss2)
+  ?r $RATE ?rate
+  (COALESCE(?in_service, ?connected1 && ?connected2, True) AS ?status)
+  ?un ?x ?b ?g ?length ?connectivity_node1 ?connectivity_node2
+WHERE {
+    # Assume π equivalent with at least r, x and b shunt.
+    # Extract properties for ACLineSegments
+    ?acline cim:ACLineSegment.r ?r ;
+        cim:ACLineSegment.x ?x ;
+        cim:ACLineSegment.bch ?b ;
+        cim:IdentifiedObject.mRID ?mrid ;
+        cim:IdentifiedObject.name ?name ;
+        cim:ConductingEquipment.BaseVoltage/cim:BaseVoltage.nominalVoltage ?un ;
+        cim:Conductor.length ?length .
+    # Fetch Terminal1 with sequenceNumber=1 and Terminal2 with sequenceNumber=2
+    ?terminal1 cim:Terminal.ConductingEquipment ?acline ;
+        cim:Terminal.ConnectivityNode ?con_node1 ;
+        cim:Terminal.sequenceNumber | cim:ACDCTerminal.sequenceNumber 1 .
+    ?terminal2 cim:Terminal.ConductingEquipment ?acline ;
+        cim:Terminal.ConnectivityNode ?con_node2 ;
+        cim:Terminal.sequenceNumber | cim:ACDCTerminal.sequenceNumber 2 .
+    # Find substation of the connectivity node of terminal1.
+    # terminal2 might be connected to different substation, but it will be in the same area, so we use only terminal1
+    ?con_node1 cim:ConnectivityNode.ConnectivityNodeContainer/cim:VoltageLevel.Substation ?substation ;
+        cim:IdentifiedObject.mRID ?connectivity_node1 .
+    ?con_node2
+        cim:IdentifiedObject.mRID ?connectivity_node2 .
+    # Find area for the substation (TODO: and optionally bidzone)
+    ?substation cim:Substation.Region/cim:IdentifiedObject.name ?area .
+    OPTIONAL {?acline cim:ACLineSegment.gch ?g .}
+    OPTIONAL {?acline cim:Equipment.networkAnalysisEnabled ?analysis_enabled .}
+    # If exists, extract active power limit for acline. In our dataset, there are limits only on Terminal1
+    OPTIONAL {
+        ?_lim cim:OperationalLimit.OperationalLimitSet/cim:OperationalLimitSet.Terminal ?terminal1 ;
+          a cim:ActivePowerLimit ;
+          cim:IdentifiedObject.name $RATE ;
+          cim:ActivePowerLimit.value ?rate .
+    }
+    # Search for acline SV status will be combined with SSH connected
+    OPTIONAL {?acline ^cim:SvStatus.ConductingEquipment/cim:SvStatus.inService ?in_service .}
+    # Find properties in TP/SV/SSH profile for each terminal.
+    ?terminal1 cim:ACDCTerminal.connected ?connected1 .
+    ?terminal2 cim:ACDCTerminal.connected ?connected2 .
+    OPTIONAL {?terminal1 ^cim:SvPowerFlow.Terminal/cim:SvPowerFlow.p ?p1 .}
+    OPTIONAL {?terminal2 ^cim:SvPowerFlow.Terminal/cim:SvPowerFlow.p ?p2 .}
+
+    # Filtration rules
+    # 0) Only lines in desired $REGION
+    # FILTER (REGEX(?area,$REGION))
+    # 1) We don't need lines connecting nodes to themselves
+    FILTER(?connectivity_node1 != ?connectivity_node2)
+    # 2) Only extract lines where at least two nodes exist: guaranteed
+    # 3) Only extract lines where Equipment.networkAnalysisEnabled is True (if the field exists)
+    FILTER(COALESCE(?analysis_enabled, True))
+}
+```
+
 # associated_switches
 
 ## Question
@@ -227,22 +315,20 @@ Finds, per non-switch ConductingEquipment, all connected switches that have at l
 
 ## Explanation
 - **Core idea:** Start from a piece of `cim:ConductingEquipment` (`?equipment`), walk to its terminals and the shared `cim:ConnectivityNode`, then back out to other conducting equipment on that same node. Among those neighbors, keep only those that are `cim:Switch` instances.
-- **Graph path:**  
-  `?equipment ^cim:Terminal.ConductingEquipment / cim:Terminal.ConnectivityNode / ^cim:Terminal.ConnectivityNode / cim:Terminal.ConductingEquipment ?switch`  
+- **Graph path:**
+  `?equipment ^cim:Terminal.ConductingEquipment / cim:Terminal.ConnectivityNode / ^cim:Terminal.ConnectivityNode / cim:Terminal.ConductingEquipment ?switch`
   This means: from `?equipment` ←(has Terminal)— go to its `ConnectivityNode` — then to all other Terminals on that node — and finally to their `ConductingEquipment` (`?switch`). This finds equipment that is co‑incident at the same node as `?equipment`.
 - **Ensure the neighbor is a switch:** `?switch cim:Switch.normalOpen ?_normalOpen` leverages the `Switch`-specific property to both type‑narrow to switches and capture their normal open state.
-- **Require a usable (two-terminal) switch:**  
+- **Require a usable (two-terminal) switch:**
   `?switch ^cim:Terminal.ConductingEquipment / cim:ACDCTerminal.sequenceNumber 2` ensures the switch has a terminal numbered `2`, excluding single‑terminal switches that cannot actually connect/disconnect circuits.
-- **Exclude the starting equipment if it’s a switch:**  
+- **Exclude the starting equipment if it’s a switch:**
   `MINUS { ?equipment cim:Switch.normalOpen ?_open }` removes any `?equipment` that is itself a switch; the query is about switches *associated to* other equipment.
 - **Outputs & aggregation:**
     - `SAMPLE(?equipment_mrid)` and `SAMPLE(?name)` pick a representative mRID and name for the grouped `?equipment` (since we `GROUP BY ?equipment` these are stable per group).
     - `GROUP_CONCAT(?switch_mrid)` and `GROUP_CONCAT(?switch_name)` aggregate all associated switches’ identifiers and names into comma‑separated strings.
 - **Result:** One row per non-switch conducting equipment, listing all co‑located (same node) operational switches with at least two terminals.
 
-##  Original SPARQL
-
-
+## Original SPARQL
 
 ```sparql
 # Name: Associated switches
@@ -264,6 +350,39 @@ SELECT (SAMPLE(?equipment_mrid) AS ?mrid) (SAMPLE(?name) AS ?name) (GROUP_CONCAT
     }
 }
 GROUP BY ?equipment
+```
+
+## Query Rationalization
+https://github.com/statnett/cimsparql/issues/370
+
+- It's good to pose the requested type at the beginning
+- Checking for `cim:Switch.normalOpen` (then not using the value) is a weird way to find switches. Better use the type
+  (we have subclass reasoning, else use `rdf:type/rdfs:subClassOf*`)
+- The MINUS is a weird way to say "The equipment should not be a switch": changed to FILTER NOT EXISTS
+- We can use the derived relation cimr:connectedTo
+- Rather than SAMPLE it's better to add these attributes to GROUP BY
+
+## Fixed SPARQL
+
+```sparql
+# Name: Associated switches
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?mrid ?name
+  (GROUP_CONCAT(?switch_mrid; SEPARATOR=',') AS ?switch_mrids)
+  (GROUP_CONCAT(?switch_name; SEPARATOR=',') AS ?switch_names)
+WHERE {
+  ?equipment a cim:ConductingEquipment; cimr:connectedTo ?switch ;
+    cim:IdentifiedObject.name ?name ;
+    cim:IdentifiedObject.mRID ?mrid .
+  filter not exists {?equipment a cim:Switch}
+  ?switch a cim:Switch ;
+    cim:IdentifiedObject.mRID ?switch_mrid ;
+    cim:IdentifiedObject.name ?switch_name ;
+    # Only included switches that has a "second" terminal. There are switches
+    # that only have one terminal. These switches can not connect/disconnect anything
+    cim:ConductingEquipment.Terminals/cim:ACDCTerminal.sequenceNumber 2 .
+}
+GROUP BY ?mrid ?name
 ```
 
 # base_voltage
@@ -294,8 +413,6 @@ The query is structured in two parts:
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: Base voltage
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -318,6 +435,31 @@ SELECT ?mrid ?un ?operating_voltage {
 }
 ```
 
+## Query Rationalization
+- Don't need to use `xsd:double(STR(..))` shenanigans since our literals have proper datatypes
+- We have all inverses, so don't need to use inverse prop paths (`^`) and the field names read more natural
+  (notice the parallelism of the two `?top_node` fields below)
+
+## Fixed SPARQL
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?mrid ?un ?operating_voltage {
+    # Find nominal voltages of all base voltages
+    ?base_voltage cim:BaseVoltage.nominalVoltage ?un ;
+        cim:IdentifiedObject.mRID ?mrid
+    {
+        SELECT ?base_voltage (AVG(?voltage) AS ?operating_voltage) {
+            ?top_node
+              cim:TopologicalNode.SvVoltage/cim:SvVoltage.v ?voltage ;
+              cim:TopologicalNode.BaseVoltage ?base_voltage .
+            FILTER (?voltage > 0.0)
+        }
+        GROUP BY ?base_voltage
+    }
+}
+```
+
 # borders
 
 ## Question
@@ -327,23 +469,23 @@ Which AC lines connect two different geographical regions (borders), and what ar
 Find ACLineSegments whose two terminals lie in **different** top-level regions, optionally return their market code, include terminal mRIDs, and restrict results to lines where **either end** matches `${region}`. Excludes HVDC and only includes equipment enabled for network analysis (or missing that flag).
 
 ## Explanation
-- **Target equipment**  
+- **Target equipment**
   The query selects `cim:ACLineSegment` instances and extracts their identifiers and names:
     - `?acline a cim:ACLineSegment ; cim:IdentifiedObject.mRID ?mrid ; cim:IdentifiedObject.name ?name .`
 
-- **Optional metadata**  
+- **Optional metadata**
   Two optional lookups enrich the lines:
-    - `?market_code`: via the equipment container to a `SN:Line` extension:  
+    - `?market_code`: via the equipment container to a `SN:Line` extension:
       `cim:Equipment.EquipmentContainer / SN:Line.marketCode ?market_code`
-    - `?_analysis_enabled`: Statnett extension flag on the equipment:  
+    - `?_analysis_enabled`: Statnett extension flag on the equipment:
       `SN:Equipment.networkAnalysisEnable ?_analysis_enabled`
 
-- **Terminals and area derivation**  
+- **Terminals and area derivation**
   Each AC line should have two terminals. The query explicitly fetches both ends by **sequence number**:
-    - For terminal 1 (`?terminal1`):  
+    - For terminal 1 (`?terminal1`):
       `(cim:Terminal.sequenceNumber | cim:ACDCTerminal.sequenceNumber) 1`
-    - For terminal 2 (`?terminal2`):  
-      `(cim:Terminal.sequenceNumber | cim:ACDCTerminal.sequenceNumber) 2`  
+    - For terminal 2 (`?terminal2`):
+      `(cim:Terminal.sequenceNumber | cim:ACDCTerminal.sequenceNumber) 2`
       The union `|` in the property path covers models where the sequence number may be stated on either `cim:Terminal` or `cim:ACDCTerminal`.
 
   From each terminal it climbs the network containment hierarchy to get the **top-level region name**:
@@ -358,16 +500,16 @@ Find ACLineSegments whose two terminals lie in **different** top-level regions, 
   ```
   It also keeps each terminal’s mRID as `?t_mrid_1` and `?t_mrid_2`.
 
-- **Border logic (different regions)**  
+- **Border logic (different regions)**
   `FILTER (?area_1 != ?area_2)` ensures the two terminal ends sit in different top-level regions—i.e., the line crosses a **regional border**.
 
-- **Region scoping**  
+- **Region scoping**
   `FILTER (REGEX(?area_1,'${region}') || REGEX(?area_2,'${region}'))` limits results to lines that touch the user-supplied `${region}` on **either** end. (Regex is case-sensitive unless your engine defaults otherwise.)
 
-- **Exclude HVDC lines**  
+- **Exclude HVDC lines**
   `FILTER (!REGEX(?name,'HVDC'))` removes lines whose **name** contains “HVDC”, focusing the result set on **AC** interconnectors. (This relies on naming convention.)
 
-- **Network-analysis enablement (default permissive)**  
+- **Network-analysis enablement (default permissive)**
   The flag is made **truthy-by-default** using:
   ```
   BIND (COALESCE(?_analysis_enabled, True) AS ?analysis_enabled)
@@ -375,7 +517,7 @@ Find ACLineSegments whose two terminals lie in **different** top-level regions, 
   ```
   If the `SN:Equipment.networkAnalysisEnable` property is missing, the line is treated as enabled; if present and `false`, the line is excluded.
 
-- **Output columns**  
+- **Output columns**
   The `SELECT` projects:
     - Line identity: `?mrid`, `?name`
     - Optional market: `?market_code`
@@ -385,8 +527,6 @@ Find ACLineSegments whose two terminals lie in **different** top-level regions, 
 Overall, the query returns AC inter-regional tie-lines (borders) relevant to a given `${region}`, with helpful terminal and market context.
 
 ##  Original SPARQL
-
-
 
 ```sparql
 # Name: Borders
@@ -420,6 +560,36 @@ SELECT ?mrid ?name ?market_code ?area_1 ?area_2 ?t_mrid_1 ?t_mrid_2 WHERE {
     FILTER (!REGEX(?name,'HVDC')) # Ignore HVDC
     BIND (COALESCE(?_analysis_enabled, True) AS ?analysis_enabled)
     FILTER (?analysis_enabled)
+}
+```
+
+## Fixed SPARQL
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?mrid ?name ?market_code ?area_1 ?area_2 ?t_mrid_1 ?t_mrid_2 WHERE {
+    # Extract mRID, name and optionally market_code for aclines
+    ?acline a cim:ACLineSegment ;
+      cim:IdentifiedObject.mRID ?mrid ;
+      cim:IdentifiedObject.name ?name .
+    # We don't have any prop "marketCode"
+    OPTIONAL {?acline cim:Equipment.EquipmentContainer/cim:Line.marketCode ?market_code}
+    OPTIONAL {?acline cim:Equipment.networkAnalysisEnabled ?_analysis_enabled}
+    # Extract properties for the terminal connected to one end of the acline (sequenceNumber 1)
+    ?terminal1 a cim:Terminal ;
+      cim:Terminal.ConductingEquipment ?acline ;
+      cim:Terminal.sequenceNumber | cim:ACDCTerminal.sequenceNumber 1 ;
+      cim:Terminal.ConnectivityNode/cim:ConnectivityNode.ConnectivityNodeContainer/cim:VoltageLevel.Substation/cim:Substation.Region/cim:IdentifiedObject.name ?area_1 ;
+      cim:IdentifiedObject.mRID ?t_mrid_1 .
+    # Extract properties for the terminal connected to the other end of the acline (sequenceNumber 2)
+    ?terminal2 a cim:Terminal ;
+      cim:Terminal.ConductingEquipment ?acline ;
+      cim:Terminal.sequenceNumber | cim:ACDCTerminal.sequenceNumber 2 ;
+      cim:Terminal.ConnectivityNode/cim:ConnectivityNode.ConnectivityNodeContainer/cim:VoltageLevel.Substation/cim:Substation.Region/cim:IdentifiedObject.name ?area_2 ;
+      cim:IdentifiedObject.mRID ?t_mrid_2 .
+    FILTER (?area_1 != ?area_2)
+    #FILTER (REGEX(?area_1,'${region}') || REGEX(?area_2,'${region}'))
+    FILTER (!REGEX(?name,'HVDC')) # Ignore HVDC
+    FILTER (COALESCE(?_analysis_enabled, True))
 }
 ```
 
@@ -486,8 +656,6 @@ Filters to ACLineSegment / SeriesCompensator / PowerTransformer terminals in a t
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: Branch node withdraw
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -533,6 +701,45 @@ SELECT ?mrid ?node ?p ?q ?connectivity_node WHERE {
   BIND (COALESCE(?_analysis_enabled, True) AS ?analysis_enabled)
   FILTER (?analysis_enabled)
   FILTER (?connected)
+}
+```
+
+## Query Rationalization
+https://github.com/statnett/cimsparql/issues/371
+- Cosmetic: put single-triple OPTIONAL patterns on one line
+- Cosmetic: remove superfluous `.` (before and after `}`, before FILTER and OPTIONAL)
+- Instead of UNION ... FILTER NOT EXISTS to select amongst two alternatives, we use two consecutive OPTIONAL.
+  This is a beautiful trick that's very logical when you grok it:
+  - If the first OPTIONAL succeeds then it will bind `?topological_node`
+  - Which will preclude the second OPTIONAL from selecting another value for `?topological_node`
+- (Note: I've moved `?topological_node cim:IdentifiedObject.mRID` inside the OPTIONAL to match the comment
+  "If exists, the mRID of the topological node...")
+
+## Fixed SPARQL
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?mrid ?node ?p ?q ?connectivity_node WHERE {
+  # Specify components we are interested in
+  VALUES ?rdf_type { cim:ACLineSegment cim:SeriesCompensator cim:PowerTransformer }
+  ?component a ?rdf_type .
+  OPTIONAL {?component cim:Equipment.networkAnalysisEnabled ?_analysis_enabled}
+  FILTER (COALESCE(?_analysis_enabled, True))
+  ?terminal cim:Terminal.ConductingEquipment ?component ;
+            cim:IdentifiedObject.mRID ?mrid ;
+            cim:Terminal.ConnectivityNode ?con_node .
+  ?con_node cim:IdentifiedObject.mRID ?connectivity_node .
+  # Find area for the connectivity node of the terminal
+  ?con_node cim:ConnectivityNode.ConnectivityNodeContainer/cim:VoltageLevel.Substation/cim:Substation.Region/cim:IdentifiedObject.name ?area .
+  # FILTER (REGEX(?area,$REGION))
+  # Extract properties of each terminal from the SV/TP/SSH profile.
+  ?terminal cim:ACDCTerminal.connected ?connected .
+  FILTER (?connected)
+  ?_sv_t cim:SvPowerFlow.Terminal ?terminal ;
+         cim:SvPowerFlow.p ?p ;
+         cim:SvPowerFlow.q ?q .
+  # If exists, the mRID of the topological node associated with the terminal is extracted
+  optional {?con_node cim:ConnectivityNode.TopologicalNode ?topological_node. ?topological_node cim:IdentifiedObject.mRID ?node}
+  optional {?terminal cim:Terminal.TopologicalNode         ?topological_node. ?topological_node cim:IdentifiedObject.mRID ?node}
 }
 ```
 
@@ -648,8 +855,6 @@ BIND (COALESCE(?island_name, "Unknown") AS ?island)
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: Bus
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -686,6 +891,55 @@ SELECT (?mrid AS ?node) ?busname (?substation_name AS ?substation) ?un ?base_vol
   } .
   FILTER REGEX(?area,'${region}')
   BIND (IF(BOUND(?angle_ref),True,False) AS ?is_swing_bus)
+  BIND (COALESCE(?island_name, "Unknown") AS ?island)
+}
+```
+
+## Query Rationalization
+- `AngleRefTopologicalNode` was misspelled, fixed
+- Fix namespace and casing of `eu:IdentifiedObject.energyIdentCodeEic`
+  - However, neither the latest CIM/NC nor Nordic44/Telemark120 have such data:
+    `SN:Substation.MarketDeliveryPoint/SN:MarketDeliveryPoint.BiddingArea`
+- Reverse the direction of several props so we don't need to use inverse prop path
+- Simplify `IF(...., True, False)` to simply `...`
+- Note: on Nordic44, the query appears to return duplicate results (having same names and attributes")
+  until you notice that there are Buses (TopologicalNodes) with the same name but different mRID, eg
+```
+47eb7c33-d0f6-11e7-9f7b-b46d83638f70 KRISTIANSAND
+47eb7c30-d0f6-11e7-9f7b-b46d83638f70 KRISTIANSAND
+```
+
+## Fixed SPARQL
+
+```sparql
+PREFIX eu: <https://cim.ucaiug.io/ns/eu#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX SN: <http://www.statnett.no/CIM-schema-cim15-extension#>
+
+SELECT ?node ?busname ?substation ?un ?base_voltage_mrid ?substation_mrid ?bidzone ?sv_voltage ?island ?is_swing_bus
+WHERE {
+  # Extract properties from the TP/SV/SSH profile for each topological node
+  ?top_node cim:TopologicalNode.BaseVoltage ?base_voltage ;
+            cim:TopologicalNode.ConnectivityNodeContainer ?container ;
+            cim:IdentifiedObject.mRID ?node ;
+            cim:IdentifiedObject.name ?busname ;
+            cim:TopologicalNode.SvVoltage/cim:SvVoltage.v ?sv_voltage .
+  OPTIONAL {?top_node cim:TopologicalNode.TopologicalIsland/cim:IdentifiedObject.name ?island_name}
+  OPTIONAL {?top_node ^cim:TopologicalIsland.AngleRefTopologicalNode ?angle_ref}
+  # Find the nominal voltage from the base voltage associated with the topological node
+  ?base_voltage cim:BaseVoltage.nominalVoltage ?un ;
+                cim:IdentifiedObject.mRID ?base_voltage_mrid .
+  # Extract properties from the connectivity node container associated with each topoligical node
+  ?container cim:VoltageLevel.Substation ?_substation .
+  # Extract information about the substation associated with the connectivity node container
+  ?_substation cim:IdentifiedObject.mRID ?substation_mrid ;
+               cim:IdentifiedObject.name ?substation ;
+               cim:Substation.Region/cim:IdentifiedObject.name ?area .
+  # Extract the bidzone of each substation if it exists.
+  # NOTE: no such props in latest CIM/NC, and no such data in Nordic44/Telemark120
+  OPTIONAL {?_substation SN:Substation.MarketDeliveryPoint/SN:MarketDeliveryPoint.BiddingArea/eu:IdentifiedObject.energyIdentCodeEic ?bidzone}
+  #FILTER REGEX(?area,$REGION)
+  BIND (BOUND(?angle_ref) AS ?is_swing_bus)
   BIND (COALESCE(?island_name, "Unknown") AS ?island)
 }
 ```
@@ -742,8 +996,6 @@ Overall, this query is useful for network analysis and market integration, as it
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: Connectivity nodes
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -770,7 +1022,7 @@ SELECT ?mrid (?container_mrid AS ?container) ?container_name ?un ?base_voltage_m
     # Extract information about the substation associated with the connectivity node container
     ?_substation cim:IdentifiedObject.mRID ?container_mrid ;
                  cim:IdentifiedObject.name ?container_name ;
-                 cim:Substation.Region/cim:SubGeographicalRegion.Region/cim:IdentifiedObject.name ?area .
+                 cim:Substation.Region/cim:IdentifiedObject.name ?area .
     # Extract the bidzone of each substation if it exists
     OPTIONAL {
       ?_substation SN:Substation.MarketDeliveryPoint/SN:MarketDeliveryPoint.BiddingArea/entsoeSecretariat:IdentifiedObject.energyIdentCodeEIC ?direct_bidzone
@@ -805,6 +1057,54 @@ SELECT ?mrid (?container_mrid AS ?container) ?container_name ?un ?base_voltage_m
     BIND ("Line" AS ?container_type)
   }
   FILTER REGEX(?area,'.*')
+}
+```
+
+## Query Rationalization
+- Replaced `GROUP BY` and `FILTER (?num_active > 0)` with `FILTER EXISTS`
+- Fixed prop name from `SN:Equipment.networkAnalysisEnable` to `cim:Equipment.networkAnalysisEnabled` and filter out `false` only (treat missing as `true`)
+- Removed the selection of `?area` (which is not returned) and the vacuous filter `FILTER REGEX(?area,'.*')`
+- Nordic44 doesn't have `SN:Substation.MarketDeliveryPoint/SN:MarketDeliveryPoint.BiddingArea` so I removed these optional branches
+- Nordic44 doesn't have any `cim:ConnectivityNodeContainer.ConnectivityNodes` relations for `cim:Line` (see [Nordic44#77](https://github.com/statnett/Nordic44/issues/77), [CIM4NoUtility#406](https://github.com/3lbits/CIM4NoUtility/issues/406))
+  so the second branch "Line" of the query finds nothing.
+  The first issue suggests how the missing relations can be added with a CONSTRUCT query: I added a similar clause below
+- Please note that some Telemark-120 voltages have values that look a bit strange: e.g. `"2.3E-1"^^xsd:float` means 230V.
+
+## Fixed SPARQL
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+
+SELECT ?mrid ?container ?container_name ?un ?base_voltage_mrid ?container_type
+WHERE {
+  ?con_node a cim:ConnectivityNode; cim:IdentifiedObject.mRID ?mrid .
+  filter exists {
+    ?con_node cim:ConnectivityNode.Terminals/cim:Terminal.ConductingEquipment ?equipment
+    filter not exists {?equipment cim:Equipment.networkAnalysisEnabled false}
+  }
+  {
+    # Extract properties of Substation, which is connectivity node container associated with the connectivity node
+    ?con_node cim:ConnectivityNode.ConnectivityNodeContainer ?con_node_container.
+    ?con_node_container cim:VoltageLevel.BaseVoltage ?base_voltage ;
+                        cim:VoltageLevel.Substation ?_substation .
+    ?base_voltage cim:BaseVoltage.nominalVoltage ?un ;
+                  cim:IdentifiedObject.mRID ?base_voltage_mrid .
+    # Extract information about the substation associated with the connectivity node container
+    ?_substation cim:IdentifiedObject.mRID ?container ;
+                 cim:IdentifiedObject.name ?container_name .
+    BIND ("Substation" AS ?container_type)
+  }
+  UNION {
+    # Find ConnectivityNodes belonging to Line through ACLineSegment
+    ?con_node_container a cim:Line;
+        cim:IdentifiedObject.name ?container_name ; cim:IdentifiedObject.mRID ?container ;
+        cim:EquipmentContainer.Equipments ?segment.
+    # Extract voltage levels from ACLineSegment
+    ?segment a cim:ACLineSegment; cim:ConductingEquipment.Terminals/cim:Terminal.ConnectivityNode ?con_node;
+        cim:ConductingEquipment.BaseVoltage ?base_voltage.
+    ?base_voltage cim:IdentifiedObject.mRID ?base_voltage_mrid ;
+      cim:BaseVoltage.nominalVoltage ?un
+    BIND ("Line" AS ?container_type)
+  }
 }
 ```
 
@@ -881,8 +1181,6 @@ SELECT DISTINCT ?mrid ?bidzone_1 ?bidzone_2
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: Converter HVDC bidzones
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -899,6 +1197,9 @@ SELECT DISTINCT ?mrid ?bidzone_1 ?bidzone_2 WHERE {
   FILTER (?bidzone_1 != ?bidzone_2)
 }
 ```
+- `ALG:DCConverter.DCPole` is now standardized as `nc:DCConverterUnit.DCPole`
+- `ALG:VoltageSourceConverter.DCPole` does not exist
+- Cannot refactor this query because we don't have any info about `MarketDeliveryPoint`
 
 # converters
 
@@ -911,7 +1212,7 @@ This SPARQL query retrieves detailed information about all converters in the net
 ## Explanation
 The query is structured to gather comprehensive converter-related data by combining multiple nested queries, optional patterns, and bindings. Here’s how it works step-by-step:
 
-1. **Repository Setup**  
+1. **Repository Setup**
    It starts by locating the relevant CIM equipment repository via:
    ```sparql
    ?_eq_subject <http://entsoe.eu/CIM/EquipmentCore/3/1> ?eq_repo .
@@ -971,8 +1272,6 @@ Then it uses a `SERVICE` call to query that repository for the actual converter 
     * Status: `status`
 
 ##  Original SPARQL
-
-
 
 ```sparql
 # Name: Converters
@@ -1043,6 +1342,9 @@ SELECT ?mrid ?name ?alias ?p ?q ?substation_mrid ?status ?connectivity_node ?con
   BIND (COALESCE(?_pole_loss, 0.0) AS ?pole_loss)
 }
 ```
+
+- Some of the terms are now standardized as `nc:DirectCurrentPoleController.DCPole, nc:DCConverterUnit.DCPole` etc
+- We don't have any data about DC Convertors, so cannot refactor the query
 
 # coordinates
 
@@ -1143,8 +1445,6 @@ This preserves the intent, avoids the typo, and ensures a stable, numeric orderi
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: Coordinates
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -1162,6 +1462,40 @@ SELECT ?mrid ?x ?y ?epsg (STR(?resource_type) AS ?rdf_type) WHERE {
   BIND (CONCAT(STR(?mrid), STR(?nr)) AS ?sequence)
 }
 ORDER BY (?sequece)
+```
+
+## Query Rationalization
+- We've converted coordinates to GeoSPARQL WKT:
+  - Every `cim:Location` is also `geo:Geometry` with `geo:asWKT` (`POINT` or `LINESTRING`) that carries all point coordinates in the appropriate order
+  - Individual `cim:PositionPoint` are deleted since they are not needed anymore
+- I added `strafter` to return only the localname of `?rdf_type`; else I don't see why `str(?rdf_type)` is needed
+- Note: the query hard-codes that only `cim:Substation cim:ACLineSegment` have coordinates.
+  An easy way to generalize this is to replace the `VALUES` clause with this:
+```sparql
+  ?resource sesame:directType ?resource_type; cim:IdentifiedObject.mRID ?mrid .
+  filter(strstarts(str(?resource_type),str(cim:)))
+```
+
+Where:
+- `sesame:directType` doesn't return inferred types (abstract supertypes)
+- `filter(strstarts())` ensures that only CIM types are returned.
+  - Following the GeoSPARQL specification, we've added a secondary type `geo:Feature` to every resource that has a `Geometry`
+
+## Fixed SPARQL
+```sparql
+PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+
+SELECT ?mrid ?wkt ?epsg ?rdf_type WHERE {
+  ?location cim:Location.PowerSystemResources ?resource ;
+    geo:asWKT ?wkt;
+    cim:Location.CoordinateSystem/cim:CoordinateSystem.crsUrn ?co .
+  VALUES ?resource_type { cim:Substation cim:ACLineSegment }
+  ?resource a ?resource_type; cim:IdentifiedObject.mRID ?mrid .
+  bind(strafter(str(?resource_type),str(cim:)) as ?rdf_type)
+  BIND (STRAFTER(?co,'EPSG::') AS ?epsg)
+} ORDER BY ?mrid
 ```
 
 # dc_active_power_flow
@@ -1269,8 +1603,6 @@ In summary, the query ties **equipment geometry (region & container)** to **netw
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: DC Active Power Flow
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -1307,6 +1639,41 @@ SELECT ?mrid ?p ?direction WHERE {
 }
 ```
 
+## Query Rationalization
+Not many changes here:
+- Removed the federated SERVICE call
+- Removed `cim:SubGeographicalRegion.Region` since in our data all these are "NO"
+
+## Fixed SPARQL
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?mrid ?p ?direction WHERE {
+  ?terminal ^cim:SvPowerFlow.Terminal/cim:SvPowerFlow.p ?p .
+  {
+    # Declare components we are interested in
+    VALUES ?rdf_type { cim:ACLineSegment cim:SeriesCompensator } .
+    ?component a ?rdf_type ;
+               cim:Equipment.EquipmentContainer/(cim:Line.Region | cim:VoltageLevel.Substation/cim:Substation.Region) ?region .
+    # Extract properties for the terminal associated with the component
+    ?terminal cim:Terminal.ConductingEquipment ?component ;
+              cim:Terminal.sequenceNumber | cim:ACDCTerminal.sequenceNumber ?nr .
+  }
+  UNION {
+    # Extract the region for the transformer
+    ?p_transformer cim:Equipment.EquipmentContainer/cim:Substation.Region ?region .
+    # For each power transformer extract all windings and terminal
+    ?component cim:PowerTransformerEnd.PowerTransformer ?p_transformer ;
+               cim:TransformerEnd.Terminal ?terminal .
+    BIND (1 AS ?nr)
+  }
+  ?region cim:IdentifiedObject.name ?regionName .
+  # Extract the mRID for the component
+  ?component cim:IdentifiedObject.mRID ?mrid .
+  # FILTER (REGEX(?regionName,$REGION)
+  BIND (IF(?nr = 1,1,-1) AS ?direction)
+}
+```
+
 # disconnected
 
 ## Question
@@ -1318,7 +1685,7 @@ This query retrieves the identifiers (`?mrid`) of all disconnectors that are cur
 ## Explanation
 The query uses the CIM ontology to check for two different disconnection scenarios and combines them with a `UNION` so that results from either scenario are included:
 
-1. **First block**  
+1. **First block**
    ```sparql
    ?mrid a cim:Disconnector ;
          cim:Switch.open True .
@@ -1345,11 +1712,24 @@ This provides a combined view of components that break network continuity—eith
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: Disconnected
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
+SELECT ?mrid WHERE {
+  {
+    ?mrid a cim:Disconnector ;
+          cim:Switch.open True .
+  }
+  UNION {
+    ?mrid a cim:Terminal ;
+          cim:Terminal.connected | cim:ACDCTerminal.connected False .
+  }
+}
+```
+
+## Fixed SPARQL
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
 SELECT ?mrid WHERE {
   {
     ?mrid a cim:Disconnector ;
@@ -1374,9 +1754,9 @@ Finds non‑HVDC ACLineSegments whose two terminals sit in **different regions**
 This query stitches together **state variables**, **equipment data** (via a federated `SERVICE`), and **topology** to list AC transmission lines that represent *exchanges* between a specified region and its neighbors.
 
 1. **State & connectivity at terminal level**
-    - `?terminal1 ^cim:SvPowerFlow.Terminal/cim:SvPowerFlow.p ?p ; cim:ACDCTerminal.connected ?connected_1 .`  
+    - `?terminal1 ^cim:SvPowerFlow.Terminal/cim:SvPowerFlow.p ?p ; cim:ACDCTerminal.connected ?connected_1 .`
       Uses a **reverse property path** to pull the active power flow `?p` from the `SvPowerFlow` state tied to `?terminal1` and reads its connected flag.
-    - `?terminal2 cim:ACDCTerminal.connected ?connected_2 .`  
+    - `?terminal2 cim:ACDCTerminal.connected ?connected_2 .`
       Reads the connected flag for the opposite terminal.
 
 2. **Topological node resolution (robust to model variants)**
@@ -1392,11 +1772,11 @@ This query stitches together **state variables**, **equipment data** (via a fede
     - Then fetch the node identifier: `?topological_node cim:IdentifiedObject.mRID ?node .`
 
 3. **Optional computed equipment status**
-    - `OPTIONAL { ?acline ^cim:SvStatus.ConductingEquipment/cim:SvStatus.inService ?in_service }`  
+    - `OPTIONAL { ?acline ^cim:SvStatus.ConductingEquipment/cim:SvStatus.inService ?in_service }`
       If an `SvStatus.inService` exists for the `?acline`, capture it.
 
 4. **Federated access to the equipment repository**
-    - `?_eq_subject <http://entsoe.eu/CIM/EquipmentCore/3/1> ?eq_repo .`  
+    - `?_eq_subject <http://entsoe.eu/CIM/EquipmentCore/3/1> ?eq_repo .`
       Supplies the endpoint/graph IRI for equipment data.
     - `SERVICE ?eq_repo { ... }` wraps all equipment‑side lookups:
         - Identify **non‑HVDC** AC lines and basic IDs:
@@ -1441,7 +1821,7 @@ This query stitches together **state variables**, **equipment data** (via a fede
           So equipment lacking the flag is **included**; explicitly `false` is **excluded**.
 
 5. **Compute an overall status**
-    - `BIND (COALESCE(?in_service, ?connected_1 && ?connected_2) AS ?status)`  
+    - `BIND (COALESCE(?in_service, ?connected_1 && ?connected_2) AS ?status)`
       Prefer the equipment’s `inService`; if absent, require **both terminals connected**.
 
 6. **Projection**
@@ -1457,8 +1837,6 @@ This query stitches together **state variables**, **equipment data** (via a fede
 
 
 ##  Original SPARQL
-
-
 
 ```sparql
 # Name: Exchange
@@ -1520,14 +1898,66 @@ SELECT ?name ?node ?mrid ?status ?p ?market_code WHERE {
 }
 ```
 
+## Query Rationalization
+- This query is "written backwards": first some terminals and connectivityNodes are picked, then they are related to ACLineSegments.
+  That makes it hard to read, and likely inefficient.
+  Perhaps this was dictated by the need for federated SERVICE; we don't have such a requirement so we write it in a more logical order
+- We simplify `FILTER (?analysis_enabled)` to `FILTER NOT EXISTS {?acline cim:Equipment.networkAnalysisEnabled false}`
+  taking into account that the default value is `true`
+- Use the [Double OPTIONAL](https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Using-Double-Optional-to-Select-Preferred-Value-in-SPARQL#cimsparql-get-topologicalnode-from-connectivitynode-or-terminal) trick to find `?topological_node`
+
+## Fixed SPARQL
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?name ?node ?mrid ?status ?p ?area_1 ?area_2 WHERE {
+  # Extract name and mrid for aclines
+  ?acline a cim:ACLineSegment ;
+          cim:IdentifiedObject.name ?name ;
+          cim:IdentifiedObject.mRID ?mrid .
+  FILTER (!REGEX(?name,'HVDC'))
+  FILTER NOT EXISTS {?acline cim:Equipment.networkAnalysisEnabled false}
+  # Extract a connection flag that is composed of the inService flag for all conducting equipment connected to an acline.
+  OPTIONAL {?acline ^cim:SvStatus.ConductingEquipment/cim:SvStatus.inService ?in_service}
+
+  # Extract properties for the terminal at sequenceNumber 1 for the acline
+  ?terminal1 cim:Terminal.ConductingEquipment ?acline ;
+    cim:ACDCTerminal.sequenceNumber 1 ;
+    cim:Terminal.ConnectivityNode ?con_node ;
+    ^cim:SvPowerFlow.Terminal/cim:SvPowerFlow.p ?p ;
+    cim:ACDCTerminal.connected ?connected_1 .
+  # Extract from the connectivity node of terminal1
+  ?con_node cim:ConnectivityNode.ConnectivityNodeContainer/cim:VoltageLevel.Substation/cim:Substation.Region/cim:IdentifiedObject.name ?area_1 .
+
+  # Extract properties for the terminal at sequenceNumber 2 for the acline
+  ?terminal2 cim:Terminal.ConductingEquipment ?acline ;
+    cim:ACDCTerminal.sequenceNumber 2 ;
+    cim:ACDCTerminal.connected ?connected_2 ;
+    cim:Terminal.ConnectivityNode/cim:ConnectivityNode.ConnectivityNodeContainer/cim:VoltageLevel.Substation/cim:Substation.Region/cim:IdentifiedObject.name ?area_2 .
+
+  # Only keep results that are across areas
+  FILTER(?area_1 != ?area_2)
+  # Only keep results in the REGION of interest
+  # FILTER (REGEX(?area_1,$REGION) || REGEX(?area_2,$REGION))
+
+  # Find topological node from terminal1
+  OPTIONAL {?con_node cim:ConnectivityNode.TopologicalNode ?topological_node. ?topological_node cim:IdentifiedObject.mRID ?node}
+  OPTIONAL {?terminal1 cim:Terminal.TopologicalNode        ?topological_node. ?topological_node cim:IdentifiedObject.mRID ?node}
+
+  # Assign an overall status. The status is derived from the first existing entry of
+  # 1) The computed in_service flag for each acline
+  # 2) The connected status for the terminals. If one of the terminals is off, the status is False
+  BIND (COALESCE(?in_service, ?connected_1 && ?connected_2) AS ?status)
+}
+```
+
 # full_model
 
 ## Question
 Which models are ready to use (i.e., all their dependencies are available), and if not locally, which equipment-profile models can we list directly from the equipment repository—showing each model’s time, profile, version, and description?
 
 ## TLDR;
-Return a unified list of models with their key metadata. 
-- From the local catalog: include only models whose `md:Model.DependentOn` models can be found (locally or in the equipment repo).  
+Return a unified list of models with their key metadata.
+- From the local catalog: include only models whose `md:Model.DependentOn` models can be found (locally or in the equipment repo).
 - From the external equipment repo: include all equipment models, filling in missing `profile`/`version` with defaults.
 
 ## Explanation
@@ -1556,7 +1986,7 @@ The query builds a single result set of `?model ?time ?profile ?version ?descrip
   }
   FILTER (?all_dependencies_exist)
 }
-````
+```
 
 **What it does:**
 
@@ -1618,8 +2048,6 @@ UNION {
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: Full model
 PREFIX md: <http://iec.ch/TC57/61970-552/ModelDescription/1#>
@@ -1668,6 +2096,40 @@ SELECT ?model ?time ?profile ?version ?description WHERE {
 }
 ```
 
+## Query Rationalization
+We use a new representation of models:
+- The old CIM represents models using custom namespaces `md, dm`
+- The new CIM represents models using DCAT: specifically namespaces `dct, dcat, dcat-cim, prov`
+- [Inst4CIM-KG # Fix Model Representation](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdf-improved#fix-model-representation) describes the new representation in detail
+- The SPARQL Update [fix-model.ru](https://github.com/Sveino/Inst4CIM-KG/blob/develop/rdf-improved/fix-model.ru) implements the transformation
+
+In addition to refactoring the query to the new representation, we do this:
+- Simplify the complex `?all_dependencies_exist` with a double `filter not exists`:
+  the first one checks for a link to `?depend_on`, the second one checks for appropriate type of that node.
+  - In other words, we check there are no dangling `dct:requires` links that have no triples
+- Remove the second clause that looks in the `?eq_repo` "model registry" since we don't have such
+- Use DISTINCT on `dct:temporal/dcat:startDate`: due to bug [Talk2PowerSystem_PM#257](https://github.com/statnett/Talk2PowerSystem_PM/issues/257), there are double blank nodes for `dct:temporal`
+- Only a quarter of models have `?version`, so use OPTIONAL
+- A couple models have bilingual descriptions, so use `filter(lang(?description)!="no")`
+- Note: some models have several values for `?profile`, but that's fine
+
+## Fixed SPARQL
+```sparql
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+SELECT ?model ?time ?profile ?version ?description WHERE {
+  ?model a dcat:Dataset; dct:conformsTo ?profile.
+  ?model dct:description ?description filter(lang(?description)!="no")
+  optional {?model dcat:version ?version}
+  {select distinct * {?model a dcat:Dataset; dct:temporal/dcat:startDate ?time}}
+  filter not exists {
+      ?model dct:requires ?depend_on.
+      filter not exists {?depend_on a dcat:Dataset}
+  }
+}
+
+```
+
 # gen_unit_and_sync_machine_mapping
 
 ## Question
@@ -1679,7 +2141,7 @@ This query returns pairs of mRIDs linking each synchronous machine to the genera
 ## Explanation
 The query uses the CIM ontology to connect a **GeneratingUnit** to its physical representation, a **SynchronousMachine**, via their `mRID` values.
 
-1. **Prefixes**  
+1. **Prefixes**
    The `PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>` declares the CIM namespace, so CIM classes and properties can be referenced without the full URI.
 
 2. **Variables Selected**
@@ -1687,22 +2149,20 @@ The query uses the CIM ontology to connect a **GeneratingUnit** to its physical 
     - `?sync_machine_mrid`: the mRID of the synchronous machine (physical equipment) associated with that generating unit.
 
 3. **Triple Patterns**
-    - `?s cim:SynchronousMachine.GeneratingUnit/cim:IdentifiedObject.mRID ?gen_unit_mrid`  
+    - `?s cim:SynchronousMachine.GeneratingUnit/cim:IdentifiedObject.mRID ?gen_unit_mrid`
       This uses **property path notation** (`/`) to traverse from a synchronous machine (`?s`), through its `GeneratingUnit` association, and then to the generating unit's `mRID`.
-    - `?s cim:IdentifiedObject.mRID ?sync_machine_mrid`  
+    - `?s cim:IdentifiedObject.mRID ?sync_machine_mrid`
       Retrieves the mRID of the synchronous machine itself.
 
-4. **How It Works**  
+4. **How It Works**
    The variable `?s` represents a synchronous machine.
     - First path: follow `cim:SynchronousMachine.GeneratingUnit` to find the generating unit linked to `?s`, then get that generating unit's `mRID`.
-    - Second triple: directly retrieve the synchronous machine's own `mRID`.  
+    - Second triple: directly retrieve the synchronous machine's own `mRID`.
       The result is a table where each row shows a generating unit mRID and the mRID of its associated synchronous machine.
 
 Effectively, this query creates a **logical link between the conceptual generating unit and the physical synchronous machine** it is implemented by, using their CIM-defined relationships.
 
 ##  Original SPARQL
-
-
 
 ```sparql
 # Name: GeneratingUnit mrid to physical equipment mrid
@@ -1710,6 +2170,15 @@ PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
 SELECT ?gen_unit_mrid ?sync_machine_mrid WHERE {
   ?s cim:SynchronousMachine.GeneratingUnit/cim:IdentifiedObject.mRID ?gen_unit_mrid ;
      cim:IdentifiedObject.mRID ?sync_machine_mrid
+}
+```
+
+## Fixed SPARQL
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?gen_unit_mrid ?sync_machine_mrid WHERE {
+  ?s a cim:SynchronousMachine; cim:IdentifiedObject.mRID ?sync_machine_mrid;
+    cim:RotatingMachine.GeneratingUnit/cim:IdentifiedObject.mRID ?gen_unit_mrid
 }
 ```
 
@@ -1785,8 +2254,6 @@ Each output row represents a pair of VSC endpoints (`?converter_mrid_1`, `?conve
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: HVDC
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -1811,6 +2278,8 @@ GROUP BY ?converter_mrid_1 ?converter_mrid_2
 HAVING (COUNT(*) > 1)
 ```
 
+We have no such data
+
 # loads
 
 ## Question
@@ -1825,7 +2294,7 @@ This query assembles per-load operational info by joining equipment, topology, s
 **1) Federated equipment lookup (subquery + SERVICE)**
 - The outer pattern wraps an inner `SELECT *` subquery to speed execution.
 - It first finds an equipment repository graph IRI via:
-- 
+-
 ```
 ?\_eq\_subject [http://entsoe.eu/CIM/EquipmentCore/3/1](http://entsoe.eu/CIM/EquipmentCore/3/1) ?eq\_repo .
 ```
@@ -1833,7 +2302,7 @@ and then issues a federated `SERVICE ?eq_repo { ... }` call so that all equipmen
 
 **2) Select load types and core load attributes**
 - Restricts to three load classes:
-- 
+-
 ```
 VALUES ?load\_type { cim\:ConformLoad cim\:NonConformLoad cim\:EnergyConsumer }
 ```
@@ -1845,12 +2314,12 @@ VALUES ?load\_type { cim\:ConformLoad cim\:NonConformLoad cim\:EnergyConsumer }
 
 **3) Region scoping and substation identity**
 - From each `?substation`, it walks up the geography:
-- 
+-
 ```
 cim\:Substation.Region / cim\:SubGeographicalRegion.Region / cim\:IdentifiedObject.name ?area
 ```
 - Keeps only substations whose `?area` matches the `${region}` regex:
-- 
+-
 ```
 FILTER REGEX(?area,'\${region}')
 ```
@@ -1931,8 +2400,6 @@ meaning: use `in_service` if available; otherwise fall back to the terminal’s 
 
 ##  Original SPARQL
 
-
-
 ```sparql
 # Name: Loads
 PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
@@ -1983,6 +2450,9 @@ SELECT ?mrid ?name ?substation_mrid ?status ?p ?q ?station_group ?connectivity_n
   BIND (COALESCE(?in_service, ?connected) AS ?status)
 }
 ```
+
+## Fixed SPARQL
+TODO
 
 # market_dates
 
@@ -2035,7 +2505,7 @@ Which phase tap changers (linear) are in the model, and for each, what are its p
 Federates to the equipment repository, finds each `PhaseTapChangerLinear`, pulls its step settings and associated `RegulatingControl`, resolves the monitored winding, normalizes the control mode label, and reports a single `enabled` flag that is true only if both the tap changer and its regulating control are enabled.
 
 ## Explanation
-- **Setup & inputs**  
+- **Setup & inputs**
   The query uses `PREFIX cim:` for the IEC CIM namespace. It expects a link to an equipment repository endpoint via:
 ```
 
@@ -2044,14 +2514,14 @@ Federates to the equipment repository, finds each `PhaseTapChangerLinear`, pulls
 ```
 The discovered IRI in `?eq_repo` is then used as a SPARQL **federation endpoint** inside a `SERVICE ?eq_repo { ... }` clause.
 
-- **Top‑level control flags (outside SERVICE)**  
+- **Top‑level control flags (outside SERVICE)**
 Before federating, two booleans are read:
 - `?tap_changer cim:TapChanger.controlEnabled ?enabled_1 .`
 - `?tap_changer_control cim:RegulatingControl.enabled ?enabled_2 ; cim:RegulatingControl.targetValue ?target_value .`
 
 At the end, `BIND (?enabled_1 && ?enabled_2 AS ?enabled)` combines them so `?enabled` is true only when **both** the physical tap changer and the regulating control are enabled.
 
-- **Federated retrieval of device details (inside SERVICE)**  
+- **Federated retrieval of device details (inside SERVICE)**
 Within `SERVICE ?eq_repo { ... }`, the query gathers the phase tap changer’s characteristics and relationships:
 - `?tap_changer cim:PhaseTapChangerLinear.stepPhaseShiftIncrement ?phase_shift_increment ;`
   - Using the `PhaseTapChangerLinear.stepPhaseShiftIncrement` property effectively scopes results to **linear** phase tap changers.
@@ -2076,12 +2546,12 @@ Within `SERVICE ?eq_repo { ... }`, the query gathers the phase tap changer’s c
 
 - **Projection**
 The `SELECT` returns, per tap changer:
-- `?mrid` — mRID of the transformer end the changer is on  
-- `?phase_shift_increment` — linear phase shift per step  
-- `?enabled` — combined enablement of device **and** control  
-- `?neutral_step`, `?high_step`, `?low_step` — step configuration  
-- `?mode` — normalized control mode (local name)  
-- `?target_value` — setpoint from `RegulatingControl.targetValue`  
+- `?mrid` — mRID of the transformer end the changer is on
+- `?phase_shift_increment` — linear phase shift per step
+- `?enabled` — combined enablement of device **and** control
+- `?neutral_step`, `?high_step`, `?low_step` — step configuration
+- `?mode` — normalized control mode (local name)
+- `?target_value` — setpoint from `RegulatingControl.targetValue`
 - `?monitored_winding` — mRID of the transformer end the control monitors
 
 In short, the query cross‑links equipment and control domains to present a compact, operational snapshot of each **PhaseTapChangerLinear**: how it steps, what it targets, which winding it monitors, and whether it’s actually active.
@@ -2224,7 +2694,7 @@ Which RAS protective actions reference which pieces of equipment, and what are t
 ## TLDR;
 For every RAS protective action (`?rpact`), follow any of three ALG extension properties to a referenced piece of equipment and return: the protective action’s `mRID` and `name`, plus the referenced equipment’s `mRID`.
 
-## Explanation 
+## Explanation
 The query inspects relationships defined in the Alstom (ALG) CIM extension to find which equipment a RAS protective action is tied to. It does this with a SPARQL property path that unions three predicates and then drills down to the equipment’s identifier:
 
 - `alg:ProtectiveActionEquipment.Equipment`
@@ -2291,23 +2761,23 @@ Lists every `cim:SubGeographicalRegion` with its `mRID`, own name, optional shor
 The query targets CIM geography classes using the `cim` and `SN` prefixes.
 
 - **Core pattern (required):**
-    - `?subGeoRegion a cim:SubGeographicalRegion ; ...`  
+    - `?subGeoRegion a cim:SubGeographicalRegion ; ...`
       Binds `?subGeoRegion` to each instance of `cim:SubGeographicalRegion`.
-    - `cim:IdentifiedObject.mRID ?mrid`  
+    - `cim:IdentifiedObject.mRID ?mrid`
       Retrieves the unique identifier (mRID) for each sub‑region.
-    - `cim:IdentifiedObject.name ?name`  
+    - `cim:IdentifiedObject.name ?name`
       Retrieves the human‑readable name of the sub‑region.
-    - `cim:SubGeographicalRegion.Region ?subgeoreg`  
+    - `cim:SubGeographicalRegion.Region ?subgeoreg`
       Follows the object property linking a SubGeographicalRegion to its parent `GeographicalRegion` (bound to `?subgeoreg`).
-    - `?subgeoreg cim:IdentifiedObject.name ?region`  
+    - `?subgeoreg cim:IdentifiedObject.name ?region`
       Gets the parent region’s name (required).
 
 - **Optional patterns (may be absent without filtering out the row):**
-    - `OPTIONAL { ?subGeoRegion SN:IdentifiedObject.shortName ?short_name }`  
+    - `OPTIONAL { ?subGeoRegion SN:IdentifiedObject.shortName ?short_name }`
       If present in the Statnett extension, binds a short name for the sub‑region to `?short_name`.
-    - `OPTIONAL { ?subGeoRegion cim:IdentifiedObject.aliasName ?alias_name }`  
+    - `OPTIONAL { ?subGeoRegion cim:IdentifiedObject.aliasName ?alias_name }`
       If the sub‑region has an alias, binds it to `?alias_name`.
-    - `OPTIONAL { ?subgeoreg cim:IdentifiedObject.aliasName ?region_name }`  
+    - `OPTIONAL { ?subgeoreg cim:IdentifiedObject.aliasName ?region_name }`
       If the parent region has an alias, binds it to `?region_name`.
 
 - **Projection:**
@@ -2598,7 +3068,7 @@ cim\:IdentifiedObject.name ?name .
 OPTIONAL { ?s cim\:IdentifiedObject.aliasName ?alias\_name }
 
 ```
-- The subject `?s` is any resource that **has** a `SN:ScheduleResource.marketCode` property **and** a `cim:IdentifiedObject.name`.  
+- The subject `?s` is any resource that **has** a `SN:ScheduleResource.marketCode` property **and** a `cim:IdentifiedObject.name`.
   Because these two triples are **not** in an `OPTIONAL`, they act as a filter: only subjects with both properties are returned.
 - The `OPTIONAL` block tries to bind `?alias_name` from `cim:IdentifiedObject.aliasName`. If that property is missing for `?s`, the row is still returned with `?alias_name` unbound.
 
@@ -2610,7 +3080,7 @@ OPTIONAL { ?s cim\:IdentifiedObject.aliasName ?alias\_name }
 ?s a SN\:ScheduleResource .
 
 ```
-- **Cardinality effects:** 
+- **Cardinality effects:**
 - If a subject has multiple `aliasName` values, you’ll get one row **per alias** (standard SPARQL multivalued join behavior).
 - Similarly, multiple `marketCode` or `name` values would create a row for each combination.
 - **Semicolon syntax:** The semicolons after `?s` simply chain predicates with the same subject, making the query more concise:
@@ -2657,7 +3127,7 @@ For each scheduling resource, which power system element (a SynchronousMachine t
 ## TLDR;
 Finds the physical CIM object (either a SynchronousMachine’s GeneratingUnit or a NonConformLoad’s LoadGroup parent) connected to a given scheduling resource and returns the physical object’s mRID, the unit’s mRID and name, and the resource’s market code.
 
-## Explanation 
+## Explanation
 **Prefixes**
 - `SN:` points to the Statnett CIM extension namespace, used here for `SN:ScheduleResource.marketCode`.
 - `cim:` points to the IEC CIM v16 namespace for standard CIM classes and properties.
@@ -2669,10 +3139,10 @@ Finds the physical CIM object (either a SynchronousMachine’s GeneratingUnit or
 - `?market_code` — the market code of the scheduling resource.
 
 **Graph pattern walkthrough**
-1. `?resource SN:ScheduleResource.marketCode ?market_code .`  
+1. `?resource SN:ScheduleResource.marketCode ?market_code .`
    Finds each scheduling resource and its market code in the Statnett extension.
 
-2. 
+2.
    ```sparql
    ?unit ?p ?resource ;
          cim:IdentifiedObject.name ?resource_name ;
@@ -2682,9 +3152,9 @@ Finds the physical CIM object (either a SynchronousMachine’s GeneratingUnit or
 Locates a *unit* (`?unit`) that links **to** the `?resource` via *some* predicate `?p` (left intentionally generic). From that unit, the query also retrieves the unit’s `name` and `mRID`. In practice, `?unit` will be a `cim:GeneratingUnit` or a `cim:LoadGroup`.
 
 3. ```sparql
-   VALUES ?physical_model_predicate { 
-     cim:SynchronousMachine.GeneratingUnit 
-     cim:NonConformLoad.LoadGroup 
+   VALUES ?physical_model_predicate {
+     cim:SynchronousMachine.GeneratingUnit
+     cim:NonConformLoad.LoadGroup
    }
    ```
 
@@ -2747,7 +3217,7 @@ Compute the maximum `BaseVoltage.nominalVoltage` per substation, then return the
 ## Explanation
 The query works in two layers:
 
-1. **Inner subquery (aggregation per substation)**  
+1. **Inner subquery (aggregation per substation)**
    ```sparql
    {
      SELECT (MAX(?volt) AS ?v) ?_substation WHERE {
@@ -3058,12 +3528,12 @@ This SPARQL query is designed to extract information from the `SvInjection` clas
 
 Here's how the query works step-by-step:
 
-1. **PREFIX declaration**  
-   The prefix `cim:` is defined to point to the CIM RDF namespace:  
-   `http://iec.ch/TC57/2013/CIM-schema-cim16#`  
+1. **PREFIX declaration**
+   The prefix `cim:` is defined to point to the CIM RDF namespace:
+   `http://iec.ch/TC57/2013/CIM-schema-cim16#`
    This makes it easier to refer to CIM classes and properties without typing the full URI.
 
-2. **Triple pattern for node identification**  
+2. **Triple pattern for node identification**
 ```
 
 ?sv\_injection cim\:SvInjection.TopologicalNode/cim\:IdentifiedObject.mRID ?node ;
@@ -3073,7 +3543,7 @@ This line does two things:
 - Finds instances of `SvInjection` and follows the `cim:SvInjection.TopologicalNode` property to get the related topological node.
 - From the topological node, it navigates via `cim:IdentifiedObject.mRID` to retrieve the node's unique identifier (`?node`).
 
-3. **Real power injection value**  
+3. **Real power injection value**
 ```
 
 cim\:SvInjection.pInjection ?p ;
@@ -3081,7 +3551,7 @@ cim\:SvInjection.pInjection ?p ;
 ```
 This fetches the real power (P) injection value associated with the `SvInjection` record, storing it in `?p`.
 
-4. **Reactive power injection value**  
+4. **Reactive power injection value**
 ```
 
 cim\:SvInjection.qInjection ?q .
@@ -3089,7 +3559,7 @@ cim\:SvInjection.qInjection ?q .
 ```
 This fetches the reactive power (Q) injection value from the `SvInjection` record, storing it in `?q`.
 
-5. **Result**  
+5. **Result**
 The output will be a table with columns:
 - `?node` → The mRID of the topological node.
 - `?p` → The real power injection value.
@@ -3555,16 +4025,16 @@ How can I list transformer-end “branches” (one per winding) in a given regio
 ## TLDR;
 For each transformer end in substations whose area name matches `${region}`, this query returns a branch-like view: impedance/admittance (r, x, b, g), nominal voltage, an active-power limit named `${rate}` (if any), service/connected status, and the two nodes—(1) the real connectivity node and (2) a dummy node equal to the transformer’s mRID. Tap-changer settings scale the voltage ratio and set the phase angle from the phase-angle clock.
 
-## Explanation 
-**High-level idea.**  
+## Explanation
+**High-level idea.**
 Power transformer ends are treated as branch elements that connect a real network node to a “dummy” node representing the transformer unit. This makes each end look like a branch for network export/analysis. The inner `SERVICE` block gathers all equipment facts; the outer block adds status flags and derives tap-dependent quantities before selecting final columns.
 
 **1) Scoping to the equipment graph & region**
-- `?_eq_subject <http://entsoe.eu/CIM/EquipmentCore/3/1> ?eq_repo .`  
+- `?_eq_subject <http://entsoe.eu/CIM/EquipmentCore/3/1> ?eq_repo .`
   Looks up the endpoint/graph for equipment data and binds it to `?eq_repo`.
-- `SERVICE ?eq_repo { ... }`  
+- `SERVICE ?eq_repo { ... }`
   All core equipment facts are retrieved from that repository.
-- Region filter:  
+- Region filter:
 ```
 
 ?p\_transformer cim\:Equipment.EquipmentContainer ?Substation .
@@ -3577,10 +4047,10 @@ FILTER (REGEX(?area,'\${region}'))
 Keeps only transformers inside substations whose area name matches the `${region}` regex.
 
 **2) Modeling a “branch” per transformer end**
-- “Dummy” node:  
-`?p_transformer cim:IdentifiedObject.mRID ?node_2 .`  
+- “Dummy” node:
+`?p_transformer cim:IdentifiedObject.mRID ?node_2 .`
 The transformer’s mRID is reused as a pseudo node (`?node_2`). In the final SELECT it’s exposed as `?connectivity_node_2`.
-- Select the transformer end (winding):  
+- Select the transformer end (winding):
 ```
 
 ?winding cim\:TransformerEnd.Terminal ?terminal ;
@@ -3605,7 +4075,7 @@ BIND (COALESCE(?aclock, 0.0) AS ?angleclock)
 
 ```
 If absent, default is 0.
-- Real connectivity node and nominal voltage:  
+- Real connectivity node and nominal voltage:
 ```
 
 ?terminal cim\:Terminal.ConnectivityNode ?con\_node .
@@ -3707,7 +4177,7 @@ The top-level `SELECT` returns:
 - Tap-derived: `?angle`, `?ratio`.
 - Topology: `?connectivity_node_1` (real node) and `?connectivity_node_2` (the dummy node, i.e., the transformer’s mRID via `(?node_2 AS ?connectivity_node_2)`).
 
-**Result interpretation.**  
+**Result interpretation.**
 Each row describes one transformer end as a branch from the real connectivity node to a per-transformer dummy node, carrying per-end impedance/admittance, status, and tap-influenced ratio/angle. This shape is convenient for building branch lists in power-flow tools, especially when transformers are modeled by their individual ends.
 
 
@@ -3806,7 +4276,7 @@ This query stitches together equipment data from a remote repository with local/
 - `entsoeSecretariat:`: ENTSO-E Secretariat profile extensions.
 
 **High-level flow**
-1. **Discover the remote equipment repository**  
+1. **Discover the remote equipment repository**
 ```
 
 ?\_eq\_subject [http://entsoe.eu/CIM/EquipmentCore/3/1](http://entsoe.eu/CIM/EquipmentCore/3/1) ?eq\_repo .
@@ -3814,7 +4284,7 @@ This query stitches together equipment data from a remote repository with local/
 ```
 The triple encodes a pointer to an equipment dataset/endpoint. That value is used in a federated `SERVICE`.
 
-2. **(OPTIONAL) Island lookup from topology**  
+2. **(OPTIONAL) Island lookup from topology**
 ```
 
 OPTIONAL {
@@ -4078,11 +4548,11 @@ The query is structured to extract details about **power transformers** and thei
     - The `cim:` prefix points to the IEC CIM 16 schema, which defines all the classes and properties used.
 
 2. **Main transformer selection**
-    - `?power_transformer a cim:PowerTransformer ; cim:IdentifiedObject.mRID ?mrid .`  
+    - `?power_transformer a cim:PowerTransformer ; cim:IdentifiedObject.mRID ?mrid .`
       This line finds all instances of `cim:PowerTransformer` and retrieves their unique identifier (`mRID`).
 
 3. **Winding association**
-    - `?winding cim:IdentifiedObject.mRID ?w_mrid ; cim:PowerTransformerEnd.PowerTransformer ?power_transformer ; cim:TransformerEnd.endNumber ?end_number`  
+    - `?winding cim:IdentifiedObject.mRID ?w_mrid ; cim:PowerTransformerEnd.PowerTransformer ?power_transformer ; cim:TransformerEnd.endNumber ?end_number`
       This line:
         - Finds winding objects (`?winding`).
         - Gets their unique identifier (`?w_mrid`).
@@ -4236,33 +4706,33 @@ The query finds all power transformers that are connected to certain types of DC
 
 ## Explanation
 This SPARQL query identifies power transformers connected to converters by:
-1. **Selecting Converter Types**  
+1. **Selecting Converter Types**
    The query limits `?converter` to specific CIM and vendor-specific converter classes:
     - `cim:VsConverter`, `cim:CsConverter`, `cim:DCConvertUnit` (standard CIM types)
     - `ALG:VoltageSourceConverter`, `ALG:DCConverter` (vendor extensions)
 
-2. **Retrieving Converter mRID**  
+2. **Retrieving Converter mRID**
    Each converter must have a `cim:IdentifiedObject.mRID` value, which is stored as `?mrid`.
 
-3. **Finding Connected Power Transformers**  
+3. **Finding Connected Power Transformers**
    A `cim:PowerTransformer` is identified with:
     - Its own `mRID` as `?p_mrid`
     - Its alias name as `?name`
     - A region name (`?area`) determined through the equipment container → substation → sub-geographical region → geographical region hierarchy.
     - Connectivity is determined by traversing from the transformer’s terminals through `cim:ConnectivityNode` links back to the converter's terminals.
 
-4. **Identifying the First Winding Terminal**  
+4. **Identifying the First Winding Terminal**
    Only the terminal for winding number 1 (`cim:TransformerEnd.endNumber 1`) is retrieved, and its mRID is stored as `?t_mrid`.
 
-5. **Filtering by Region**  
+5. **Filtering by Region**
    The `FILTER REGEX(?area,'${region}')` ensures results only come from the region of interest.
 
-6. **Checking Network Analysis Enable Flags**  
-   The query optionally retrieves `SN:Equipment.networkAnalysisEnable` for both transformers and converters.  
-   If the flag is missing, it defaults to `True` using `COALESCE`.  
+6. **Checking Network Analysis Enable Flags**
+   The query optionally retrieves `SN:Equipment.networkAnalysisEnable` for both transformers and converters.
+   If the flag is missing, it defaults to `True` using `COALESCE`.
    Only equipment with the flag set to `True` is included.
 
-7. **Ensuring Unique Results**  
+7. **Ensuring Unique Results**
    `SELECT DISTINCT` removes duplicates, which can occur if converters appear in both EQ and SSH profiles.
 
 In essence, the query walks the network model to find transformers directly connected to specific types of DC converters, filters them by region and network-analysis-enabled status, and outputs both transformer and terminal identifiers.
@@ -4689,8 +5159,8 @@ Group terminals by their parent transformer, sum terminal active power `SvPowerF
 
 ## Explanation
 **What it returns (per transformer `?mrid`):**
-- `?ploss_2` — computed as  
-  `SUM(sv_p) / SUM(in_service)`  
+- `?ploss_2` — computed as
+  `SUM(sv_p) / SUM(in_service)`
   where:
   - `sv_p` is terminal active power (defaults to `0.0` if missing).
   - `in_service` is `1` if the winding is effectively on, else `0`.
