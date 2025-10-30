@@ -1,6 +1,8 @@
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
+- [User-identified bad conversations](#user-identified-bad-conversations)
+    - [Log of frustrating conversations(#log-of-frustrating-conversations)
 - [Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5, GPT-oss, Qwen3)](#evaluation-iteration-2-m3-sep-2025-gpt-4o-41-5-gpt-oss-qwen3)
     - [Results](#results)
         - [Summary/Analysis](#summaryanalysis)
@@ -19,6 +21,35 @@
     - [Tasks to address issues](#tasks-to-address-issues)
 
 <!-- markdown-toc end -->
+
+# User-identified Bad Conversations
+
+This is a section dedicated to analyzing user-reported complaints about chatbot behavior. This is a more free-form and informal evaluation of its quality and user frustrations. Initially, we start by analyzing a log of conversations reported mostly by Vlado and Svein.
+
+## Log of frustrating conversations
+This is an analysis of the user identified bad conversation as of the end of October 2025 as available in [i171](https://github.com/statnett/Talk2PowerSystem_PM/issues/171). We analyze each conversation reported there independently.
+
+### Inability to generalize knowledge about switches
+
+Reported by: Vlado
+Replicated by: Andrey
+Cause of error: The agent doesn't make the correct connection between Switch and Substation. Specifically, after it successfully identifies the URI of the Substation correctly, it attempts to collects the requested list of cim:Switch with the following query:
+
+```sql
+PREFIX cim: <https://cim.ucaiug.io/ns#> 
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> 
+SELECT ?switch ?name WHERE {
+  ?switch a cim:Switch.
+  ?switch cim:Switch.normalOpen ?normalOpen.
+  FILTER(?normalOpen = "false"^^xsd:boolean)
+  ?switch cim:Equipment.EquipmentContainer <urn:uuid:f176965a-9aeb-11e5-91da-b8763fd99c5f>.
+  OPTIONAL { ?switch cim:IdentifiedObject.name ?name }
+}
+```
+Specifically, here we see the agent attempt `cim:Equipment.EquipmentContainer` to connect Switch to Substation but that only reaches cim:Bay. We actually need it to use `cim:Equipment.EquipmentContainer/cimr:connectedThroughPart` to reach a Substation.
+
+Next steps: Our analysis of M3 failure of the GPT-4.1 model already identified this issue. A task to address it has been created and planned for this Milestone: [i241 Improve chatbot understanding of inferred properties
+](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
 
 # Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5, GPT-oss, Qwen3)
 
