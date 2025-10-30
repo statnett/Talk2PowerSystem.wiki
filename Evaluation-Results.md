@@ -1,8 +1,6 @@
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
-- [User-identified bad conversations](#user-identified-bad-conversations)
-    - [Log of frustrating conversations(#log-of-frustrating-conversations)
 - [Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5, GPT-oss, Qwen3)](#evaluation-iteration-2-m3-sep-2025-gpt-4o-41-5-gpt-oss-qwen3)
     - [Results](#results)
         - [Summary/Analysis](#summaryanalysis)
@@ -19,125 +17,10 @@
     - [Results](#results-1)
     - [Error analysis](#error-analysis-1)
     - [Tasks to address issues](#tasks-to-address-issues)
+- [User-identified bad conversations](#user-identified-bad-conversations)
+    - [Log of frustrating conversations](#log-of-frustrating-conversations)
 
 <!-- markdown-toc end -->
-
-# User-identified Bad Conversations
-
-This is a section dedicated to analyzing user-reported complaints about chatbot behavior. This is a more free-form and informal evaluation of its quality and user frustrations. Initially, we start by analyzing a log of conversations reported mostly by Vlado and Svein.
-
-## Log of frustrating conversations
-This is an analysis of the user identified bad conversation as of the end of October 2025 as available in [i171](https://github.com/statnett/Talk2PowerSystem_PM/issues/171). We analyze each conversation reported there independently.
-
-### Inability to generalize knowledge about switches
-Question 1: Give me 5 switches that are normally closed
-Question 2: all such switches in Kristiansand
-Reported by: Vlado
-Replicated by: Andrey
-Cause of error: The agent doesn't make the correct connection between Switch and Substation. Specifically, after it successfully identifies the URI of the Substation correctly, it attempts to collects the requested list of cim:Switch with the following query:
-
-```sql
-PREFIX cim: <https://cim.ucaiug.io/ns#> 
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> 
-SELECT ?switch ?name WHERE {
-  ?switch a cim:Switch.
-  ?switch cim:Switch.normalOpen ?normalOpen.
-  FILTER(?normalOpen = "false"^^xsd:boolean)
-  ?switch cim:Equipment.EquipmentContainer <urn:uuid:f176965a-9aeb-11e5-91da-b8763fd99c5f>.
-  OPTIONAL { ?switch cim:IdentifiedObject.name ?name }
-}
-```
-Specifically, here we see the agent attempt `cim:Equipment.EquipmentContainer` to connect Switch to Substation but that only reaches cim:Bay. We actually need it to use `cim:Equipment.EquipmentContainer/cimr:connectedThroughPart` to reach a Substation.
-
-Next steps: Our analysis of M3 failure of the GPT-4.1 model already identified this issue. A task to address it has been created and planned for this Milestone: [i241 Improve chatbot understanding of inferred properties
-](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
-
-### Couldn't count transformers in substation
-Question: tell me if there are substations with more than 1 transformer in them?
-Reported by: Nikola
-Replicated by: Andrey
-Cause of Error: Agent behavior is quite inconsistent on this question. It shows significant confusion on the part of the agent on how to connect Substation to PowerTransformer.
-
-On two out of four runs, it successfully used the following query:
-```sql
-PREFIX cim: <https://cim.ucaiug.io/ns#>
-SELECT ?substation (COUNT(?transformer) AS ?transformerCount) WHERE {
-    ?substation a cim:Substation .
-    ?substation cim:EquipmentContainer.Equipments ?transformer .
-    ?transformer a cim:PowerTransformer .
-} GROUP BY ?substation HAVING (COUNT(?transformer) > 1)
-```
-This is the correct way to retrieve the requested information.
-
-On two out of four runs, it produces a different type of incorrect query to the one observed by Nikola:
-```sql
-PREFIX cim: <https://cim.ucaiug.io/ns#> 
-SELECT ?substation (COUNT(?transformer) AS ?transformerCount) WHERE {
-  ?substation a cim:Substation .
-  ?substation cim:Substation.VoltageLevels ?voltageLevel .
-  ?voltageLevel cim:VoltageLevel.Bays ?bay .
-  ?bay cim:EquipmentContainer.Equipments ?transformer .
-  ?transformer a cim:PowerTransformer .
-}
-```
-This is a slightly different from the one reported by Nikola but very much in the same spirit.
-
-Next Steps: Vlado recommends the good way to approach this is for the agent to use the inferred `cimr:hasPartTransitive` property. Reminding the agent about this inferred property allowed it to immediately fix its mistake in both error runs. A task to address it has been created and planned for this Milestone: [i241 Improve chatbot understanding of inferred properties
-](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
-
-### Obtain rated currents and nominal voltage for a given Substation
-Question: Give me the sum of all rated currents in KRISTIAN300ST1, number of equipment items and nominal voltage
-Reported by: Arkadiusz
-Replicated by: Andrey
-Cause of Error: Could not replicate the error- the agent collected information in 4 out of 4 tests with the first try. Possibly affected to variability in performance but could have been fixed by improvements in ontology and tooling since the issue was reported.
-
-Next Steps: Keep in mind and test again later?
-
-### Fails to use inferred properties when helpful/required
-Question: Which substations are connected to ARENDAL, by which lines?
-Reported by: Vlado
-Replicated by: Andrey
-Cause of Error: We have examined this problem in detail and confirmed the general unwillingness of the agent to use inferred properties. Current thinking is providing the agent with good cimr:pragmatics instruction on when and why to use inferred properties.
-
-Next Steps: A task to address it has been created and planned for this Milestone: [i241 Improve chatbot understanding of inferred properties
-](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
-
-
-### Nearly perfect conversation
-Question 1: list power plants with their production capacity
-Question 2: sum up capacity per region
-Question 3: breakdown by plant 
-Reported by: Vlado
-Replicated by: Andrey
-Cause of Error: There is no real error here? Answers the first two questions correctly. If the third question asks for breakdown per substation, it gives it. If the third question is to sum by country, it gives it. It even gave me breakdown by plant (in country) when I asked interpreting "plant" to mean substations because "plant" isn't in the ontology.
-
-```
-Here is the breakdown of production capacity by plant and country (in MW):
-
-Finland
-
-HELSINKIG1 to HELSINKIG9: 1,167 MW each
-OULU G1, G2, G3: 900 MW each
-Norway
-
-ARENDAL 420 G1: 300 MW
-ASKER G1, G2: 1,280 MW each
-BLAFALLIG1 to BLAFALLIG5: 1,120 MW each
-KRISTIANG1 to KRISTIANG4: 1,050 MW each
-...
-``` 
-
-Next Steps: None
-
-
-###
-Question: 
-Reported by:
-Replicated by: Andrey
-Cause of Error: 
-
-Next Steps: 
-
 
 # Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5, GPT-oss, Qwen3)
 
@@ -392,3 +275,121 @@ Additional analysis of the errors are required, and also exploring and evaluatin
 ## Tasks to address issues
 
 - https://github.com/statnett/Talk2PowerSystem_PM/issues/122
+
+# User-identified Bad Conversations
+
+This is a section dedicated to analyzing user-reported complaints about chatbot behavior. This is a more free-form and informal evaluation of its quality and user frustrations. Initially, we start by analyzing a log of conversations reported mostly by Vlado and Svein.
+
+## Log of frustrating conversations
+This is an analysis of the user identified bad conversation as of the end of October 2025 as available in [i171](https://github.com/statnett/Talk2PowerSystem_PM/issues/171). We analyze each conversation reported there independently.
+
+### Inability to generalize knowledge about switches
+Question 1: Give me 5 switches that are normally closed
+Question 2: all such switches in Kristiansand
+Reported by: Vlado
+Replicated by: Andrey
+Cause of error: The agent doesn't make the correct connection between Switch and Substation. Specifically, after it successfully identifies the URI of the Substation correctly, it attempts to collects the requested list of cim:Switch with the following query:
+
+```sql
+PREFIX cim: <https://cim.ucaiug.io/ns#> 
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> 
+SELECT ?switch ?name WHERE {
+  ?switch a cim:Switch.
+  ?switch cim:Switch.normalOpen ?normalOpen.
+  FILTER(?normalOpen = "false"^^xsd:boolean)
+  ?switch cim:Equipment.EquipmentContainer <urn:uuid:f176965a-9aeb-11e5-91da-b8763fd99c5f>.
+  OPTIONAL { ?switch cim:IdentifiedObject.name ?name }
+}
+```
+Specifically, here we see the agent attempt `cim:Equipment.EquipmentContainer` to connect Switch to Substation but that only reaches cim:Bay. We actually need it to use `cim:Equipment.EquipmentContainer/cimr:connectedThroughPart` to reach a Substation.
+
+Next steps: Our analysis of M3 failure of the GPT-4.1 model already identified this issue. A task to address it has been created and planned for this Milestone: [i241 Improve chatbot understanding of inferred properties
+](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
+
+### Couldn't count transformers in substation
+Question: tell me if there are substations with more than 1 transformer in them?
+Reported by: Nikola
+Replicated by: Andrey
+Cause of Error: Agent behavior is quite inconsistent on this question. It shows significant confusion on the part of the agent on how to connect Substation to PowerTransformer.
+
+On two out of four runs, it successfully used the following query:
+```sql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?substation (COUNT(?transformer) AS ?transformerCount) WHERE {
+    ?substation a cim:Substation .
+    ?substation cim:EquipmentContainer.Equipments ?transformer .
+    ?transformer a cim:PowerTransformer .
+} GROUP BY ?substation HAVING (COUNT(?transformer) > 1)
+```
+This is the correct way to retrieve the requested information.
+
+On two out of four runs, it produces a different type of incorrect query to the one observed by Nikola:
+```sql
+PREFIX cim: <https://cim.ucaiug.io/ns#> 
+SELECT ?substation (COUNT(?transformer) AS ?transformerCount) WHERE {
+  ?substation a cim:Substation .
+  ?substation cim:Substation.VoltageLevels ?voltageLevel .
+  ?voltageLevel cim:VoltageLevel.Bays ?bay .
+  ?bay cim:EquipmentContainer.Equipments ?transformer .
+  ?transformer a cim:PowerTransformer .
+}
+```
+This is a slightly different from the one reported by Nikola but very much in the same spirit.
+
+Next Steps: Vlado recommends the good way to approach this is for the agent to use the inferred `cimr:hasPartTransitive` property. Reminding the agent about this inferred property allowed it to immediately fix its mistake in both error runs. A task to address it has been created and planned for this Milestone: [i241 Improve chatbot understanding of inferred properties
+](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
+
+### Obtain rated currents and nominal voltage for a given Substation
+Question: Give me the sum of all rated currents in KRISTIAN300ST1, number of equipment items and nominal voltage
+Reported by: Arkadiusz
+Replicated by: Andrey
+Cause of Error: Could not replicate the error- the agent collected information in 4 out of 4 tests with the first try. Possibly affected to variability in performance but could have been fixed by improvements in ontology and tooling since the issue was reported.
+
+Next Steps: Keep in mind and test again later?
+
+### Fails to use inferred properties when helpful/required
+Question: Which substations are connected to ARENDAL, by which lines?
+Reported by: Vlado
+Replicated by: Andrey
+Cause of Error: We have examined this problem in detail and confirmed the general unwillingness of the agent to use inferred properties. Current thinking is providing the agent with good cimr:pragmatics instruction on when and why to use inferred properties.
+
+Next Steps: A task to address it has been created and planned for this Milestone: [i241 Improve chatbot understanding of inferred properties
+](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
+
+
+### Nearly perfect conversation
+Question 1: list power plants with their production capacity
+Question 2: sum up capacity per region
+Question 3: breakdown by plant 
+Reported by: Vlado
+Replicated by: Andrey
+Cause of Error: There is no real error here? Answers the first two questions correctly. If the third question asks for breakdown per substation, it gives it. If the third question is to sum by country, it gives it. It even gave me breakdown by plant (in country) when I asked interpreting "plant" to mean substations because "plant" isn't in the ontology.
+
+```
+Here is the breakdown of production capacity by plant and country (in MW):
+
+Finland
+
+HELSINKIG1 to HELSINKIG9: 1,167 MW each
+OULU G1, G2, G3: 900 MW each
+Norway
+
+ARENDAL 420 G1: 300 MW
+ASKER G1, G2: 1,280 MW each
+BLAFALLIG1 to BLAFALLIG5: 1,120 MW each
+KRISTIANG1 to KRISTIANG4: 1,050 MW each
+...
+``` 
+
+Next Steps: None
+
+
+###
+Question: 
+Reported by:
+Replicated by: Andrey
+Cause of Error: 
+
+Next Steps: 
+
+
