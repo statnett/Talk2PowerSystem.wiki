@@ -83,14 +83,14 @@ select * where {
 
 ## Cognite query tools
 
-The chatbot can use the folowing tow tools to query coginte data.
-* [retrieve-time-series-tool](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#retrieve-time-series-tool) to acces the Cognite id of a particular record based on a mRID 
+The chatbot can use these tools to query Coginte data.
+* [retrieve-time-series-tool](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#retrieve-time-series-tool) to access the Cognite id of a particular record based on a mRID 
 and the 
-* [retrieve-datapoints-tool](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#retrieve-datapoints-tool) to do operations on the data in a given Cognite recod≥
+* [retrieve-datapoints-tool](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#retrieve-datapoints-tool) to do operations on the data in a given Cognite record
 
 ## Competency questions for time-series data
 
-These are example quesitons that can be handled by the chatbot, using the query tool 
+These are example questions that can be handled by the chatbot, using the query tool 
 
 * "Power flow from NO1 to NO3; for 2025, weekly average, min, max"
 * "Power flow from NO3 to NO1; for 2025, weekly average, min, max."
