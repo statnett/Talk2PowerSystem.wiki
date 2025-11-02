@@ -1,12 +1,10 @@
 Date: 2025-10-31.
 Author: Nikola Tulechki
 
-# Mapping Electrical Resources with GeoSPARQL
-
 Objects in CIM often have a geospatial component. 
 Power stations have specific locations, power lines follow defined routes across (such as finding all objects within a bounding box) can provide valuable insights into the power system infrastructure.
 
-## Representing Geometries in RDF with GeoSPARQL
+# Representing Geometries in RDF with GeoSPARQL
 
 To manipulate geospatial objects in GraphDB, we must use the "GeoSPARQL Ontology" to represent them (see the GraphDB [documentation](https://graphdb.ontotext.com/documentation/11.0/geosparql-support.html) on GeoSPARQL support).
 In working with CIM data, we strive to reuse existing RDF resources as much as possible, and they map nicely to the GeoSPARQL Ontology:
@@ -41,7 +39,7 @@ This [query](https://api.triplydb.com/s/d1-VjjzzJ), for example, shows all the g
 
 ![](img/geosparql-ac-lines.png)
 
-## Geospatial queries and functions
+# Geospatial queries and functions
 
 Besides visualization, geospatial data can also be queried and reasoned upon directly in GraphDB.
 The relationships between geospatial objects—such as intersection and overlap—and the distance between them,
@@ -138,17 +136,19 @@ SELECT * WHERE {
 ```
 [see result](https://cim.ontotext.com/graphdb/sparql?name=Unnamed%203&query=PREFIX%20xsd%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23%3E%0APREFIX%20cim%3A%20%3Chttps%3A%2F%2Fcim.ucaiug.io%2Fns%23%3E%0APREFIX%20geo%3A%20%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E%0APREFIX%20geof%3A%20%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E%0APREFIX%20uom%3A%20%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Fuom%2FOGC%2F1.0%2F%3E%0ASELECT%20*%20WHERE%20%7B%0A%20%20bind(%22POINT(10.221405029296875%2059.129453854784)%22%5E%5Egeo%3AwktLiteral%20as%20%3Fmy_pos)%20%23Sandefjord%0A%20%20%0A%20%20%3Fpsr%20a%20geo%3AFeature%20%3B%20%0A%20%20%09%09geo%3AhasGeometry%20%3Floc%20%3B%0A%20%20%20%20%20%20%20%20cim%3AIdentifiedObject.name%20%3FwktLabel%20.%0A%20%20%3Floc%20a%20geo%3AGeometry%3B%20geo%3AasWKT%20%3Fwkt%20.%0A%20%20%20%20%0A%20%20bind(geof%3Adistance(%3Fmy_pos%2C%20%3Fwkt%2C%20uom%3Ametre)%20as%20%3Fdistance)%0A%20%20%20%20%20%20%20%20%20%20%0A%7D%20order%20by%20%3Fdistance&infer=true&sameAs=true)
 
-## Integrating third-party geospatial data
+# Integrating third-party geospatial data
 
 Another exciting feature of working with geospatial data in RDF 
 is the possibility to integrate rich third-party resources and use them in conjunction with your private data. 
 One such example is OpenStreetMap, which is readily [accessible as RDF](https://osm2rdf.cs.uni-freiburg.de/).
 
 In the following example, we leverage the public OSM2RDF endpoint with SPARQL federation.
-From it, we can fetch detailed geometries of any object in OpenStreetMap. 
-Here, we retrieve the polygons corresponding to different administrative divisions of Norway, 
-such as the polygion corresponding to the [county of Viken](https://www.openstreetmap.org/relation/10155539).
-We can then directly the polygon query the features in CIM, selecting only those features which fall within a given polygon—that is, which are part of a certain administrative subdivision. 
+From it, we can fetch detailed geometries of any object in OpenStreetMap 
+In our case these are polygons corresponding to different administrative divisions of Norway (e.g the [county of Viken](https://www.openstreetmap.org/relation/10155539).
+
+We can then directly use the polygon to query the features in CIM 
+and select only those, which fall within a given polygon—that is, 
+which are part of a certain administrative subdivision. 
 
 ```sparql
 PREFIX cim: <https://cim.ucaiug.io/ns#>
