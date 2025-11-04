@@ -23,6 +23,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Demo5 CimSparql]]: complex real-world queries used in production
 * [[Talk2PowerSystem Chat]]
 ** [[Architecture]]
+** [[Components, Healthcheck, Corrective Actions]]
 ** [[KGQA Corpus Generation]]
 *** [[Manual Templates for Questions]]
 ** [[Quality Evaluation]]
@@ -39,8 +40,8 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[BIM‐CIM Semantic Interoperability]]
 ** [[BIM CIM Integration Requirements and Technical Design]]
 * [[Dissemination]]
-** [[Blog-Ontology Simplification for LLM]]
-** [[Blog-Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM]]
+** [[Blog Ontology Simplification for LLM]]
+** [[Blog Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM]]
 ** [[Blog Trying ChatGPT for Electrical CIM Data Validation]]
 ** [[Blog Mapping Electrical Resources with GeoSPARQL]]
 ** [[Training Materials]]
