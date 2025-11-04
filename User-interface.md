@@ -1494,7 +1494,7 @@ Response Status Codes:
 - The application is implemented in [Python](https://www.python.org/) and [Fast API](https://fastapi.tiangolo.com/). It's served with the [uvicorn](https://www.uvicorn.org/) server.
 - A [docker](https://www.docker.com/) image is also provided.
 - The chat bot memory is persisted in [Redis](https://redis.io/).
-- The chat bot requires read only access to GraphDB.
+- The chat bot requires read access to GraphDB.
 
 # Web Application
 
