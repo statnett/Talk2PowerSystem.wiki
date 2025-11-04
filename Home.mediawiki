@@ -23,7 +23,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Demo5 CimSparql]]: complex real-world queries used in production
 * [[Talk2PowerSystem Chat]]
 ** [[Architecture]]
-** [[Components, Healthcheck, Corrective Actions]]
+** [[Components-Healthcheck-Corrective Actions]]
 ** [[KGQA Corpus Generation]]
 *** [[Manual Templates for Questions]]
 ** [[Quality Evaluation]]
