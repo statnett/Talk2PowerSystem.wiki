@@ -35,7 +35,6 @@ Each `Original SPARQL` is followed by a subsection `Fixed SPARQL` that:
 - [full_model](#full_model) — Metadata about the full model contents and timestamps
 - [gen_unit_and_sync_machine_mapping](#gen_unit_and_sync_machine_mapping) — Mapping between generating units and synchronous machines
 - [hvdc](#hvdc) — HVDC connections with converter and resistance details
-- [generation](#generation) — Generating units with capacity, fuel type, and substation info
 - [loads](#loads) — Loads in a region with p/q, substation, and connectivity details
 - [market_dates](#market_dates) — Market definition sets with activation dates
 - [phase_tap_changer](#phase_tap_changer) — Phase tap changers with step size, neutral, and mode
@@ -110,7 +109,7 @@ Using `BIND` with the terminal sequence number `?nr`:
   This pattern lets later `MAX()` aggregation recover the single non-empty value among grouped rows.
 
 **Regional filter.**
-`FILTER (REGEX(?area, '${region}'))` keeps only equipment whose area name matches the provided `${region}` regex.
+`FILTER (REGEX(?area, '${region}'))` keeps only equipment whose area name matches the provided `${region` regex.
 
 **Aggregation & computed outputs.**
 Grouping key is `?acline`, so results collapse to one row per line segment. The `SELECT` uses extensive `MAX()` aggregation to pick the single meaningful value from each group:
@@ -2296,7 +2295,7 @@ This query assembles per-load operational info by joining equipment, topology, s
 - It first finds an equipment repository graph IRI via:
 -
 ```
-?\_eq\_subject [http://entsoe.eu/CIM/EquipmentCore/3/1](http://entsoe.eu/CIM/EquipmentCore/3/1) ?eq\_repo .
+?_eq_subject <http://entsoe.eu/CIM/EquipmentCore/3/1 ?eq_repo .
 ```
 and then issues a federated `SERVICE ?eq_repo { ... }` call so that all equipment lookups run against that repository endpoint/graph.
 
@@ -2304,7 +2303,7 @@ and then issues a federated `SERVICE ?eq_repo { ... }` call so that all equipmen
 - Restricts to three load classes:
 -
 ```
-VALUES ?load\_type { cim\:ConformLoad cim\:NonConformLoad cim\:EnergyConsumer }
+VALUES ?load_type { cim:ConformLoad cim:NonConformLoad cim:EnergyConsumer }
 ```
 
 - For each `?load a ?load_type`, it extracts:
@@ -2451,8 +2450,44 @@ SELECT ?mrid ?name ?substation_mrid ?status ?p ?q ?station_group ?connectivity_n
 }
 ```
 
+### Query Rationalization
+- remove `cim:SubGeographicalRegion.Region` since all are "NO"
+- simplified the filter `cim:Equipment.networkAnalysisEnabled false`
+- there is prop `cim:NonConformLoadGroup.NonConformLoadSchedules` but we don't have such data, and it doesn't have `markeCode`
+
 ## Fixed SPARQL
-TODO
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?area ?mrid ?name ?substation_mrid ?status ?p ?q ?connectivity_node ?schedule WHERE {
+  # Extract mRID, name and substation for each load
+  VALUES ?load_type { cim:ConformLoad cim:NonConformLoad cim:EnergyConsumer }
+  ?load a ?load_type ;
+        cim:IdentifiedObject.mRID ?mrid ;
+        cim:IdentifiedObject.name ?name ;
+        cim:Equipment.EquipmentContainer/cim:VoltageLevel.Substation ?substation .
+  filter not exists {?load cim:Equipment.networkAnalysisEnabled false}
+  # Extract area and mRID (referred to as 'station') for the substation of each load
+  ?substation cim:Substation.Region/cim:IdentifiedObject.name ?area ;
+              cim:IdentifiedObject.mRID ?substation_mrid .
+  # FILTER REGEX(?area,$REGION)
+  OPTIONAL {?load cim:NonConformLoad.LoadGroup/cim:NonConformLoadGroup.NonConformLoadSchedules ?schedule}
+  # Extract mRID and connectivity node for each terminal associated with a load
+  ?terminal cim:Terminal.ConductingEquipment ?load ;
+            cim:Terminal.ConnectivityNode ?con_node .
+  ?con_node cim:IdentifiedObject.mRID ?connectivity_node .
+  # Extract connected flag and optionally the mRID of the topological node associated with the terminal
+  ?terminal cim:ACDCTerminal.connected ?connected .
+  # Optionally extract in_service flag and active and reactive energy consumption for each load
+  OPTIONAL {?load ^cim:SvStatus.ConductingEquipment/cim:SvStatus.inService ?in_service}
+  ?sv_power_flow cim:SvPowerFlow.Terminal ?terminal ;
+                 cim:SvPowerFlow.p ?p ;
+                 cim:SvPowerFlow.q ?q .
+  # Assign status flag for load. The status flag is set to the first existing of
+  # 1) in_service flag
+  # 2) connected flag the terminal
+  BIND (COALESCE(?in_service, ?connected) AS ?status)
+}
+```
 
 # market_dates
 
