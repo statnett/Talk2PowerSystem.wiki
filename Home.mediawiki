@@ -43,5 +43,6 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Blog Ontology Simplification for LLM]]
 ** [[Blog Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM]]
 ** [[Blog Trying ChatGPT for Electrical CIM Data Validation]]
+** [[Blog Using Double Optional to Select Preferred Value in SPARQL]]
 ** [[Blog Mapping Electrical Resources with GeoSPARQL]]
 ** [[Training Materials]]
