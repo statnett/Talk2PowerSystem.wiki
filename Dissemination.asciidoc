@@ -32,8 +32,8 @@ Participation in events and quarterly blog posts about the project.
   https://www.linkedin.com/posts/valexiev_graphwise-statnett-llm-project-kicks-off-activity-7308401426005655553-1Ply[LinkedIn 1],
   https://www.linkedin.com/feed/update/urn:li:activity:7308221425729863680/[LinkedIn 2],
   https://x.com/valexiev1/status/1902631624233156842[Twitter]
-* SmartGrid Forum. Svein Olsen. The Hague, Netherlands, 18-20 Mar 2025.
-  Statnett presented the project.
+* https://docs.google.com/presentation/d/1I6qqQXYvZQlxsUe3rcMV589a4bXV5JWn[Advanced Analytics: Enhancing real-time decisions making in Power Systems operation, through advanced data-driven insights algorithms to improve better precision and efficiency].
+  Svein Olsen. SmartGrid Technical Forum (SGT25). The Hague, Netherlands, 18-20 Mar 2025. Statnett presented the project.
 // https://github.com/statnett/Talk2PowerSystem_PM/issues/41
 * EDF's RDF Community Workshop. Nikola Tulechki. EDF, Paris, 27 Mar 2025.
   Graphwise attended this whole-day workshop and presented the project, with a view of attracting EDF as a collaborator.
