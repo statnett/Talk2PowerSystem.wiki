@@ -100,8 +100,9 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
   Svein Olsen. Oslo, Norway, 22-23 Oct 2025.
 // https://github.com/statnett/Talk2PowerSystem_PM/issues/107
 
-* Talk2PowerSystem presentation for the Machine Learning Forum in Trondheim (ML-Forum) 
-Olav Westeng Alstad, Trondheim, Norway, 22 Oct 2025.  
+* https://drive.google.com/open?id=1rrd53d9tnDKiVxW6q_fyDrVX9NumX_Ec&usp[Talk2PowerSystem: Power System data to the people]. 
+  Machine Learning Forum (ML-Forum).  Olav Westeng Alstad and Andreas Kimsas, Trondheim, Norway, 22 Oct 2025.  
+// https://github.com/statnett/Talk2PowerSystem_PM/issues/233
 
 * https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Using-Double-Optional-to-Select-Preferred-Value-in-SPARQL[Blog: Using Double Optional to Select Preferred Value in SPARQL].
   Vladimir Alexiev, 29 Oct 2025
