@@ -125,7 +125,7 @@ SELECT * WHERE {
 The geometries used for plotting are contained in the `?wkt` variable and the label in the associated `?wktLabel`. 
 
 
-![](img/geosparql-ac-lines.png)
+![](img/geosparql-ac-lines-simple.png)
 
 ## Showing More Information
 
