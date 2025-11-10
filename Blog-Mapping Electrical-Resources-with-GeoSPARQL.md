@@ -34,7 +34,7 @@ and they map nicely to the GeoSPARQL Ontology:
 *  `cim:Location` objects receive the type `geo:Geometry` and hold the geospatial information in the form of a WKT (or [Well Known Text](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry)) literal. 
 *  The `geo:hasGeometry` relation connects Features and Geometries, parallel to the `cim:PowerSystemResource.Location` relation from CIM.
 
-Below is an example of the geometry of the 300OSLO-ASKER AC line segment [urn:uuid:f1769c68-9aeb-11e5-91da-b8763fd99c5f](https://cim.ontotext.com/graphdb/resource?uri=urn:uuid:f1769c68-9aeb-11e5-91da-b8763fd99c5f&role=subject):
+Below is an example of the geometry of the `300OSLO-ASKER` AC line segment [urn:uuid:f1769c68-9aeb-11e5-91da-b8763fd99c5f](https://cim.ontotext.com/graphdb/resource?uri=urn:uuid:f1769c68-9aeb-11e5-91da-b8763fd99c5f&role=subject):
 
 ```turtle
 <urn:uuid:f1769c68-9aeb-11e5-91da-b8763fd99c5f> a cim:ACLineSegment, geo:Feature ;
@@ -129,12 +129,13 @@ The geometries used for plotting are contained in the `?wkt` variable and the la
 
 ## Showing More Information
 
-We can combine data from the graph and query -time sparqlk functions to construct more informational visualizations. This [query](https://api.triplydb.com/s/NUCN7hlDk) displays the geometries in the graph while aditionaly:
+We can combine data from the graph and query-time SPARQL functions to construct more informational visualizations. 
+This [query](https://api.triplydb.com/s/NUCN7hlDk) displays the geometries in the graph while additionally:
 * Adding a color to the AC Lines, based on their nominal voltage (variable `wktColor`). 
 * Constructing richer tooltips by concatenating multiple strings into each tooltip (variables `wktLabel` and `wktTooltip`) 
 
 Note that any selected variable that contains data typed as `geo:wktLiteral` will be plotted on the map, regardless of how it is named. 
-If such a varible is found, the renderer will also look for variables with the same name followed by `Label`, `Color` and show the relative properties to the displayed geometry.
+If such a variable is found, the renderer will also look for variables with the same name followed by `Label`, `Color` and show the relative properties to the displayed geometry.
 
 ```sparql
 PREFIX afn: <http://jena.apache.org/ARQ/function#>
@@ -295,7 +296,7 @@ SELECT * WHERE {
 
 This query pattern can be extended to other sorts of features such as rivers and roads, and can be used not only for querying and displaying, but also to infer new information, such as:
 * Systematically adding associations with the administrative territorial hierarchy for all geolocated objects.
-* Finding powerlines that pass in proximity to rivers or lakes
+* Finding power lines that pass in proximity to rivers or lakes
 * Etc
 
 # Conclusion
