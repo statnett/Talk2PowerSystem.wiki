@@ -106,7 +106,9 @@ Olav Westeng Alstad, Trondheim, Norway, 22 Oct 2025.
 * https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Using-Double-Optional-to-Select-Preferred-Value-in-SPARQL[Blog: Using Double Optional to Select Preferred Value in SPARQL].
   Vladimir Alexiev, 29 Oct 2025
 
-* TODO Blog: Mapping Electrical Resources with GeoSPARQL
+=== Nov 2025
+* https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Mapping-Electrical-Resources-with-GeoSPARQL[Blog: Mapping Electrical Resources with GeoSPARQL].
+  Nikola Tulechki, 7 Nov 2025
 // https://github.com/statnett/Talk2PowerSystem_pm/issues/145
 
 === TODO

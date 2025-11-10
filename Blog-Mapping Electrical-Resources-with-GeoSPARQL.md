@@ -1,5 +1,21 @@
-Date: 2025-10-31.
+Date: 2025-11-10.
 Author: Nikola Tulechki
+
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Intro](#intro)
+    - [Representing Geometries in RDF with GeoSPARQL](#representing-geometries-in-rdf-with-geosparql)
+    - [Converting CIM PositionPoints to GeoSPARQL](#converting-cim-positionpoints-to-geosparql)
+- [Visualizing Geospatial Information ](#visualizing-geospatial-information)
+    - [Showing More Information](#showing-more-information)
+- [Geospatial Queries and Functions](#geospatial-queries-and-functions)
+- [Integrating Third-Party Geospatial Data](#integrating-third-party-geospatial-data)
+- [Conclusion](#conclusion)
+
+<!-- markdown-toc end -->
+
+# Intro
 
 Objects in CIM often have a geospatial component. 
 Power stations have specific locations,
@@ -8,7 +24,7 @@ Being able to visualize these on a map
 or query them based on their geometries (such as finding all objects within a bounding box) 
 can provide valuable insights into the power system infrastructure.
 
-# Representing Geometries in RDF with GeoSPARQL
+## Representing Geometries in RDF with GeoSPARQL
 
 To manipulate geospatial objects in GraphDB, we must use the "GeoSPARQL Ontology" to represent them
 (see the GraphDB [documentation](https://graphdb.ontotext.com/documentation/11.0/geosparql-support.html) on GeoSPARQL support).
