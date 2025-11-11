@@ -1,123 +1,15 @@
 ﻿# Tasks
+
 - [#16](https://github.com/statnett/Talk2PowerSystem/issues/16) (DONE) consider derived (shortcut) props
 - [#20](https://github.com/statnett/Talk2PowerSystem/issues/20) cimex ontology: decide prefix and prop names
 - [#156](https://github.com/Sveino/Inst4CIM-KG/issues/156) CIM needs subproperties
 - [#93](https://github.com/statnett/Talk2PowerSystem_PM/issues/93) (DONE) Removing Tautologies
+- [#270](https://github.com/statnett/Talk2PowerSystem_PM/issues/270) (DONE) define terms used in reasoning
+- [#218](https://github.com/statnett/Talk2PowerSystem_PM/issues/218) (DONE) Pare down inference 
 
-# Complex Query
-Consider this [Demo1](Demo1) question:
-- **Q1.3 Substation Connectivity** "List all substations that are connected via an AC-line or a DC line to substation named XYZ".
+Reasoning simplifies working with the CIM knowledge graph by materializing relationships in the data are not explicit. They are derived from semantic relationships such as subproperty, transitivity, inverse, and property chain rules. This enables much simpler SPARQL queries and allows LLMs and humans to work with higher-level, "shortcut" properties (such as `cimr:connectedThroughPart`) instead of navigating complex property paths.
 
-The query for it looks like this: (saved query `Q3`)
-at https://cim.ontotext.com/graphdb (no login required):
-
-```sparql
-PREFIX cim: <https://cim.ucaiug.io/ns#>
-PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
-select ?sub1Name ?lineName ?sub2Name {
-  {select distinct * {
-    values ?sub1Name {"ARENDAL"}
-    ?sub1 a cim:Substation;
-      cim:IdentifiedObject.name ?sub1Name;
-      (cim:EquipmentContainer.Equipments|cim:Substation.VoltageLevels|cim:VoltageLevel.Bays)+ / # equipment in ?sub1
-      cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode / cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment / # connected to segment
-      cim:Equipment.EquipmentContainer ?line. # part of ?line
-    ?line a cim:Line; cim:IdentifiedObject.name ?lineName}}
-  {select distinct * {
-    ?sub2 a cim:Substation;
-      cim:IdentifiedObject.name ?sub2Name;
-      (cim:EquipmentContainer.Equipments|cim:Substation.VoltageLevels|cim:VoltageLevel.Bays)+ / # equipment in ?sub2
-      cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode / cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment / # connected to segment
-      cim:Equipment.EquipmentContainer ?line}}
-  filter(?sub1 != ?sub2)
-}
-```
-![](img/Q3.1-complex-result.png)
-
-This is a correct and fast query (takes 0.1s) but it's overly complicated to be generated with LLM (a polite way of saying [FUBAR](https://en.wikipedia.org/wiki/List_of_military_slang_terms#FUBAR)).
-Explanation:
-- The first subquery finds equipment in substation **?sub1** that is connected to a segment of a **?line**
-- Because CIM doesn't have subproperties, we need these alternatives to find all equipment nested in subcontainers:
-  `cim:EquipmentContainer.Equipments|cim:Substation.VoltageLevels|cim:VoltageLevel.Bays`
-- The second subquery finds another substation **?sub2** that connected in the same way to **?line**
-- The **filter** must be outside both subqueries because **?sub1, ?sub2** are not shared between the subqueries
-
-## LLM Explanation and Simplification
-I didn't dare try to ask LLM to generate, but LLM (GPT o1) is very good at explaining the query:
-- Q: what does this query do?
-  - **Highlighting the query's actions**
-    The SPARQL query starts by identifying sub1 by the name "ARENDAL" and traces through its related equipment. Then, it finds lines connected to sub1, storing the line name. A similar process follows for sub2.
-    - **Synthesizing line connections**
-    The query pairs sub1 and sub2 sharing the same line. It starts with "ARENDAL," finding all substations connected to lines associated with "ARENDAL" and then makes pairwise connections.
-  - A: This query finds all transmission lines that connect the substation named "ARENDAL" to any other substation, returning the names of “ARENDAL”, the shared line, and the second substation.
-
-I also asked it to simplify:
-- Q: is it complicated? can you simplify it?
-- Reasoned for 15 seconds: Breaking down the query, Mapping connections, Simplifying the SPARQL query, Streamlining the query, Mapping connections, Refining the SPARQL query, Enhancing query clarity
-
-```sparql
-PREFIX cim: <https://cim.ucaiug.io/ns#>
-SELECT DISTINCT ?sub1Name ?lineName ?sub2Name
-WHERE {
-  ?sub1 a cim:Substation ;
-        cim:IdentifiedObject.name "ARENDAL" .
-  ?sub2 a cim:Substation ;
-        cim:IdentifiedObject.name ?sub2Name .
-
-  ?sub1 (cim:EquipmentContainer.Equipments|
-         cim:Substation.VoltageLevels|
-         cim:VoltageLevel.Bays)+ /
-         cim:ConductingEquipment.Terminals /
-         cim:Terminal.ConnectivityNode /
-         cim:ConnectivityNode.Terminals /
-         cim:Terminal.ConductingEquipment /
-         cim:Equipment.EquipmentContainer ?line .
-
-  ?sub2 (cim:EquipmentContainer.Equipments|
-         cim:Substation.VoltageLevels|
-         cim:VoltageLevel.Bays)+ /
-         cim:ConductingEquipment.Terminals /
-         cim:Terminal.ConnectivityNode /
-         cim:ConnectivityNode.Terminals /
-         cim:Terminal.ConductingEquipment /
-         cim:Equipment.EquipmentContainer ?line .
-
-  ?line a cim:Line ;
-        cim:IdentifiedObject.name ?lineName .
-
-  FILTER(?sub1 != ?sub2)
-
-  BIND("ARENDAL" as ?sub1Name)
-}
-```
-Ok, this is easier to **read**, but not easier to **understand or generate**, and it's a lot **less efficient** (0.8s vs 0.1s) because it does DISTINCT at the end only.
-
-# Derived Props
-
-The query can be simplified a lot if we add derived props.
-Assume a namespace `cimr:` (CIM Extensions):
-- `cim:EquipmentContainer.Equipments|cim:Substation.VoltageLevels|cim:VoltageLevel.Bays` -> `cimr:hasPart`; inverse `cimr:isPart`
-- `cim:Terminal.ConductingEquipment|cim:Terminal.AuxiliaryEquipment` -> `cimr:Terminal.Equipment`; inverse `cimr:Equipment.Terminals`
-- `cimr:hasPart+` -> `cimr:hasPartTransitive`; inverse `cimr:isPartTransitive`
-- `cim:ConductingEquipment.Terminals / cim:Terminal.ConnectivityNode / cim:ConnectivityNode.Terminals / cim:Terminal.ConductingEquipment` -> `cimr:connectedTo` (symmetric)
-- `cimr:hasPartTransitive / cimr:connectedTo / cimr:isPartTransitive` -> `cimr:connectedThroughPart` (symmetric)
-
-## Aside: ASHRAE/Bricks Connections
-
-If you think CIM has a complex connection model,
-consider the [ASHRAE 223p standard](https://docs.open223.info/explanation/223_overview.html#topology) that has an even more elaborate connection model.
-The same is referenced in the [Bricks Schema](https://docs.brickschema.org/modeling/connections.html) that has a simpler model.
-ASHRAE 223p and Bricks are used in Building Management Systems to describe
-producers (eg a heater), consumers (eg a radiator), flows, sensors, actuators, and the connections between them.
-
-`cnx` is the basic asserted (symmetric) relation, and all relations on the following figure can be inferred from it:
-
-![](https://docs.open223.info/_images/connection-relationships.png)
-
-ASHRAE inference is implemented using SHACL Rules (Triple and SPARQL rules) as discussed in [data-shapes#343](https://github.com/w3c/data-shapes/issues/343).
-How this could be implemented efficiently is discussed in [data-shapes#347](https://github.com/w3c/data-shapes/issues/347).
-
-# Inference
+For a detailed explanation of the motivation and practical examples, read the blog post [Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM](Blog-Using-Semantic-Reasoning-to-Help-LLM-with-SPARQL-Generation-in-Electrical-CIM.md).
 
 [Inst4CIM-KG section Reasoning](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdfs-improved#reasoning) discusses what reasoning is appropriate with CIM.
 - CIM defines `rdfs:subClassOf` reasoning and SHACL should rely on it.
@@ -130,23 +22,24 @@ Here we enable the above and add:
 - `owl:SymmetricProperty`: `cimr:connectedTo, cimr:connectedThroughPart` are declared symmetric,
   but we don't need this reasoning since the respective property chains are already symmetric.
 
-## Implementing Reasoning
+# Implementing Reasoning
 
-Load the [cimr.ttl](https://github.com/statnett/Talk2PowerSystem/blob/main/load/resources/cimr.ttl) ontology.
+Load the [cimr.ttl](https://github.com/statnett/Talk2PowerSystem/blob/main/data/cimr.ttl) ontology.
 
-We use a custom ruleset [cim_owl2-rl-optimized](https://github.com/statnett/Talk2PowerSystem/blob/main/load/resources/cim_owl2-rl-optimized.pie)
+We use a custom ruleset [cim.pie](https://github.com/statnett/Talk2PowerSystem/blob/main/data/cim.pie). 
+It is a minimal ruleset that only has rules that we need
 (see [GDB doc](https://graphdb.ontotext.com/documentation/11.0/rules-optimisations.html#consider-specialized-property-constructs))
 Which is:
 - optimised to remove tautologies (see [#93](https://github.com/statnett/Talk2PowerSystem_PM/issues/93))
 - uses a more efficient `transitiveOver` rule (see [here](https://graphdb.ontotext.com/documentation/11.0/rules-optimisations.html#transitiveover))
-- can further be optimized by using more custom rules (e.g. fixed-arity property chains, instead of chains represented with `rdf:List`).
+- is optimized by fixed-arity property chains, instead of chains represented with `rdf:List`. See ([#218](https://github.com/statnett/Talk2PowerSystem_PM/issues/218))
 
-This query can be used to load and use it directly.
+This query [01-add-inference.ru](https://github.com/statnett/Talk2PowerSystem/blob/main/data/queries/01-add-inference.ru) can be used to load and use it directly.
 
 ```sparql
 PREFIX sys: <http://www.ontotext.com/owlim/system#>
 INSERT DATA {
-    <_:cim-owl-rl-optimised> sys:addRuleset <https://raw.githubusercontent.com/statnett/Talk2PowerSystem/refs/heads/main/load/resources/cim_owl2-rl-optimized.pie> .
+    <_:cim-owl-rl-optimised> sys:addRuleset <https://raw.githubusercontent.com/statnett/Talk2PowerSystem/refs/heads/main/data/cim.pie> .
     [] sys:defaultRuleset "cim-owl-rl-optimised". 
     [] sys:reinfer [].
 }
@@ -160,38 +53,65 @@ SELECT ?state ?ruleset {
     ?state sys:listRulesets ?ruleset
 }
 ```
+# Custom Ruleset Reductions
 
-We now check how much that increases inferred props (expansion ratio).
-Hover over the repo name (top-right corner) and check the triple counts:
-- The basic CIM ontologies use RDFS subclass, OWL inverse; CIM requires subclass but not inverse; but we had both.
-  - triples: 63.5k explicit, 17.6k inferred, 81.2k total: 1.28x expansion
-- `cimr` uses RDFS subclass and subproperty, OWL inverse, transitive, propertyChainAxiom (`owl-rl2-optimized` reasoning).
-  - triples: 63.5k explicit, 60.4k inferred, 124k  total: 1.95x expansion
+Using a custom ruleset allows us to pare-down inference compared to a standard ruleset.
+Statistics before and after the change:
+| ruleset             | explicit | inferred | expansion | rdf:type | rdfs:domain | rdfs:range |
+|---------------------|----------|----------|-----------|----------|-------------|------------|
+| OWL2-RL-optimized   | 122,948  | 199,932  |      2.63 |    38568 |       18875 |      11916 |
+| Custom (pared-down) | 122,906  | 155,887  |      2.27 |    32163 |        5246 |       5233 |
+| Reduction           |          | 22%      |           |      16% |         72% |        54% |
 
-Typical expansion ratios are 1.15-1.20, but 1.95 is not too much.
-Doubling the KG size will add only a few percent to querying times.
-Nevertheless, we could think about tightening up the derived subproperties to exclude some inferences that we don't need.
-
-# Simplified Query
-
-After adding `cimr:` derived props, the query becomes much simpler (saved query `Q3-simple`):
-
-```sparql
-PREFIX cimr: <https://cim.ucaiug.io/rules#>
-PREFIX cim: <http://iec.ch/TC57/2013/CIM-schema-cim16#>
-PREFIX sesame: <http://www.openrdf.org/schema/sesame#>
-select ?sub1Name ?lineName ?sub2Name {
-    values ?sub1Name {"ARENDAL"}
-    ?sub1 a cim:Substation; cim:IdentifiedObject.name ?sub1Name;
-      cimr:connectedThroughPart ?line.
-    ?line a cim:Line; cim:IdentifiedObject.name ?lineName.
-    ?sub2 a cim:Substation; cim:IdentifiedObject.name ?sub2Name;
-      cimr:connectedThroughPart ?line.
-    filter(?sub1 != ?sub2)
+## Eliminate Useless Domain/Range Reasoning
+Most importantly, we have eliminated inferred `domain/range` statements.
+These are counter-intuitive and useless.
+Take for example this query that looks for properties related to `cim:Switch`, i.e. having this class as domain or range:
+```ttl
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+select ?x ?p ?y {
+  {?p rdfs:domain cim:Switch; rdfs:range ?y}
+  union {?p rdfs:domain ?x; rdfs:range cim:Switch}
 }
 ```
+- Without reasoning, it returns only props that are directly related to Switch.
+  You can see that from the prop name:
+  - Attributes of switch (`Switch.<lowercase>`)
+  - Outgoing relations of switch (`Switch.<Uppercase>`)
+  - Incoming relations of switch (`<Uppercase>.Switch`)
 
-## Discussion and Prior Examples
+| x                        | p                               | y                        |
+|--------------------------|---------------------------------|--------------------------|
+|                          | cim:Switch.SwitchSchedules      | cim:SwitchSchedule       |
+|                          | cim:Switch.normalOpen           | xsd:boolean              |
+|                          | cim:Switch.ratedCurrent         | xsd:float                |
+|                          | cim:Switch.retained             | xsd:boolean              |
+|                          | cim:Switch.SvSwitch             | cim:SvSwitch             |
+|                          | cim:Switch.locked               | xsd:boolean              |
+|                          | cim:Switch.open                 | xsd:boolean              |
+|                          | nc:Switch.TopologyAction        | nc:TopologyAction        |
+|                          | nc:Switch.SwitchRegularSchedule | nc:SwitchRegularSchedule |
+|                          | nc:Switch.SwitchSchedule        | nc:SwitchSchedule        |
+| cim:SwitchSchedule       | cim:SwitchSchedule.Switch       |                          |
+| cim:SvSwitch             | cim:SvSwitch.Switch             |                          |
+| nc:TopologyAction        | nc:TopologyAction.Switch        |                          |
+| nc:SwitchRegularSchedule | nc:SwitchRegularSchedule.Switch |                          |
+| nc:SwitchSchedule        | nc:SwitchSchedule.Switch        |                          |
+- With reasoning, the query also returns all superclasses. For example:
+  - `SwitchSchedule.Switch` has domain not only `SwitchSchedule` but also all its superclasses:
+    `IdentifiedObject, BasicIntervalSchedule, SeasonDayTypeSchedule, RegularIntervalSchedule`
+  - `Switch.open` has domain not only `Switch` but also all its **superclasses**:
+    `IdentifiedObject, PowerSystemResource, Equipment, ConductingEquipment`
+
+This is counter-intuitive and useless.
+- It would be useful if the domain of `Switch.open` included all its **subclasses**:
+  `Breaker Cut DisconnectingCircuitBreaker Disconnector Fuse GroundDisconnector Jumper LoadBreakSwitch ProtectedSwitch`
+- But this is not how `rdfs:domain` "inheritance" is defined in RDFS.
+
+We guess that RDFS got [Type variance](https://en.wikipedia.org/wiki/Type_variance) wrong (Contravariance vs Covariance).
+
+# Discussion and Prior Examples
 Statnett:
 - We ended up making shortcuts in the model to simplify the query, but we cant alter the model every time we have a new use case. Or can we ?? And still keep it manageable?
 - Both containment relations and connectivity are very commonly used. We should keep in mind is that there are several different hierarchies that could be used, depending on who's using the model. A simple non-electrical example: for some users substations are part of geographical regions but for others they primarily considered part of a bidding zone, while a third set of users primarily talk about who owns (or operates) the substation.
@@ -230,4 +150,19 @@ What I learned since is that it's better to use more generic rule structures; an
 This gives various ideas how to use specialized rule constructs while keeping domain-specific stuff in axioms (not to overload the rules file with domain-specific terminology):
 - [Extending OWL2 Property Constructs with OWLIM Rules](https://rawgit2.com/VladimirAlexiev/my/master/pubs/extending-owl2/index.html). Alexiev, V. Technical Report Ontotext Corp, September 2014.
 
+## Aside: ASHRAE/Bricks Connections
+
 The recent ASHRAE 233P standard has a lot of connectivity stuff (about buildings) that we can use as inspiration.
+
+If you think CIM has a complex connection model,
+consider the [ASHRAE 223p standard](https://docs.open223.info/explanation/223_overview.html#topology) that has an even more elaborate connection model.
+The same is referenced in the [Bricks Schema](https://docs.brickschema.org/modeling/connections.html) that has a simpler model.
+ASHRAE 223p and Bricks are used in Building Management Systems to describe
+producers (eg a heater), consumers (eg a radiator), flows, sensors, actuators, and the connections between them.
+
+`cnx` is the basic asserted (symmetric) relation, and all relations on the following figure can be inferred from it:
+
+![](https://docs.open223.info/_images/connection-relationships.png)
+
+ASHRAE inference is implemented using SHACL Rules (Triple and SPARQL rules) as discussed in [data-shapes#343](https://github.com/w3c/data-shapes/issues/343).
+How this could be implemented efficiently is discussed in [data-shapes#347](https://github.com/w3c/data-shapes/issues/347).
