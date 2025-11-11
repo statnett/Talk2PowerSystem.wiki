@@ -145,10 +145,11 @@ select * where {
 ```
 [QUERY](https://cim.ontotext.com/graphdb/sparql?name=Unnamed%206&query=PREFIX%20cimr%3A%20%3Chttps%3A%2F%2Fcim.ucaiug.io%2Frules%23%3E%0APREFIX%20cim%3A%20%3Chttps%3A%2F%2Fcim.ucaiug.io%2Fns%23%3E%0Aselect%20*%20where%20%7B%0A%20%20%20%20%3Fx%20a%20cim%3AAnalog%20%3B%20%0A%20%20%20%20cimr%3AMeasurement.isInCognite%20true%20%3B%0A%20%20%20%20cim%3AMeasurement.measurementType%20%3FmeasurementType%20%3B%0A%20%20%20%20cim%3AIdentifiedObject.name%20%3Fname%20%3B%0A%20%20%20%20cim%3AIdentifiedObject.description%20%3Fdesc%20%3B%0A%20%20%20%20.%0A%7D&infer=true&sameAs=true)
 
-## QUDT additions
+## Additions to QUDT
 
 In order to represent these values,
-we added several fractional units to the QUDT ontology, such as "Euro per Megawatt Hour"
+we added several fractional units to the [QUDT ontology](https://qudt.org/), 
+such as "Euro per Megawatt Hour":
 
 ```ttl
 unit:CCY_EUR-PER-MegaW-HR
