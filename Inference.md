@@ -43,8 +43,8 @@ This query [01-add-inference.ru](https://github.com/statnett/Talk2PowerSystem/bl
 ```sparql
 PREFIX sys: <http://www.ontotext.com/owlim/system#>
 INSERT DATA {
-    <_:cim-owl-rl-optimised> sys:addRuleset <https://raw.githubusercontent.com/statnett/Talk2PowerSystem/refs/heads/main/data/cim.pie> .
-    [] sys:defaultRuleset "cim-owl-rl-optimised". 
+    <_:cim> sys:addRuleset <https://raw.githubusercontent.com/statnett/Talk2PowerSystem/refs/heads/main/data/cim.pie> .
+    [] sys:defaultRuleset "cim". 
     [] sys:reinfer [].
 }
 ```
