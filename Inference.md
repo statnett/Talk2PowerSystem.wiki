@@ -7,9 +7,13 @@
 - [#270](https://github.com/statnett/Talk2PowerSystem_PM/issues/270) (DONE) define terms used in reasoning
 - [#218](https://github.com/statnett/Talk2PowerSystem_PM/issues/218) (DONE) Pare down inference 
 
-Reasoning simplifies working with the CIM knowledge graph by materializing relationships in the data are not explicit. They are derived from semantic relationships such as subproperty, transitivity, inverse, and property chain rules. This enables much simpler SPARQL queries and allows LLMs and humans to work with higher-level, "shortcut" properties (such as `cimr:connectedThroughPart`) instead of navigating complex property paths.
+# Introduction
+
+Reasoning simplifies working with the CIM knowledge graph by materializing relationships in the data are not explicit. They are derived from semantic relationships such as subclass, inverse, subproperty, transitive property chains. This enables much simpler SPARQL queries and allows LLMs and humans to work with higher-level, "shortcut" properties (such as `cimr:connectedThroughPart`) instead of navigating complex property paths.
 
 For a detailed explanation of the motivation and practical examples, read the blog post [Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM](Blog-Using-Semantic-Reasoning-to-Help-LLM-with-SPARQL-Generation-in-Electrical-CIM.md).
+
+# CIM Reasoning
 
 [Inst4CIM-KG section Reasoning](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdfs-improved#reasoning) discusses what reasoning is appropriate with CIM.
 - CIM defines `rdfs:subClassOf` reasoning and SHACL should rely on it.
@@ -22,7 +26,7 @@ Here we enable the above and add:
 - `owl:SymmetricProperty`: `cimr:connectedTo, cimr:connectedThroughPart` are declared symmetric,
   but we don't need this reasoning since the respective property chains are already symmetric.
 
-# Implementing Reasoning
+# Implementation
 
 Load the [cimr.ttl](https://github.com/statnett/Talk2PowerSystem/blob/main/data/cimr.ttl) ontology.
 
