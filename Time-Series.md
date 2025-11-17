@@ -41,7 +41,7 @@ Here is the metadata of the power flow between NO3 and NO4.
 
 ## Price 
 
-28 time-series of actual eenrgy prices in EUR and NOK.
+28 time-series of actual energy prices in EUR and NOK.
 Here is the metadata of the energy price at NO3 bidding zone in Norwegian Krone.
 
 ```json
