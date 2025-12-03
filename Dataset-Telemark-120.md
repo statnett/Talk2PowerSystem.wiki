@@ -40,7 +40,7 @@
 
 # Intro
 
-[Telemark-120](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120) (formerly CIM4NoUtility and DIGIN10 Grunnprofil) is another dataset of the NO grid
+[Telemark-120](https://github.com/3lbits/CIM4NoUtility/tree/main/Telemark-120) (formerly CIM4NoUtility and DIGIN10 Grunnprofil) is another dataset of the NO grid
 It includes extra kinds of data:
 - Aviation obstacles
 - Geospatial data
@@ -71,7 +71,7 @@ Telemark-120 issues (stats as of 14-Jul-2025):
 - by Vladimir Alexiev: [all](https://github.com/3lbits/CIM4NoUtility/issues?q=is:issue+author:VladimirAlexiev) 21, [open](https://github.com/3lbits/CIM4NoUtility/issues?q=is:issue+state:open+author:VladimirAlexiev) 17
 
 # Scope
-"Map of the territory" from [FileNameStandard.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/FileNameStandard.adoc), and complemented with actual files found (see [RDF Files to Load](#rdf-files-to-load))
+"Map of the territory" from [FileNameStandard.adoc](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/docs/FileNameStandard.adoc), and complemented with actual files found (see [RDF Files to Load](#rdf-files-to-load))
 
 "Roles"
 - `HV1`: High Voltage
@@ -166,20 +166,20 @@ find . -type d
 ```
 
 ## Docs
-Important [docs](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/docs) that I list in subjective order of importance.
+Important [docs](https://github.com/3lbits/CIM4NoUtility/tree/main/Telemark-120/docs) that I list in subjective order of importance.
 
 Modeling
 - `Telemark-120ModelingNamingStandard.adoc`:
 - `Telemark-120ModelOverview.adoc`:
 - `AviationObstacleReporting.adoc`: lists all classes related to this model,
-  uses diagrams [ExtStructure_251024.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/ExtStructure_251024.png) and [ExtAviationObstacle_050924.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/ExtAviationObstacle_050924.png)
+  uses diagrams [ExtStructure_251024.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/images/ExtStructure_251024.png) and [ExtAviationObstacle_050924.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/images/ExtAviationObstacle_050924.png)
 
 File manipulation
-- [CIMJSON-LD.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/CIMJSON-LD.adoc): describes conversion of primitives and CIM datatypes.
-  - "Header and dataset" conversion rules seem the same as per [Sveino/Inst4CIM-KG/rdf-improved#fix-model-representation](https://github.com/Sveino/Inst4CIM-KG/tree/develop/rdf-improved#fix-model-representation)
-  and as implemented in [fix-model.ru](https://github.com/Sveino/Inst4CIM-KG/blob/develop/rdf-improved/fix-model.ru)
-- [ChangeManagement.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/ChangeManagement.adoc): minor
-- [ConvertingToCGMES30.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/ConvertingToCGMES30.adoc): minor and maybe obsolete
+- [CIMJSON-LD.adoc](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/docs/CIMJSON-LD.adoc): describes conversion of primitives and CIM datatypes.
+  - "Header and dataset" conversion rules seem the same as per [Sveino/Inst4CIM-KG/rdf-improved#fix-model-representation](https://github.com/Sveino/Inst4CIM-KG/tree/main/rdf-improved#fix-model-representation)
+  and as implemented in [fix-model.ru](https://github.com/Sveino/Inst4CIM-KG/blob/main/rdf-improved/fix-model.ru)
+- [ChangeManagement.adoc](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/docs/ChangeManagement.adoc): minor
+- [ConvertingToCGMES30.adoc](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/docs/ConvertingToCGMES30.adoc): minor and maybe obsolete
 
 - `KnownIssues.adoc`:
 - `mainReleaseNote.adoc`:
@@ -190,37 +190,37 @@ File manipulation
 
 
 ## Diagrams
-- [images](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/diagrams/images)
+- [images](https://github.com/3lbits/CIM4NoUtility/tree/main/Telemark-120/diagrams/images)
   - UML diagrams
-    - [ExtStructure_251024.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/ExtStructure_251024.png): structures such as overhead (tower, pole, guy), underground, maritime.
+    - [ExtStructure_251024.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/images/ExtStructure_251024.png): structures such as overhead (tower, pole, guy), underground, maritime.
       all are `nc-no:LocationResource` that is `geo:SpatialObject`.
-    - [ExtAviationObstacle_050924.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/ExtAviationObstacle_050924.png): `nc-no:ACLineSegmentSpan` that extends `ACLineSegment`
+    - [ExtAviationObstacle_050924.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/images/ExtAviationObstacle_050924.png): `nc-no:ACLineSegmentSpan` that extends `ACLineSegment`
       with physical characteristics (`maxHeight, maxWidth`)
       and `aviationObstackeLightingKind, aviationObstackeMarkingKind` enums
   - Examples
-    - [Measurement-modeling-example-AssetInfo.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Measurement-modeling-example-AssetInfo.png):
+    - [Measurement-modeling-example-AssetInfo.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/images/Measurement-modeling-example-AssetInfo.png):
       temperature monitoring of underground cable by using external sensor directly connected to the outside of the cable.
       Uses classes `MeasurementValueSource, Analog, AnalogValue, ACLineSegment, CableInfo`
       and `TemperatureSensor, RemoteSource, RemoteUnit, CommunicationLink`
-    - [Measurement-modeling-example.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Measurement-modeling-example.png): RDF diagram of the same, shows ConnectivityNodes and Terminals
-    - [MeterReading-modeling-example.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/MeterReading-modeling-example.png): not sure
+    - [Measurement-modeling-example.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/images/Measurement-modeling-example.png): RDF diagram of the same, shows ConnectivityNodes and Terminals
+    - [MeterReading-modeling-example.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/images/MeterReading-modeling-example.png): not sure
   - Whole network electrical diagrams
-    - [Telemark-120-LV1_EQ.drawio.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Telemark-120-LV1_EQ.drawio.png): Low-Voltage Equipment
-    - [Telemark-120-MV1_EQ.drawio.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Telemark-120-MV1_EQ.drawio.png): Medium-Voltage Equipment
-    - [Telemark-120-Network-Model-Overview.drawio](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/images/Telemark-120-Network-Model-Overview.drawio): I imported it to [Lucid Chart](https://lucid.app/lucidchart/112e96f6-10dd-4f98-b590-dfd2f26e8289/edit?viewport_loc=-758%2C225%2C4396%2C1984%2CC1n5o7tXGtGxl&invitationId=inv_297ed124-00a0-485c-a70f-7b281059b38c)
+    - [Telemark-120-LV1_EQ.drawio.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/images/Telemark-120-LV1_EQ.drawio.png): Low-Voltage Equipment
+    - [Telemark-120-MV1_EQ.drawio.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/images/Telemark-120-MV1_EQ.drawio.png): Medium-Voltage Equipment
+    - [Telemark-120-Network-Model-Overview.drawio](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/images/Telemark-120-Network-Model-Overview.drawio): I imported it to [Lucid Chart](https://lucid.app/lucidchart/112e96f6-10dd-4f98-b590-dfd2f26e8289/edit?viewport_loc=-758%2C225%2C4396%2C1984%2CC1n5o7tXGtGxl&invitationId=inv_297ed124-00a0-485c-a70f-7b281059b38c)
       and saved it as [Telemark-120-Network-Model-Overview.png](img/Telemark-120-Network-Model-Overview.png)
       and [Telemark-120-Network-Model-Overview.svg](img/Telemark-120-Network-Model-Overview.svg)
-- [png](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/diagrams/png) and [svg](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/diagrams/svg) electrical diagrams
- - [NeighborhoodDiagram.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/png/NeighborhoodDiagram.png):
+- [png](https://github.com/3lbits/CIM4NoUtility/tree/main/Telemark-120/diagrams/png) and [svg](https://github.com/3lbits/CIM4NoUtility/tree/main/Telemark-120/diagrams/svg) electrical diagrams
+ - [NeighborhoodDiagram.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/png/NeighborhoodDiagram.png):
    shows the overall topological layout of `T_ENGENE, ENGENE, NEDENES`
    and then `TELEMA2 04 CB1..7` (`cim:Substation` "Telemarkstien2 400 Volt Cable Box 1..7")
- - [Maps.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/png/Maps.png): same, but geospatial layout on a map
- - [ARENDAL.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/png/ARENDAL.png), `ENGENE, FROLAND, NEDENES`: electrical diagrams of these substations
- - [T_ENGENE.png](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/diagrams/png/T_ENGENE.png): diagram of Engene T-junction (simpler diagram)
+ - [Maps.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/png/Maps.png): same, but geospatial layout on a map
+ - [ARENDAL.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/png/ARENDAL.png), `ENGENE, FROLAND, NEDENES`: electrical diagrams of these substations
+ - [T_ENGENE.png](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/diagrams/png/T_ENGENE.png): diagram of Engene T-junction (simpler diagram)
 
 # JSON-LD Representation
 In addition to CIMXML this dataset includes JSON-LD
-- [cim-convert-tool](https://github.com/3lbits/CIM4NoUtility/tree/develop/Code%20Scripts/Python/cim-convert-tool): CIMXML to CIMJsonLD and CIMJsonLD to CIMXML
+- [cim-convert-tool](https://github.com/3lbits/CIM4NoUtility/tree/main/Code%20Scripts/Python/cim-convert-tool): CIMXML to CIMJsonLD and CIMJsonLD to CIMXML
 
 ```
 cd CIM4NoUtility/Telemark-120/Asset/CIMJSON-LD
@@ -280,13 +280,13 @@ Because JSON numbers don't have strict separation into integer, float and double
 But these numbers are comparable and orderable, so that is fine.
 
 ## Round-tripping
-[_data](_https://github.com/3lbits/CIM4NoUtility/tree/develop/Code%20Scripts/Python/cim-convert-tool/_data) is testing data to check
+[_data](_https://github.com/3lbits/CIM4NoUtility/tree/main/Code%20Scripts/Python/cim-convert-tool/_data) is testing data to check
 whether the round-tripping `CIMXML -> JSON-LD -> CIMXML_Output` provides correct results.
 I diffed a few files and here are some problems:
 - [JSONLD to XML swaps fields scenarioTime and description #358](https://github.com/3lbits/CIM4NoUtility/issues/358)
 - Omitted metadata fields `dcat:keyword, dct:conformsTo, md:Model.profile`
 - Omitted data fields: `eu:IdentifiedObject.shortName, eu:BoundaryPoint.isDirectCurrent, eu:BoundaryPoint.isExcludedFromAreaInterchange`
-  - And probably other `eu, nc` properties since [_config](https://github.com/3lbits/CIM4NoUtility/tree/develop/Code%20Scripts/Python/cim-convert-tool/_config) is hard-coded for CIM17
+  - And probably other `eu, nc` properties since [_config](https://github.com/3lbits/CIM4NoUtility/tree/main/Code%20Scripts/Python/cim-convert-tool/_config) is hard-coded for CIM17
 - Numbers like `50` are converted to `50.0` (but that's very minor)
 
 ## XML vs JSON-LD Files
@@ -478,7 +478,7 @@ It's not our job to fix all problems, but we need to fix 2 things:
 ## Time-series Data
 
 Telemark-120 includes some useful data that unfortunately is not in RDF.
-[Schedule/2022/03/30](https://github.com/3lbits/CIM4NoUtility/tree/develop/Telemark-120/Schedule/2022/03/30) are mere JSON, not JSONLD.
+[Schedule/2022/03/30](https://github.com/3lbits/CIM4NoUtility/tree/main/Telemark-120/Schedule/2022/03/30) are mere JSON, not JSONLD.
 
 # Data Statistics
 - https://cim.ontotext.com/graphdb/sparql
@@ -1030,7 +1030,7 @@ with `nc-no:OverheadStructure.height` 20.04 and `nc-no:OverheadStructure.maxHeig
   - However, "base" is not a name or identifier of that `OverheadStructure`!
     It is a qualifier for its two attributes `height` and `maxHeight`
   - So this is an improper use of `cim:Name`
-  - As per [AviationObstacleReporting.adoc](https://github.com/3lbits/CIM4NoUtility/blob/develop/Telemark-120/docs/AviationObstacleReporting.adoc), this comes from original field `referanse.komponentkodeverdi`
+  - As per [AviationObstacleReporting.adoc](https://github.com/3lbits/CIM4NoUtility/blob/main/Telemark-120/docs/AviationObstacleReporting.adoc), this comes from original field `referanse.komponentkodeverdi`
   - But you should use a dedicated field such as `OverheadStructure.heightReference`, with an appropriate enum
 - Nothing says that the unit of measurement is Meters.
 
