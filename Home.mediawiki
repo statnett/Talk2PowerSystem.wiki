@@ -21,6 +21,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Demo3]]: targeting further 20 questions for milestone M2 or later
 ** [[Demo4 Telemark 120]]: queries that are unique to some classes found in Telemark-120 but not in Nordic-44
 ** [[Demo5 CimSparql]]: complex real-world queries used in production
+** [[Demo6 Diagrams]]: diagram competency questions
 * [[Talk2PowerSystem Chat]]
 ** [[Architecture]]
 ** [[Components-Healthcheck-Corrective Actions]]
@@ -37,7 +38,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[RSE IFC CIM Work]]
 ** [[ICDD as CIM Container]]
 ** [[BIM data for CIM components]]
-** [[BIM‐CIM Semantic Interoperability]]
+** [[BIM CIM Semantic Interoperability]]
 ** [[BIM CIM Integration Requirements and Technical Design]]
 * [[Dissemination]]
 ** [[Blog Ontology Simplification for LLM]]
