@@ -1,16 +1,36 @@
-# Visual Graphs in GraphDB
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
 
-Visual Graph are a straightforward way to explore and inspect particular sub-graphs of a given Knowledge Graph.
+- [Intro](#intro)
+    - [Example](#example)
+- [Nordic44 Visual Graphs](#nordic44-visual-graphs)
+    - [Voltage Level Diagram](#voltage-level-diagram)
+    - [Lines and Voltage Levels](#lines-and-voltage-levels)
+
+<!-- markdown-toc end -->
+
+# Intro
+
+Visual Graphs are a straightforward way to explore and inspect particular sub-graphs of a given Knowledge Graph.
 They are constructed via a dedicated page in the GraphDB workbench by expressing a series of SPARQL queries, declaring
-- **Starting point**: the initial state of the graph
-- **Graph expansion**: `CONSTRUCT` query expressing how the graph is to be expanded
-- **Node and edge basics and extras**: what labels to show in the nodes and relations
+- **Starting Point**: the initial state of the graph
+- **Graph Expansion**: `CONSTRUCT` query expressing how the graph is to be expanded
+- **Node Basics**: what labels, color, size to show for nodes
+- **Edge Basics**: what labels to show for edges
+- **Node extras**: key-value pairs of extra information to display in nodes
 
-Refer to [the documentation](https://graphdb.ontotext.com/documentation/10.8/visualize-and-explore.html#create-your-own-visual-graph) for a full walkthrough
+Note the difference between **advanced graph configurations** and **saved graphs**:
+- *advanced graph configurations* are sets of queries determining how a graph is constructed
+  They are dependent on a fixed or user provided input and
+  are laid out automatically by a layout algorithm.
+- *saved graphs* are visualizations which once generated are graphically laid out by hand.
 
+Refer to [the documentation](https://graphdb.ontotext.com/documentation/10.8/visualize-and-explore.html#create-your-own-visual-graph) for a full walkthrough.
+
+## Example
 The CONSTRUCT query in the **graph expansion** can contain arbitraty logic
-and express triples, that are not present in the data.
-This leads to visual graphs which may differ from the original data.
+and express triples that are not present in the data.
+This can lead to visual graphs which may differ from the original data.
 
 This is very useful for the purpose of illustration and simplification and is used here.
 In  Both examples below, the `^cim:Terminal.ConnectivityNode/cim:Terminal.ConnectivityNode` property path
@@ -34,13 +54,7 @@ select * {
 }
 ```
 
-Note the difference between **advanced graph configurations** and **saved graphs**:
-- *advanced graph configurations* are sets of queries determining how a graph is constructed
-  They are dependent on a fixed or user provided input and
-  are laid out automatically by a layout algorithm.
-- *saved graphs* are visualizations which once generated are graphically laid out by hand.
-
-# Nordic44 visual graphs
+# Nordic44 Visual Graphs
 
 Currently several configurations and associated saved graphs,
 based on Nordic44, are visible on [cim.ontotext.com](https://cim.ontotext.com/graphdb/graphs-visualizations).
