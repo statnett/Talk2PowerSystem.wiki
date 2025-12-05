@@ -331,14 +331,14 @@ Serves the static diagrams.
 Request Headers:
 
 * X-Request-Id \- version 4 UUID, which can be used to correlate HTTP requests between clients, services and service dependencies; optional, if not provided, it will be automatically generated and returned as a response header  
-* Accept: "*/*"
+* Accept: "\*/\*"
 * Authorization: "Bearer <token\>"
 
 Response Headers:
 
 * X-Request-Id \- Same as the Request Header "X-Request-Id"; auto generated version 4 UUID, if the request didn't include it  
 * Cache-Control: "private, max-age=3600"
-* Content-Type: "*/*"
+* Content-Type: "\*/\*"
 * Content-Length
 * Last-Modified
 * Date
