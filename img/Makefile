@@ -1,4 +1,4 @@
-﻿all: inference-rels.png inf-query-complex.png inf-query-simple.png
+﻿all: inference-rels.png inf-query-complex.png inf-query-simple.png areas-equipment.png
 
 %.png: %.puml
 	plantuml $^

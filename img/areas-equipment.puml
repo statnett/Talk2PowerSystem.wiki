@@ -1,0 +1,20 @@
+﻿@startuml
+hide empty attributes
+hide empty methods
+hide circle
+
+"cim:ConformLoad"           -u-> "cim:ConformLoadGroup"      : 50\n cim:ConformLoad.LoadGroup
+"cim:ConformLoad"           -u-> "cim:ConformLoadGroup"      : 50\n cim:ConformLoad.LoadGroup
+"cim:ConformLoad"           -u-> "cim:VoltageLevel"          : 50\n cim:Equipment.EquipmentContainer
+"cim:ConformLoadGroup"      -u-> "cim:SubLoadArea"           : 37\n cim:LoadGroup.SubLoadArea
+"cim:ControlArea"           -u-> "cim:LoadArea"              :  4\n cim:ControlArea.EnergyArea
+"cim:NonConformLoad"        -u-> "cim:VoltageLevel"          : 13\n cim:Equipment.EquipmentContainer
+"cim:NonConformLoad"        -u-> "cim:NonConformLoadGroup"   : 13\n cim:NonConformLoad.LoadGroup
+"cim:NonConformLoadGroup"   -u-> "cim:SubLoadArea"           : 13\n cim:LoadGroup.SubLoadArea
+"cim:SubGeographicalRegion" -u-> "cim:GeographicalRegion"    : 11\n cim:SubGeographicalRegion.Region
+"cim:SubLoadArea"           -u-> "cim:LoadArea"              : 12\n cim:SubLoadArea.LoadArea
+"cim:Substation"            -u-> "cim:SubGeographicalRegion" : 55\n cim:Substation.Region
+"cim:VoltageLevel"          -u-> "cim:Substation"            : 60\n cim:VoltageLevel.Substation
+"nc:SchedulingArea"         -d-> "nc:BiddingZone"            : 11\n nc:SchedulingArea.BiddingZone
+"nc:SchedulingArea"         -u-> "cim:ControlArea"           : 11\n nc:SchedulingArea.ControlArea
+@enduml
