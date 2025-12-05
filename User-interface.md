@@ -7,6 +7,7 @@
   * [Limitations](#limitations)
 * [REST API](#rest-api)
   * [POST /rest/chat/conversations](#post-restchatconversations)
+  * [GET /rest/chat/diagrams/{filename}](#get-restchatdiagramsfilename)
   * [POST /rest/chat/conversations/explain/](#post-restchatconversationsexplain)
   * [GET /rest/authentication/config](#get-restauthenticationconfig)
   * [Troubleshooting endpoints](#troubleshooting-endpoints)
@@ -322,6 +323,33 @@ Response Status Codes:
 * 400 \- Conversation not found  
 * 401 \- Unauthorized
 * 422 \- Validation Error
+
+## GET /rest/chat/diagrams/{filename}
+
+Serves the static diagrams.
+
+Request Headers:
+
+* X-Request-Id \- version 4 UUID, which can be used to correlate HTTP requests between clients, services and service dependencies; optional, if not provided, it will be automatically generated and returned as a response header  
+* Accept: "*/*"
+* Authorization: "Bearer <token\>"
+
+Response Headers:
+
+* X-Request-Id \- Same as the Request Header "X-Request-Id"; auto generated version 4 UUID, if the request didn't include it  
+* Cache-Control: "private, max-age=3600"
+* Content-Type: "*/*"
+* Content-Length
+* Last-Modified
+* Date
+* Etag
+* Accept-Ranges
+
+Response Status Codes:
+
+* 200 \- Successful Response  
+* 401 \- Unauthorized
+* 404 \- File Not Found
 
 ## POST /rest/chat/conversations/explain/
 
