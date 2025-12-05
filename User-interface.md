@@ -896,6 +896,21 @@ Response Body JSON Schema:
                                 "enabled"
                             ]
                         },
+                        "display_graphics": {
+                            "type": "object",
+                            "properties": {
+                                "enabled": {
+                                    "type": "boolean"
+                                },
+                                "sparql_query_template": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "enabled",
+                                "sparql_query_template"
+                            ]
+                        },
                         "autocomplete_search": {
                             "type": "object",
                             "properties": {
@@ -984,6 +999,7 @@ Response Body JSON Schema:
                     },
                     "required": [
                         "sparql_query",
+                        "display_graphics",
                         "autocomplete_search",
                         "sample_sparql_queries",
                         "retrieve_data_points",
