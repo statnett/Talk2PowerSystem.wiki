@@ -562,17 +562,6 @@ Sample Response Body:
         {
             "status": "OK",
             "severity": "HIGH",
-            "id": "http://talk2powersystem.no/talk2powersystem-api/cognite-healthcheck",
-            "name": "Cognite Health Check",
-            "type": "cognite",
-            "impact": "Chat bot won't be able to query Cognite or tools may not function as expected.",
-            "troubleshooting": "http://localhost:8000/__trouble#cognite-health-check-status-is-not-ok",
-            "description": "Checks if Cognite can be queried by listing the time series with limit of 1.",
-            "message": "Cognite can be queried."
-        },
-        {
-            "status": "OK",
-            "severity": "HIGH",
             "id": "http://talk2powersystem.no/talk2powersystem-api/graphdb-healthcheck",
             "name": "GraphDB Health Check",
             "type": "graphdb",
