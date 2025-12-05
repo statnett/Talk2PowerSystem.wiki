@@ -122,81 +122,147 @@ Response Body JSON Schema:
 
 ```json
 {
- "$schema": "http://json-schema.org/draft-04/schema#",
- "type": "object",
- "properties": {
-   "id": {
-     "type": "string"
-   },
-   "messages": {
-     "type": "array",
-     "items": [
-       {
-         "type": "object",
-         "properties": {
-           "id": {
-             "type": "string"
-           },
-           "message": {
-             "type": "string"
-           },
-           "usage": {
-             "type": "object",
-             "properties": {
-               "completionTokens": {
-                 "type": "integer"
-               },
-               "promptTokens": {
-                 "type": "integer"
-               },
-               "totalTokens": {
-                 "type": "integer"
-               }
-             },
-             "required": [
-               "completionTokens",
-               "promptTokens",
-               "totalTokens"
-             ]
-           }
-         },
-         "required": [
-           "id",
-           "message",
-           "usage"
-         ]
-       }
-     ]
-   },
-   "usage": {
-     "type": "object",
-     "properties": {
-       "completionTokens": {
-         "type": "integer"
-       },
-       "promptTokens": {
-         "type": "integer"
-       },
-       "totalTokens": {
-         "type": "integer"
-       }
-     },
-     "required": [
-       "completionTokens",
-       "promptTokens",
-       "totalTokens"
-     ]
-   }
- },
- "required": [
-   "id",
-   "messages",
-   "usage"
- ]
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "messages": {
+            "type": "array",
+            "items": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "string"
+                        },
+                        "message": {
+                            "type": "string"
+                        },
+                        "usage": {
+                            "type": "object",
+                            "properties": {
+                                "completionTokens": {
+                                    "type": "integer"
+                                },
+                                "promptTokens": {
+                                    "type": "integer"
+                                },
+                                "totalTokens": {
+                                    "type": "integer"
+                                }
+                            },
+                            "required": [
+                                "completionTokens",
+                                "promptTokens",
+                                "totalTokens"
+                            ]
+                        },
+                        "graphics": {
+                            "type": "array",
+                            "items": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "svg"
+                                                ]
+                                            },
+                                            "svg": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "type",
+                                            "svg"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "image"
+                                                ]
+                                            },
+                                            "url": {
+                                                "type": "string",
+                                                "format": "uri"
+                                            }
+                                        },
+                                        "required": [
+                                            "type",
+                                            "url"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "iframe"
+                                                ]
+                                            },
+                                            "url": {
+                                                "type": "string",
+                                                "format": "uri"
+                                            }
+                                        },
+                                        "required": [
+                                            "type",
+                                            "url"
+                                        ],
+                                        "additionalProperties": false
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "required": [
+                        "id",
+                        "message",
+                        "usage"
+                    ]
+                }
+            ]
+        },
+        "usage": {
+            "type": "object",
+            "properties": {
+                "completionTokens": {
+                    "type": "integer"
+                },
+                "promptTokens": {
+                    "type": "integer"
+                },
+                "totalTokens": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "completionTokens",
+                "promptTokens",
+                "totalTokens"
+            ]
+        }
+    },
+    "required": [
+        "id",
+        "messages",
+        "usage"
+    ]
 }
 ```
 
-Sample Response Body:
+Sample Response Body Without Graphics:
 
 ```json
 {
@@ -217,6 +283,36 @@ Sample Response Body:
         "promptTokens": 57322,
         "totalTokens": 57360
     }
+}
+```
+
+Sample Response Body Including Graphics:
+
+```json
+{
+  "id": "thread_ce5859f4-f4ca-4bf7-90a7-6fa534ff77fe",
+  "messages": [
+    {
+      "id": "lc_run--28ade889-f636-4d2c-8e48-ef298daf9f06-0",
+      "message": "Here is the diagram: Diagram of substation KRISTIANSAND — PowSyBl Single-Line-Diagram of substation KRISTIANSAND",
+      "usage": {
+        "completionTokens": 1171,
+        "promptTokens": 164831,
+        "totalTokens": 166002
+      },
+      "graphics": [
+        {
+          "type": "image",
+          "url": "http://localhost:8000/rest/chat/diagrams/PowSyBl-SLD-substation-KRISTIANSAND.svg"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "completionTokens": 1171,
+    "promptTokens": 164831,
+    "totalTokens": 166002
+  }
 }
 ```
 
