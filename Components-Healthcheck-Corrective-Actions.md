@@ -29,7 +29,7 @@ Currently we have some NGinx checks, and specific checks in the chatbot backend,
   (this together with RDFRank is used by the Identify Object tool, which resolves "string to thing", eg "Arendal" to the URN of that Substation power system resource)
 - RDFRank is enabled and up to date
 
-But these checks don't belong in the chatbot code because they couple it tightly to underlying components, and require the bot to have write access to the daabase. 
+But these checks don't belong in the chatbot code because they couple it tightly to underlying components. 
 
 Instead, we will select a monitoring framework (NGinx which is intended for simpler checks or Amazon CloudCheck),
 and will develop independent checks per component, and component dependencies to ensure "tiered availability"
