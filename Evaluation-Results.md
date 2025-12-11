@@ -202,29 +202,23 @@ Advantages of locally hosted models:
 
 A final thing to consider is how much infrastructure is required to run these models locally. The last column shows the number of 80GB GPUs required to run each of the models and varies from 1 GPU (for 8-bit precision small coder model) to 36 GPUs (for the largest QWEN3 model). These requirements are for simply running the models, fine-tuning them requires significantly more resources.
 
-| Model                                                            | Micro (Dev) | Macro (Dev) | GPU memory required (GB) |
-|------------------------------------------------------------------|-------------|-------------|---------------------|
-| GPT-oss 120B Reasoning High                                      | 0.22        | 0.26        | 8 * 80              |
-| GPT-oss 120B Reasoning Medium                                    | 0.23        | 0.27        | 8 * 80              |
-| GPT-oss 120B Reasoning Low                                       | 0.32        | 0.38        | 8 * 80              |
-| GPT-oss 20B Reasoning Low                                        | 0.26        | 0.21        | 2 * 80              |
-| Qwen3-Next-80B-A3B-Thinking                                      | 0.12        | 0.18        | 6 * 80              |
-| Qwen3-Next-80B-A3B-Instruct                                      | 0.59        | 0.60        | 6 * 80              |
-| Qwen3-Next-80B-A3B-Instruct Local Evaluation                     | 0.59        | 0.61        | 6 * 80              |
-| Qwen3-Next-80B-A3B-Instruct Local evaluation + n-shot tool       | 0.58        | 0.60        | 6 * 80              |
-| Qwen3-235B-A22B-Instruct-2507                                    | 0.61        | 0.65        | 16 * 80             |
-| Qwen3-235B-A22B-Instruct-2507-FP8 Local evaluation               | 0.64        | 0.67        | 8 * 80              |
-| Qwen3-235B-A22B-Instruct-2507-FP8 Local evaluation + n-shot tool | 0.32        | 0.38        | 8 * 80              |
-| Qwen3-Coder-30B-A3B-Instruct                                     | 0.53        | 0.55        | 2 * 80              |
-| Qwen3-Coder-30B-A3B-Instruct Local evaluation                    | **0.68**    | **0.72**    | 2 * 80              |
-| Qwen3-Coder-30B-A3B-Instruct Local evaluation + n-shot tool      | 0.57        | 0.58        | 2 * 80              |
-| Qwen3-Coder-30B-A3B-Instruct-FP8 Local evaluation                | 0.55        | 0.58        | 1 * 80              |
-| Qwen3-Coder-30B-A3B-Instruct-FP8 Local evaluation + n-shot tool  | 0.58        | 0.62        | 1 * 80              |
-| Qwen3-Coder-480B-A35B-Instruct                                   | 0.61        | 0.62        | 36 * 80             |
+| Model                                                      | Micro (Dev) | Macro (Dev) | GPU memory required (GB) |
+| :--------------------------------------------------------- | :---------- | :---------- | :----------------------- |
+| Qwen3-Next-80B-A3B-Thinking                                | 0.12        | 0.18        | 6 * 80                   |
+| Qwen3-Next-80B-A3B-Instruct                                | 0.60        | 0.60        | 6 * 80                   |
+| Qwen3-Next-80B-A3B-Instruct Local Evaluation               | 0.57        | 0.60        | 6 * 80                   |
+| Qwen3-Next-80B-A3B-Instruct Local evaluation + n-shot tool | 0.55        | 0.59        | 6 * 80                   |
+| Qwen3-235B-A22B-Instruct-2507                              | 0.61        | 0.65        | 16 * 80                  |
+| Qwen3-235B-A22B-Instruct-2507-FP8                          | **0.62**    | **0.66**    | 8 * 80                   |
+| Qwen3-235B-A22B-Instruct-2507-FP8 + n-shot tool            | 0.37        | 0.43        | 8 * 80                   |
+| Qwen3-30B-A3B-Instruct-2507                                | 0.39        | 0.42        | 2 * 80                   |
+| Qwen3-Coder-30B-A3B-Instruct                               | 0.53        | 0.55        | 2 * 80                   |
+| Qwen3-Coder-30B-A3B-Instruct-FP8                           | 0.46        | 0.47        | 1 * 80                   |
+| Qwen3-Coder-30B-A3B-Instruct-FP8 Local evaluation          | 0.56        | 0.57        | 2 * 80                   |
+| Qwen3-Coder-30B-A3B-Instruct-FP8 + n-shot tool             | 0.49        | 0.50        | 1 * 80                   |
+| Qwen3-Coder-480B-A35B-Instruct                             | 0.61        | 0.62        | 36 * 80                  |
 
-The evaluation focused on the gpt-oss and Qwen3 family of models. The former are the open source models released by OpenAI a few months ago. They come in two sizes (20B and 120B parameters), both significantly smaller than even the GPT-4o generation (>1T parameters). Unfortunately, tests with them indicate sub-optimal performance. The larger model running with low reasoning achieved the best results with a F1 Micro score of *0.32* on the dev set which falls well short of even GPT-4o with it's *0.41*. The model actually answers less than half as many questions as GPT-5 without the n-shot tool with it's F1 Micro of *0.66*.
-
-The Qwen3 generation is much more varied in size and purpose. After testing a selection, we have identified two candidates of interest. The mid-sized Qwen3-235B-A22B-Instruct-2507 and especially coding-focused Qwen3-Coder-30B-A3B-Instruct are the most promising. The best test result was obtained from running the coder model locally where it produced *0.68* F1 Micro over the dev set which is better than GPT-4.1 with the n-shot tool. While GPT-5 obtains *0.80* under the same circumstances, the difference is small enough that it might be overcome with adaptation of the agent. While the Coder model is great at SPARQL generation, the larger general model comes very close in performance and the expectation is it should be able to handle more varied and complex input from the user.
+The evaluation focuses on the Qwen3 family of models, which varies in size and purpose. After testing a selection, we have identified two candidates of interest. The mid-sized Qwen3-235B-A22B-Instruct-2507 and especially coding-focused Qwen3-Coder-30B-A3B-Instruct are the most promising. The best result was obtained from running the coder model locally where it produced *0.62* F1 Micro over the dev set.
 
 Surprisingly, providing Qwen3 models with the n-shot tool has proven underwhelming. It either makes minimal difference or in one case results in significant degradation of the results. These are preliminary results and we have yet to examine the cause. Theoretically, the input of the n-shot tool should be just as helpful to the Qwen models as it is for GPT ones so we need to examine what is causing this issue.
 
