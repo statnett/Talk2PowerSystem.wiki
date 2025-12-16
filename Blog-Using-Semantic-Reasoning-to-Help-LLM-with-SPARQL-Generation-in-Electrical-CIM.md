@@ -406,9 +406,48 @@ Id: psys_PropChain4
   ----------------
   x1 q  x5
 ```
+And we handle arity 3 in a similar way.
 
 ## CIM Rules ontology: Describing Inferred Properties
-It was also important to describe (document) the derived properties well, to allow the LLM to discover them and use them.
+It was also important to describe (document) the derived properties well:
+- To allow the LLM to discover them and use them.
+- To be able to generate a proper GraphQL schema (a topic for a page to be written in the future)
+
+The [cimr](https://github.com/statnett/Talk2PowerSystem/blob/main/data/cimr.ttl) CIM Rules ontology ("officially called" the CIM Inferred Extension Ontology) does that.
+
+It first declares a `EquipmentOrContainer` superclass to serve as domain and range of `hasPart, isPart`:
+```ttl
+cimr:EquipmentOrContainer a owl:Class;
+  rdfs:label "Equipment or Container";
+  rdfs:comment "Union (superclass) of Equipment and ConnectivityNodeContainer";
+  rdfs:subClassOf cim:PowerSystemResource;
+  rdfs:isDefinedBy cimr: .
+
+cim:Equipment                 rdfs:subClassOf cimr:EquipmentOrContainer.
+cim:ConnectivityNodeContainer rdfs:subClassOf cimr:EquipmentOrContainer.
+```
+Please note that we also remove the current parent of `Equipment` and `ConnectivityNodeContainer` 
+(which is `PowerSystemResource`) to avoid redundancy in the class hierarchy.
+
+Then it properly declares and describes each inferred relation, e.g.:
+```ttl
+cimr:hasPart a owl:ObjectProperty;
+  rdfs:label "has part";
+  rdfs:comment "Equipment or Container has part. Disjunction of the props listed in skos:example";
+  rdfs:domain cimr:EquipmentOrContainer;
+  rdfs:range  cimr:EquipmentOrContainer;
+  skos:example cim:EquipmentContainer.Equipments, cim:Substation.VoltageLevels, cim:VoltageLevel.Bays;
+  rdfs:isDefinedBy cimr: .
+```
+
+The implementation of inferencing is in the same ontology, e.g.:
+```ttl
+cimr:hasPart                      owl:inverseOf      cimr:isPart.
+cimr:hasPart                      rdfs:subPropertyOf cimr:hasPartTransitive.
+cim:EquipmentContainer.Equipments rdfs:subPropertyOf cimr:hasPart.
+cim:Substation.VoltageLevels      rdfs:subPropertyOf cimr:hasPart.
+cim:VoltageLevel.Bays             rdfs:subPropertyOf cimr:hasPart.
+```
 
 # Conclusion
 LLMs are widely used for Natural Language Querying (NLQ).
