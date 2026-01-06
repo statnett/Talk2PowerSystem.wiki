@@ -1,6 +1,7 @@
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
+- [Evaluation iteration #2.1 (M4, Jan 2026: GPT 5.2)](#evaluation-iteration-21-m4-jan-2026-gpt-52)
 - [Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5, GPT-oss, Qwen3)](#evaluation-iteration-2-m3-sep-2025-gpt-4o-41-5-gpt-oss-qwen3)
     - [Results](#results)
         - [Summary/Analysis](#summaryanalysis)
@@ -21,6 +22,15 @@
     - [Log of frustrating conversations](#log-of-frustrating-conversations)
 
 <!-- markdown-toc end -->
+
+# Evaluation iteration #2.1 (M4, Jan 2026: GPT 5.2)
+
+The KGQA dataset is the same as for the iteration #2. The ontology schema is changed, and also the tools (a new diagrams tool is added). The idea is to evaluate the chatbot with the n-shot tool with the latest GPT 5.2 model as we observed significantly slow responses with GPT 5 on cim.ontotext. Below are the evaluation results, which so far are the best in terms of steps score and execution time.
+
+| Split  | Micro     | Macro    | (Micro) Mean Tokens  | (Micro) Mean Time |
+|:--------|------------:|------------:|--------------------------------:|----------------------------:|
+| Dev   | 0.9316   |  0.9307  | 300770.1                        | 16.65                        | 
+| Test  | 0.8889   |  0.8960  | 301527.2                        | 16.83                         | 
 
 # Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5, GPT-oss, Qwen3)
 
