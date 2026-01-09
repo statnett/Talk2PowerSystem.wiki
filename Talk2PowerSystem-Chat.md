@@ -115,7 +115,7 @@ Retrieve at least 10 similar questions. You must replace in the given user quest
   For example, `<<<Substation|EquipmentContainer|ConnectivityNodeContainer|PowerSystemResource|IdentifiedObject>>>`
 - dates and numbers in the question must also be replaced with a placeholder, like <<<float>>>, <<<integer>>>, <<<date>>>, etc. …
 ```
-We hint the agent to add the class hierarchy, because sample questions for an object of class C are applicable for objects, which are instances of sub-classes of C as well.
+We hint the agent to add the class hierarchy, because sample questions for class C are applicable for its sub-classes as well.
 
 ##### Implementation
 
