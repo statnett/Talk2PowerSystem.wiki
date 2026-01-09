@@ -79,9 +79,49 @@ Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk
 
 #### Sample SPARQL queries (or N-Shot) tool
 
-We index all questions from all templates from the train and dev splits of the Q&A dataset into a vector store using [GraphDB Retrieval Connector plugin](https://graphdb.ontotext.com/documentation/11.0/retrieval-graphdb-connector.html).The parameters in the questions are replaced with placeholders. For example, `$ObjectIdentity(0, cim:SubGeographicalRegion)` is replaced with `<SubGeographicalRegion>` and `$ValueFilter(cim:GeneratingUnit, cim:GeneratingUnit.maxOperatingP, xsd:float)` - with `<float>`
+This tool is like a cheat sheet for the LLM agent and helps it to write SPARQL queries. In the future it can be extended to support other sample queries like ones to Cognite.
 
-Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/retrieval_query_tool.py
+Instead of providing a limited number of sample SPARQL queries in the agent prompt, given a specific user question at run time, the agent is able to fetch similar questions and their corresponding SPARQL queries from the Q&A dataset.
+
+##### Tool arguments and output
+
+* Arguments
+  * Query: A natural language question
+  * Limit: limit the results, defaults to 5
+  * Score: filter the results by similarity score, defaults to 0
+* Tool output: Pairs of similar questions and their corresponding SPARQL queries from the Q&A dataset
+
+###### Parametrization
+
+* Question: “Which linear shunt compensators in HALDEN have a susceptance per section value of -0.0055238095?”
+* Same question with different “parameters”: “Which linear shunt compensators in SYLLING have a susceptance per section value of -2.8345E-06?”
+* Parametrized question: “Which linear shunt compensators in <<<0, cim:Substation>>> have a susceptance per section value of <<<float>>>?”
+
+##### Tool arguments*
+
+* Arguments
+  * Query: A **parametrized** question
+  * Limit: limit the results, defaults to 5
+  * Score: filter the results by similarity score, defaults to 0
+* Tool output: Pairs of similar **parametrized** questions and their corresponding SPARQL queries from the Q&A dataset
+
+##### Implementation
+
+The templates from the Q&A dataset are split into train, dev and test. 
+The paraphrases of the templates from the train and dev splits are serialized as RDF in the graph using [this code]( https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/qa_dataset/qa_dataset2rdf.py). Sample RDF can be found [here](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_2/qa_dataset.ttl). The ontology schema is [here](https://github.com/statnett/Talk2PowerSystem/blob/main/qa-dataset-ontology-schema/ontology.trig). We index the paraphrases into a vector store ([Weaviate](https://weaviate.io/)) using [GraphDB Retrieval Connector plugin](https://graphdb.ontotext.com/documentation/11.2/retrieval-graphdb-connector.html). [ChatGPT Retrieval Plugin](https://github.com/openai/chatgpt-retrieval-plugin) is deprecated, but Graphwise has custom implementation supporting open-source LLMs for the embeddings.
+The source code of the tool is [here](https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/retrieval_query_tool.py), example configuration is given [here](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/config/dev%2Bretrieval.yaml#L25).
+
+At runtime the agent is responsible for parameterizing the users’ questions. This is part of the prompt:
+```
+… 4. Retrieve sample SPARQL queries:
+ Given a specific user question you must always use the `sample_sparql_queries` tool, which will return similar questions and their corresponding SPARQL queries, which you must use for guidance.
+Retrieve at least 10 similar questions. You must replace in the given user question:
+- the identified named entities form the previous step with their corresponding classes without the prefix.
+  Since an entity can belong to multiple classes, you must replace it with all of its classes from the hierarchy without the prefixes, separated with | and wrapped in brackets <<<>>>.
+  For example, `<<<Substation|EquipmentContainer|ConnectivityNodeContainer|PowerSystemResource|IdentifiedObject>>>`
+- dates and numbers in the question must also be replaced with a placeholder, like <<<float>>>, <<<integer>>>, <<<date>>>, etc. …
+```
+We hint the agent to add the class hierarchy, because sample questions for an object of class C are applicable for objects, which are instances of sub-classes of C as well.
 
 #### Retrieve time series tool
 
