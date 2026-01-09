@@ -123,6 +123,10 @@ The templates from the Q&A dataset are split into train, dev and test.
 The paraphrases of the templates from the train and dev splits are serialized as RDF using [this code]( https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/qa_dataset/qa_dataset2rdf.py). Sample RDF can be found [here](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_2/qa_dataset.ttl). The RDF is loaded into a dedicated GraphDB repository (qa_dataset). The ontology schema is [here](https://github.com/statnett/Talk2PowerSystem/blob/main/qa-dataset-ontology-schema/ontology.trig). We index the paraphrases into a vector store ([Weaviate](https://weaviate.io/)) using [GraphDB Retrieval Connector plugin](https://graphdb.ontotext.com/documentation/11.2/retrieval-graphdb-connector.html) with [this connector configuration](https://github.com/statnett/Talk2PowerSystem/blob/main/qa-dataset-ontology-schema/connector.rq). [ChatGPT Retrieval Plugin](https://github.com/openai/chatgpt-retrieval-plugin) is deprecated, but Graphwise has custom implementation supporting open-source LLMs for the embeddings.
 The source code of the tool is [here](https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/retrieval_query_tool.py), example configuration is given [here](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/config/dev%2Bretrieval.yaml#L25).
 
+##### Evaluation results and error analysis
+
+One should refer to the [Evaluation Results Wiki Page](https://github.com/statnett/Talk2PowerSystem/wiki/Evaluation-Results). Detailed error analysis for the second iteration are in [this issue](https://github.com/statnett/Talk2PowerSystem_PM/issues/228).
+
 #### Retrieve time series tool
 
 The time series can be filtered using the `mrid` argument. The value can be a single mrid or a list of multiple mrids. The time series can also be limited using the `limit` parameter with default value of `25`. Limit of `-1` means to return all time series.
