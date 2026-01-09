@@ -95,7 +95,7 @@ Instead of providing a limited number of sample SPARQL queries in the agent prom
 
 * Question: “Which linear shunt compensators in HALDEN have a susceptance per section value of -0.0055238095?”
 * Same question with different “parameters”: “Which linear shunt compensators in SYLLING have a susceptance per section value of -2.8345E-06?”
-* Parametrized question: “Which linear shunt compensators in <<<0, cim:Substation>>> have a susceptance per section value of <<<float>>>?”
+* Parametrized question: “Which linear shunt compensators in <<<0, cim:Substation\>>> have a susceptance per section value of <<<float\>>>?”
 
 ##### Tool arguments*
 
