@@ -73,7 +73,9 @@ Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/
 
 #### Display Graphics tool
 
-The tool returns [content and artifact](https://reference.langchain.com/python/langchain/tools/#langchain.tools.BaseTool.response_format). The content is the name and the description of the diagram, if it exists. In case the diagram doesn't exist, the content is "No diagram". The artifact describes the diagram to be rendered.
+Currently, the chatbot can display [the static pre-generated PowSyBl electrical diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Electrical-Diagrams) and [embedded GraphDB Visual Graph diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Visual-Graph).
+
+The tool returns [content and artifact](https://reference.langchain.com/python/langchain/tools/#langchain.tools.BaseTool.response_format). The content describes the diagram using text, which includes the diagram name and optionally the description, the diagram kind and the node IRI (in case of saved GraphDB configurations). The artifact describes the diagram to be rendered including the link to it. If the diagram format is different from the known ones ("image/svg+xml" for PowSyBl and "text/html" for Visual Graph), the content is "Found a diagram with unknown format {format}. Can't render it!" and the artifact is None. In case the diagram doesn't exist, the content is "No diagram found" and the artifact is None.
 
 Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/graphics_tool.py
 
