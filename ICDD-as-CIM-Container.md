@@ -1,5 +1,20 @@
 # ICDD as CIM Container
 
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [ICDD as CIM Container](#icdd-as-cim-container)
+    - [Intro](#intro)
+    - [Office Open XML](#office-open-xml)
+    - [ICDD](#icdd)
+        - [ICDD Illustrations](#icdd-illustrations)
+        - [ICDD Purpose](#icdd-purpose)
+        - [ICDD Bibliography](#icdd-bibliography)
+    - [To Research](#to-research)
+
+<!-- markdown-toc end -->
+
+
 Related issues (the date reflects when posted, not when last updated):
 - 2023-01-25: https://github.com/3lbits/CIM4NoUtility/issues/280 Contain and compress dataset using `.cimx`
 - 2024-11-22: https://github.com/Sveino/Spec4CIM-KG/issues/23 Use ISO 21597 (ICDD) for "Container"
@@ -50,11 +65,11 @@ Information Container for Linked Document Delivery (ICDD) is standard ISO 21597.
 
 Basic illustration:
 
-<img width="617" alt="Screenshot 2025-05-09 at 08 57 36" src="https://github.com/user-attachments/assets/9de99c01-3eca-4ef9-81ec-6a919bf2dbb2" />
+![](img/ICDD-basic.png)
 
 A great illustration from the paper [Using ICDD Containers for documentation data archives](https://chnt.at/wp-content/uploads/2022/09/ID091_GOEBELS.pdf): Semi-automated creation of linked documentation data archives using an Information Container for linked Document Delivery
 
-<img width="1828" height="904" alt="image" src="https://github.com/user-attachments/assets/25498622-e833-4a43-bfa4-91b9e99595ca" />
+![](img/ICDD-advanced.png)
 
 ### ICDD Purpose
 
@@ -72,7 +87,7 @@ Note: this standard may also be relevant: CEN/CENELEC EN 17632 BIM - Semantic Mo
 A search for "ICDD" in [Semantic_BIM zotero library](https://www.zotero.org/groups/3007408/semantic_bim/library) 
 finds these (green means we have the paper):
 
-<img width="997" alt="Screenshot 2025-05-09 at 10 13 26" src="https://github.com/user-attachments/assets/e8242214-f495-41eb-956f-8ae4a474e78a" />
+<img  src="https://github.com/user-attachments/assets/e8242214-f495-41eb-956f-8ae4a474e78a" />
 
 * Search for "ISO 21597" finds these
 
