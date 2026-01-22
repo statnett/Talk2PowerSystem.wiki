@@ -46,13 +46,17 @@ Information Container for Linked Document Delivery (ICDD) is standard ISO 21597.
   - Links between files are supported, as well as between file parts (eg a material sheet linked to a particular building component through its IFC GUID)
 - Although it primarily targets RDF tooling, there are also XSD schemas and XSLT transformations for XML tooling
 
+### ICDD Illustrations
+
 Basic illustration:
 
 <img width="617" alt="Screenshot 2025-05-09 at 08 57 36" src="https://github.com/user-attachments/assets/9de99c01-3eca-4ef9-81ec-6a919bf2dbb2" />
 
 A great illustration from the paper [Using ICDD Containers for documentation data archives](https://chnt.at/wp-content/uploads/2022/09/ID091_GOEBELS.pdf): Semi-automated creation of linked documentation data archives using an Information Container for linked Document Delivery
 
-<img width="617" alt="Screenshot 2025-05-09 at 08 57 36" src="https://github.com/user-attachments/assets/9de99c01-3eca-4ef9-81ec-6a919bf2dbb2" />
+<img width="1828" height="904" alt="image" src="https://github.com/user-attachments/assets/25498622-e833-4a43-bfa4-91b9e99595ca" />
+
+### ICDD Purpose
 
 Originally it was designed for the AECO industry. In AECO, you need to exchange complex files: BIM (IFC) but also BOM sheets, PDFs, etc.
 ICDD:
