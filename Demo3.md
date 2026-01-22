@@ -1,21 +1,24 @@
-﻿(Imported from https://github.com/statnett/Talk2PowerSystem_PM/issues/98)
+(Imported from https://github.com/statnett/Talk2PowerSystem_PM/issues/98)
 
 
 # Q3.1 List Resources with Details
 > As a Power System Engineer I regularly need to search for a specific component (e.g by aliasName) that returns a list of possible matches, ordered by relevance. The list must be associated with additional information (aliasName, rated capacity, geographic location etc.) that helps me fetch the right component. I will use its ID (aliasName, MRID) in subsequent analysis work.
 
-This is similar to Q2.2 List by Type but more elaborate
+- This is similar to Q2.2 List by Type but more elaborate
+- There is only 1 object with `aliasName`: a fictitious `Manufacturer` "Reuters Borg Elektro" with `aliasName` "RBE"
+- The Q&A dataset includes selection of objects by a variety of electrical criteria (e.g. rated voltage), so we consider it covered
 
 # Q3.2 Show Resource Details
 > As a Power System Engineer I would like to provide a name or mrid of a component and request the associated properties of this specific component as part of a bigger analysis. Typical properties are electrical, component status historic/active/planned, ownership
 
-This starts with "Identify object" followed by a smarter "DESCRIBE" (show only the attributes, and enum values, and perhaps some key relations?)
+- This starts with "Identify object"
+- Followed by a smarter "DESCRIBE" (show only the attributes, and enum values, and perhaps some key relations?)
+- The bot can synthesize a pretty good response from DESCRIBE, so we consider it covered
 
-
-
-# Q3. TODO
+# Q3.3 Timeseries
 > As a Power System Engineer I would like to request the analogue and digital measurements that are associated with a specific component (identified by its name or unique ID and preferably also a filter on associated properties) so that I later can request the datapoints of the associated timeseries.
 
+See [Demo7-Timeseries](Demo7-Timeseries).
 
 # Q3. TODO
 > As a Power System Engineer I would like to be able to refer to an existing area (e.g. bidding zone) or define an area so that I can do further analysis on this specific area in subsequent steps
