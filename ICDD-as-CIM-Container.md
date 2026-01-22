@@ -1,16 +1,13 @@
-# ICDD as CIM Container
-
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
-- [ICDD as CIM Container](#icdd-as-cim-container)
-    - [Intro](#intro)
-    - [Office Open XML](#office-open-xml)
-    - [ICDD](#icdd)
-        - [ICDD Illustrations](#icdd-illustrations)
-        - [ICDD Purpose](#icdd-purpose)
-        - [ICDD Bibliography](#icdd-bibliography)
-    - [To Research](#to-research)
+- [Intro](#intro)
+- [Office Open XML](#office-open-xml)
+- [ICDD](#icdd)
+    - [ICDD Illustrations](#icdd-illustrations)
+    - [ICDD Purpose](#icdd-purpose)
+    - [ICDD Bibliography](#icdd-bibliography)
+- [To Research](#to-research)
 
 <!-- markdown-toc end -->
 
