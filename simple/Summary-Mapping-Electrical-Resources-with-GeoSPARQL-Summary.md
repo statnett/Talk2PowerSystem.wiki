@@ -6,7 +6,7 @@ author: Nikola Tulechki
 
 # Mapping Electrical Resources with GeoSPARQL
 
-![Mapping Electrical Resources with GeoSPARQL](img/geosparql-summary-illustration.png)
+![Mapping Electrical Resources with GeoSPARQL](simple/img/geosparql-summary-illustration.png)
 
 *This is a condensed summary of our technical deep dive. For the full implementation details, queries, and code examples, please read the [original article](Blog-Mapping%20Electrical-Resources-with-GeoSPARQL.md).*
 

@@ -14,7 +14,7 @@ A raw SPARQL query for this traversal involves multiple unions, transitive closu
 
 To address this, we implemented standard OWL2 RL rules to introduce "shortcut" relations that simplify the graph structure for the LLM without altering the underlying data model.
 
-![Semantic Reasoning Simplification](img/semantic-reasoning-simplification.png)
+![Semantic Reasoning Simplification](./simple/img/semantic-reasoning-simplification.png)
 
 We defined a new namespace `cimr:` (CIM Rules) and added the following inferences:
 1.  **Union Properties:** `cimr:hasPart` aggregates various containment relations (e.g., `EquipmentContainer.Equipments`, `Substation.VoltageLevels`).

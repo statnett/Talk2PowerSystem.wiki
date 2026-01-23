@@ -1,6 +1,6 @@
 # Simplifying Ontologies for LLMs: Lessons from the Field
 
-![Ontology Simplification Header](./img/ontology-simplification-gemini.png)
+![Ontology Simplification Header](./simple/img/ontology-simplification-gemini.png)
 
 *Date: 2026-01-20*  
 *Based on the detailed technical article by Vladimir Alexiev*
