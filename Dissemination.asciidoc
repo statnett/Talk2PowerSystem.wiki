@@ -113,7 +113,7 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 // https://github.com/statnett/Talk2PowerSystem_pm/issues/145
 
 === Feb 2026
-* Demoed the chatbot to maybe 100 defence tech type people on [NATO Innovation Continuum](https://www.act.nato.int/activities/innovation-continuum/) Spark event ay GATE (Sofia). Generated organic interest because chatbot is on critical infrastructure and because of the complexity of the underlying data. 
+* Demoed the chatbot to maybe 100 defence tech type people on https://www.act.nato.int/activities/innovation-continuum/[NATO Innovation Continuum] Spark event at GATE (Sofia). Generated organic interest because chatbot is on critical infrastructure and because of the complexity of the underlying data. 
 
 === TODO
 * TODO Post more blogs from the series on GraphDB TTYG by Graphwise partners
