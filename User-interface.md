@@ -24,8 +24,9 @@
 ## Functional
 
 1. Users can ask questions and get responses from the chat bot. Consecutive questions can be asked meaning the chat bot has [memory](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#history-vs-memory).
-2. List of sample questions in the front end - Users are provided with sample questions for the chat bot
-3. Support these buttons (explained left to right):
+2. The chatbot is able to render pre-generated PowSyBl diagrams in svg format and GraphDB Vizual Graph diagrams. Users are able to click on the diagrams elements and interact with them.
+3. List of sample questions in the front end - Users are provided with sample questions for the chat bot
+4. Support these buttons (explained left to right):
 <img width="659" height="74" alt="unnamed" src="https://github.com/user-attachments/assets/0cb4f6cb-18f9-467e-8fe1-ebea16d12166" />
 
   * Re-send a question - sends the last user question to the chat bot again
@@ -34,7 +35,7 @@
   * Explain - show the SPARQL query, and any other tools with their arguments that were used
   * Open the SPARQL query in GraphDB Workbench editor
   * Copy query to clipboard
-4. Users can view components information data in the UI like versions of ontologies and datasets loaded in GraphDB, the chat bot agent instructions and available tools, etc.
+5. Users can view components information data in the UI like versions of ontologies and datasets loaded in GraphDB, the chat bot agent instructions and available tools, etc.
 
 ## Non-Functional
 
