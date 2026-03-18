@@ -37,6 +37,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Experiments]]
 ** [[Code Generation]]
 ** [[SOTA on Local LLMs]]
+** [[Fine‐Tuning Experiments]]
 * [[BIM-CIM]]: BIM-CIM integration about Substation data
 ** [[RSE IFC CIM Work]]
 ** [[ICDD as CIM Container]]
