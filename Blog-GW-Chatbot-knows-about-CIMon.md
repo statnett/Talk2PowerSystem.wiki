@@ -6,5 +6,5 @@
 
 ![Operational Workflow](img/matha-workflow.png)
 
-Besides in depth knowledge about the inner workings of CIMon, Matha can provide users with a lot more information about data and electricity. 
+Besides in-depth knowledge about the inner workings of CIMon, Martha can provide users with a lot more information about data and electricity. 
 Click [here](https://graphwise.ai/ask-marta/?rid=req_o9s2gky8o) to find out!
