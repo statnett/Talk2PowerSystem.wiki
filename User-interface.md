@@ -451,6 +451,7 @@ Request Body JSON Schema
       "type": "string"
     }
   },
+  "additionalProperties": false,
   "required": [
     "conversationId",
     "messageId"
@@ -462,8 +463,8 @@ Sample Request Body
 
 ```json
 {
-    "conversationId": "thread_x8PTAw42sC3Mzl7vr6JP8ZMa",
-    "messageId": "msg_sObdXPBa0RBtvwl2BR6hUVd9"
+  "conversationId": "thread_x8PTAw42sC3Mzl7vr6JP8ZMa",
+  "messageId": "msg_sObdXPBa0RBtvwl2BR6hUVd9"
 }
 ```
 
@@ -471,65 +472,65 @@ Response Body JSON Schema
 
 ```json
 {
-    "$schema": "http://json-schema.org/draft-04/schema#",
-    "type": "object",
-    "properties": {
-        "conversationId": {
-            "type": "string"
-        },
-        "messageId": {
-            "type": "string"
-        },
-        "queryMethods": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "name": {
-                        "type": "string"
-                    },
-                    "args": {
-                        "type": "object"
-                    },
-                    "query": {
-                        "type": "string",
-                        "description": "Present only if the queryType is present."
-                    },
-                    "queryType": {
-                        "enum": [
-                            "sparql"
-                        ]
-                    },
-                    "graphdbRepositoryId": {
-                        "type": "string",
-                        "description": "Present for query methods, which execute queries against GraphDB."
-                    },
-                    "errorOutput": {
-                        "type": "string"
-                    },
-                    "advanced": {
-                        "type": "boolean",
-                        "description": "Advanced tools or tools calls resulted in errors by default are not visible in the UI unless requested by the user."
-                    },
-                    "hideArgs": {
-                        "type": "boolean",
-                        "description": "Indicates that by default the tool call arguments should not be visible in the UI unless requested by the user."
-                    }
-                },
-                "additionalProperties": false,
-                "required": [
-                    "name",
-                    "args"
-                ]
-            }
-        }
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "conversationId": {
+      "type": "string"
     },
-    "additionalProperties": false,
-    "required": [
-        "conversationId",
-        "messageId",
-        "queryMethods"
-    ]
+    "messageId": {
+      "type": "string"
+    },
+    "queryMethods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "args": {
+            "type": "object"
+          },
+          "query": {
+            "type": "string",
+            "description": "Present only if the queryType is present."
+          },
+          "queryType": {
+            "enum": [
+              "sparql"
+            ]
+          },
+          "graphdbRepositoryId": {
+            "type": "string",
+            "description": "Present for query methods, which execute queries against GraphDB."
+          },
+          "errorOutput": {
+            "type": "string"
+          },
+          "advanced": {
+            "type": "boolean",
+            "description": "Advanced tools or tools calls resulted in errors by default are not visible in the UI unless requested by the user."
+          },
+          "hideArgs": {
+            "type": "boolean",
+            "description": "Indicates that by default the tool call arguments should not be visible in the UI unless requested by the user."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "args"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "conversationId",
+    "messageId",
+    "queryMethods"
+  ]
 }
 ```
 
@@ -537,54 +538,54 @@ Sample Response Body
 
 ```json
 {
-    "conversationId": "thread_x8PTAw42sC3Mzl7vr6JP8ZMa",
-    "messageId": "msg_sObdXPBa0RBtvwl2BR6hUVd9",
-    "queryMethods": [
-        {
-            "name": "autocomplete_search",
-            "args": {
-                "query": "OSLO",
-                "result_class": "cim:Substation"
-            },
-            "query": "\nPREFIX sesame: <http://www.openrdf.org/schema/sesame#>\nPREFIX rank: <http://www.ontotext.com/owlim/RDFRank#>\nPREFIX auto: <http://www.ontotext.com/plugins/autocomplete#>\nSELECT ?iri ?name ?class ?rank {\n    ?iri auto:query \"OSLO\" ;\n        <https://cim.ucaiug.io/ns#IdentifiedObject.name> | <https://cim.ucaiug.io/ns#IdentifiedObject.aliasName> | <https://cim.ucaiug.io/ns#CoordinateSystem.crsUrn> ?name ;\n        a cim:Substation ;\n        sesame:directType ?class;\n        rank:hasRDFRank5 ?rank.\n}\nORDER BY DESC(?rank)\nLIMIT 10",
-            "queryType": "sparql",
-            "graphdbRepositoryId": "cim",
-            "advanced": true,
-            "hideArgs": true
-        },
-        {
-            "name": "sparql_query",
-            "args": {
-                "query": "SELECT ?class WHERE { <urn:uri:1234> a ?class }"
-            },
-            "query": "SELECT ?class WHERE { <urn:uri:1234> a ?class }",
-            "queryType": "sparql",
-            "errorOutput": "Error: ValueError('The following IRIs are not used in the data stored in GraphDB: <urn:uri:1234>') Please fix your mistakes.",
-            "graphdbRepositoryId": "cim",
-            "advanced": true
-        },
-        {
-            "name": "sparql_query",
-            "args": {
-                "query": "\nSELECT ?transformer ?name WHERE {\n  ?transformer a cim:PowerTransformer .\n  ?transformer cim:Equipment.EquipmentContainer <urn:uuid:f176963c-9aeb-11e5-91da-b8763fd99c5f> .\n  OPTIONAL { ?transformer cim:IdentifiedObject.name ?name }\n} ORDER BY ?name"
-            },
-            "query": "\nPREFIX cim: <https://cim.ucaiug.io/ns#>\nSELECT ?transformer ?name WHERE {\n  ?transformer a cim:PowerTransformer .\n  ?transformer cim:Equipment.EquipmentContainer <urn:uuid:f176963c-9aeb-11e5-91da-b8763fd99c5f> .\n  OPTIONAL { ?transformer cim:IdentifiedObject.name ?name }\n} ORDER BY ?name",
-            "queryType": "sparql",
-            "graphdbRepositoryId": "cim",
-            "hideArgs": true
-        },
-        {
-            "name": "retrieve_data_points",
-            "args": {
-                "external_id": "9bb00faf-0f2f-831a-e040-1e828c94e833_estimated_value",
-                "aggregates": [
-                    "average",
-                    "count"
-                ],
-                "granularity": "2days"
-            }
-        }
-    ]
+  "conversationId": "thread_x8PTAw42sC3Mzl7vr6JP8ZMa",
+  "messageId": "msg_sObdXPBa0RBtvwl2BR6hUVd9",
+  "queryMethods": [
+    {
+      "name": "autocomplete_search",
+      "args": {
+        "query": "OSLO",
+        "result_class": "cim:Substation"
+      },
+      "query": "\nPREFIX sesame: <http://www.openrdf.org/schema/sesame#>\nPREFIX rank: <http://www.ontotext.com/owlim/RDFRank#>\nPREFIX auto: <http://www.ontotext.com/plugins/autocomplete#>\nSELECT ?iri ?name ?class ?rank {\n    ?iri auto:query \"OSLO\" ;\n        <https://cim.ucaiug.io/ns#IdentifiedObject.name> | <https://cim.ucaiug.io/ns#IdentifiedObject.aliasName> | <https://cim.ucaiug.io/ns#CoordinateSystem.crsUrn> ?name ;\n        a cim:Substation ;\n        sesame:directType ?class;\n        rank:hasRDFRank5 ?rank.\n}\nORDER BY DESC(?rank)\nLIMIT 10",
+      "queryType": "sparql",
+      "graphdbRepositoryId": "cim",
+      "advanced": true,
+      "hideArgs": true
+    },
+    {
+      "name": "sparql_query",
+      "args": {
+        "query": "SELECT ?class WHERE { <urn:uri:1234> a ?class }"
+      },
+      "query": "SELECT ?class WHERE { <urn:uri:1234> a ?class }",
+      "queryType": "sparql",
+      "errorOutput": "Error: ValueError('The following IRIs are not used in the data stored in GraphDB: <urn:uri:1234>') Please fix your mistakes.",
+      "graphdbRepositoryId": "cim",
+      "advanced": true
+    },
+    {
+      "name": "sparql_query",
+      "args": {
+        "query": "\nSELECT ?transformer ?name WHERE {\n  ?transformer a cim:PowerTransformer .\n  ?transformer cim:Equipment.EquipmentContainer <urn:uuid:f176963c-9aeb-11e5-91da-b8763fd99c5f> .\n  OPTIONAL { ?transformer cim:IdentifiedObject.name ?name }\n} ORDER BY ?name"
+      },
+      "query": "\nPREFIX cim: <https://cim.ucaiug.io/ns#>\nSELECT ?transformer ?name WHERE {\n  ?transformer a cim:PowerTransformer .\n  ?transformer cim:Equipment.EquipmentContainer <urn:uuid:f176963c-9aeb-11e5-91da-b8763fd99c5f> .\n  OPTIONAL { ?transformer cim:IdentifiedObject.name ?name }\n} ORDER BY ?name",
+      "queryType": "sparql",
+      "graphdbRepositoryId": "cim",
+      "hideArgs": true
+    },
+    {
+      "name": "retrieve_data_points",
+      "args": {
+        "external_id": "9bb00faf-0f2f-831a-e040-1e828c94e833_estimated_value",
+        "aggregates": [
+          "average",
+          "count"
+        ],
+        "granularity": "2days"
+      }
+    }
+  ]
 }
 ```
 
