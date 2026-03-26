@@ -23,25 +23,25 @@
 
 ## Functional
 
-1. Users can ask questions and get responses from the chat bot. Consecutive questions can be asked meaning the chat bot has [memory](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#history-vs-memory).
+1. Users can ask questions and get responses from the chatbot. Consecutive questions can be asked meaning the chatbot has [memory](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#history-vs-memory).
 2. The chatbot is able to render pre-generated [PowSyBl](https://www.powsybl.org/) diagrams in svg format and [GraphDB Visual Graph](https://graphdb.ontotext.com/documentation/11.3/visualize-and-explore.html#create-your-own-visual-graph) diagrams. Users are able to click on the diagrams elements and interact with them.
-3. List of sample questions in the UI - Users are provided with sample questions, grouped in categories, for the chat bot.
+3. List of sample questions in the UI - Users are provided with sample questions, grouped in categories, for the chatbot.
 4. Support these buttons (explained left to right):
 <img width="123" height="48" alt="image" src="https://github.com/user-attachments/assets/e590243e-3040-49e5-9f7f-c18703eddbf7" />
 <img width="1293" height="48" alt="image" src="https://github.com/user-attachments/assets/6fc38b49-9f04-4a4b-b197-046a1f866020" />
 
-  * Regenerate - sends the last user question to the chat bot again
-  * Copy answer - copies the chat bot answer to the clipboard
+  * Regenerate - sends the last user question to the chatbot again
+  * Copy answer - copies the chatbot answer to the clipboard
   * Tokens usage - shows the number of consumed tokens
   * Explain response - shows the tools that were used with their arguments. Some tools (Autocomplete search tool, S-Shot tool, Display graphics tool, Now tool) are considered advanced and by default are not visible to the users. Tool calls resulted in some error are also not visible by default. The advanced tools invocations along with the errors can be visualized upon clicking the "Show more" button. For tools, which execute SPARQL queries, the original arguments are also hidden by default, and are visualized upon clicking the same button. 
   * Open in SPARQL editor - opens the SPARQL query in GraphDB Workbench editor
   * Copy SPARQL query - copies the SPARQL query to the clipboard
-5. Users can view components information data in the UI like versions of ontologies and datasets loaded in GraphDB, the chat bot agent instructions and available tools, etc.
-6. Support team can monitor the system overall health.
+5. Users can view components information data in the UI like versions of ontologies and datasets loaded in GraphDB, the chatbot agent instructions and available tools, etc.
+6. The support team can monitor the system's overall health.
 
 ## Non-Functional
 
-1. The chat bot can be secured using [OpenID](https://en.wikipedia.org/wiki/OpenID).
+1. The chatbot can be secured using [OpenID](https://en.wikipedia.org/wiki/OpenID).
 2. Inactive conversations for a configurable time period (by default 1 hour) are evicted from the memory.
 
 ## Sample conversation view
@@ -1702,8 +1702,8 @@ Response Status Codes:
 
 - The application is implemented in [Python](https://www.python.org/) and [FastAPI](https://fastapi.tiangolo.com/). It's served with the [uvicorn](https://www.uvicorn.org/) server.
 - The application is released as [Docker](https://www.docker.com/) image and it has [Helm](https://helm.sh/) chart for easier deployment on [Kubernetes](https://kubernetes.io/) environments.
-- The chat bot memory is persisted in [Redis](https://redis.io/).
-- The chat bot requires read access to GraphDB.
+- The chatbot memory is persisted in [Redis](https://redis.io/).
+- The chatbot requires read access to GraphDB.
 - The source code repository is [Talk2PowerSystem_LLM](https://github.com/statnett/Talk2PowerSystem_LLM).
 
 # Web Application
