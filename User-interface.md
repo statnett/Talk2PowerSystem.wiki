@@ -884,295 +884,311 @@ Response Body JSON Schema:
 
 ```json
 {
-    "$schema": "http://json-schema.org/draft-04/schema#",
-    "type": "object",
-    "properties": {
-        "ontologies": {
-            "type": "array",
-            "items": [
-                {
-                    "type": "object",
-                    "properties": {
-                        "name": {
-                            "type": "string"
-                        },
-                        "uri": {
-                            "type": "string"
-                        },
-                        "version": {
-                            "type": "string"
-                        },
-                        "date": {
-                            "type": "string"
-                        }
-                    },
-                    "required": [
-                        "uri"
-                    ]
-                }
-            ]
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "ontologies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
         },
-        "datasets": {
-            "type": "array",
-            "items": [
-                {
-                    "type": "object",
-                    "properties": {
-                        "name": {
-                            "type": "string"
-                        },
-                        "uri": {
-                            "type": "string"
-                        },
-                        "date": {
-                            "type": "string"
-                        }
-                    },
-                    "required": [
-                        "uri"
-                    ]
-                }
-            ]
-        },
-        "graphdb": {
-            "type": "object",
-            "properties": {
-                "baseUrl": {
-                    "type": "string"
-                },
-                "repository": {
-                    "type": "string"
-                },
-                "version": {
-                    "type": "string"
-                },
-                "numberOfExplicitTriples": {
-                    "type": "integer"
-                },
-                "numberOfTriples": {
-                    "type": "integer"
-                },
-                "autocompleteIndexStatus": {
-                    "type": "string"
-                },
-                "rdfRankStatus": {
-                    "type": "string"
-                }
-            },
-            "required": [
-                "baseUrl",
-                "repository",
-                "version",
-                "numberOfExplicitTriples",
-                "numberOfTriples",
-                "autocompleteIndexStatus",
-                "rdfRankStatus"
-            ]
-        },
-        "agent": {
-            "type": "object",
-            "properties": {
-                "assistantInstructions": {
-                    "type": "string"
-                },
-                "llm": {
-                    "type": "object",
-                    "properties": {
-                        "type": {
-                            "type": "string"
-                        },
-                        "model": {
-                            "type": "string"
-                        },
-                        "temperature": {
-                            "type": "number"
-                        },
-                        "seed": {
-                            "type": "integer"
-                        }
-                    },
-                    "required": [
-                        "type",
-                        "model",
-                        "temperature",
-                        "seed"
-                    ]
-                },
-                "tools": {
-                    "type": "object",
-                    "properties": {
-                        "sparql_query": {
-                            "type": "object",
-                            "properties": {
-                                "enabled": {
-                                    "type": "boolean"
-                                }
-                            },
-                            "required": [
-                                "enabled"
-                            ]
-                        },
-                        "display_graphics": {
-                            "type": "object",
-                            "properties": {
-                                "enabled": {
-                                    "type": "boolean"
-                                },
-                                "sparql_query_template": {
-                                    "type": "string"
-                                }
-                            },
-                            "required": [
-                                "enabled",
-                                "sparql_query_template"
-                            ]
-                        },
-                        "autocomplete_search": {
-                            "type": "object",
-                            "properties": {
-                                "enabled": {
-                                    "type": "boolean"
-                                },
-                                "property_path": {
-                                    "type": "string"
-                                },
-                                "sparql_query_template": {
-                                    "type": "string"
-                                }
-                            },
-                            "required": [
-                                "enabled"
-                            ]
-                        },
-                        "sample_sparql_queries": {
-                            "type": "object",
-                            "properties": {
-                                "enabled": {
-                                    "type": "boolean"
-                                },
-                                "sparql_query_template": {
-                                    "type": "string"
-                                },
-                                "connector_name": {
-                                    "type": "string"
-                                }
-                            },
-                            "required": [
-                                "enabled"
-                            ]
-                        },
-                        "retrieve_data_points": {
-                            "type": "object",
-                            "properties": {
-                                "enabled": {
-                                    "type": "boolean"
-                                },
-                                "base_url": {
-                                    "type": "string"
-                                },
-                                "project": {
-                                    "type": "string"
-                                },
-                                "client_name": {
-                                    "type": "string"
-                                }
-                            },
-                            "required": [
-                                "enabled"
-                            ]
-                        },
-                        "retrieve_time_series": {
-                            "type": "object",
-                            "properties": {
-                                "enabled": {
-                                    "type": "boolean"
-                                },
-                                "base_url": {
-                                    "type": "string"
-                                },
-                                "project": {
-                                    "type": "string"
-                                },
-                                "client_name": {
-                                    "type": "string"
-                                }
-                            },
-                            "required": [
-                                "enabled"
-                            ]
-                        },
-                        "now": {
-                            "type": "object",
-                            "properties": {
-                                "enabled": {
-                                    "type": "boolean"
-                                }
-                            },
-                            "required": [
-                                "enabled"
-                            ]
-                        }
-                    },
-                    "required": [
-                        "sparql_query",
-                        "display_graphics",
-                        "autocomplete_search",
-                        "sample_sparql_queries",
-                        "retrieve_data_points",
-                        "retrieve_time_series",
-                        "now"
-                    ]
-                }
-            },
-            "required": [
-                "assistantInstructions",
-                "llm",
-                "tools"
-            ]
-        },
-        "backend": {
-            "type": "object",
-            "properties": {
-                "description": {
-                    "type": "string"
-                },
-                "version": {
-                    "type": "string"
-                },
-                "buildDate": {
-                    "type": "string"
-                },
-                "buildBranch": {
-                    "type": "string"
-                },
-                "gitSHA": {
-                    "type": "string"
-                },
-                "pythonVersion": {
-                    "type": "string"
-                },
-                "dependencies": {
-                    "type": "object"
-                }
-            },
-            "required": [
-                "description",
-                "version",
-                "buildDate",
-                "buildBranch",
-                "gitSHA",
-                "pythonVersion",
-                "dependencies"
-            ]
-        }
+        "additionalProperties": false,
+        "required": [
+          "uri"
+        ]
+      }
     },
-    "required": [
-        "ontologies",
-        "datasets",
-        "graphdb",
-        "agent",
-        "backend"
-    ]
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "uri"
+        ]
+      }
+    },
+    "graphdb": {
+      "type": "object",
+      "properties": {
+        "baseUrl": {
+          "type": "string"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "numberOfExplicitTriples": {
+          "type": "integer"
+        },
+        "numberOfTriples": {
+          "type": "integer"
+        },
+        "autocompleteIndexStatus": {
+          "type": "string",
+          "enum": [
+            "READY",
+            "READY_CONFIG",
+            "ERROR",
+            "NONE",
+            "BUILDING",
+            "CANCELED"
+          ]
+        },
+        "rdfRankStatus": {
+          "type": "string",
+          "enum": [
+            "CANCELED",
+            "COMPUTED",
+            "COMPUTING",
+            "EMPTY",
+            "ERROR",
+            "OUTDATED",
+            "CONFIG_CHANGED"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "baseUrl",
+        "repository",
+        "version",
+        "numberOfExplicitTriples",
+        "numberOfTriples",
+        "autocompleteIndexStatus",
+        "rdfRankStatus"
+      ]
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "assistantInstructions": {
+          "type": "string"
+        },
+        "llm": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "temperature": {
+              "type": "number"
+            },
+            "seed": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "model"
+          ]
+        },
+        "tools": {
+          "type": "object",
+          "properties": {
+            "sparql_query": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "enabled"
+              ]
+            },
+            "display_graphics": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "sparql_query_template": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "enabled"
+              ]
+            },
+            "autocomplete_search": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "property_path": {
+                  "type": "string"
+                },
+                "sparql_query_template": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "enabled"
+              ]
+            },
+            "sample_sparql_queries": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "sparql_query_template": {
+                  "type": "string"
+                },
+                "connector_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "enabled"
+              ]
+            },
+            "retrieve_data_points": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "base_url": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "client_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "enabled"
+              ]
+            },
+            "retrieve_time_series": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "base_url": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "client_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "enabled"
+              ]
+            },
+            "now": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "enabled"
+              ]
+            }
+          },
+          "required": [
+            "sparql_query",
+            "display_graphics",
+            "autocomplete_search",
+            "sample_sparql_queries",
+            "retrieve_data_points",
+            "retrieve_time_series",
+            "now"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "assistantInstructions",
+        "llm",
+        "tools"
+      ]
+    },
+    "backend": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "buildDate": {
+          "type": "string"
+        },
+        "buildBranch": {
+          "type": "string"
+        },
+        "gitSHA": {
+          "type": "string"
+        },
+        "pythonVersion": {
+          "type": "string"
+        },
+        "dependencies": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "version",
+        "buildDate",
+        "buildBranch",
+        "gitSHA",
+        "pythonVersion",
+        "dependencies"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "ontologies",
+    "datasets",
+    "graphdb",
+    "agent",
+    "backend"
+  ]
 }
 ```
 
@@ -1614,7 +1630,7 @@ Sample Response Body:
       },
       "display_graphics": {
         "enabled": true,
-        "sparql_query_template": "PREFIX cim: <https://cim.ucaiug.io/ns#>\nPREFIX cimr: <https://cim.ucaiug.io/rules#>\nSELECT ?link ?name ?description {{\n    <{iri}> cimr:Diagram.link ?link;\n        cim:IdentifiedObject.name ?name;\n        cim:IdentifiedObject.description ?description.\n}}"
+        "sparql_query_template": "PREFIX dct: <http://purl.org/dc/terms/>\nPREFIX cimd: <https://cim.ucaiug.io/diagrams#>\nPREFIX cim: <https://cim.ucaiug.io/ns#>\nSELECT ?link ?name ?description ?format {{\n    <{iri}> cimd:Diagram.link ?link;\n        cim:IdentifiedObject.name ?name;\n        cim:IdentifiedObject.description ?description;\n        dct:format ?format.\n}}"
       },
       "autocomplete_search": {
         "enabled": true,
