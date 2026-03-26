@@ -27,15 +27,17 @@
 2. The chatbot is able to render pre-generated PowSyBl diagrams in svg format and GraphDB Vizual Graph diagrams. Users are able to click on the diagrams elements and interact with them.
 3. List of sample questions in the front end - Users are provided with sample questions for the chat bot
 4. Support these buttons (explained left to right):
-<img width="659" height="74" alt="unnamed" src="https://github.com/user-attachments/assets/0cb4f6cb-18f9-467e-8fe1-ebea16d12166" />
+<img width="123" height="48" alt="image" src="https://github.com/user-attachments/assets/e590243e-3040-49e5-9f7f-c18703eddbf7" />
+<img width="1293" height="48" alt="image" src="https://github.com/user-attachments/assets/6fc38b49-9f04-4a4b-b197-046a1f866020" />
 
-  * Re-send a question - sends the last user question to the chat bot again
-  * Copy answer to the clipboard
-  * Cost - show the number of consumed tokens
-  * Explain - show the SPARQL query, and any other tools with their arguments that were used
-  * Open the SPARQL query in GraphDB Workbench editor
-  * Copy query to clipboard
+  * Regenerate - sends the last user question to the chat bot again
+  * Copy answer - copies the chat bot answer to the clipboard
+  * Tokens usage - shows the number of consumed tokens
+  * Explain response - shows the tools that were used with their arguments. Some tools (Autocomplete search tool, S-Shot tool, Display graphics tool, Now tool) are considered advanced and by default are not visible to the users. Tool calls resulted in some error are also not visible by default. The advanced tools invocations along with the errors can be visualized upon clicking the "Show more" button. For tools, which execute SPARQL queries, the original arguments are also hidden by default, and are visualized upon clicking the same button. 
+  * Open in SPARQL editor - opens the SPARQL query in GraphDB Workbench editor
+  * Copy SPARQL query - copies the SPARQL query to the clipboard
 5. Users can view components information data in the UI like versions of ontologies and datasets loaded in GraphDB, the chat bot agent instructions and available tools, etc.
+6. Support team can monitor the system overall health.
 
 ## Non-Functional
 
