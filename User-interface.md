@@ -60,7 +60,7 @@
 
 ## Limitations
 
-1. No new agents are created from the UI. There is only one existing agent, which can’t be modified or deleted from the UI. The agent instructions and configuration is also not visible in the UI.
+1. No new agents are created from the UI. There is only one existing agent, which can’t be modified or deleted from the UI.
 2. While there is memory, there is no full [history](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#history-vs-memory) for the chats, i.e. the chats and all of their messages are not persisted. When a user starts a new chat, upon refresh of the browser - the chat is gone.
 3. Inactive conversations for a configurable time period (by default 1 hour) are deleted. 
 
