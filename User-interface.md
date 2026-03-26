@@ -695,65 +695,74 @@ Response Body JSON Schema:
 
 ```json
 {
-    "$schema": "http://json-schema.org/draft-04/schema#",
-    "type": "object",
-    "properties": {
-        "status": {
-            "type": "string"
-        },
-        "healthChecks": {
-            "type": "array",
-            "items": [
-                {
-                    "type": "object",
-                    "properties": {
-                        "status": {
-                            "type": "string"
-                        },
-                        "severity": {
-                            "type": "string"
-                        },
-                        "id": {
-                            "type": "string"
-                        },
-                        "name": {
-                            "type": "string"
-                        },
-                        "type": {
-                            "type": "string"
-                        },
-                        "impact": {
-                            "type": "string"
-                        },
-                        "troubleshooting": {
-                            "type": "string"
-                        },
-                        "description": {
-                            "type": "string"
-                        },
-                        "message": {
-                            "type": "string"
-                        }
-                    },
-                    "required": [
-                        "status",
-                        "severity",
-                        "id",
-                        "name",
-                        "type",
-                        "impact",
-                        "troubleshooting",
-                        "description",
-                        "message"
-                    ]
-                }
-            ]
-        }
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string"
     },
-    "required": [
-        "status",
-        "healthChecks"
-    ]
+    "healthChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "WARNING",
+              "ERROR"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "troubleshooting": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "severity",
+          "id",
+          "name",
+          "type",
+          "impact",
+          "troubleshooting",
+          "description",
+          "message"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "healthChecks"
+  ]
 }
 ```
 
@@ -761,42 +770,42 @@ Sample Response Body:
 
 ```json
 {
-    "status": "OK",
-    "healthChecks": [
-        {
-            "status": "OK",
-            "severity": "HIGH",
-            "id": "http://talk2powersystem.no/talk2powersystem-api/redis-healthcheck",
-            "name": "Redis Health Check",
-            "type": "redis",
-            "impact": "Redis is inaccessible and the chat bot can't function",
-            "troubleshooting": "http://localhost:8000/__trouble#redis-health-check-status-is-not-ok",
-            "description": "Checks if Redis can be queried.",
-            "message": "Redis can be queried."
-        },
-        {
-            "status": "OK",
-            "severity": "HIGH",
-            "id": "http://talk2powersystem.no/talk2powersystem-api/graphdb-healthcheck",
-            "name": "GraphDB Health Check",
-            "type": "graphdb",
-            "impact": "Chat bot won't be able to query GraphDB or tools may not function as expected.",
-            "troubleshooting": "http://localhost:8000/__trouble#graphdb-health-check-status-is-not-ok",
-            "description": "Checks that the GraphDB repository can be queried and is healthy. Checks that the status of the autocomplete index is READY, and the RDF rank status is COMPUTED. In addition, if the n-shot tool is available, checks that the n-shot tool GraphDB repository can be queried and is healthy, and that the ChatGPT Retrieval Plugin connector exists and its status is healthy.",
-            "message": "GraphDB can be queried, the setup is correct, and the state is healthy."
-        },
-        {
-            "status": "OK",
-            "severity": "HIGH",
-            "id": "http://talk2powersystem.no/talk2powersystem-api/llm-healthcheck",
-            "name": "LLM Health Check",
-            "type": "llm",
-            "impact": "Some requests to the chat bot failed during the last 60 seconds due to LLM errors!",
-            "troubleshooting": "http://localhost:8000/__trouble#llm-health-check-status-is-not-ok",
-            "description": "Checks if any LLM calls resulted in errors during the last 60 seconds!",
-            "message": "No LLM errors were hit in the last 60 seconds!"
-        }
-    ]
+  "status": "OK",
+  "healthChecks": [
+    {
+      "status": "OK",
+      "severity": "HIGH",
+      "id": "http://talk2powersystem.no/talk2powersystem-api/redis-healthcheck",
+      "name": "Redis Health Check",
+      "type": "redis",
+      "impact": "Redis is inaccessible and the chat bot can't function",
+      "troubleshooting": "http://localhost:8000/__trouble#redis-health-check-status-is-not-ok",
+      "description": "Checks if Redis can be queried.",
+      "message": "Redis can be queried."
+    },
+    {
+      "status": "OK",
+      "severity": "HIGH",
+      "id": "http://talk2powersystem.no/talk2powersystem-api/graphdb-healthcheck",
+      "name": "GraphDB Health Check",
+      "type": "graphdb",
+      "impact": "Chat bot won't be able to query GraphDB or tools may not function as expected.",
+      "troubleshooting": "http://localhost:8000/__trouble#graphdb-health-check-status-is-not-ok",
+      "description": "Checks that the GraphDB repository can be queried and is healthy. Checks that the status of the autocomplete index is READY, and the RDF rank status is COMPUTED. In addition, if the n-shot tool is available, checks that the n-shot tool GraphDB repository can be queried and is healthy, and that the ChatGPT Retrieval Plugin connector exists and its status is healthy.",
+      "message": "GraphDB can be queried, the setup is correct, and the state is healthy."
+    },
+    {
+      "status": "OK",
+      "severity": "HIGH",
+      "id": "http://talk2powersystem.no/talk2powersystem-api/llm-healthcheck",
+      "name": "LLM Health Check",
+      "type": "llm",
+      "impact": "Some requests to the chat bot failed during the last 60 seconds due to LLM errors!",
+      "troubleshooting": "http://localhost:8000/__trouble#llm-health-check-status-is-not-ok",
+      "description": "Checks if any LLM calls resulted in errors during the last 60 seconds!",
+      "message": "No LLM errors were hit in the last 60 seconds!"
+    }
+  ]
 }
 ```
 
