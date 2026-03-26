@@ -844,9 +844,14 @@ Response Body JSON Schema:
   "type": "object",
   "properties": {
     "gtg": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "OK",
+        "UNAVAILABLE"
+      ]
     }
   },
+  "additionalProperties": false,
   "required": [
     "gtg"
   ]
