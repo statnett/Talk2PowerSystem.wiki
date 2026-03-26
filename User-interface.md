@@ -25,7 +25,7 @@
 
 1. Users can ask questions and get responses from the chat bot. Consecutive questions can be asked meaning the chat bot has [memory](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#history-vs-memory).
 2. The chatbot is able to render pre-generated [PowSyBl](https://www.powsybl.org/) diagrams in svg format and [GraphDB Visual Graph](https://graphdb.ontotext.com/documentation/11.3/visualize-and-explore.html#create-your-own-visual-graph) diagrams. Users are able to click on the diagrams elements and interact with them.
-3. List of sample questions in the UI - Users are provided with sample questions for the chat bot
+3. List of sample questions in the UI - Users are provided with sample questions, grouped in categories, for the chat bot.
 4. Support these buttons (explained left to right):
 <img width="123" height="48" alt="image" src="https://github.com/user-attachments/assets/e590243e-3040-49e5-9f7f-c18703eddbf7" />
 <img width="1293" height="48" alt="image" src="https://github.com/user-attachments/assets/6fc38b49-9f04-4a4b-b197-046a1f866020" />
