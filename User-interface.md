@@ -41,7 +41,7 @@
 
 ## Non-Functional
 
-1. The chat bot can be secured using OpenID.
+1. The chat bot can be secured using [OpenID](https://en.wikipedia.org/wiki/OpenID).
 2. Inactive conversations for a configurable time period (by default 1 hour) are evicted from the memory.
 
 ## Sample conversation view
