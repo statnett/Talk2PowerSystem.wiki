@@ -758,8 +758,19 @@ Sample Response Body:
             "type": "graphdb",
             "impact": "Chat bot won't be able to query GraphDB or tools may not function as expected.",
             "troubleshooting": "http://localhost:8000/__trouble#graphdb-health-check-status-is-not-ok",
-            "description": "Checks if GraphDB repository can be queried. Also checks that the autocomplete is enabled, and RDF rank is computed.",
-            "message": "GraphDB repository can be queried and it's configured correctly."
+            "description": "Checks that the GraphDB repository can be queried and is healthy. Checks that the status of the autocomplete index is READY, and the RDF rank status is COMPUTED. In addition, if the n-shot tool is available, checks that the n-shot tool GraphDB repository can be queried and is healthy, and that the ChatGPT Retrieval Plugin connector exists and its status is healthy.",
+            "message": "GraphDB can be queried, the setup is correct, and the state is healthy."
+        },
+        {
+            "status": "OK",
+            "severity": "HIGH",
+            "id": "http://talk2powersystem.no/talk2powersystem-api/llm-healthcheck",
+            "name": "LLM Health Check",
+            "type": "llm",
+            "impact": "Some requests to the chat bot failed during the last 60 seconds due to LLM errors!",
+            "troubleshooting": "http://localhost:8000/__trouble#llm-health-check-status-is-not-ok",
+            "description": "Checks if any LLM calls resulted in errors during the last 60 seconds!",
+            "message": "No LLM errors were hit in the last 60 seconds!"
         }
     ]
 }
