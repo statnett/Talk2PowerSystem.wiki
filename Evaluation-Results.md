@@ -26,6 +26,57 @@
 
 # Evaluation iteration #2.2 (M5, March 2026: GPT 5.2, 5.4)
 
+The KGQA dataset is the same as for the iteration #2. The ontology schema is changed. The idea is to evaluate the chatbot with the latest GPT 5.4 model as we observed slow responses with GPT 5.2 on cim.ontotext. Below are the evaluation results with the N-Shot tool
+
+| Model         | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
+|:--------------|------------:|------------:|--------------------------:|------------------------:|
+| gpt-5.2       |      0.8684 |      0.8607 |                  300381.4 |                   13.40 |
+| gpt-5.4       |      0.9316 |      0.9393 |                  346163.3 |                   12.57 |
+| azure-gpt-5.2 |      0.9105 |      0.9147 |                  300773.9 |                   16.85 |
+| azure-gpt-5.4 |      0.9263 |      0.9233 |                  344229.8 |                   21.73 |
+
+
+| Model         | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
+|:--------------|-------------:|-------------:|---------------------------:|-------------------------:|
+| gpt-5.2       |       0.8500 |       0.8410 |                   284407.0 |                    13.75 |
+| gpt-5.4       |       0.8722 |       0.8750 |                   348290.6 |                    13.58 |
+| azure-gpt-5.2 |       0.8833 |       0.8680 |                   301550.6 |                    18.20 |
+| azure-gpt-5.4 |       0.9000 |       0.9040 |                   352917.4 |                    21.19 |
+
+The rate limits for the gpt-5.2 and gpt-5.4 are the same, i.e.
+
+- Token limits - 40,000,000 TPM
+- Request and other limits - 15,000 RPM
+- Batch queue limits - 15,000,000,000 TPD
+ 
+The rate limits for azure-gpt-5.2 and azure-gpt-5.4 are the same, i.e. 2,000,000 TPM (which is the maximum allowed without requesting an increase from Azure). Both deployments are in the Sweden Central region.
+
+On the dev split we observe a negligible improvement in the execution time with gpt-5.4 compared to gpt-5.2 of 0.83 seconds (~ -6%). The Azure models perform worse in term of execution time.
+
+Evaluation results without the N-Shot tool:
+
+| Model   | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
+|:--------|------------:|------------:|--------------------------:|------------------------:|
+| gpt-5.4 |      0.8316 |      0.8107 |                  290192.9 |                   14.51 |
+
+The execution time is worse compared to GPT 5.4 with the N-Shot tool. The quality is also worse.
+
+Evaluation results with the N-Shot tool and GPT 5.2 with Completions API and reasoning_effort="none"
+
+| Model                           | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
+|:--------------------------------|------------:|------------:|--------------------------:|------------------------:|
+| gpt-5.2 reasoning_effort="none" |      0.8842 |      0.8913 |                  307792.8 |                   13.02 |
+
+No significant improvement in terms of execution time is observed. In terms of quality the results with no reasoning are slightly better compared to the ones with reasoning for GPT 5.2.
+
+Evaluation results with the N-Shot tool and GPT 5.4 with Responses API
+
+| Model                 | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
+|:----------------------|------------:|------------:|--------------------------:|------------------------:|
+| gpt-5.4 Responses API |      0.9632 |      0.9693 |                  325370.1 |                   16.23 |
+
+There is no improvement in terms of execution time, but the quality results are pretty good, and so far are the best.
+
 # Evaluation iteration #2.1 (M4, Jan 2026: GPT 5.2)
 
 The KGQA dataset is the same as for the iteration #2. The ontology schema is changed, and also the tools (a new diagrams tool is added). The idea is to evaluate the chatbot with the n-shot tool with the latest GPT 5.2 model as we observed significantly slow responses with GPT 5 on cim.ontotext. Below are the evaluation results, which so far are the best in terms of steps score and execution time.
