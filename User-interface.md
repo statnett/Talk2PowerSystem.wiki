@@ -138,110 +138,110 @@ Response Body JSON Schema:
         },
         "messages": {
             "type": "array",
-            "items": [
-                {
-                    "type": "object",
-                    "properties": {
-                        "id": {
-                            "type": "string"
-                        },
-                        "message": {
-                            "type": "string"
-                        },
-                        "usage": {
-                            "type": "object",
-                            "properties": {
-                                "completionTokens": {
-                                    "type": "integer"
-                                },
-                                "promptTokens": {
-                                    "type": "integer"
-                                },
-                                "totalTokens": {
-                                    "type": "integer"
-                                }
-                            },
-                            "required": [
-                                "completionTokens",
-                                "promptTokens",
-                                "totalTokens"
-                            ]
-                        },
-                        "graphics": {
-                            "type": "array",
-                            "items": {
-                                "oneOf": [
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "type": {
-                                                "type": "string",
-                                                "enum": [
-                                                    "svg"
-                                                ]
-                                            },
-                                            "url": {
-                                                "type": "string",
-                                                "format": "uri-reference"
-                                            }
-                                        },
-                                        "required": [
-                                            "type",
-                                            "url"
-                                        ],
-                                        "additionalProperties": false
-                                    },
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "type": {
-                                                "type": "string",
-                                                "enum": [
-                                                    "image"
-                                                ]
-                                            },
-                                            "url": {
-                                                "type": "string",
-                                                "format": "uri-reference"
-                                            }
-                                        },
-                                        "required": [
-                                            "type",
-                                            "url"
-                                        ],
-                                        "additionalProperties": false
-                                    },
-                                    {
-                                        "type": "object",
-                                        "properties": {
-                                            "type": {
-                                                "type": "string",
-                                                "enum": [
-                                                    "vizGraph"
-                                                ]
-                                            },
-                                            "url": {
-                                                "type": "string",
-                                                "format": "uri"
-                                            }
-                                        },
-                                        "required": [
-                                            "type",
-                                            "url"
-                                        ],
-                                        "additionalProperties": false
-                                    }
-                                ]
-                            }
-                        }
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
                     },
-                    "required": [
-                        "id",
-                        "message",
-                        "usage"
-                    ]
-                }
-            ]
+                    "message": {
+                        "type": "string"
+                    },
+                    "usage": {
+                        "type": "object",
+                        "properties": {
+                            "completionTokens": {
+                                "type": "integer"
+                            },
+                            "promptTokens": {
+                                "type": "integer"
+                            },
+                            "totalTokens": {
+                                "type": "integer"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                            "completionTokens",
+                            "promptTokens",
+                            "totalTokens"
+                        ]
+                    },
+                    "graphics": {
+                        "type": "array",
+                        "items": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "svg"
+                                            ]
+                                        },
+                                        "url": {
+                                            "type": "string",
+                                            "format": "uri-reference"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "type",
+                                        "url"
+                                    ]
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "image"
+                                            ]
+                                        },
+                                        "url": {
+                                            "type": "string",
+                                            "format": "uri-reference"
+                                        }
+                                    },
+                                   "additionalProperties": false,
+                                    "required": [
+                                        "type",
+                                        "url"
+                                    ]
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "vizGraph"
+                                            ]
+                                        },
+                                        "url": {
+                                            "type": "string",
+                                            "format": "uri"
+                                        }
+                                    },
+                                   "additionalProperties": false,
+                                    "required": [
+                                        "type",
+                                        "url"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "id",
+                    "message",
+                    "usage"
+                ]
+            }
         },
         "usage": {
             "type": "object",
@@ -256,6 +256,7 @@ Response Body JSON Schema:
                     "type": "integer"
                 }
             },
+            "additionalProperties": false,
             "required": [
                 "completionTokens",
                 "promptTokens",
@@ -263,6 +264,7 @@ Response Body JSON Schema:
             ]
         }
     },
+    "additionalProperties": false,
     "required": [
         "id",
         "messages",
