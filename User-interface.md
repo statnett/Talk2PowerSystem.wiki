@@ -37,10 +37,11 @@
   * Open in SPARQL editor - opens the SPARQL query in GraphDB Workbench editor
   * Copy SPARQL query - copies the SPARQL query to the clipboard
 5. Users can view components information data in the UI like versions of ontologies and datasets loaded in GraphDB, the chatbot agent instructions and available tools, etc.
-6. The support team can monitor the system's overall health including
+6. The system operations team can monitor the system's overall health including:
   * GraphDB configuration compatibility with the chatbot and the tools
   * Connectivity to the chatbot memory (Redis)
   * LLM invocation errors raised within a fixed time period
+To allow easier maintenance of the application [a troubleshooting document](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/app/trouble.md) is available.
 
 ## Non-Functional
 
