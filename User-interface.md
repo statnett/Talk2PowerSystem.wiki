@@ -41,7 +41,8 @@
 
 ## Non-Functional
 
-1. The chat bot can be secured using OpenID
+1. The chat bot can be secured using OpenID.
+2. Inactive conversations for a configurable time period (by default 1 hour) are evicted from the memory.
 
 ## Sample conversation view
 
@@ -58,11 +59,10 @@
 <img width="1910" height="903" alt="7" src="https://github.com/user-attachments/assets/8258a11d-d4e1-4ebd-be46-e1245136d15c" />
 <img width="1910" height="903" alt="8" src="https://github.com/user-attachments/assets/afa885fd-b55f-4f71-89f4-978ae5dbb1fb" />
 
-## Limitations
+## Out of scope
 
 1. No new agents are created from the UI. There is only one existing agent, which can’t be modified or deleted from the UI.
 2. While there is memory, there is no full [history](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#history-vs-memory) for the chats, i.e. the chats and all of their messages are not persisted. When a user starts a new chat, upon refresh of the browser - the chat is gone.
-3. Inactive conversations for a configurable time period (by default 1 hour) are deleted. 
 
 # REST API
 
