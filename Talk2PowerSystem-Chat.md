@@ -34,7 +34,7 @@ By default, before sending the generated query to the server, the tool performs 
 - If the generated query contains prefix definitions that mismatch the known prefixes, they are corrected.
 - If the query contains prefixes that are not defined in the query, but are in the known prefixes of the repository, the prefixes are automatically added.
 - For all IRIs in the query the tool checks whether they are stored in the repository by using the special predicate `http://www.ontotext.com/owlim/entity#id` (this is a very fast way to check for the existence of a resource node).
-  - An exception is made for the predicates starting with `http://www.w3.org/2001/XMLSchema#`, `http://www.openrdf.org/schema/sesame#`, `http://www.ontotext.com/owlim/RDFRank#`, `http://www.ontotext.com/plugins/autocomplete#`, `http://www.ontotext.com/fts` and `http://spinrdf.org/spif#`.
+  - An exception is made for the predicates starting with `http://www.w3.org/2001/XMLSchema#`, `http://www.ontotext.com/owlim/RDFRank#`, `http://www.ontotext.com/plugins/autocomplete#`, `http://www.openrdf.org/schema/sesame#`, `http://spinrdf.org/spif#`, `http://www.ontotext.com/connectors/`, `http://www.ontotext.com/fts`, `http://www.ontotext.com/describe/outgoing`
 
 The ontology schema definition is added to the agent instructions upon creation of the agent. 
 If the ontology schema changes, the agent must be re-created / re-initialized. 
