@@ -1,7 +1,7 @@
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
-- [Evaluation iteration #2.2 (M5, March 2026: GPT 5.2, 5.4)](#evaluation-iteration-22-m5-march-2026-gpt-52-5.4)
+- [Evaluation iteration #2.2 (M5, March 2026: GPT 5.2, 5.4)](#evaluation-iteration-22-m5-march-2026-gpt-52-54)
 - [Evaluation iteration #2.1 (M4, Jan 2026: GPT 5.2)](#evaluation-iteration-21-m4-jan-2026-gpt-52)
 - [Evaluation iteration #2 (M3, Sep 2025: GPT 4o, 4.1, 5, GPT-oss, Qwen3)](#evaluation-iteration-2-m3-sep-2025-gpt-4o-41-5-gpt-oss-qwen3)
     - [Results](#results)
