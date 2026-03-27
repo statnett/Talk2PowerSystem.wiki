@@ -200,7 +200,13 @@ and the expected results are one important column with one row that contains the
 
 ## Output
 
-This is still being finished, the resultant KGQA dataset will be uploaded to the Talk2PowerSystem_LLM project by the end of the week.
+We have generated several versions of the dataset of increasing complexity and quality based on evaluation and analysis.
+[Milestone 2](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_1/question_instances_full.yaml)
+[Milestone 3](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_2/question_instances_full_M3_202509.yaml)
+[Milestone 5](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results) (in version_3 subfolder when uploaded)
+[Milestone 5 - Time Series](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results) (in version_3 subfolder when uploaded)
+Milestone 6 (Still WIP, to be uploaded in April)
+
 
 # Relevant Issues
 
