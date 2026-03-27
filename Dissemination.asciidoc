@@ -121,10 +121,11 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
   Generated organic interest with 100 defence IT people because the chatbot works on critical infrastructure data, and because of the complexity of the data. 
 
 === Mar 2026
-* https://drive.google.com/file/d/14_ki2koPHQJdWrfQHQp6aEM3ShvkfbpC/view[Talk2PowerSystem: How Statnett can use natural language in AI agents] (in Norwegian). Andreas Kimsas.
-  https://ki.europower.no/[The Power Industry AI Conference]. 17 March 2026, Vulkan Arena, Oslo 
+* https://drive.google.com/file/d/14_ki2koPHQJdWrfQHQp6aEM3ShvkfbpC/view[Talk2PowerSystem: democratizing the use of power system models]: How Statnett can use natural language in AI agents]. Andreas Kimsas.
+  https://ki.europower.no/[The Power Industry AI Conference] (in Norwegian). 17 March 2026, Vulkan Arena, Oslo 
 
-* https://docs.google.com/presentation/d/1NyC7Q7gflezKSJbeobbVwdHf6g1xOsc6[Implementing LLM to Empower Operators].
+* https://docs.google.com/presentation/d/1NyC7Q7gflezKSJbeobbVwdHf6g1xOsc6[Implementing Large Language Models to Empower Operators to Understand Complex Scenarios and Make Trusted Decisions]:
+  Talk2PowerSystem: Knowledge Graph + CIM: Enabling Explainable Grid Intelligence.
   https://smartgrid-forums.com/[Smart Grid Technical Forum]. 25 March 2026. Svein Olsen.
 
 
