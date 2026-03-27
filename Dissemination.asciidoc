@@ -116,11 +116,8 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 // https://github.com/statnett/Talk2PowerSystem_pm/issues/145
 
 === Feb 2026
-<<<<<<< HEAD
-* CIMON demo at https://www.act.nato.int/activities/innovation-continuum/[NATO Innovation Continuum] Spark event, GATE (Sofia).   
-Nikola Tulechki, 24 Feb 2026
-=======
-* Demo of CIMon chatbot, https://www.act.nato.int/activities/innovation-continuum/[NATO Innovation Continuum] Spark event. GATE Big Data Institute (Sofia). Nikola Tulechki.
+
+* Demo of CIMon chatbot, https://www.act.nato.int/activities/innovation-continuum/[NATO Innovation Continuum] Spark event. Nikola Tulechki. GATE Big Data Institute (Sofia), 24 Feb 2026.
   Generated organic interest with 100 defence IT people because the chatbot works on critical infrastructure data, and because of the complexity of the data. 
 
 === Mar 2026
@@ -139,7 +136,6 @@ Nikola Tulechki, 24 Feb 2026
 === May 2026
 * https://graphwise.ai/event/talk2powersystem-democratizing-power-system-analytics-via-generative-ai/[Talk2PowerSystem: Democratizing Power System Analytics via Generative AI]:
   CIM & KG Project Results · Live Demo · Expert Panel with PNNL & Siemens Energy (final project webinar), 21 May 2026
->>>>>>> 2285d37 (add 3 presentations, link to final webinar)
 
 === TODO
 * TODO Post more blogs from the series on GraphDB TTYG by Graphwise partners
