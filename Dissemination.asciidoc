@@ -107,18 +107,42 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 * https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Using-Double-Optional-to-Select-Preferred-Value-in-SPARQL[Blog: Using Double Optional to Select Preferred Value in SPARQL].
   Vladimir Alexiev, 29 Oct 2025
 
+
+* Presented at NorwAI initiative (Statnett is a member: its representative is from the Data Science department. Contact: Till Lech from SINTEF (NorwAI innovation manager)
+
 === Nov 2025
 * https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Mapping-Electrical-Resources-with-GeoSPARQL[Blog: Mapping Electrical Resources with GeoSPARQL].
   Nikola Tulechki, 7 Nov 2025
 // https://github.com/statnett/Talk2PowerSystem_pm/issues/145
 
 === Feb 2026
+<<<<<<< HEAD
 * CIMON demo at https://www.act.nato.int/activities/innovation-continuum/[NATO Innovation Continuum] Spark event, GATE (Sofia).   
 Nikola Tulechki, 24 Feb 2026
+=======
+* Demo of CIMon chatbot, https://www.act.nato.int/activities/innovation-continuum/[NATO Innovation Continuum] Spark event. GATE Big Data Institute (Sofia). Nikola Tulechki.
+  Generated organic interest with 100 defence IT people because the chatbot works on critical infrastructure data, and because of the complexity of the data. 
+
+=== Mar 2026
+* https://drive.google.com/file/d/14_ki2koPHQJdWrfQHQp6aEM3ShvkfbpC/view[Talk2PowerSystem: How Statnett can use natural language in AI agents] (in Norwegian). Andreas Kimsas.
+  https://ki.europower.no/[The Power Industry AI Conference]. 17 March 2026, Vulkan Arena, Oslo 
+
+* https://docs.google.com/presentation/d/1NyC7Q7gflezKSJbeobbVwdHf6g1xOsc6[Implementing LLM to Empower Operators].
+  https://smartgrid-forums.com/[Smart Grid Technical Forum]. 25 March 2026. Svein Olsen.
+
+
+=== Apr 2025
+* From Data Models to KnowledgeSystems: Reasoning and Versioning in CIM. Svein Harald Olsen.
+  https://ucaiug.org/wp-content/uploads/2026/02/CIMug-Germany-Agenda-Feb-11-2026.pdf[CIM User Group meeting] (CIMug Germany),
+  30 Apr 2026, Cologne, Germany
+
+=== May 2026
+* https://graphwise.ai/event/talk2powersystem-democratizing-power-system-analytics-via-generative-ai/[Talk2PowerSystem: Democratizing Power System Analytics via Generative AI]:
+  CIM & KG Project Results · Live Demo · Expert Panel with PNNL & Siemens Energy (final project webinar), 21 May 2026
+>>>>>>> 2285d37 (add 3 presentations, link to final webinar)
 
 === TODO
 * TODO Post more blogs from the series on GraphDB TTYG by Graphwise partners
-* TODO Present at NorwAI initiative (Statnett is a member). The Statnett rep is from the Data Science department. Contact: Till Lech from SINTEF (NorwAI innovation manager)
 
 == Dissemination
 
