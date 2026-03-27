@@ -130,6 +130,9 @@ image:img/Join-Talk2PowerSystem-US.png[width=250]
 
 
 === Apr 2025
+
+* Svein Olsen and Vladimir Alexiev. Siemens Energy "Data over Data" webinar. 8 Apr 2026.
+
 * From Data Models to KnowledgeSystems: Reasoning and Versioning in CIM. Svein Harald Olsen.
   https://ucaiug.org/wp-content/uploads/2026/02/CIMug-Germany-Agenda-Feb-11-2026.pdf[CIM User Group meeting] (CIMug Germany),
   30 Apr 2026, Cologne, Germany
