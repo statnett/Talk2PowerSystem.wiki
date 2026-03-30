@@ -50,4 +50,5 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Blog Trying ChatGPT for Electrical CIM Data Validation]]
 ** [[Blog Using Double Optional to Select Preferred Value in SPARQL]]
 ** [[Blog Mapping Electrical Resources with GeoSPARQL]]
+** [[Blog GW Chatbot knows about CIMon]]
 ** [[Training Materials]]
