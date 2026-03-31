@@ -3,6 +3,8 @@
   * [Functional](#functional)
   * [Non-Functional](#non-functional)
   * [Sample conversation view](#sample-conversation-view)
+  * [Sample conversation view with PowSyBl diagram](#sample-conversation-view-with-powsybl-diagram)
+  * [Sample conversation view with GraphDB Visual Graph diagram](#sample-conversation-view-wth-graphdb-visual-graph-diagram)
   * [Sample components information view](#sample-components-information-view)
   * [Limitations](#limitations)
 * [REST API](#rest-api)
@@ -53,16 +55,15 @@ To allow easier maintenance of the backend application [a troubleshooting docume
 
 ## Sample conversation view
 
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/a50fe771-77c3-40dd-9f04-50dd3d610ad1" />
+<img width="100%" alt="Conversation View" src="https://github.com/user-attachments/assets/a50fe771-77c3-40dd-9f04-50dd3d610ad1" />
 
 ## Sample conversation view with PowSyBl diagram
 
-<img width="1842" height="1043" alt="image" src="https://github.com/user-attachments/assets/ef1be894-fe2c-4df3-8fcf-af4571a79854" />
+<img width="100%" alt="Conversation View with PowSyBl diagram" src="https://github.com/user-attachments/assets/ef1be894-fe2c-4df3-8fcf-af4571a79854" />
 
 ## Sample conversation view with GraphDB Visual Graph diagram
 
-<img width="1842" height="1043" alt="image" src="https://github.com/user-attachments/assets/b4a16412-b709-4aa3-b034-59bb74ffb563" />
-
+<img width="100%" alt="Conversation View with GraphDB Visual Graph diagram" src="https://github.com/user-attachments/assets/b4a16412-b709-4aa3-b034-59bb74ffb563" />
 
 ## Sample components information view
 
