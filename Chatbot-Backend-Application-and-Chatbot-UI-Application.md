@@ -66,14 +66,14 @@ To allow easier maintenance of the backend application [a troubleshooting docume
 
 ## Sample components information view
 
-<img width="100%" alt="Screenshot from 2026-03-31 11-14-19" src="https://github.com/user-attachments/assets/1c678105-a40d-4125-ba7b-789f797a5b1b" />
-<img width="100%" alt="Screenshot from 2026-03-31 11-14-25" src="https://github.com/user-attachments/assets/803b54d4-11b4-4732-9dde-c8d84f8c9d87" />
-<img width="100%" alt="Screenshot from 2026-03-31 11-14-36" src="https://github.com/user-attachments/assets/237aa82c-2531-43b2-8b96-9c899333991b" />
-<img width="100%" alt="Screenshot from 2026-03-31 11-14-56" src="https://github.com/user-attachments/assets/d5385f5c-dd3e-427f-8b1b-7765af77ff49" />
-<img width="100%" alt="Screenshot from 2026-03-31 11-15-03" src="https://github.com/user-attachments/assets/4b0e2d09-6662-45e3-b8bd-0e7925b292cc" />
-<img width="100%" alt="Screenshot from 2026-03-31 11-15-10" src="https://github.com/user-attachments/assets/51efeb91-aaf1-4c1e-b43d-d29814262c42" />
-<img width="100%"" alt="Screenshot from 2026-03-31 11-15-20" src="https://github.com/user-attachments/assets/d1d41dbe-5bda-4c22-8c7e-f1419ed76e30" />
-<img width="100%" alt="Screenshot from 2026-03-31 11-15-29" src="https://github.com/user-attachments/assets/72e64a08-af38-4fd8-910f-9673d8fe06da" />
+<img width="100%" alt="Components information view" src="https://github.com/user-attachments/assets/1c678105-a40d-4125-ba7b-789f797a5b1b" />
+<img width="100%" alt="Components information view -> Agent" src="https://github.com/user-attachments/assets/803b54d4-11b4-4732-9dde-c8d84f8c9d87" />
+<img width="100%" alt="Components information view -> Agent Tools" src="https://github.com/user-attachments/assets/237aa82c-2531-43b2-8b96-9c899333991b" />
+<img width="100%" alt="Components information view -> Ontologies" src="https://github.com/user-attachments/assets/d5385f5c-dd3e-427f-8b1b-7765af77ff49" />
+<img width="100%" alt="Components information view -> Datasets" src="https://github.com/user-attachments/assets/4b0e2d09-6662-45e3-b8bd-0e7925b292cc" />
+<img width="100%" alt="Components information view -> GraphDB" src="https://github.com/user-attachments/assets/51efeb91-aaf1-4c1e-b43d-d29814262c42" />
+<img width="100%"" alt="Components information view -> Software versions" src="https://github.com/user-attachments/assets/d1d41dbe-5bda-4c22-8c7e-f1419ed76e30" />
+<img width="100%" alt="Components information view -> Software versions Backend dependencies" src="https://github.com/user-attachments/assets/72e64a08-af38-4fd8-910f-9673d8fe06da" />
 
 ## Out of scope
 
