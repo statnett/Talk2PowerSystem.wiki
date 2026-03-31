@@ -18,7 +18,7 @@
     * [GET /\_\_about](#get-__about)
     * [GET /\_\_trouble](#get-__trouble)
 * [Backend Application](#backend-application)
-* [Web Application](#web-application)
+* [Web Application](#ui-application)
 <!-- TOC -->
 
 # Requirements
