@@ -1778,8 +1778,8 @@ Response Status Codes:
 - The chatbot requires read access to GraphDB.
 - The source code repository is [Talk2PowerSystem_LLM](https://github.com/statnett/Talk2PowerSystem_LLM).
 
-# Web Application
+# UI Application
 
-- The application is implemented using [AngularJS](https://angularjs.org/). The web pages are served as static content using the [Nginx](https://nginx.org/en/) web server.
+- The application was not developed from scratch; it is built upon the open-source codebase of the [GraphDB Workbench](https://github.com/Ontotext-AD/graphdb-workbench). It is implemented using [AngularJS](https://angularjs.org/). The web pages are served as static content using the [Nginx](https://nginx.org/en/) web server.
 - The application is released as [Docker](https://www.docker.com/) image and it has [Helm](https://helm.sh/) chart for easier deployment on [Kubernetes](https://kubernetes.io/) environments.
 - The source code repository is [Talk2PowerSystem_UI](https://github.com/statnett/Talk2PowerSystem_UI).
