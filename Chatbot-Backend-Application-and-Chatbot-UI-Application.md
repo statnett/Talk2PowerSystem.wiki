@@ -4,7 +4,7 @@
   * [Non-Functional](#non-functional)
   * [Sample conversation view](#sample-conversation-view)
   * [Sample conversation view with PowSyBl diagram](#sample-conversation-view-with-powsybl-diagram)
-  * [Sample conversation view with GraphDB Visual Graph diagram](#sample-conversation-view-wth-graphdb-visual-graph-diagram)
+  * [Sample conversation view with GraphDB Visual Graph diagram](#sample-conversation-view-with-graphdb-visual-graph-diagram)
   * [Sample components information view](#sample-components-information-view)
   * [Limitations](#limitations)
 * [REST API](#rest-api)
