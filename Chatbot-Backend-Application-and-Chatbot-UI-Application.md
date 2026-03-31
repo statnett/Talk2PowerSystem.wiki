@@ -1784,9 +1784,10 @@ Response Status Codes:
 - The application is implemented in [Python](https://www.python.org/) and [FastAPI](https://fastapi.tiangolo.com/). It's served with the [uvicorn](https://www.uvicorn.org/) server.
 - The application is released as [Docker](https://www.docker.com/) image and it has [Helm](https://helm.sh/) chart for easier deployment on [Kubernetes](https://kubernetes.io/) environments.
 - Below is given a context diagram of the application, which illustrates all dependent components 
-![Talk2PowerSystem App context diagram](https://github.com/user-attachments/assets/d9c94aff-344e-4618-b792-eb419f74588f)
-- The chatbot memory is persisted in [Redis](https://redis.io/).
-- The chatbot requires read access to GraphDB.
+![context_diagram](https://github.com/user-attachments/assets/084ed812-c8c4-41d5-8c4c-d806317aabba)
+
+  - [Redis](https://redis.io/) is used for the chatbot memory persistence. In addition it is used to persist any LLM error calls.
+  - The chatbot requires read access to GraphDB.
 - The source code repository is [Talk2PowerSystem_LLM](https://github.com/statnett/Talk2PowerSystem_LLM).
 
 # UI Application
