@@ -66,14 +66,14 @@ To allow easier maintenance of the backend application [a troubleshooting docume
 
 ## Sample components information view
 
-<img width="1910" height="903" alt="1" src="https://github.com/user-attachments/assets/71822391-f160-41c2-a35f-0d64401c553b" />
-<img width="1910" height="903" alt="2" src="https://github.com/user-attachments/assets/eed4f2e7-c087-452a-8eec-6c518a74bddd" />
-<img width="1910" height="903" alt="3" src="https://github.com/user-attachments/assets/784a725b-ecb2-4dfe-a47f-e6eb97a5b0d3" />
-<img width="1910" height="903" alt="4" src="https://github.com/user-attachments/assets/8f1106b4-c041-4bed-be1c-874a9cd385dc" />
-<img width="1910" height="903" alt="5" src="https://github.com/user-attachments/assets/bb18ce8b-018f-40ad-b1e7-611de49c4e2a" />
-<img width="1910" height="903" alt="6" src="https://github.com/user-attachments/assets/15c2a5ed-3623-4ba8-ad02-52ca8b87d175" />
-<img width="1910" height="903" alt="7" src="https://github.com/user-attachments/assets/8258a11d-d4e1-4ebd-be46-e1245136d15c" />
-<img width="1910" height="903" alt="8" src="https://github.com/user-attachments/assets/afa885fd-b55f-4f71-89f4-978ae5dbb1fb" />
+<img width="100%" alt="Screenshot from 2026-03-31 11-14-19" src="https://github.com/user-attachments/assets/1c678105-a40d-4125-ba7b-789f797a5b1b" />
+<img width="100%" alt="Screenshot from 2026-03-31 11-14-25" src="https://github.com/user-attachments/assets/803b54d4-11b4-4732-9dde-c8d84f8c9d87" />
+<img width="100%" alt="Screenshot from 2026-03-31 11-14-36" src="https://github.com/user-attachments/assets/237aa82c-2531-43b2-8b96-9c899333991b" />
+<img width="100%" alt="Screenshot from 2026-03-31 11-14-56" src="https://github.com/user-attachments/assets/d5385f5c-dd3e-427f-8b1b-7765af77ff49" />
+<img width="100%" alt="Screenshot from 2026-03-31 11-15-03" src="https://github.com/user-attachments/assets/4b0e2d09-6662-45e3-b8bd-0e7925b292cc" />
+<img width="100%" alt="Screenshot from 2026-03-31 11-15-10" src="https://github.com/user-attachments/assets/51efeb91-aaf1-4c1e-b43d-d29814262c42" />
+<img width="100%"" alt="Screenshot from 2026-03-31 11-15-20" src="https://github.com/user-attachments/assets/d1d41dbe-5bda-4c22-8c7e-f1419ed76e30" />
+<img width="100%" alt="Screenshot from 2026-03-31 11-15-29" src="https://github.com/user-attachments/assets/72e64a08-af38-4fd8-910f-9673d8fe06da" />
 
 ## Out of scope
 
