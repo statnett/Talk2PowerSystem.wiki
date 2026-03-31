@@ -30,7 +30,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Quality Evaluation]]
 *** [[LLM and KGQA Evaluation Tools]]
 *** [[Evaluation Results]]
-** [[User interface]]
+** [[Chatbot Backend Application and Chatbot UI Application]]
 ** [[Diagrams]]
 *** [[Electrical Diagrams]]
 *** [[Visual Graph]]
