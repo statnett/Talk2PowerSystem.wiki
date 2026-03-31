@@ -33,7 +33,7 @@
   * Regenerate - sends the last user question to the chatbot again
   * Copy answer - copies the chatbot answer to the clipboard
   * Tokens usage - shows the number of consumed tokens
-  * Explain response - shows the tools that were used with their arguments. Some tools (Autocomplete search tool, S-Shot tool, Display graphics tool, Now tool) are considered advanced and by default are not visible to the users. Tool calls resulted in some error are also not visible by default. The advanced tools invocations along with the errors can be visualized upon clicking the "Show more" button. For tools, which execute SPARQL queries, the original arguments are also hidden by default, and are visualized upon clicking the same button. 
+  * Explain response - shows the tools that were used with their arguments. Some tools (Autocomplete search tool, N-Shot tool, Display graphics tool, Now tool) are considered advanced and by default are not visible to the users. Tool calls resulted in some error are also not visible by default. The advanced tools invocations along with the errors can be visualized upon clicking the "Show more" button. For tools, which execute SPARQL queries, the original arguments are also hidden by default, and are visualized upon clicking the same button. 
   * Open in SPARQL editor - opens the SPARQL query in GraphDB Workbench editor
   * Copy SPARQL query - copies the SPARQL query to the clipboard
 5. Users can view components information data in the UI like versions of ontologies and datasets loaded in GraphDB, the chatbot agent instructions and available tools, etc.
@@ -46,7 +46,9 @@ To allow easier maintenance of the application [a troubleshooting document](http
 ## Non-Functional
 
 1. The chatbot can be secured using [OpenID](https://en.wikipedia.org/wiki/OpenID).
-2. Inactive conversations for a configurable time period (by default 1 hour) are evicted from the memory.
+2. Communication between the backend application and GraphDB is secured using statically configured credentials (username/password) defined at the deployment level. This single-user authentication model ensures the backend acts as a trusted proxy for all database interactions.
+3. The backend application implements the OAuth2 On-Behalf-Of (OBO) flow to interact with Cognite. This ensures that the service performs data operations using the delegated permissions of the authenticated user, maintaining a secure and auditable identity chain.
+4. Inactive conversations for a configurable time period (by default 1 hour) are evicted from the memory.
 
 ## Sample conversation view
 
