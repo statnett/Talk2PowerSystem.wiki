@@ -21,7 +21,7 @@ The analysis is based on [evaluation results with gpt-5.2-2025-12-11](https://gi
 | SPARQL query tool calls with `DISTINCT`  | 126       | 128        |
 | `DISTINCT` as percentage of all calls    | 30.73%    | 31.30%     |
 
-Roughly **31%** of all generated SPARQL queries include `DISTINCT`. Unnecessary use of `DISTINCT` can degrade query performance and increase token usage (and therefore cost) due to duplicated results.
+Roughly **31%** of all generated SPARQL queries include `DISTINCT`. Unnecessary use of `DISTINCT` can degrade query performance beaceuse, (depending on the result set side) it might require substantial additional computation by the query engine. 
 
 ### Sample Analysis
 
