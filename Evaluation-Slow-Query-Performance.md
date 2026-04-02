@@ -8,7 +8,7 @@ It is originally discussed in [#348](https://github.com/statnett/Talk2PowerSyste
 
 ## DISTINCT Usage in Generated Queries
 
-The analysis is based on [evaluation results with gpt-5.2-2025-12-11](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results/version_2_1/gpt-5_2)
+The analysis is based on [evaluation results with gpt-5.2-2025-12-11](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results/version_2_1/gpt-5.2)
 
 ### Statistics
 
