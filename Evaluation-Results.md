@@ -28,15 +28,15 @@
 
 The KGQA dataset is the same as for the iteration #2. The ontology schema is changed. The idea is to evaluate the chatbot with the latest GPT 5.4 model as we observed slow responses with GPT 5.2 on cim.ontotext. Below are given the evaluation results
 
-| Model                                       |    Micro (Dev) |    Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
-|:--------------------------------------------|---------------:|---------------:|--------------------------:|------------------------:|
-| gpt-5.2 with n-shot                         |         0.8684 |         0.8607 |                  300381.4 |                   13.40 |
-| gpt-5.2 with n-shot reasoning_effort="none" |         0.8842 |         0.8913 |                  307792.8 |                   13.02 |
-| gpt-5.4 with n-shot                         |         0.9316 |         0.9393 |                  346163.3 |               **12.57** |
-| gpt-5.4 with n-shot Responses API           | ****0.9632**** | ****0.9693**** |                  325370.1 |                   16.23 |
-| gpt-5.4 without n-shot                      |         0.8316 |         0.8107 |                  290192.9 |                   14.51 |
-| azure-gpt-5.2 with n-shot                   |         0.9105 |         0.9147 |                  300773.9 |                   16.85 |
-| azure-gpt-5.4 with n-shot                   |         0.9263 |         0.9233 |                  344229.8 |                   21.73 |
+| Model                             |    Micro (Dev) |    Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
+|:----------------------------------|---------------:|---------------:|--------------------------:|------------------------:|
+| gpt-5.2 with n-shot               |         0.8684 |         0.8607 |                  300381.4 |                   13.40 |
+| gpt-5.2 with n-shot II run        |         0.8842 |         0.8913 |                  307792.8 |                   13.02 |
+| gpt-5.4 with n-shot               |         0.9316 |         0.9393 |                  346163.3 |               **12.57** |
+| gpt-5.4 without n-shot            |         0.8316 |         0.8107 |                  290192.9 |                   14.51 |
+| gpt-5.4 with n-shot Responses API | ****0.9632**** | ****0.9693**** |                  325370.1 |                   16.23 |
+| azure-gpt-5.2 with n-shot         |         0.9105 |         0.9147 |                  300773.9 |                   16.85 |
+| azure-gpt-5.4 with n-shot         |         0.9263 |         0.9233 |                  344229.8 |                   21.73 |
 
 | Model         | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
 |:--------------|-------------:|-------------:|---------------------------:|-------------------------:|
@@ -53,7 +53,7 @@ The rate limits for the gpt-5.2 and gpt-5.4 are the same, i.e.
  
 The rate limits for azure-gpt-5.2 and azure-gpt-5.4 are the same, i.e. 2,000,000 TPM (which is the maximum allowed without requesting an increase from Azure). Both deployments are in the Sweden Central region.
 
-On the dev split we observe a negligible improvement in the execution time with gpt-5.4 with n-shot compared to gpt-5.2 with n-shot of 0.83 seconds (~ -6%). Both Azure models with n-shot perform worse in term of execution time. The execution time with gpt-5.4 without n-shot is worse compared to gpt-5.4 with n-shot. The quality is also worse. The evaluation results with gpt-5.2 with n-shot and reasoning_effort="none" show no significant improvement in terms of execution time. In terms of quality the results are slightly better compared to the ones with reasoning. The evaluation results with gpt-5.4 with n-shot and Responses API also show no improvement in terms of execution time, but the quality results are pretty good, and so far are the best.
+On the dev split we observe a negligible improvement in the execution time with gpt-5.4 with n-shot compared to gpt-5.2 with n-shot. Both Azure models with n-shot perform worse in term of execution time. The execution time with gpt-5.4 without n-shot is worse compared to gpt-5.4 with n-shot. The quality is also worse. The evaluation results with gpt-5.4 with n-shot and Responses API also show no improvement in terms of execution time, but the quality results are pretty good, and so far are the best.
 
 # Evaluation iteration #2.1 (M4, Jan 2026: GPT 5.2)
 
