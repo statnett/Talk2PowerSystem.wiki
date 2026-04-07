@@ -1,4 +1,4 @@
-﻿<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
 - [Intro](#intro)
@@ -6,15 +6,24 @@
 - [Generate Diagram Metadata](#generate-diagram-metadata)
 - [Generate Diagrams](#generate-diagrams)
     - [Running Python](#running-python)
+- [SVG Clickability](#svg-clickability)
+    - [mRID Encoding in SVG IDs](#mrid-encoding-in-svg-ids)
+    - [Post-Processing with add_iri.py](#post-processing-with-add_iripy)
+    - [Clickability Status](#clickability-status)
 - [Example Diagrams](#example-diagrams)
     - [Single-Line-Diagram of Substation](#single-line-diagram-of-substation)
     - [Single-Line-Diagram of Two Substations](#single-line-diagram-of-two-substations)
     - [Network Area Diagram](#network-area-diagram)
-    - [Network Area Diagram of SubGeographicalArea](#network-area-diagram-of-subgeographicalarea)
+    - [Network Area Diagram of SubGeographicalRegion](#network-area-diagram-of-subgeographicalregion)
 
 <!-- markdown-toc end -->
 
 # Intro
+
+This page covers PowSyBl electrical diagrams. For other visualization approaches see:
+- [Visual Graph](Visual-Graph) -- GraphDB Visual Graph explorations
+- [Blog: Mapping Electrical Resources with GeoSPARQL](Blog-Mapping-Electrical-Resources-with-GeoSPARQL) -- Geospatial map visualizations
+- [Diagrams](Diagrams) -- Overview of all visualization options
 
 We use [PowSyBl Diagram](https://github.com/powsybl/powsybl-diagram) ([docs](https://powsybl.readthedocs.io/projects/powsybl-diagram/latest/)) to generate two kinds of electrical diagrams:
 
@@ -140,8 +149,7 @@ We write a number of CONSTRUCT queries to make RDF that describes diagram instan
 | PowSyBl-NAD-LoadArea.rq              | NetworkAreaDiagram        | NAD of voltage levels in a LoadArea                                                         |
 | PowSyBl-NAD-SubLoadArea.rq           | NetworkAreaDiagram        | NAD of voltage levels in a SubLoadArea                                                      |
 
-The metadata uses `cimr:Diagram` terms as described at page [Diagrams](Diagrams),
-and as defined in `cimr-diagrams.ttl`.
+The metadata uses `cimd:Diagram` terms as defined in [`cim-diagrams.ttl`](https://github.com/statnett/Talk2PowerSystem/blob/main/diagram/cim-diagrams.ttl).
 
 The query `2substations` is most complicated because it picks pairs of substations and 
 It looks like this:
@@ -224,10 +232,10 @@ The metadata for all diagrams is concatenated as `diagrams.ttl`.
 This query SELECTS a table of parameters to drive PowSyBl diagram generation:
 ```sparql
 select ?kind ?mrids ?link {
-  ?x a cimr:Diagram;
-    cimr:Diagram.kind ?kindUrl;
-    cimr:Diagram.mRIDs ?mrids;
-    cimr:Diagram.link ?link.
+  ?x a cimd:Diagram;
+    cimd:Diagram.kind ?kindUrl;
+    cimd:Diagram.mRIDs ?mrids;
+    cimd:Diagram.link ?link.
   bind(strafter(str(?kindUrl),"PowSyBl-") as ?kind)
 }
 ```
@@ -253,11 +261,85 @@ So we need to use proper TSV parsing to ensure that `mrids` pases through ok.
 ## Running Python
 We use the Python version of PowSyBl (which is on par with the Java version).
 
-The Python script TODO:
-- Loads a zip of Nordic44 and Telemark120 Grid data to PowSyBl
+The [Python script](https://github.com/statnett/Talk2PowerSystem/blob/main/diagram/PowSyBl/generate.py):
+- Loads a zip of Nordic44 and Telemark-120 Grid data to PowSyBl
 - Loads the above TSV and iterates over each row
-- Saves each genrated diagram to folder `tsv` using the filename provided in `link`
+- Saves each generated diagram to folder `svg` using the filename provided in `link`
 
+# SVG Clickability
+
+The generated SVG diagrams are interactive: clicking on a diagram element in the chatbot UI
+navigates to the corresponding Power System Resource in GraphDB.
+This section describes how element identification works and how clickability is achieved.
+
+See also [allow more SVG areas to be clickable #366](https://github.com/statnett/Talk2PowerSystem/issues/366)
+for ongoing improvements.
+
+## mRID Encoding in SVG IDs
+
+PowSyBl encodes equipment mRIDs in SVG element `id` attributes, but with character escaping:
+- `id` is prepended to the mRID
+- `-` (dash) is encoded as `_45_`
+- `_` (underscore) is encoded as `_95_`
+- A "role" suffix may be appended, e.g. `_SW_fict`, `_NW_LABEL`, `_ARROW_ACTIVE`
+
+| mRID | SVG ID |
+|---|---|
+| `0169b8e7-c05b-3640-b55e-22b40081ca21` | `id0169b8e7_45_c05b_45_3640_45_b55e_45_22b40081ca21` |
+| `0345061e-37c9-9a49-b632-2af77bdca3a2` | `id0345061e_45_37c9_45_9a49_45_b632_45_2af77bdca3a2_95_SW_95_fict` |
+
+There are also SVG IDs that encode multiple mRIDs (`idBUSCO`, `idINTERNAL`, `idEDGE` patterns).
+A detailed analysis is in [`diagram/svg-click/`](https://github.com/statnett/Talk2PowerSystem/tree/main/diagram/svg-click).
+
+The algorithm to extract a mRID from an SVG element ID:
+1. Globally replace `_45_` with `-`, `_95_` with `_`
+2. If it doesn't start with `id`, skip. Otherwise remove the `id` prefix
+3. If the remainder starts with a UUID (optionally followed by `_`), return that UUID
+
+As a regex:
+```perl
+s{_45_}{-}g; s{_95_}{_}g;
+s{^id([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(_.*)?$}{$1}
+```
+
+## Post-Processing with add_iri.py
+
+PowSyBl generates each diagram as a pair of files: an SVG and a companion JSON metadata file.
+The JSON contains a mapping from SVG element IDs to equipment mRIDs (`equipmentId`),
+structured differently for each diagram type:
+
+- **NAD JSON**: has sections `nodes`, `busNodes`, `edges`, `textNodes`.
+  Each entry has a `svgId` (a sequential number like `"0"`, `"265"`) and an `equipmentId` (the mRID).
+  For example:
+  ```json
+  {"svgId": "0", "equipmentId": "1f4fabd4-8c57-c245-b107-4e64c9007ae3", "legendHeader": ["ARENDAL 420"]}
+  ```
+- **SLD JSON**: has a `nodes` section where each entry has an `id` (the hex-encoded SVG ID)
+  and an `equipmentId` (the mRID).
+  For example:
+  ```json
+  {"id": "id681a2fdd_45_5a55_45_11eb_45_a658_45_74e5f963e191_95_TWO", "equipmentId": "681a2fdd-5a55-11eb-a658-74e5f963e191"}
+  ```
+
+The script [`add_iri.py`](https://github.com/statnett/Talk2PowerSystem/blob/main/diagram/PowSyBl/add_iri.py)
+reads the JSON, builds an `svgId -> mRID` mapping, then walks the SVG and adds an `iri` attribute
+to every element whose ID maps to one or more mRIDs. The value is a `urn:uuid:` IRI
+(or multiple IRIs joined with `>`).
+
+The format (NAD vs SLD) is auto-detected from the JSON structure.
+For SVG elements not found in the JSON mapping, the script falls back to regex-based mRID extraction
+from the SVG ID itself (using the encoding rules described above).
+
+This is run as part of the diagram generation pipeline after PowSyBl produces the SVGs.
+
+## Clickability Status
+
+Both SLD and NAD diagrams are now clickable.
+This is declared in the `cimd` ontology via `cimd:DiagramKind.isClickable true`
+on all PowSyBl diagram kinds (`SingleLineDiagram`, `SingleLineDiagram-Multi`, `NetworkAreaDiagram`)
+and on `GraphDB-VizGraph`.
+
+The chatbot UI uses this flag to determine whether to enable click interaction on a displayed diagram.
 
 # Example Diagrams
 This section gives an example of each of the generated diagrams:
@@ -273,10 +355,11 @@ Kristiansand and Arendal:
 ![](img/PowSyBl-2-substations.png)
 
 ## Network Area Diagram
-All voltage levels in Nordic44 (Telemark120 is not shown, but is present in `PowSyBl-NAD-all.svg`).
+All voltage levels in Nordic44 and Telemark-120:
 
-![](img/PowSyBl-network-area-Nordic44.png)
+![](img/PowSyBl-NAD-all.png)
 
-## Network Area Diagram of SubGeographicalArea
+## Network Area Diagram of SubGeographicalRegion
+NO5 (Western Norway):
 
-TODO
+![](img/PowSyBl-NAD-SubGeographicalRegion-NO5-SGR.png)

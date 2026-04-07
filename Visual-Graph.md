@@ -3,9 +3,10 @@
 
 - [Intro](#intro)
     - [Example](#example)
-- [Nordic44 Visual Graphs](#nordic44-visual-graphs)
+- [Visual Graphs](#visual-graphs)
     - [Voltage Level Diagram](#voltage-level-diagram)
     - [Lines and Voltage Levels](#lines-and-voltage-levels)
+    - [Network Area Diagram (all)](#network-area-diagram-all)
 
 <!-- markdown-toc end -->
 
@@ -26,6 +27,11 @@ Note the difference between **advanced graph configurations** and **saved graphs
 - *saved graphs* are visualizations which once generated are graphically laid out by hand.
 
 Refer to [the documentation](https://graphdb.ontotext.com/documentation/10.8/visualize-and-explore.html#create-your-own-visual-graph) for a full walkthrough.
+
+This page covers GraphDB Visual Graphs. For other visualization approaches see:
+- [Electrical Diagrams](Electrical-Diagrams) -- PowSyBl Single-Line and Network-Area Diagrams
+- [Blog: Mapping Electrical Resources with GeoSPARQL](Blog-Mapping-Electrical-Resources-with-GeoSPARQL) -- Geospatial map visualizations
+- [Diagrams](Diagrams) -- Overview of all visualization options
 
 ## Example
 The CONSTRUCT query in the **graph expansion** can contain arbitraty logic
@@ -54,10 +60,10 @@ select * {
 }
 ```
 
-# Nordic44 Visual Graphs
+# Visual Graphs
 
 Currently several configurations and associated saved graphs,
-based on Nordic44, are visible on [cim.ontotext.com](https://cim.ontotext.com/graphdb/graphs-visualizations).
+based on Nordic44 and Telemark-120, are visible on [cim.ontotext.com](https://cim.ontotext.com/graphdb/graphs-visualizations).
 
 ## Voltage Level Diagram
 
@@ -119,3 +125,11 @@ corresponding to the 300kV and 420kV voltage levels.
 ![Kristian300-ACLine-vizgraph.png](img/Kristian300-ACLine-vizgraph.png)
 
 [click to see full graph](https://cim.ontotext.com/graphdb/graphs-visualizations?saved=c4603ded05584c05b5e1d3ec9b3ca643)
+
+## Network Area Diagram (all)
+
+The combined PowSyBl Network Area Diagram shows all voltage levels and their interconnections
+across both Nordic44 and Telemark-120.
+It is generated as described in [Electrical Diagrams](Electrical-Diagrams).
+
+![PowSyBl-NAD-all.png](img/PowSyBl-NAD-all.png)
