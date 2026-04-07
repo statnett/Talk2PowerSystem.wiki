@@ -27,7 +27,7 @@ This page covers PowSyBl electrical diagrams. For other visualization approaches
 
 We use [PowSyBl Diagram](https://github.com/powsybl/powsybl-diagram) ([docs](https://powsybl.readthedocs.io/projects/powsybl-diagram/latest/)) to generate two kinds of electrical diagrams:
 
-![img/PowSyBl-nad-sld-diagrams.png](img/PowSyBl-nad-sld-diagrams.png)
+![img/PowSyBl-nad-sld-diagrams.png](img/PowSyBl-nad-sld-diagrams.jpg)
 
 - Network-area diagrams (NAD).
   - These show voltage levels as nodes, and the lines and transformers between voltage levels as edges
