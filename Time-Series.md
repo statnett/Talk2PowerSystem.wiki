@@ -108,7 +108,7 @@ We use this metadata to create the RDF objects.
 * They are connected to the rest of the graph via the `cim:Measurement.PowerSystemResource`
 and `cim:PowerSystemResource.Measurements` predicates.
 * the `cimr:Measurement.isInCognite` boolean flag indicates if the record is in Cognite. 
-* The mapping to the cognite record is done via the shared `mRIDs` (`cim:IdentifiedObject.mRID` in GrapDB and `mRID` in Cognite)
+* The mapping to the cognite record is done via the shared `mRIDs` (`cim:IdentifiedObject.mRID` in GraphDB and `mRID` in Cognite)
 
 ```ttl
 <urn:uuid:3d972481-ddff-4e7a-bec7-d581a6e4b36a> a cim:IdentifiedObject, cim:Measurement,
@@ -217,7 +217,7 @@ quantitykind:ExchangeRate a qudt:QuantityKind ;
 
 # Cognite query tools
 
-The chatbot can use these tools to query Coginte data.
+The chatbot can use these tools to query Cognite data.
 * [retrieve-time-series-tool](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#retrieve-time-series-tool) to access the Cognite id of a particular record based on a mRID 
 and the 
 * [retrieve-datapoints-tool](https://github.com/statnett/Talk2PowerSystem/wiki/Talk2PowerSystem-Chat#retrieve-datapoints-tool) to do operations on the data in a given Cognite record
