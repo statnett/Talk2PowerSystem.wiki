@@ -39,7 +39,7 @@ So there is a need for a better way to contain information, avoiding the use of 
 and providing explicit semantic metadata about provenance, links, and process steps.
 
 ## Office Open XML
-Office Open XML is a Zip format with a descriptor that is widel used for office files (Microsoft and Open Office).
+Office Open XML is a Zip format with a descriptor that is widely used for office files (Microsoft and Open Office).
 It is standard [ECMA-376](https://www.ecma-international.org/publications-and-standards/standards/ecma-376) or [ISO/IEC 29500:2016](https://www.iso.org/standard/71691.html). See this introduction: [OpenXML-White-Paper](https://ecma-international.org/wp-content/uploads/OpenXML-White-Paper.pdf).
 
 It fulfills the basic requirements (container, compression and description), but has some features that make it less than ideal for CIM:
