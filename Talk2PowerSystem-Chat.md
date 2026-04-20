@@ -3,7 +3,7 @@
 ### General Overview
 
 Talk2PowerSystem Chat is implemented using [the LangChain ReAct agent framework](https://docs.langchain.com/oss/python/langchain/agents) in conjunction with the [ttyg-langgraph](https://github.com/Ontotext-AD/ttyg-langgraph) library.
-LangChain is a popular open-source Python framework that enables developers to quickly implement LLM applications. 
+LangChain is a popular open-source [Python](https://www.python.org/) framework that enables developers to quickly implement LLM applications. 
 The implementation allows for easier switching between LLM models (open-source or commercial services), making the Talk2PowerSystem Chat LLM-agnostic.
 
 The Talk2PowerSystem ReAct agent has access to the following tools:
