@@ -22,7 +22,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Demo5 CimSparql]]: complex real-world queries used in production
 ** [[Demo6 Diagrams]]: diagram competency questions
 ** [[Demo7 Timeseries]]
-* [[Talk2PowerSystem Chat]]
+* [[Talk2PowerSystem Chatbot]]
 ** [[Architecture]]
 ** [[Components-Healthcheck-Corrective Actions]]
 ** [[KGQA Corpus Generation]]
