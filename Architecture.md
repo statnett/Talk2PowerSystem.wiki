@@ -188,16 +188,18 @@ Authentication
   an authorization code
 * The Chatbot UI uses the authorization code and the code challenge to request JWT tokens
 * EntraID validates the payload and issues JWT tokens, specifically an ID token encoding the users public information
-  such as the email, first and last name and others
-* The Chatbot UI can now use the ID token as an Authorization header in the requests to the Chatbot Agent
+  such as the email, first and last name and others, and an access token for the Chatbot Agent REST API
+* The Chatbot UI can now use the access token as an Authorization header in the requests to the Chatbot Agent
 
 Authorization
 
-* The Chatbot Agent retrieves the public signing keys from EntraID's JWKS endpoint
+* The Chatbot Agent retrieves the public signing keys from EntraID's JWKS endpoint (if it hasn't already)
 * For all secure API endpoints, the Chatbot Agent uses these keys to require and validate JWT tokens provided in the
   HTTP requests
     * If the JWT token is valid, the request is executed as normal
     * If the JWT token is missing, invalid or simply expired, the request is rejected with a 401 HTTP error
+* If the agent needs to access timeseries data, it performs an On-Behalf-Of (OBO) flow to obtain a new access token for
+  the Timeseries API. This ensures that the access is properly scoped down to what the user has access to.
 
 ## Infrastructure & Deployment
 
