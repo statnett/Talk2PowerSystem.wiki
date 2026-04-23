@@ -11,4 +11,4 @@
 
 All these projects are public except as marked above.
 - To contribute directly, you need to be invited.
-- Once invited to one of these projects, you have 7 days to accept: please check https://github.com/settings/organizationst to accept.
+- Once invited to one of these projects, you have 7 days to accept: please check https://github.com/settings/organizations to accept.
