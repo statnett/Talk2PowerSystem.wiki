@@ -36,7 +36,7 @@ The template generation process is maximally generic. It's primary goal is to co
 
 <img src="https://github.com/user-attachments/assets/c2d17d99-d372-433f-b880-229380999c1c" width=30%>
 
-## Output
+## Output Templates
 
 A current version with the full output has been added to the Talk2PowerSystem_LLM project.
 
@@ -198,7 +198,7 @@ where {
 ```
 and the expected results are one important column with one row that contains the value `urn:uuid:f1769a2b-9aeb-11e5-91da-b8763fd99c5f`.
 
-## Output
+## Output Question Dataset
 
 We have generated several versions of the dataset of increasing complexity and quality based on evaluation and analysis.
 - [Milestone 2, Version 1](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_1/question_instances_full.yaml): 
