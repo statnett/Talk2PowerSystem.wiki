@@ -50,7 +50,10 @@ To allow easier maintenance of the backend application [a troubleshooting docume
 
 1. The chatbot can be secured using [OpenID](https://en.wikipedia.org/wiki/OpenID).
 2. Communication between the backend application and GraphDB is secured using statically configured credentials (username/password) defined at the deployment level. This single-user authentication model ensures the backend acts as a trusted proxy for all database interactions.
-3. The backend application implements the OAuth2 On-Behalf-Of (OBO) flow to interact with Cognite. This ensures that the service performs data operations using the delegated permissions of the authenticated user, maintaining a secure and auditable identity chain.
+3. The backend application implements and fully supports three distinct authentication methods for interacting with Cognite Data Fusion:
+  * Service Account with Client Credentials: The backend application uses statically configured Client ID and Client Secret
+  * Token from File: The application reads a token from a designated file path; the system ensures this token is automatically refreshed approximately 60 seconds before it expires.
+  * On-Behalf-Of (OBO) Flow: The backend implements the full OAuth2 OBO flow, which facilitates the exchange of the user's initial access token for a specific Cognite token.
 4. Inactive conversations for a configurable time period (by default 1 hour) are evicted from the memory.
 
 ## Sample conversation view
