@@ -791,7 +791,7 @@ Sample Response Body:
       "id": "http://talk2powersystem.no/talk2powersystem-api/redis-healthcheck",
       "name": "Redis Health Check",
       "type": "redis",
-      "impact": "Redis is inaccessible and the chat bot can't function",
+      "impact": "Redis is inaccessible and the chatbot can't function",
       "troubleshooting": "http://localhost:8000/__trouble#redis-health-check-status-is-not-ok",
       "description": "Checks if Redis can be queried.",
       "message": "Redis can be queried."
@@ -802,7 +802,7 @@ Sample Response Body:
       "id": "http://talk2powersystem.no/talk2powersystem-api/graphdb-healthcheck",
       "name": "GraphDB Health Check",
       "type": "graphdb",
-      "impact": "Chat bot won't be able to query GraphDB or tools may not function as expected.",
+      "impact": "Chatbot won't be able to query GraphDB or tools may not function as expected.",
       "troubleshooting": "http://localhost:8000/__trouble#graphdb-health-check-status-is-not-ok",
       "description": "Checks that the GraphDB repository can be queried and is healthy. Checks that the status of the autocomplete index is READY, and the RDF rank status is COMPUTED. In addition, if the n-shot tool is available, checks that the n-shot tool GraphDB repository can be queried and is healthy, and that the ChatGPT Retrieval Plugin connector exists and its status is healthy.",
       "message": "GraphDB can be queried, the setup is correct, and the state is healthy."
@@ -813,7 +813,7 @@ Sample Response Body:
       "id": "http://talk2powersystem.no/talk2powersystem-api/llm-healthcheck",
       "name": "LLM Health Check",
       "type": "llm",
-      "impact": "Some requests to the chat bot failed during the last 60 seconds due to LLM errors!",
+      "impact": "Some requests to the chatbot failed during the last 60 seconds due to LLM errors!",
       "troubleshooting": "http://localhost:8000/__trouble#llm-health-check-status-is-not-ok",
       "description": "Checks if any LLM calls resulted in errors during the last 60 seconds!",
       "message": "No LLM errors were hit in the last 60 seconds!"
@@ -1673,7 +1673,7 @@ Sample Response Body:
     }
   },
   "backend": {
-    "description": "Talk2PowerSystem Chat Bot Application provides functionality for chatting with the Talk2PowerSystem Chat bot",
+    "description": "Talk2PowerSystem Chatbot Application backend",
     "version": "1.3.1-dev0",
     "buildDate": "2025-10-31T18:50:01Z",
     "buildBranch": "Statnett-256",
