@@ -1018,6 +1018,12 @@ Response Body JSON Schema:
             },
             "seed": {
               "type": "integer"
+            },
+            "use_responses_api": {
+              "type": "boolean"
+            },
+            "reasoning_effort": {
+              "type": "string"
             }
           },
           "required": [
