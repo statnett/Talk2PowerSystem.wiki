@@ -6,7 +6,7 @@ The Talk2PowerSystem chatbot is implemented using [the LangChain ReAct (Reasonin
 
 The agent system prompt defines its role and a reasoning flow including general guidance of the available tools usage. The ontology schema definition is integrated into the agent’s system instructions as a [Turtle-formatted](https://www.w3.org/TR/turtle/) file, output of [the simplification procedure](https://github.com/statnett/Talk2PowerSystem/tree/main/data/subset-ontology). This ensures that the agent's generative process is grounded in the specific classes and properties present in the target knowledge graph.
 
-The chatbot utilizes [the LangGraph Redis Checkpoint](https://github.com/redis-developer/langgraph-redis) to manage conversation-based [memory](#history-vs-memory).
+The chatbot utilizes [the LangGraph Redis Checkpoint](https://github.com/redis-developer/langgraph-redis) to manage conversation-based [memory](#history-vs-memory), but it doesn't support [history](#history-vs-memory).
 
 To navigate and resolve complex power system queries, the agent utilizes a specialized suite of tools:
 
@@ -22,8 +22,6 @@ To navigate and resolve complex power system queries, the agent utilizes a speci
 
 **History** keeps all messages between the user and AI intact. History is what the user sees in the UI. It represents what was actually said. 
 **Memory** keeps some information, which is presented to the LLM to make it behave as if it "remembers" the conversation. Memory is quite different from history. Depending on the memory algorithm used, it can modify history in various ways: evict some messages, summarize multiple messages, summarize separate messages, remove unimportant details from messages, inject extra information (e.g., for RAG) or instructions (e.g., for structured outputs) into messages, and so on. Memory can also be shared between users.
-
-The chat bot currently offers only "memory", which is conversation-based, but not "history".
 
 ### Tools
 
