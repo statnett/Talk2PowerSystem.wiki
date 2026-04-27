@@ -201,20 +201,19 @@ and the expected results are one important column with one row that contains the
 ## Output
 
 We have generated several versions of the dataset of increasing complexity and quality based on evaluation and analysis.
-[Milestone 2](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_1/question_instances_full.yaml)
-[Milestone 3](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_2/question_instances_full_M3_202509.yaml)
-[Milestone 5](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results) (in version_3 subfolder when uploaded)
-[Milestone 5 - Time Series](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results) (in version_3 subfolder when uploaded)
-Milestone 6 (Still WIP, to be uploaded in April)
-
+- [Milestone 2, Version 1](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_1/question_instances_full.yaml): 
+GPT 4o, 4.1 and 4.1 with n-shot learning
+- [Milestone 3, Version 2](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_2/question_instances_full_M3_202509.yaml): 
+GPT 4o, 4.1 and 5, with n-shot learning and ontology schema; Qwen3 local LLM (with 5 variants and 13 subvariants); standard GraphDB TTYG with GPT 4o, 4.1
+- [Milestone 4, Version 2.1](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results/version_2_1) and [Version 2.2](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results/version_2_2):
+GPT 5.2 and 5.4, with variants Azure GPT, n-shot learning, Responses API
+- [Milestone 5, Version 3](https://github.com/statnett/Talk2PowerSystem_LLM/tree/main/evaluation_results/version_3): full evaluation, and Timeseries questions
+- Milestone 6 (Still WIP, to be uploaded on 30 April 2026)
 
 # Relevant Issues
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/62
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/63
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/64
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/154
+- https://github.com/statnett/Talk2PowerSystem_PM/issues/155
 
-[1]: https://github.com/statnett/Talk2PowerSystem_PM/issues/64
-\[1\][https://github.com/statnett/Talk2PowerSystem_PM/issues/64](https://github.com/statnett/Talk2PowerSystem_PM/issues/64)
-
-[2]: https://github.com/statnett/Talk2PowerSystem_PM/issues/62 
-\[2\][https://github.com/statnett/Talk2PowerSystem_PM/issues/62](https://github.com/statnett/Talk2PowerSystem_PM/issues/62)
-
-[3]: https://github.com/statnett/Talk2PowerSystem_PM/issues/63
-\[3\][https://github.com/statnett/Talk2PowerSystem_PM/issues/63](https://github.com/statnett/Talk2PowerSystem_PM/issues/63)
