@@ -42,6 +42,7 @@
   * GraphDB configuration compatibility with the chatbot and the tools
   * Connectivity to the chatbot memory (Redis)
   * LLM invocation errors raised within a fixed time period
+  * Optionally, connectivity to Cognite, if the backend is configured to run with a service account
 
 To allow easier maintenance of the backend application [a troubleshooting document](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/app/trouble.md) is available.
 
