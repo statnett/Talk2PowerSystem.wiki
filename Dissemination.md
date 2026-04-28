@@ -10,7 +10,7 @@ They are important to ensure the impact and sustainability of the development ef
 - **Exploitation**: work with Statnett application owners and end-users to make the project results more usable and reusable in day-to-day work
 - **Sustainability and Proliferation**: work with other electrical enterprises to attract them for joint exploitation and development
 - **Research Proposals**: research appropriate funding calls, build appropriate consortia, write research proposals.
-  * Also work towards securing GPU funding for joint training/fine-tuning of an electrical-CIM specific LLM.
+  - Also work towards securing GPU funding for joint training/fine-tuning of an electrical-CIM specific LLM.
 
 This is a living document that will evolve with the project.
 It tracks ideas and actions, organized around a Timeline of monthly activities:
@@ -45,7 +45,7 @@ Participation in events, and blog posts about the project (we planned quarterly 
   [Twitter](https://x.com/valexiev1/status/1902631624233156842)
 - [Advanced Analytics: Enhancing real-time decisions making in Power Systems operation, through advanced data-driven insights algorithms to improve better precision and efficiency](https://docs.google.com/presentation/d/1I6qqQXYvZQlxsUe3rcMV589a4bXV5JWn).
   Svein Olsen. SmartGrid Technical Forum (SGT25). The Hague, Netherlands, 18-20 Mar 2025. Statnett presented the project.
-- EDF’s RDF Community Workshop. Nikola Tulechki. EDF, Paris, 27 Mar 2025.
+- EDF's RDF Community Workshop. Nikola Tulechki. EDF, Paris, 27 Mar 2025.
   Graphwise attended this whole-day workshop and presented the project, with a view of attracting EDF as a collaborator.
 
 ### Apr 2025
@@ -145,4 +145,4 @@ And a call for collaboration with other electrical enterprises!
   Talk2PowerSystem final project webinar (CIMon results). Live Demo. Expert Panel with PNNL & Siemens Energy.
   21 May 2026, online. Speaker lineup:
 
-<img src="img/CIMon-final-webinar-lineup.png" width="350"/>
+<img src="img/CIMon-final-webinar-lineup.png" width="600"/>
