@@ -17,10 +17,16 @@
     - [Open-source LLMs](#open-source-llms)
 - [Evaluation iteration #1 (M2, Jun 2025: GPT 4o, 4.1)](#evaluation-iteration-1-m2-jun-2025-gpt-4o-41)
     - [Results](#results-1)
-    - [Error analysis](#error-analysis-1)
-    - [Tasks to address issues](#tasks-to-address-issues)
-- [User-identified bad conversations](#user-identified-bad-conversations)
+    - [Error analysis](#error-analysis)
+- [User-identified Bad Conversations](#user-identified-bad-conversations)
     - [Log of frustrating conversations](#log-of-frustrating-conversations)
+        - [Inability to generalize knowledge about switches](#inability-to-generalize-knowledge-about-switches)
+        - [Couldn't count transformers in substation](#couldnt-count-transformers-in-substation)
+        - [Obtain rated currents and nominal voltage for a given Substation](#obtain-rated-currents-and-nominal-voltage-for-a-given-substation)
+        - [Fails to use inferred properties when helpful/required](#fails-to-use-inferred-properties-when-helpfulrequired)
+        - [Nearly perfect conversation](#nearly-perfect-conversation)
+        - [Synchronous machines and generating units](#synchronous-machines-and-generating-units)
+        - [Timeseries Fail 1+2](#timeseries-fail-12)
 
 <!-- markdown-toc end -->
 
@@ -288,7 +294,7 @@ We have 3 experimental setups:
 
 ## Results
 
-Below tables summarize the results from the 3 experiments
+The tables below summarize the results from the 3 experiments
 
 |                  | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
 |:-----------------|------------:|------------:|--------------------------:|------------------------:|
@@ -307,17 +313,15 @@ We see a significant improvement in the results with gpt-4.1 compared to gpt-4o.
 Additional analysis of the errors are required, and also exploring and evaluating different ways to index the data for the N-Shot tool.
 
 ## Error analysis
-
-## Tasks to address issues
-
-- https://github.com/statnett/Talk2PowerSystem_PM/issues/122
+Task to address issues:
+- [#122 Literal term equality](https://github.com/statnett/Talk2PowerSystem_PM/issues/122)
 
 # User-identified Bad Conversations
 
 This is a section dedicated to analyzing user-reported complaints about chatbot behavior. This is a more free-form and informal evaluation of its quality and user frustrations. Initially, we start by analyzing a log of conversations reported mostly by Vlado and Svein.
 
 ## Log of frustrating conversations
-This is an analysis of the user identified bad conversation as of the end of October 2025 as available in [i171](https://github.com/statnett/Talk2PowerSystem_PM/issues/171). We analyze each conversation reported there independently.
+This is an analysis of the user identified bad conversation as of the end of October 2025 as available in [#171](https://github.com/statnett/Talk2PowerSystem_PM/issues/171). We analyze each conversation reported there independently.
 
 ### Inability to generalize knowledge about switches
 Question 1: Give me 5 switches that are normally closed
@@ -339,8 +343,7 @@ SELECT ?switch ?name WHERE {
 ```
 Specifically, here we see the agent attempt `cim:Equipment.EquipmentContainer` to connect Switch to Substation but that only reaches cim:Bay. We actually need it to use `cim:Equipment.EquipmentContainer/cimr:connectedThroughPart` to reach a Substation.
 
-Next steps: Our analysis of M3 failure of the GPT-4.1 model already identified this issue. A task to address it has been created and planned for this Milestone: [i241 Improve chatbot understanding of inferred properties
-](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
+Next steps: Our analysis of M3 failure of the GPT-4.1 model already identified this issue. A task to address it has been created and planned for this Milestone: [#241 Improve chatbot understanding of inferred properties](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
 
 ### Couldn't count transformers in substation
 Question: tell me if there are substations with more than 1 transformer in them?
@@ -370,10 +373,9 @@ SELECT ?substation (COUNT(?transformer) AS ?transformerCount) WHERE {
   ?transformer a cim:PowerTransformer .
 }
 ```
-This is a slightly different from the one reported by Nikola but very much in the same spirit.
+This is slightly different from the one reported by Nikola but very much in the same spirit.
 
-Next Steps: Vlado recommends the good way to approach this is for the agent to use the inferred `cimr:hasPartTransitive` property. Reminding the agent about this inferred property allowed it to immediately fix its mistake in both error runs. A task to address it has been created and planned for this Milestone: [i241 Improve chatbot understanding of inferred properties
-](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
+Next Steps: Vlado recommends the good way to approach this is for the agent to use the inferred `cimr:hasPartTransitive` property. Reminding the agent about this inferred property allowed it to immediately fix its mistake in both error runs. A task to address it has been created and planned for this Milestone: [#241 Improve chatbot understanding of inferred properties](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
 
 ### Obtain rated currents and nominal voltage for a given Substation
 Question: Give me the sum of all rated currents in KRISTIAN300ST1, number of equipment items and nominal voltage
@@ -389,8 +391,7 @@ Reported by: Vlado
 Replicated by: Andrey
 Cause of Error: We have examined this problem in detail and confirmed the general unwillingness of the agent to use inferred properties. Current thinking is providing the agent with good cimr:pragmatics instruction on when and why to use inferred properties.
 
-Next Steps: A task to address it has been created and planned for this Milestone: [i241 Improve chatbot understanding of inferred properties
-](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
+Next Steps: A task to address it has been created and planned for this Milestone: [#241 Improve chatbot understanding of inferred properties](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
 
 
 ### Nearly perfect conversation
@@ -417,8 +418,6 @@ KRISTIANG1 to KRISTIANG4: 1,050 MW each
 ...
 ``` 
 
-Next Steps: None
-
 
 ### Synchronous machines and generating units
 Question: Which synchronous machines (and their associated generating units) are in NO1, what are their statuses and electrical values, and what market/scheduling metadata (limits, codes, grouping, type, and aFRR prequalification) are associated with them?
@@ -426,7 +425,7 @@ Reported by: Andy and Vlado
 Replicated by: Andrey
 Cause of Error: This is one of the cimSparql queries. As noted in the log itself and confirmed by me now, the agent successfully manages to answer this very complicated multi-step query. Vlado identified a variation of the question that introduces an error- something to do with error dispatchable units?
 
-Next Steps: Vlado is working on a task [i131 Fix CimSparql queries/questions to correspond to our sample data](https://github.com/statnett/Talk2PowerSystem_PM/issues/131) that will improve our understanding of how the data we have in Nordic 44 corresponds to the questions in cimSparql. Next steps are to build a dataset that tests the chatbot on an appropriate adaptation of the cimSparql questions so we can get a more formal assessment.
+Next Steps: Vlado is working on a task [#131 Fix CimSparql queries/questions to correspond to our sample data](https://github.com/statnett/Talk2PowerSystem_PM/issues/131) that will improve our understanding of how the data we have in Nordic 44 corresponds to the questions in cimSparql. Next steps are to build a dataset that tests the chatbot on an appropriate adaptation of the cimSparql questions so we can get a more formal assessment.
 
 
 ### Timeseries Fail 1+2
@@ -435,7 +434,7 @@ Question 2: Show energy flow from NO1 to NO3 for the last year (average per mont
 Reported by: Vlado
 Cause of Error: Cannot run proper tests since the cim.ontotext.com agent cannot access time series data and the time series tool is still being deployed on RNDP.
 
-Next Steps: We are building a larger time series dataset in [i155 QA dataset: Timeseries questions from Iteration 1](https://github.com/statnett/Talk2PowerSystem_PM/issues/155) which we can use to measure the ability of the chatbot to query time series data from Cognite and answer questions on it.
+Next Steps: We are building a larger time series dataset in [#155 QA dataset: Timeseries questions from Iteration 1](https://github.com/statnett/Talk2PowerSystem_PM/issues/155) which we can use to measure the ability of the chatbot to query time series data from Cognite and answer questions on it.
 
 
 
