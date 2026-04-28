@@ -30,7 +30,7 @@ Welcome to the Talk2PowerSystem wiki!
 ** [[Quality Evaluation]]
 *** [[LLM and KGQA Evaluation Tools]]
 *** [[Evaluation Results]]
-*** [[Evaluation-Slow-Query-Performance]]
+*** [[Evaluation Slow Query Performance]]
 ** [[Chatbot Backend Application and Chatbot UI Application]]
 ** [[Diagrams]]
 *** [[Electrical Diagrams]]
