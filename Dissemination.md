@@ -134,9 +134,16 @@ And a call for collaboration with other electrical enterprises!
   
 <img src="img/CIMon-video-EMS-control-room.png" width="900"/>
 
-### Apr 2025
+### Apr 2026
 
-- From Data Models to Knowledge Systems: Reasoning and Versioning in CIM. Svein Harald Olsen and Vladimir Alexiev.
+- [Advancing Power System Analysis with AI and Semantic Data](https://graphwise.ai/blog/advancing-power-system-analysis-with-ai-and-semantic-data/).
+  Vladimir Alexiev, Nikola Tulechki. Graphwise blog post, April 27, 2026. Main takeaways:
+  - Natural language replaces complex manual SPARQL queries
+  - Simplified ontologies make LLMs significantly more accurate
+  - Semantic shortcuts collapse deep data hierarchies reliably
+  - GeoSPARQL adds spatial context and map-based visualization
+- From Data Models to Knowledge Systems: Reasoning and Versioning in CIM. 
+  Svein Harald Olsen and Vladimir Alexiev.
   [CIM User Group meeting](https://ucaiug.org/wp-content/uploads/2026/02/CIMug-Germany-Agenda-Feb-11-2026.pdf) (CIMug).
   30 Apr 2026, Cologne, Germany
 
@@ -146,3 +153,5 @@ And a call for collaboration with other electrical enterprises!
   21 May 2026, online. Speaker lineup:
 
 <img src="img/CIMon-final-webinar-lineup.png" width="600"/>
+
+
