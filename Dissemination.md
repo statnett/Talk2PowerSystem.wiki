@@ -70,9 +70,9 @@ Participation in events, and blog posts about the project (we planned quarterly 
 - Presentation at CIM IEC TC57 meeting, EDF R&D, Paris-Saclay, 6 June 2025. Vladimir Alexiev and Svein Harald Olsen. [Talk2PowerSystem: Democratizing power system analytics](https://docs.google.com/presentation/d/1HjuO77pSiz2NhNjVA01Iit092d3Ex9GZ4QGASFp0ZlY/edit).
 And a call for collaboration with other electrical enterprises!
 
-![Join-Talk2PowerSystem-NO](img/Join-Talk2PowerSystem-NO.png)
-![Join-Talk2PowerSystem-FR](img/Join-Talk2PowerSystem-FR.png)
-![Join-Talk2PowerSystem-US](img/Join-Talk2PowerSystem-US.png)
+![Join-Talk2PowerSystem-NO](img/Join-Talk2PowerSystem-NO.png|width=250)
+![Join-Talk2PowerSystem-FR](img/Join-Talk2PowerSystem-FR.png|width=250)
+![Join-Talk2PowerSystem-US](img/Join-Talk2PowerSystem-US.png|width=250)
 
 - [Blog: Ontology Simplification for LLM](https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Ontology-Simplification-for-LLM). Vladimir Alexiev.
 - [Practical Approach to Leveraging IoT Data in Energy Sector](https://graphwise.ai/practical-approach-to-leveraging-iot-data-energy-sector/): shares insights from Tietoevry’s collaborative experience with GraphDB and its Talk to Your Graph interface provided by Graphwise. 20 June 2025
@@ -132,11 +132,11 @@ And a call for collaboration with other electrical enterprises!
 - [Talk to Power System promotion video](https://drive.google.com/file/d/1iVafDTKyv5eFcPRIzMUJ_6XWKFxdRDqd/view). Innovation showcase: Semantic Digital Twins. 
   Graphwise Marketing, 20 Mar 2026
   
-![](CIMon-video-EMS-control-room.png)
+![](img/CIMon-video-EMS-control-room.png|width=900)
 
 ### Apr 2025
 
-- From Data Models to KnowledgeSystems: Reasoning and Versioning in CIM. Svein Harald Olsen and Vladimir Alexiev.
+- From Data Models to Knowledge Systems: Reasoning and Versioning in CIM. Svein Harald Olsen and Vladimir Alexiev.
   [CIM User Group meeting](https://ucaiug.org/wp-content/uploads/2026/02/CIMug-Germany-Agenda-Feb-11-2026.pdf) (CIMug).
   30 Apr 2026, Cologne, Germany
 
@@ -145,4 +145,4 @@ And a call for collaboration with other electrical enterprises!
   Talk2PowerSystem final project webinar (CIMon results). Live Demo. Expert Panel with PNNL & Siemens Energy.
   21 May 2026, online. Speaker lineup:
 
-![](img/CIMon-final-webinar-lineup.png)
+![](img/CIMon-final-webinar-lineup.png|width=350)
