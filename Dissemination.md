@@ -143,5 +143,6 @@ And a call for collaboration with other electrical enterprises!
 ### May 2026
 - [Talk2PowerSystem: Democratizing Power System Analytics via Generative AI](https://graphwise.ai/event/talk2powersystem-democratizing-power-system-analytics-via-generative-ai/):
   Talk2PowerSystem final project webinar (CIMon results). Live Demo. Expert Panel with PNNL & Siemens Energy.
-  21 May 2026, online
+  21 May 2026, online. Speaker lineup:
 
+![](img/CIMon-final-webinar-lineup.png)
