@@ -38,6 +38,10 @@ There is a new version of the KGQA dataset. The ontology schema is the same as f
 |:--------|------------:|------------:|--------------------------:|------------------------:|
 | gpt-5.4 |      0.6469 |      0.6530 |                  339578.2 |                   17.44 |
 
+| Model   | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
+|:--------|-------------:|-------------:|---------------------------:|-------------------------:|
+| gpt-5.4 |       0.5506 |       0.5605 |                   340724.4 |                    18.31 |
+
 # Evaluation iteration #2.2 (M5, March 2026: GPT 5.2, 5.4)
 
 The KGQA dataset is the same as for the iteration #2. The ontology schema is changed. The idea is to evaluate the chatbot with the latest GPT 5.4 model as we observed slow responses with GPT 5.2 on cim.ontotext. Below are given the evaluation results
