@@ -26,7 +26,6 @@
         - [Fails to use inferred properties when helpful/required](#fails-to-use-inferred-properties-when-helpfulrequired)
         - [Nearly perfect conversation](#nearly-perfect-conversation)
         - [Synchronous machines and generating units](#synchronous-machines-and-generating-units)
-        - [Timeseries Fail 1+2](#timeseries-fail-12)
 
 <!-- markdown-toc end -->
 
@@ -426,15 +425,6 @@ Replicated by: Andrey
 Cause of Error: This is one of the cimSparql queries. As noted in the log itself and confirmed by me now, the agent successfully manages to answer this very complicated multi-step query. Vlado identified a variation of the question that introduces an error- something to do with error dispatchable units?
 
 Next Steps: Vlado is working on a task [#131 Fix CimSparql queries/questions to correspond to our sample data](https://github.com/statnett/Talk2PowerSystem_PM/issues/131) that will improve our understanding of how the data we have in Nordic 44 corresponds to the questions in cimSparql. Next steps are to build a dataset that tests the chatbot on an appropriate adaptation of the cimSparql questions so we can get a more formal assessment.
-
-
-### Timeseries Fail 1+2
-Question 1: Show me energy prices in Finland in EUR, for the last year. Show a table with cols average/min/max per month.
-Question 2: Show energy flow from NO1 to NO3 for the last year (average per month).
-Reported by: Vlado
-Cause of Error: Cannot run proper tests since the cim.ontotext.com agent cannot access time series data and the time series tool is still being deployed on RNDP.
-
-Next Steps: We are building a larger time series dataset in [#155 QA dataset: Timeseries questions from Iteration 1](https://github.com/statnett/Talk2PowerSystem_PM/issues/155) which we can use to measure the ability of the chatbot to query time series data from Cognite and answer questions on it.
 
 
 
