@@ -38,38 +38,18 @@ To mitigate common LLM failures, such as namespace hallucination or syntax error
     - If the query utilizes prefixes that are not explicitly defined but exist in the repository's namespace registry, the tool automatically injects the requisite `PREFIX` headers.
 - **IRI Existence Verification**: To ensure the query doesn't contain non-existing IRIs, the tool verifies that all included IRIs are present in the repository using the high-performance [`http://www.ontotext.com/owlim/entity#id`](https://graphdb.ontotext.com/documentation/11.3/query-behavior.html#how-to-access-internal-identifiers-for-entities) predicate. A whitelist of exceptions is maintained for standard system and plugin namespaces, including XML Schema (`http://www.w3.org/2001/XMLSchema#`), Graphwise plugins (`http://www.ontotext.com/owlim/RDFRank#`, `http://www.ontotext.com/plugins/autocomplete#`, `http://www.ontotext.com/connectors/`, `http://www.ontotext.com/fts`, `http://www.ontotext.com/describe/outgoing`), and standard RDF frameworks (`http://www.openrdf.org/schema/sesame#`, `http://spinrdf.org/spif#`). For IRIs starting with these namespaces, this verification is omitted.  
 
-The ontology schema definition is added to the agent instructions upon creation of the agent. 
-If the ontology schema changes, the agent must be re-created / re-initialized. 
-The schema is configured using a turtle file, which is the output of the procedure described [here](https://github.com/statnett/Talk2PowerSystem/blob/main/data/subset-ontology/README.md).
-
 Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/sparql_query_tool.py
 
 #### Autocomplete search tool
 
-The tool provides means to the LLM agent to identify named entities mentioned in the users' question. 
-The implementation uses the GraphDB Autocomplete index whereas the LLM can search by name and class.
-To identify which properties to include in the autocomplete index, we use the following query
-```sparql
-SELECT DISTINCT ?predicate (COUNT (DISTINCT ?object) AS ?uniq) {
-    ?subject a cim:IdentifiedObject;
-    ?predicate ?object .
-    FILTER (DATATYPE(?object) = xsd:string)
-}
-GROUP BY ?predicate
-ORDER BY DESC(?uniq)
-```
-and manually select the relevant ones based on the count and the use cases.
- 
-Currently in the autocomplete index we add the following properties\[[4]\]:
-- `cim:IdentifiedObject.name`
+The Autocomplete Search Tool enables the agent to resolve mentions of named entities to their corresponding IRIs. This component facilitates entity linking by interfacing with the GraphDB Autocomplete index, allowing the agent to perform targeted searches based on entity labels and class types. 
+
+The index is constructed using a specific subset of CIM properties that hold naming and identifier metadata:
+- `cim:IdentifiedObject.name
 - `cim:IdentifiedObject.aliasName`
 - `cim:CoordinateSystem.crsUrn`
 
-Note: Talk2PowerSystem uses the CIM ontology, in which about 90% of instances inherit from `cim:IdentifiedObject`.
-You can see this in GraphDB> Explore> Class Hierarchy, e.g. here's the one for [Nordic44](Datasets#nordic44):
-![image](https://github.com/user-attachments/assets/c371b7f2-215f-495d-a7b9-ed32aa378c49)
-
-Resources without `name` and `mRID` include enumerations and simpler "value objects" like `PositionPoint`, `DiagramPositionPoint`, `SvVoltage`, etc
+Within the CIM ontology, approximately 61% of instances inherit from cim:Ident`ifiedObject`, making this index highly effective for primary entity discovery. However, certain resources lack explicit naming properties, including enumerations such as `cim:Currency` and "value objects" like `cim:DiagramObjectPoint`, `cim:SvStatus`, and `cim:SvPowerFlow`. To resolve enumerations, the agent relies on the ontology schema definition provided during initialization, which contains a complete export of enumeration values. For value objects, explicit reference in user queries is not anticipated, and they are typically accessed via their relationships to named entities.
 
 Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/autocomplete_search_tool.py
 
