@@ -34,13 +34,15 @@
 
 There is a new version of the KGQA dataset. The ontology schema is the same as for iteration #2. The evaluation library version is 6.0.0, which compares all steps in all reference groups, not just the steps from the last reference group. Below are given the evaluation results
 
-| Model   | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
-|:--------|------------:|------------:|--------------------------:|------------------------:|
-| gpt-5.4 |      0.6469 |      0.6530 |                  339578.2 |                   17.44 |
+| Model                  | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
+|:-----------------------|------------:|------------:|--------------------------:|------------------------:|
+| gpt-5.4 with n-shot    |      0.6469 |      0.6530 |                  339578.2 |                   17.44 |
+| gpt-5.4 without n-shot |      0.4901 |      0.4890 |                  296516.3 |                   17.20 |
 
-| Model   | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
-|:--------|-------------:|-------------:|---------------------------:|-------------------------:|
-| gpt-5.4 |       0.5506 |       0.5605 |                   340724.4 |                    18.31 |
+| Model                  | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
+|:-----------------------|-------------:|-------------:|---------------------------:|-------------------------:|
+| gpt-5.4 with n-shot    |       0.5506 |       0.5605 |                   340724.4 |                    18.31 |
+| gpt-5.4 without n-shot |       0.4916 |       0.4808 |                   300999.9 |                    16.18 |
 
 # Evaluation iteration #2.2 (M5, March 2026: GPT 5.2, 5.4)
 
