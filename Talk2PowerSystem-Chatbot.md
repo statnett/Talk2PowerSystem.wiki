@@ -1,6 +1,4 @@
-## Implementation
-
-### General Overview
+## General Overview
 
 The Talk2PowerSystem chatbot is implemented using [the LangChain ReAct (Reasoning + Acting) agent framework](https://docs.langchain.com/oss/python/langchain/agents) in conjunction with the [ttyg-langgraph](https://github.com/Ontotext-AD/ttyg-langgraph) library. LangChain is a widely-adopted open-source [Python](https://www.python.org/) platform designed for the rapid development of Large Language Model (LLM) applications. A core advantage of this implementation is its LLM-agnostic design, which facilitates seamless transitions between diverse commercial services and local open-source models, as well as various execution APIs (e.g., [OpenAI Completions API](https://developers.openai.com/api/reference/resources/chat) vs. [OpenAI Responses API](https://developers.openai.com/api/reference/responses/overview)).
 
@@ -24,9 +22,9 @@ To navigate and resolve complex power system queries, the agent utilizes a speci
 **History** keeps all messages between the user and AI intact. History is what the user sees in the UI. It represents what was actually said. 
 **Memory** keeps some information, which is presented to the LLM to make it behave as if it "remembers" the conversation. Memory is quite different from history. Depending on the memory algorithm used, it can modify history in various ways: evict some messages, summarize multiple messages, summarize separate messages, remove unimportant details from messages, inject extra information (e.g., for RAG) or instructions (e.g., for structured outputs) into messages, and so on. Memory can also be shared between users.
 
-### Tools
+## Tools
 
-#### SPARQL Query Tool
+### SPARQL Query Tool
 
 The SPARQL Query Tool orchestrates the execution of agent-generated queries against the knowledge graph.
 
@@ -40,7 +38,7 @@ To mitigate common LLM failures, such as namespace hallucination or syntax error
 
 Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/sparql_query_tool.py
 
-#### Autocomplete search tool
+### Autocomplete search tool
 
 The Autocomplete Search Tool enables the agent to resolve mentions of named entities to their corresponding IRIs. This component facilitates entity linking by interfacing with the GraphDB Autocomplete index, allowing the agent to perform targeted searches based on entity labels and class types. 
 
@@ -53,7 +51,7 @@ Within the CIM ontology, approximately 61% of instances inherit from cim:Ident`i
 
 Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/autocomplete_search_tool.py
 
-#### Display Graphics tool
+### Display Graphics tool
 
 Currently, the chatbot can display [the static pre-generated PowSyBl electrical diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Electrical-Diagrams) and [embedded GraphDB Visual Graph diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Visual-Graph).
 
@@ -61,7 +59,7 @@ The tool returns [content and artifact](https://reference.langchain.com/python/l
 
 Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/graphics_tool.py
 
-#### Sample SPARQL queries (or N-Shot) tool
+### Sample SPARQL queries (or N-Shot) tool
 
 This tool is like a cheat sheet for the LLM agent and helps it to write SPARQL queries. In the future it can be extended to support other sample queries like ones to Cognite.
 
@@ -111,19 +109,19 @@ The source code of the tool is [here](https://github.com/Ontotext-AD/ttyg-langgr
 
 One should refer to the [Evaluation Results Wiki Page](https://github.com/statnett/Talk2PowerSystem/wiki/Evaluation-Results). Detailed error analysis for the second iteration are in [this issue](https://github.com/statnett/Talk2PowerSystem_PM/issues/228).
 
-#### Retrieve time series tool
+### Retrieve time series tool
 
 The time series can be filtered using the `mrid` argument. The value can be a single mrid or a list of multiple mrids. The time series can also be limited using the `limit` parameter with default value of `25`. Limit of `-1` means to return all time series.
 
 Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/cognite/retrieve_time_series.py
 
-#### Retrieve datapoints tool
+### Retrieve datapoints tool
 
 The `external_id` is a mandatory argument, and it value must be a single external ID or a list of multiple IDs. `start` and `end` arguments are used to filter datapoints based on the timestamp. `aggregates` and `granularity` allow for retrieving of aggregation statistics over the datapoints. `limit` can be used to limit the results, if the query is not an aggregate query.
 
 Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/cognite/retrieve_data_points.py
 
-#### Now tool
+### Now tool
 
 The Now Tool provides the agent with the current timestamp in [ISO 8601 format](https://en.wikipedia.org/w/index.php?title=ISO_8601&oldid=1349234218) to facilitate temporal grounding for user queries. This is essential for resolving questions that involve relative time references (e.g., "last hour" or "yesterday") based on the moment the query is submitted. Depending on the execution environment, the tool sources the timestamp either from the chatbot UI headers in REST REST:2026 mode or from the local server environment when operating in Jupyter mode.
 
