@@ -103,9 +103,32 @@ One should refer to the [Evaluation Results Wiki Page](https://github.com/statne
 
 ### Display Graphics tool
 
-Currently, the chatbot can display [the static pre-generated PowSyBl electrical diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Electrical-Diagrams) and [embedded GraphDB Visual Graph diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Visual-Graph).
+The chatbot UI can display [the static pre-generated PowSyBl SVG electrical diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Electrical-Diagrams) and [embedded GraphDB Visual Graphs](https://github.com/statnett/Talk2PowerSystem/wiki/Visual-Graph).
 
-The tool returns [content and artifact](https://reference.langchain.com/python/langchain/tools/#langchain.tools.BaseTool.response_format). The content describes the diagram using text, which includes the diagram name and optionally the description, the diagram kind and the node IRI (in case of saved GraphDB configurations). The artifact describes the diagram to be rendered including the link to it. If the diagram format is different from the known ones ("image/svg+xml" for PowSyBl and "text/html" for Visual Graph), the content is "Found a diagram with unknown format {format}. Can't render it!" and the artifact is None. In case the diagram doesn't exist, the content is "No diagram found" and the artifact is None.
+The tool returns [content and artifact](https://reference.langchain.com/python/langchain/tools/#langchain.tools.BaseTool.response_format). The content describes the diagram using text, which includes the diagram name and optionally the description, the diagram kind and the node IRI (in case of saved GraphDB configurations). The artifact describes the diagram to be rendered including the link to it. If the diagram format is different from the known ones (`image/svg+xml` for PowSyBl and `text/html` for Visual Graph), the content is `Found a diagram with unknown format {format}. Can't render it!` and the artifact is None. In case the diagram doesn't exist, the content is `No diagram found` and the artifact is None.
+
+The tool has the following arguments:
+- `diagram_iri` - for PowSyBl SVG electrical diagrams or Saved GraphDB Visual Graphs
+- `diagram_configuration_iri` and `node_iri` - for advanced GraphDB Visual Graph configurations
+
+It uses the following SPARQL template for fetch the data from the knowledge graph:
+
+```
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX cimd: <https://cim.ucaiug.io/diagrams#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?link ?name ?format ?description ?kind {
+    <{iri}> cimd:Diagram.link|cimd:DiagramConfiguration.link ?link;
+        cim:IdentifiedObject.name ?name;
+        dct:format ?format.
+    OPTIONAL {
+        <{iri}> cimd:Diagram.kind / rdfs:label ?kind
+    }
+    OPTIONAL {
+        <{iri}> cim:IdentifiedObject.description ?description
+    }
+}
+```
 
 Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/graphics_tool.py
 
