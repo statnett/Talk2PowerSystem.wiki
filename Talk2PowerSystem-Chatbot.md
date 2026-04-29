@@ -125,26 +125,6 @@ Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk
 
 #### Now tool
 
-The tool returns the user's current date time in `yyyy-mm-ddTHH:MM:SS±hhmm` format (ISO 8601).
-This is useful for users' questions involving some sort of temporality relative to the time the question is posed.
-When the chat bot is running as a REST API, this information is provided by a header from the UI component. When the chat bot is running in a Jupyter notebook, the date time and zone from the Jupyter server are used.
+The Now Tool provides the agent with the current timestamp in [ISO 8601 format](https://en.wikipedia.org/w/index.php?title=ISO_8601&oldid=1349234218) to facilitate temporal grounding for user queries. This is essential for resolving questions that involve relative time references (e.g., "last hour" or "yesterday") based on the moment the query is submitted. Depending on the execution environment, the tool sources the timestamp either from the chatbot UI headers in REST REST:2026 mode or from the local server environment when operating in Jupyter mode.
 
 Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/now_tool.py
-
-## Relevant issues
-
-[1]: https://github.com/statnett/Talk2PowerSystem_PM/issues/71
-
-\[1\][https://github.com/statnett/Talk2PowerSystem_PM/issues/71](https://github.com/statnett/Talk2PowerSystem_PM/issues/71)
-
-[2]: https://github.com/statnett/Talk2PowerSystem_PM/issues/70
-
-\[2\][https://github.com/statnett/Talk2PowerSystem_PM/issues/70](https://github.com/statnett/Talk2PowerSystem_PM/issues/70)
-
-[3]: https://github.com/statnett/Talk2PowerSystem_PM/issues/69
-
-\[3\][https://github.com/statnett/Talk2PowerSystem_PM/issues/69](https://github.com/statnett/Talk2PowerSystem_PM/issues/69)
-
-[4]: https://github.com/statnett/Talk2PowerSystem_PM/issues/68
-
-\[4\][https://github.com/statnett/Talk2PowerSystem_PM/issues/68](https://github.com/statnett/Talk2PowerSystem_PM/issues/68)
