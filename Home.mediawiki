@@ -30,16 +30,6 @@ Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of
 === External / Non-Semantic Data (T1.3) ===
 * [[Time Series]]: federated integration with Cognite Data Fusion via the mRID &harr; <code>external_id</code> contract
 
-== Demos (question batches) ==
-* [[Demo0]]: questions in the original proposal
-* [[Demo1]]: 5 questions before kickoff
-* [[Demo2]]: targeting 15 questions for milestone M2
-* [[Demo3]]: targeting further 20 questions for milestone M2 or later
-* [[Demo4 Telemark 120]]: queries unique to classes found in Telemark-120 but not in Nordic-44
-* [[Demo5 CimSparql]]: complex real-world queries used in production
-* [[Demo6 Diagrams]]: diagram competency questions
-* [[Demo7 Timeseries]]: time-series competency questions
-
 == Talk2PowerSystem Chatbot (WP2) ==
 
 === Overview ===
@@ -77,6 +67,16 @@ Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of
 * [[BIM data for CIM components]]
 * [[BIM CIM Semantic Interoperability]]
 * [[BIM CIM Integration Requirements and Technical Design]]
+
+== Demos ==
+* [[Demo0]]: questions in the original proposal
+* [[Demo1]]: 5 questions before kickoff
+* [[Demo2]]: targeting 15 questions for milestone M2
+* [[Demo3]]: targeting further 20 questions for milestone M2 or later
+* [[Demo4 Telemark 120]]: queries unique to classes found in Telemark-120 but not in Nordic-44
+* [[Demo5 CimSparql]]: complex real-world queries used in production
+* [[Demo6 Diagrams]]: diagram competency questions
+* [[Demo7 Timeseries]]: time-series competency questions
 
 == Dissemination ==
 * [[Dissemination]]: timeline of dissemination, communication, exploitation, sustainability
