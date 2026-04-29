@@ -32,12 +32,365 @@
 
 # Evaluation iteration #3 (M5, April 2026: GPT 5.4)
 
-There is a new version of the KGQA dataset. The ontology schema is the same as for iteration #2. The evaluation library version is 6.0.0, which compares all steps in all reference groups, not just the steps from the last reference group. Below are given the evaluation results
+There is a new version of the KGQA dataset. The ontology schema is the same as for iteration #2. The evaluation library version is 6.0.0, which compares all steps in all reference groups, not just the steps from the last reference group. Below are given the evaluation results and error analysis
 
 | Model                  | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
 |:-----------------------|------------:|------------:|--------------------------:|------------------------:|
 | gpt-5.4 with n-shot    |      0.6469 |      0.6530 |                  339578.2 |                   17.44 |
 | gpt-5.4 without n-shot |      0.4901 |      0.4890 |                  296516.3 |                   17.20 |
+
+Error analysis of the samples with steps_score 0.0 (total of 9) for the experiment with the n-shot tool:
+1. question_id: question_3e97030a6130ad356fb3f1090db71c84
+  question_text: Can you identify all terminals connected to the b04002c8 topological island?
+
+Reference Query:
+
+```
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT DISTINCT ?terminal WHERE {
+
+?terminal a cim:Terminal ;
+
+cim:Terminal.TopologicalNode/cim:TopologicalNode.AngleRefTopologicalIsland
+<urn:uuid:b04002c8-53a3-11e8-a5aa-74e5f963e191> .
+
+<urn:uuid:b04002c8-53a3-11e8-a5aa-74e5f963e191> a cim:TopologicalIsland
+;
+
+.
+
+filter(<urn:uuid:b04002c8-53a3-11e8-a5aa-74e5f963e191> != ?terminal)
+
+}
+```
+
+Actual Query:
+
+```
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?terminal ?terminalName ?terminalMrid WHERE {
+    ?terminal a  cim:Terminal ;
+    cim:Terminal.TopologicalNode ?topologicalNode  .
+    ?topologicalNode a cim:TopologicalNode ;
+    cim:TopologicalNode.TopologicalIsland  <urn:uuid:b04002c8-53a3-11e8-a5aa-74e5f963e191> .
+    OPTIONAL {
+        ?terminal  cim:IdentifiedObject.name ?terminalName .
+    }   OPTIONAL {
+        ?terminal cim:IdentifiedObject.mRID  ?terminalMrid .
+    } 
+} ORDER BY ?terminalName ?terminalMrid ?terminal
+```
+
+Issue: the NL question doesn't indicate that `/cim:TopologicalNode.AngleRefTopologicalIsland` should be used.
+
+2. question_id: question_0d2547973c2e721714f6befb60a3156c - same as 1.
+
+3. question_id: question_d03824ccff5e732c70cf0f48fcffa182
+  question_text: Can you identify all scheduling areas associated with the same bidding zone as 553776dc?
+
+Reference Query:
+
+```
+PREFIX nc: <https://cim4.eu/ns/nc#>
+SELECT DISTINCT ?schedulingarea WHERE {
+
+?schedulingarea a nc:SchedulingArea ;
+
+nc:SchedulingArea.BiddingZone/nc:BiddingZone.SchedulingArea <urn:uuid:553776dc-295d-aa4b-a36e-f563acc71bb7>
+.
+
+<urn:uuid:553776dc-295d-aa4b-a36e-f563acc71bb7> a nc:SchedulingArea ;
+
+.
+
+filter(<urn:uuid:553776dc-295d-aa4b-a36e-f563acc71bb7> != ?schedulingarea)
+
+}
+```
+
+Actual Query:
+
+```
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX nc: <https://cim4.eu/ns/nc#>
+SELECT ?biddingZone ?biddingZoneName ?schedulingArea ?schedulingAreaName  WHERE {
+    <urn:uuid:553776dc-295d-aa4b-a36e-f563acc71bb7> a nc:SchedulingArea  ;
+    nc:SchedulingArea.BiddingZone ?biddingZone .
+    ?biddingZone a  nc:BiddingZone .
+    OPTIONAL {
+        ?biddingZone cim:IdentifiedObject.name ?biddingZoneName  .
+    }   ?schedulingArea a nc:SchedulingArea ;
+    nc:SchedulingArea.BiddingZone  ?biddingZone .
+    OPTIONAL {
+        ?schedulingArea cim:IdentifiedObject.name ?schedulingAreaName .
+    } 
+} ORDER BY ?schedulingAreaName ?schedulingArea
+```
+
+Issue: the actual query doesn't exclude the object from the question
+
+4. question_id: question_4d9c6c49aa9954aeae2eac3e15e7dce2
+   question_text: What conforming load groups are linked to the energy consumer f1769722?
+
+Reference Query:
+
+```
+SELECT DISTINCT ?conformloadgroup WHERE {
+
+?conformloadgroup a cim:ConformLoadGroup ;
+
+cim:ConformLoadGroup.EnergyConsumers/cimr:connectedTo <urn:uuid:f1769722-9aeb-11e5-91da-b8763fd99c5f>
+.
+
+<urn:uuid:f1769722-9aeb-11e5-91da-b8763fd99c5f> a cim:ConformLoad ;
+
+.
+
+filter(<urn:uuid:f1769722-9aeb-11e5-91da-b8763fd99c5f> != ?conformloadgroup)
+
+}
+```
+
+Actual Query:
+
+```
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?conformloadgroup ?name ?mrid WHERE {
+    ?conformloadgroup a  cim:ConformLoadGroup ;
+    cim:ConformLoadGroup.EnergyConsumers 
+            <urn:uuid:f1769722-9aeb-11e5-91da-b8763fd99c5f> .
+    OPTIONAL {
+        ?conformloadgroup  cim:IdentifiedObject.name ?name .
+    }   OPTIONAL {
+        ?conformloadgroup cim:IdentifiedObject.mRID  ?mrid .
+    }   FILTER (<urn:uuid:f1769722-9aeb-11e5-91da-b8763fd99c5f> !=  ?conformloadgroup) 
+}
+```
+
+Issue: the NL question doesn't indicate well that `/cimr:connectedTo` should be used
+
+5. question_id: question_0ba15058b401d0e7b10cac1acc02ed72
+  question_text: Can you identify all line circuits that correspond to the power flow configuration urn:uuid:b040037a-53a3-11e8-a5aa-74e5f963e191?
+
+Reference Query:
+
+```
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX nc: <https://cim4.eu/ns/nc#>
+SELECT DISTINCT ?linecircuit WHERE {
+
+?linecircuit a nc:LineCircuit ;
+
+nc:Circuit.IdentifyingTerminal/cim:Terminal.SvPowerFlow <urn:uuid:b040037a-53a3-11e8-a5aa-74e5f963e191>
+.
+
+<urn:uuid:b040037a-53a3-11e8-a5aa-74e5f963e191> a cim:SvPowerFlow ;
+
+.
+
+filter(<urn:uuid:b040037a-53a3-11e8-a5aa-74e5f963e191> != ?linecircuit)
+
+}
+```
+
+Actual Query:
+
+```
+PREFIX nc: <https://cim4.eu/ns/nc#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT DISTINCT ?linecircuit ?name ?mrid WHERE {
+    ?svpf cim:IdentifiedObject.mRID  ?mridValue .
+    FILTER(?mridValue =  "b040037a-53a3-11e8-a5aa-74e5f963e191 " 
+        ^^xsd:string)   ?svpf a cim:SvPowerFlow .
+    ?linecircuit a nc:LineCircuit  ;
+    nc:Circuit.IdentifyingTerminal/cim:Terminal.SvPowerFlow  ?svpf .
+    OPTIONAL {
+        ?linecircuit cim:IdentifiedObject.name ?name .
+    }   OPTIONAL {
+        ?linecircuit cim:IdentifiedObject.mRID ?mrid .
+    }  FILTER(?svpf  != ?linecircuit) 
+}
+```
+
+Issue: cim:SvPowerFlow lacks cim:IdentifiedObject.mRID, because cim:SvPowerFlow is not subclass of cim:IdentifiedObject, and the agent is confused. Since we don't index the mrids and mrids significant parts in the autocomplete index (due to the specifics in the way these identifies are tokenized), we must not refer to such objects using mrids or mrids significant parts.
+
+6. question_id: question_6bfc5a268802516aa7b60bb7dc52587d
+   question_text: Find all bays that belong to the same voltage level as KRISTIAN300KV1.
+
+Reference Query:
+
+```
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT DISTINCT ?bay WHERE {
+
+?bay a cim:Bay ;
+
+cim:Bay.VoltageLevel/cimr:hasPart <urn:uuid:9ba118a2-7cb0-a54b-ac6e-277cf55bfd4d>
+.
+
+<urn:uuid:9ba118a2-7cb0-a54b-ac6e-277cf55bfd4d> a cim:Bay ;
+
+.
+
+filter(<urn:uuid:9ba118a2-7cb0-a54b-ac6e-277cf55bfd4d> != ?bay)
+
+}
+```
+
+Actual Query:
+
+```
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?bay ?name WHERE {
+    ?target a cim:Bay ;
+    cim:IdentifiedObject.name  ?targetName ;
+    cim:Bay.VoltageLevel ?vl .
+    FILTER (?target = 
+        <urn:uuid:9ba118a2-7cb0-a54b-ac6e-277cf55bfd4d>)
+    ?bay a cim:Bay ;
+    cim:Bay.VoltageLevel ?vl ;
+    cim:IdentifiedObject.name ?name 
+    .
+} ORDER BY ?name
+```
+
+Issue: the NL question doesn't indicate well that `/cimr:hasPart` should be used
+
+
+7. question_id: question_79feadd4e4d1e3fb717bdde4e0e43175
+   question_text: Show me the AC line segments that form part of 04 TELEMA2 ACLS6 and
+    have a b0ch charging susceptance of 0.
+
+Reference Query:
+
+```
+SELECT DISTINCT ?aclinesegment WHERE {
+
+?aclinesegment a cim:ACLineSegment ;
+
+cimr:isPart <urn:uuid:da8af45c-5a67-7049-b34c-d36779c66904> ;
+
+cim:ACLineSegment.b0ch "0"^^xsd:float .
+
+<urn:uuid:da8af45c-5a67-7049-b34c-d36779c66904> a cim:Line ;
+
+.
+
+filter(<urn:uuid:da8af45c-5a67-7049-b34c-d36779c66904> != ?aclinesegment)
+
+}
+```
+
+Actual Query:
+
+```
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?aclinesegment ?name ?mrid ?b0ch WHERE {
+    ?aclinesegment a  cim:ACLineSegment ;
+    cimr:isPart <urn:uuid:3f90847f-9450-47aa-a2fa-714cc5353867> 
+    ;
+    cim:ACLineSegment.b0ch ?b0ch .
+    FILTER (?b0ch =  "0"^^xsd:float)  OPTIONAL {
+        ?aclinesegment cim:IdentifiedObject.name ?name
+        .
+    }  OPTIONAL {
+        ?aclinesegment cim:IdentifiedObject.mRID ?mrid .
+    }
+    FILTER (?aclinesegment != <urn:uuid:3f90847f-9450-47aa-a2fa-714cc5353867>)
+} ORDER BY ?name
+```
+
+Issue: Correct query, but with wrong IRI. This is caused by the fact that the autocomplete search is called with "04 TELEMA2 ACLS6" but with the wrong class "cim:ACLineSegment" (04 TELEMA2 ACLS6 refers to cim:Line in the question)
+
+8. question_id: question_f572dfcc5e04cbcef21ee9a94da184a4
+  question_text: I need to find bays within a substation that are associated with
+    the voltage level ENGENE 132 VL1.
+
+Reference Query:
+
+```
+PREFIX cimr: <https://cim.ucaiug.io/rules#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT DISTINCT ?bay WHERE {
+
+?bay a cim:Bay ;
+
+cim:Bay.VoltageLevel/cimr:connectedThroughPart <urn:uuid:681a1e17-5a55-11eb-a658-74e5f963e191>
+.
+
+<urn:uuid:681a1e17-5a55-11eb-a658-74e5f963e191> a cim:VoltageLevel ;
+
+.
+
+filter(<urn:uuid:681a1e17-5a55-11eb-a658-74e5f963e191> != ?bay)
+
+}
+```
+
+Actual Query:
+
+```
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?bay ?bayName ?substation ?substationName WHERE {
+    ?bay a cim:Bay  ;
+    cim:Bay.VoltageLevel <urn:uuid:681a1e17-5a55-11eb-a658-74e5f963e191> ;
+    cim:IdentifiedObject.name ?bayName .
+    <urn:uuid:681a1e17-5a55-11eb-a658-74e5f963e191>     a cim:VoltageLevel ;
+    cim:VoltageLevel.Substation ?substation .
+    ?substation a cim:Substation ;
+    cim:IdentifiedObject.name   ?substationName .
+} ORDER BY ?bayName
+```
+
+Issue: The NL query doesn't hint usage of `/cimr:connectedThroughPart`, also `within a substation` is confusing, because the reference query does't select any substation at all.
+
+9. question_id: question_7b9aaf02802430628fbbe8f65736f913
+   question_text: Can you identify all topological nodes that are associated with OSKARSHAMN
+    as the angle reference island?
+
+ Reference Query:
+
+```
+ SELECT DISTINCT ?topologicalnode WHERE {
+
+?topologicalnode a cim:TopologicalNode ;
+
+cim:TopologicalNode.AngleRefTopologicalIsland <urn:uuid:b04002c8-53a3-11e8-a5aa-74e5f963e191>
+.
+
+<urn:uuid:b04002c8-53a3-11e8-a5aa-74e5f963e191> a cim:TopologicalIsland
+;
+
+.
+
+filter(<urn:uuid:b04002c8-53a3-11e8-a5aa-74e5f963e191> != ?topologicalnode)
+
+}
+```
+
+Actual Query:
+
+```
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+SELECT ?island ?islandName ?topologicalnode ?topologicalnodeName WHERE  {
+    <urn:uuid:f17695ec-9aeb-11e5-91da-b8763fd99c5f> a cim:TopologicalNode  .
+    ?island a cim:TopologicalIsland ;
+    cim:TopologicalIsland.AngleRefTopologicalNode  <urn:uuid:f17695ec-9aeb-11e5-91da-b8763fd99c5f> .
+    OPTIONAL {
+        ?island  cim:IdentifiedObject.name ?islandName .
+    }  ?topologicalnode a cim:TopologicalNode  ;
+    cim:TopologicalNode.TopologicalIsland ?island .
+    OPTIONAL {
+        ?topologicalnode cim:IdentifiedObject.name ?topologicalnodeName  .
+    }   FILTER(?topologicalnode != ?island) 
+} ORDER BY ?topologicalnodeName  ?topologicalnode
+```
+
+Issue: Issue with the autocomplete search. It is called with "OSKARSHAMN" but with the wrong class "cim:TopologicalNode" (OSKARSHAMN refers to cim:TopologicalIsland in the question)
 
 | Model                  | Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
 |:-----------------------|-------------:|-------------:|---------------------------:|-------------------------:|
