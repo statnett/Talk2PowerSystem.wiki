@@ -53,3 +53,16 @@ The results for RLVR are shown below. The evaluation was done on the newer and m
 | Qwen3-Coder-30B-A3B-Instruct + exact ontology subset | 0.54 | 0.57 | 8 | M5 |
 | Qwen2.5-14B-Instruct + exact ontology subset | 0.24 | 0.27 | 17 | M5 |
 | Qwen2.5-14B-Instruct + exact ontology subset + RL (1 epoch) | 0.49 | 0.46 | 29 | M5 |
+## Ablation Study
+
+To try to figure out where the issue with stability comes from we tried an ablation study where we added speed reward so that the model is rewarded for completing questions quicker and we also reduced the learning rate to 3e-7 to help with the stability. The results are shown below.
+
+| Model | Macro F1 | Micro F1 | Secs | Questions |
+|-------|----------|----------|------|-----------|
+| Qwen2.5-14B-Instruct | 0.24 | 0.27 | 17 | M5 |
+| Qwen2.5-14B-Instruct + RL lr=5e-7  (1 epoch)  | 0.49 | 0.46 | 29 | M5 |
+| Qwen2.5-14B-Instruct + RL lr=3e-7 (1 epochs) + speed reward | 0.28 | 0.29 | 16 | M5 |
+| Qwen2.5-14B-Instruct + RL lr=3e-7 (1.4 epochs) + speed reward | 0.36 | 0.37 | 18 | M5 |
+| Qwen2.5-14B-Instruct + RL lr=3e-7 (1.65 epochs) + speed reward | 0.35 | 0.34 | 23 | M5 |
+
+We stopped the training after 1.65 epochs as the model's training slowed down significantly. What we also see is that at the end, the model's performance drops slightly. The drop is too small to draw a conclusive conclusion but it suggests that the issue is with the stability of the training parameters. Due to the fact that decreasing the learning rate just slowed down when the stability issues occur, we suggest that the issue is not numerical and step size parameters, such as the learning rate, that have inappropriate values. The issue we believe is that the model is allowed to diverge too far from its original trajectory. For this reason, we suggest that for future development, KL divergence should be increased to force the model to stay more in line with its initial state.
