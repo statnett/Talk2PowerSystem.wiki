@@ -6,14 +6,32 @@ Inspired by the approach in ["_CrunchQA: A Synthetic Dataset for Question Answer
 
 To support this evaluation methodology, we developed a Python library called [_graphrag-eval_](https://github.com/Ontotext-AD/graphrag-eval) that is agnostic to the underlying implementation or LLM model used. It accepts as input a QA dataset and the system’s output, and evaluates not only the accuracy of the responses, but also the execution performance and estimated cost—calculated based on token usage statistics. This makes it suitable for comparing different agent implementations in a consistent and reproducible manner.
 
-The accuracy for a single question from the QA dataset is calculated under the following assumptions:
-- For each question, the QA dataset defines a sequence of expected tool calls. Multiple tools can be invoked at the same step, hence the expected tool calls are represented as a list of lists, e.g., `[[t₁, ..., tₙ], ..., [tₖ, ..., tₘ]]`
-- We assume that the final step in this sequence, `[tₖ, ..., tₘ]`, contains the tool(s) responsible for retrieving the data needed to answer the question.
+The QA dataset defines reference tool calls as a sequence of groups:
 
-Accuracy is computed by comparing the outputs of the final tool calls `[tₖ, ..., tₘ]` against the system's actual tool calls. If none of the expected tools in the final step have a matching output in the system's response, the accuracy is 0. Otherwise, accuracy is defined as the number of matched tool calls in the final step divided by the total number of expected tool calls in that step.
+`[[t₁, ..., tₙ], ..., [tₖ, ..., tₘ]]`
 
-Comparing if two tool calls are a match depends on the tools themselves:
-- SPARQL query tool - comparing if two SPARQL queries are semantically equivalent is undecidable problem \[1\], so we don't compare the SPARQL queries, but we compare the outputs and if they are equivalent
+This structure assumes that tools within a single group can be executed in parallel (order is irrelevant), but all must be completed before the next group begins. 
+
+**Version 5 and Earlier: Final-Group Focus**
+
+Previously, accuracy was calculated solely based on the final group `[tₖ, ..., tₘ]`. This group was considered the "data retriever" responsible for the final answer. Accuracy was the ratio of correctly matched calls within this final step.
+
+**Version 6 and Later: Holistic Macro Mean**
+
+As of version 6, the library assesses the entire execution chain. The accuracy is calculated as a macro mean across all reference groups:
+
+- Group Score: For each group, the score is the number of matched tool calls divided by the total number of expected calls in that group.
+- Total Accuracy: The sum of all individual group scores divided by the total number of groups.
+
+**Tool Matching Logic**
+
+A "match" is defined differently depending on the specific tool being used:
+
+Tool | Matching Logic
+-- | --
+SPARQL Query Tool | Because semantic equivalence of SPARQL queries is undecidable [1], we compare the equivalence of the resulting outputs rather than the query syntax.
+Autocomplete Search | Validates if the IRI specified in the reference output is present in the actual system output.
+Timeseries / Datapoints | Validates if the arguments (parameters) of the tool calls match the reference.
 
 [1]: Melisachew Wudage Chekol, Jérôme Euzenat, Pierre Genevès, Nabil Layaïda. Evaluating and benchmarking SPARQL query containment solvers. Proc. 12th International semantic web conference
 (ISWC), Oct 2013, Sydney, Australia. pp.408-423, ff10.1007/978-3-642-41338-4_26ff. ffhal-00917911f
