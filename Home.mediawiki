@@ -6,11 +6,9 @@ diagrams, time-series federation, and BIM&ndash;CIM integration.
 
 Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of the chatbot!
 
-Read [[Project Description (Short)]] for the mission and high-level outcomes!
-
 == Project ==
 * [[Project Description (Short)]]: mission, goals, expected benefits, TRL, timeline
-* [[Related Repositories]]: Talk2PowerSystem, _LLM, _UI, Nordic44, Telemark120, CIM4Enterprise, Inst4CIM-KG, &hellip;
+* [[Related Repositories]]: a list of github repositories related to the project
 * [[ModelOps SchemaOps MLOps]]: lifecycle of instance data vs schema vs ML models
 * [[Wiki Editing]]: conventions for this wiki (MediaWiki vs Markdown, semantic line breaks, images)
 
