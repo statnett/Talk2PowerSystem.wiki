@@ -395,6 +395,12 @@ Issue: Issue with the autocomplete search. It is called with "OSKARSHAMN" but wi
 |:--------------------|-------------:|-------------:|---------------------------:|-------------------------:|
 | gpt-5.4 with n-shot |       0.8104 |       0.7826 |                   340724.4 |                    18.31 |
 
+Evaluation results over the timeseries Q&A dataset:
+
+| Model               |   Micro |   Macro | (Micro) Mean Tokens | (Micro) Mean Time |
+|:--------------------|--------:|--------:|--------------------:|------------------:|
+| gpt-5.4 with n-shot | 0.46875 | 0.46875 |            544440.2 |             27.66 |
+
 # Evaluation iteration #2.2 (M5, March 2026: GPT 5.2, 5.4)
 
 The KGQA dataset is the same as for the iteration #2. The ontology schema is changed. The idea is to evaluate the chatbot with the latest GPT 5.4 model as we observed slow responses with GPT 5.2 on cim.ontotext. Below are given the evaluation results
