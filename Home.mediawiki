@@ -1,56 +1,91 @@
 Welcome to the Talk2PowerSystem wiki!
+
+Talk2PowerSystem (a.k.a. CIMon) is a Statnett &times; Graphwise research project that "democratises power system analytics" 
+by enabling Natural Language Querying over electrical CIM Knowledge Graphs through SPARQL generation, 
+diagrams, time-series federation, and BIM&ndash;CIM integration.
+Start with [[Project Description (Short)]] for the mission and high-level outcomes.
+
+== Project ==
+* [[Project Description (Short)]]: mission, goals, expected benefits, TRL, timeline
+* [[Related Repositories]]: Talk2PowerSystem, _LLM, _UI, Nordic44, Telemark120, CIM4Enterprise, Inst4CIM-KG, &hellip;
 * [[Project Management]]: working with Github issues, epic-story-task hierarchy, projects, boards, labels
-** [[Project Description (Short)]]: our mission
-** [[Related Repositories]]
-** [[ModelOps SchemaOps MLOps]]
-** [[Wiki Editing]]
-* [[Datasets]] and data understanding:
-** [[Dataset Telemark-120]]
-** [[CIM Primer]]
-** [[Connection Questions]]
-** [[Areas and Zones]] and [[Bidding Zone]]
-** [[Time Series]]
-** [[Inference]]
-** [[Named Graphs]]
-** [[Data Checks]]
-* Demos (question batches)
-** [[Demo0]]: in proposal
-** [[Demo1]]: 5 questions before kickoff
-** [[Demo2]]: targeting 15 questions for milestone M2
-** [[Demo3]]: targeting further 20 questions for milestone M2 or later
-** [[Demo4 Telemark 120]]: queries that are unique to some classes found in Telemark-120 but not in Nordic-44
-** [[Demo5 CimSparql]]: complex real-world queries used in production
-** [[Demo6 Diagrams]]: diagram competency questions
-** [[Demo7 Timeseries]]
-* [[Talk2PowerSystem Chatbot]]
-** [[Architecture]]
-** [[Components-Healthcheck-Corrective Actions]]
-** [[KGQA Corpus Generation]]
-*** [[Manual Templates for Questions]]
-** [[Quality Evaluation]]
-*** [[LLM and KGQA Evaluation Tools]]
-*** [[Evaluation Results]]
-*** [[Evaluation Slow Query Performance]]
-** [[Chatbot Backend Application and Chatbot UI Application]]
-** [[Diagrams]]
-*** [[Electrical Diagrams]]
-*** [[Visual Graph]]
-** [[Experiments]]
-** [[Code Generation]]
-** [[SOTA on Local LLMs]]
-** [[Fine‐Tuning Experiments]]
-** [[Local LLM fine‐tuning Blueprint]]
-* [[BIM-CIM]]: BIM-CIM integration about Substation data
-** [[RSE IFC CIM Work]]
-** [[ICDD as CIM Container]]
-** [[BIM data for CIM components]]
-** [[BIM CIM Semantic Interoperability]]
-** [[BIM CIM Integration Requirements and Technical Design]]
-* [[Dissemination]]
-** [[Blog Ontology Simplification for LLM]]
-** [[Blog Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM]]
-** [[Blog Trying ChatGPT for Electrical CIM Data Validation]]
-** [[Blog Using Double Optional to Select Preferred Value in SPARQL]]
-** [[Blog Mapping Electrical Resources with GeoSPARQL]]
-** [[Blog GW Chatbot knows about CIMon]]
-** [[Training Materials]]
+* [[ModelOps SchemaOps MLOps]]: lifecycle of instance data vs schema vs ML models
+* [[Wiki Editing]]: conventions for this wiki (MediaWiki vs Markdown, semantic line breaks, images)
+
+== Data and Schema (WP1) ==
+
+=== Datasets ===
+* [[Datasets]]: overview &mdash; Nordic44, Telemark-120, Svedala, ENTSO-E, Assets / CIM4Enterprise
+** [[Dataset Telemark-120]]: detailed description of the Telemark-120 distribution dataset
+
+=== CIM Schema and Ontology Stack ===
+* [[CIM Primer]]: introduction to CIM containment, voltage levels, substations, lines
+* [[CIM Semantic data]]: WP1/T1.2 &mdash; ontology stack curation, LLM-friendly subsetting, the <code>cimr:</code> inferred extension, the <code>cimd:</code> diagrams ontology, unit / currency / vendor extensions, <code>cims:pragmatics</code> LLM hints, and the instance-data loading pipeline
+* [[Areas and Zones]] and [[Bidding Zone]]: geographical and market areas
+* [[Named Graphs]]: named-graph layout used in GraphDB
+* [[Inference]]: <code>cim.pie</code> rules and <code>cimr:</code> shortcut predicates / property chains
+* [[Connection Questions]]: worked examples of <code>cimr:connectedThroughPart</code> connectivity
+* [[Data Checks]]: validation queries against the loaded data
+
+=== External / Non-Semantic Data (T1.3) ===
+* [[Time Series]]: federated integration with Cognite Data Fusion via the mRID &harr; <code>external_id</code> contract
+
+== Demos (question batches) ==
+* [[Demo0]]: questions in the original proposal
+* [[Demo1]]: 5 questions before kickoff
+* [[Demo2]]: targeting 15 questions for milestone M2
+* [[Demo3]]: targeting further 20 questions for milestone M2 or later
+* [[Demo4 Telemark 120]]: queries unique to classes found in Telemark-120 but not in Nordic-44
+* [[Demo5 CimSparql]]: complex real-world queries used in production
+* [[Demo6 Diagrams]]: diagram competency questions
+* [[Demo7 Timeseries]]: time-series competency questions
+
+== Talk2PowerSystem Chatbot (WP2) ==
+
+=== Overview ===
+* [[Talk2PowerSystem Chatbot]]: agent design, tools (SPARQL, Autocomplete, N-shot, Display Graphics, Cognite, Now), history vs memory
+* [[Architecture]]: high-level architecture and Azure infrastructure
+* [[Components-Healthcheck-Corrective Actions]]: operational monitoring and recovery
+* [[Chatbot Backend Application and Chatbot UI Application]]: backend &amp; UI implementation details
+
+=== KGQA Corpus and Code Generation ===
+* [[KGQA Corpus Generation]]: how the Q&amp;A corpus is built
+** [[Manual Templates for Questions]]: question templates used for generation
+* [[Code Generation]]: generating code (e.g. <code>pandas</code> / <code>PowerPanda</code>) from CIM
+
+=== Diagrams ===
+* [[Diagrams]]: overview of diagram support in the chatbot
+** [[Electrical Diagrams]]: PowSyBl SVG diagrams (SLD, NAD)
+** [[Visual Graph]]: embedded GraphDB Visual Graphs
+
+=== Quality Evaluation ===
+* [[Quality Evaluation]]: evaluation methodology
+** [[LLM and KGQA Evaluation Tools]]: frameworks and metrics
+** [[Evaluation Results]]: measured results across configurations
+** [[Evaluation Slow Query Performance]]: analysis and mitigation of slow queries
+
+=== LLM Experiments and Fine-Tuning ===
+* [[Experiments]]: ad-hoc and systematic LLM experiments
+* [[SOTA on Local LLMs]]: state of the art for locally deployable LLMs
+* [[Fine‐Tuning Experiments]]: fine-tuning experiments and findings
+* [[Local LLM fine‐tuning Blueprint]]: blueprint for fine-tuning local LLMs
+
+== BIM&ndash;CIM Integration ==
+[[BIM-CIM]] addresses BIM&ndash;CIM integration around Substation data:
+* [[RSE IFC CIM Work]]
+* [[ICDD as CIM Container]]
+* [[BIM data for CIM components]]
+* [[BIM CIM Semantic Interoperability]]
+* [[BIM CIM Integration Requirements and Technical Design]]
+
+== Dissemination ==
+* [[Dissemination]]: timeline of dissemination, communication, exploitation, sustainability
+* [[Training Materials]]
+
+=== Blog Posts ===
+* [[Blog Ontology Simplification for LLM]]
+* [[Blog Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM]]
+* [[Blog Mapping Electrical Resources with GeoSPARQL]]
+* [[Blog Using Double Optional to Select Preferred Value in SPARQL]]
+* [[Blog Trying ChatGPT for Electrical CIM Data Validation]]
+* [[Blog GW Chatbot knows about CIMon]]
