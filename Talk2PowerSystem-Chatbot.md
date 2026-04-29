@@ -45,7 +45,7 @@ Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/
 The Autocomplete Search Tool enables the agent to resolve mentions of named entities to their corresponding IRIs. This component facilitates entity linking by interfacing with the GraphDB Autocomplete index, allowing the agent to perform targeted searches based on entity labels and class types. 
 
 The index is constructed using a specific subset of CIM properties that hold naming and identifier metadata:
-- `cim:IdentifiedObject.name
+- `cim:IdentifiedObject.name`
 - `cim:IdentifiedObject.aliasName`
 - `cim:CoordinateSystem.crsUrn`
 
