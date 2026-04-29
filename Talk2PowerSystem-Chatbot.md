@@ -109,19 +109,24 @@ The source code of the tool is [here](https://github.com/Ontotext-AD/ttyg-langgr
 
 One should refer to the [Evaluation Results Wiki Page](https://github.com/statnett/Talk2PowerSystem/wiki/Evaluation-Results). Detailed error analysis for the second iteration are in [this issue](https://github.com/statnett/Talk2PowerSystem_PM/issues/228).
 
-### Retrieve time series tool
+### Retrieve Time Series Tool
 
-The time series can be filtered using the `mrid` argument. The value can be a single mrid or a list of multiple mrids. The time series can also be limited using the `limit` parameter with default value of `25`. Limit of `-1` means to return all time series.
+The Retrieve Time Series Tool utilizes the Cognite Python SDK to bridge the gap between the knowledge graph and the telemetry platform. Its primary purpose is to facilitate the mapping, performed by the LLM agent, of the mRIDs associated with analog measurements (`cim:Analog`) to their corresponding Cognite `external_id`. This mapping is essential, as the `external_id` is the required identifier for fetching specific datapoints from the Cognite platform.
+
+The tool retrieves time series having metadata "RNDP_mrid" field. It also accepts an `mrid` argument (a single identifier or a list of multiple mRIDs) to filter the time series based on the metadata "RNDP_mrid" field. Results can be managed via the `limit` parameter; this defaults to 25, while a value of -1 removes the limit.
 
 Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/cognite/retrieve_time_series.py
 
-### Retrieve datapoints tool
+### Retrieve Datapoints Tool
 
-The `external_id` is a mandatory argument, and it value must be a single external ID or a list of multiple IDs. `start` and `end` arguments are used to filter datapoints based on the timestamp. `aggregates` and `granularity` allow for retrieving of aggregation statistics over the datapoints. `limit` can be used to limit the results, if the query is not an aggregate query.
+The Retrieve Datapoints Tool interfaces with the Cognite Python SDK to extract datapoints from one or more time series based on their `external_id`. The tool supports granular data retrieval through several key arguments:
+- `start` and `end`: Used to filter the datapoints based on specific timestamps.
+- `aggregates` and `granularity`: Allow for the retrieval of statistical aggregation (e.g., average, sum, etc.).
+- `limit`: Constrains the number of returned results, applicable only to non-aggregate queries.
 
 Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/cognite/retrieve_data_points.py
 
-### Now tool
+### Now Tool
 
 The Now Tool provides the agent with the current timestamp in [ISO 8601 format](https://en.wikipedia.org/w/index.php?title=ISO_8601&oldid=1349234218) to facilitate temporal grounding for user queries. This is essential for resolving questions that involve relative time references (e.g., "last hour" or "yesterday") based on the moment the query is submitted. Depending on the execution environment, the tool sources the timestamp either from the chatbot UI headers in REST REST:2026 mode or from the local server environment when operating in Jupyter mode.
 
