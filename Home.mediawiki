@@ -1,5 +1,7 @@
 Welcome to the Talk2PowerSystem wiki!
 
+<img width="354" height="123" alt="image" src="https://github.com/user-attachments/assets/5affe306-4b14-449c-9b58-289bedc096c3" />
+
 Talk2PowerSystem (a.k.a. CIMon) is a Statnett &times; Graphwise research project that "democratises power system analytics" 
 by enabling Natural Language Querying over electrical CIM Knowledge Graphs through SPARQL generation, 
 diagrams, time-series federation, and BIM-CIM integration.
@@ -12,7 +14,7 @@ Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of
 * [[ModelOps SchemaOps MLOps]]: lifecycle of instance data vs schema vs ML models
 * [[Wiki Editing]]: conventions for this wiki (MediaWiki vs Markdown, semantic line breaks, images)
 
-== Data and Schema (WP1) ==
+== Data and Schema ==
 
 === Datasets ===
 * [[Datasets]]: overview &mdash; Nordic44, Telemark-120, Svedala, ENTSO-E, Assets / CIM4Enterprise
@@ -20,17 +22,17 @@ Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of
 
 === CIM Schema and Ontology Stack ===
 * [[CIM Primer]]: introduction to CIM containment, voltage levels, substations, lines
-* [[CIM Semantic data]]: WP1/T1.2 &mdash; ontology stack curation, LLM-friendly subsetting, the <code>cimr:</code> inferred extension, the <code>cimd:</code> diagrams ontology, unit / currency / vendor extensions, <code>cims:pragmatics</code> LLM hints, and the instance-data loading pipeline
+* [[CIM Semantic data]]: &mdash; ontology stack curation, LLM-friendly subsetting, the <code>cimr:</code> inferred extension, the <code>cimd:</code> diagrams ontology, unit / currency / vendor extensions, <code>cims:pragmatics</code> LLM hints, and the instance-data loading pipeline
 * [[Areas and Zones]] and [[Bidding Zone]]: geographical and market areas
 * [[Named Graphs]]: named-graph layout used in GraphDB
 * [[Inference]]: <code>cim.pie</code> rules and <code>cimr:</code> shortcut predicates / property chains
 * [[Connection Questions]]: worked examples of <code>cimr:connectedThroughPart</code> connectivity
 * [[Data Checks]]: validation queries against the loaded data
 
-=== External / Non-Semantic Data (T1.3) ===
+=== External / Non-Semantic Data ===
 * [[Time Series]]: federated integration with Cognite Data Fusion via the mRID &harr; <code>external_id</code> contract
 
-== Talk2PowerSystem Chatbot (WP2) ==
+== Talk2PowerSystem Chatbot ==
 
 === Overview ===
 * [[Talk2PowerSystem Chatbot]]: agent design, tools (SPARQL, Autocomplete, N-shot, Display Graphics, Cognite, Now), history vs memory
