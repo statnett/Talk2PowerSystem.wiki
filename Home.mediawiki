@@ -2,7 +2,7 @@ Welcome to the Talk2PowerSystem wiki!
 
 Talk2PowerSystem (a.k.a. CIMon) is a Statnett &times; Graphwise research project that "democratises power system analytics" 
 by enabling Natural Language Querying over electrical CIM Knowledge Graphs through SPARQL generation, 
-diagrams, time-series federation, and BIM&ndash;CIM integration.
+diagrams, time-series federation, and BIM-CIM integration.
 
 Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of the chatbot!
 
@@ -60,7 +60,7 @@ Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of
 * [[Fine‐Tuning Experiments]]: fine-tuning experiments and findings
 * [[Local LLM fine‐tuning Blueprint]]: blueprint for fine-tuning local LLMs
 
-== BIM&ndash;CIM Integration ==
+== BIM-CIM Integration ==
 [[BIM-CIM]] addresses BIM&ndash;CIM integration around Substation data:
 * [[RSE IFC CIM Work]]
 * [[ICDD as CIM Container]]
@@ -69,6 +69,7 @@ Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of
 * [[BIM CIM Integration Requirements and Technical Design]]
 
 == Demos ==
+Question sets that we tried to work out with the bot:
 * [[Demo0]]: questions in the original proposal
 * [[Demo1]]: 5 questions before kickoff
 * [[Demo2]]: targeting 15 questions for milestone M2
