@@ -142,7 +142,7 @@ And a call for collaboration with other electrical enterprises!
   - Simplified ontologies make LLMs significantly more accurate
   - Semantic shortcuts collapse deep data hierarchies reliably
   - GeoSPARQL adds spatial context and map-based visualization
-- From Data Models to Knowledge Systems: Reasoning and Versioning in CIM. 
+- [From Data Models to Knowledge Systems: Reasoning and Versioning in CIM](https://docs.google.com/presentation/d/1FtfFdgcvEjxaVyirl8nPb3AUBuPirshI/edit). 
   Svein Harald Olsen and Vladimir Alexiev.
   [CIM User Group meeting](https://ucaiug.org/wp-content/uploads/2026/02/CIMug-Germany-Agenda-Feb-11-2026.pdf) (CIMug).
   30 Apr 2026, Cologne, Germany
