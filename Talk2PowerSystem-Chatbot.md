@@ -51,14 +51,6 @@ Within the CIM ontology, approximately 61% of instances inherit from cim:Ident`i
 
 Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/autocomplete_search_tool.py
 
-### Display Graphics tool
-
-Currently, the chatbot can display [the static pre-generated PowSyBl electrical diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Electrical-Diagrams) and [embedded GraphDB Visual Graph diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Visual-Graph).
-
-The tool returns [content and artifact](https://reference.langchain.com/python/langchain/tools/#langchain.tools.BaseTool.response_format). The content describes the diagram using text, which includes the diagram name and optionally the description, the diagram kind and the node IRI (in case of saved GraphDB configurations). The artifact describes the diagram to be rendered including the link to it. If the diagram format is different from the known ones ("image/svg+xml" for PowSyBl and "text/html" for Visual Graph), the content is "Found a diagram with unknown format {format}. Can't render it!" and the artifact is None. In case the diagram doesn't exist, the content is "No diagram found" and the artifact is None.
-
-Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/graphics_tool.py
-
 ### Sample SPARQL queries (or N-Shot) tool
 
 This tool is like a cheat sheet for the LLM agent and helps it to write SPARQL queries. In the future it can be extended to support other sample queries like ones to Cognite.
@@ -109,7 +101,17 @@ The source code of the tool is [here](https://github.com/Ontotext-AD/ttyg-langgr
 
 One should refer to the [Evaluation Results Wiki Page](https://github.com/statnett/Talk2PowerSystem/wiki/Evaluation-Results). Detailed error analysis for the second iteration are in [this issue](https://github.com/statnett/Talk2PowerSystem_PM/issues/228).
 
-### Retrieve Time Series Tool
+### Display Graphics tool
+
+Currently, the chatbot can display [the static pre-generated PowSyBl electrical diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Electrical-Diagrams) and [embedded GraphDB Visual Graph diagrams](https://github.com/statnett/Talk2PowerSystem/wiki/Visual-Graph).
+
+The tool returns [content and artifact](https://reference.langchain.com/python/langchain/tools/#langchain.tools.BaseTool.response_format). The content describes the diagram using text, which includes the diagram name and optionally the description, the diagram kind and the node IRI (in case of saved GraphDB configurations). The artifact describes the diagram to be rendered including the link to it. If the diagram format is different from the known ones ("image/svg+xml" for PowSyBl and "text/html" for Visual Graph), the content is "Found a diagram with unknown format {format}. Can't render it!" and the artifact is None. In case the diagram doesn't exist, the content is "No diagram found" and the artifact is None.
+
+Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/graphics_tool.py
+
+### Cognite Query Tools
+
+#### Retrieve Time Series Tool
 
 The Retrieve Time Series Tool utilizes the Cognite Python SDK to bridge the gap between the knowledge graph and the telemetry platform. Its primary purpose is to facilitate the mapping, performed by the LLM agent, of the mRIDs associated with analog measurements (`cim:Analog`) to their corresponding Cognite `external_id`. This mapping is essential, as the `external_id` is the required identifier for fetching specific datapoints from the Cognite platform.
 
@@ -117,7 +119,7 @@ The tool retrieves time series having metadata "RNDP_mrid" field. It also accept
 
 Source code: https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/tools/cognite/retrieve_time_series.py
 
-### Retrieve Datapoints Tool
+#### Retrieve Datapoints Tool
 
 The Retrieve Datapoints Tool interfaces with the Cognite Python SDK to extract datapoints from one or more time series based on their `external_id`. The tool supports granular data retrieval through several key arguments:
 - `start` and `end`: Used to filter the datapoints based on specific timestamps.
