@@ -4,9 +4,9 @@ Talk2PowerSystem (a.k.a. CIMon) is a Statnett &times; Graphwise research project
 by enabling Natural Language Querying over electrical CIM Knowledge Graphs through SPARQL generation, 
 diagrams, time-series federation, and BIM&ndash;CIM integration.
 
-Got to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of the chatbot!
+Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of the chatbot!
 
-Read [[Project Description (Short)]] for the mission and high-level outcomes.
+Read [[Project Description (Short)]] for the mission and high-level outcomes!
 
 == Project ==
 * [[Project Description (Short)]]: mission, goals, expected benefits, TRL, timeline
