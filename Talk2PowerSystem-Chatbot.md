@@ -38,7 +38,7 @@ To mitigate common LLM failures, such as namespace hallucination or syntax error
 
 Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/sparql_query_tool.py
 
-### Autocomplete search tool
+### Autocomplete Search Tool
 
 The Autocomplete Search Tool enables the agent to resolve mentions of named entities to their corresponding IRIs. This component facilitates entity linking by interfacing with the GraphDB Autocomplete index, allowing the agent to perform targeted searches based on entity labels and class types. 
 
@@ -51,55 +51,25 @@ Within the CIM ontology, approximately 61% of instances inherit from cim:Ident`i
 
 Source code: https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/autocomplete_search_tool.py
 
-### Sample SPARQL queries (or N-Shot) tool
+### N-Shot Tool
 
-This tool is like a cheat sheet for the LLM agent and helps it to write SPARQL queries. In the future it can be extended to support other sample queries like ones to Cognite.
+The N-Shot Tool provides the LLM agent with dynamically retrieved SPARQL query examples to improve generation accuracy. Rather than including a static set of examples in the system prompt, which consumes valuable context window space and may include irrelevant patterns, this tool fetches only the most semantically similar question-query pairs from the Q&A dataset at runtime. This modular approach ensures the agent receives relevant examples without exceeding token limits. The tool's architecture is designed for extensibility; while currently focused on SPARQL, the same retrieval mechanism can be applied to other domain-specific queries, such as Cognite queries.
 
-Instead of providing a limited number of sample SPARQL queries in the agent prompt, given a specific user question at run time, the agent is able to fetch similar questions and their corresponding SPARQL queries from the Q&A dataset.
+To increase the retrieval accuracy and the generalization of the examples, the tool utilizes a parametrization strategy. Natural language questions are stripped of specific entities and literal values, and are replaced by placeholders. For instance, the question:
 
-##### Tool arguments and output
+`Which linear shunt compensators in HALDEN have a susceptance per section value of -0.0055238095?`
 
-* Arguments
-  * Query: A natural language question
-  * Limit: limit the results, defaults to 5
-  * Score: filter the results by similarity score, defaults to 0
-* Tool output: Pairs of similar questions and their corresponding SPARQL queries from the Q&A dataset
+is transformed into the parametrized form:
 
-###### Parametrization
+`Which linear shunt compensators in <<<0, cim:Substation>>> have a susceptance per section value of <<<float>>>?`
 
-* Question: “Which linear shunt compensators in HALDEN have a susceptance per section value of -0.0055238095?”
-* Same question with different “parameters”: “Which linear shunt compensators in SYLLING have a susceptance per section value of -2.8345E-06?”
-* Parametrized question: “Which linear shunt compensators in <<<0, cim:Substation\>>> have a susceptance per section value of <<<float\>>>?”
+At runtime, the agent is instructed to parametrize the user's input before calling the tool. This ensures that the vector search is based on the logical structure of the query rather than specific instances. Furthermore, the agent is prompted to include class hierarchy information in the search, acknowledging that SPARQL patterns for a class `C` are inherently applicable to its subclasses.
 
-##### Tool arguments and output*
+The Q&A dataset is partitioned into `train`, `dev`, and `test` splits. The paraphrases from `train` and `dev` are serialized as RDF (using [this code]( https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/qa_dataset/qa_dataset2rdf.py)), and loaded in GraphDB. These paraphrases are indexed into [Weaviate](https://weaviate.io/) vector store using [the ChatGPT Retrieval GraphDB Connector](https://graphdb.ontotext.com/documentation/11.3/retrieval-graphdb-connector.html) (with [this connector configuration](https://github.com/statnett/Talk2PowerSystem/blob/main/qa-dataset-ontology-schema/connector.rq)). 
 
-* Arguments
-  * Query: A **parametrized** question
-  * Limit: limit the results, defaults to 5
-  * Score: filter the results by similarity score, defaults to 0
-* Tool output: Pairs of similar **parametrized** questions and their corresponding SPARQL queries from the Q&A dataset
+While the original [ChatGPT Retrieval Plugin](https://github.com/openai/chatgpt-retrieval-plugin) has been deprecated, the system utilizes a custom Graphwise implementation that supports open-source LLM embedding models. The tool's retrieval logic supports configurable parameters, including a \textit{limit} (defaulting to 5) and a \textit{similarity score} threshold to ensure only high-confidence examples are provided to the LLM agent.
 
-At runtime the agent is responsible for parameterizing the users’ questions. This is part of the prompt:
-```
-… 4. Retrieve sample SPARQL queries:
- Given a specific user question you must always use the `sample_sparql_queries` tool, which will return similar questions and their corresponding SPARQL queries, which you must use for guidance.
-Retrieve at least 10 similar questions. You must replace in the given user question:
-- the identified named entities form the previous step with their corresponding classes without the prefix.
-  Since an entity can belong to multiple classes, you must replace it with all of its classes from the hierarchy without the prefixes, separated with | and wrapped in brackets <<<>>>.
-  For example, `<<<Substation|EquipmentContainer|ConnectivityNodeContainer|PowerSystemResource|IdentifiedObject>>>`
-- dates and numbers in the question must also be replaced with a placeholder, like <<<float>>>, <<<integer>>>, <<<date>>>, etc. …
-```
-We hint the agent to add the class hierarchy, because sample questions for class C are applicable for its sub-classes as well.
-
-##### Implementation
-
-The templates from the Q&A dataset are split into train, dev and test. 
-The paraphrases of the templates from the train and dev splits are serialized as RDF using [this code]( https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/src/talk2powersystemllm/qa_dataset/qa_dataset2rdf.py). Sample RDF can be found [here](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/evaluation_results/version_2/qa_dataset.ttl). The RDF is loaded into a dedicated GraphDB repository (qa_dataset). The ontology schema is [here](https://github.com/statnett/Talk2PowerSystem/blob/main/qa-dataset-ontology-schema/ontology.trig). We index the paraphrases into a vector store ([Weaviate](https://weaviate.io/)) using [GraphDB Retrieval Connector plugin](https://graphdb.ontotext.com/documentation/11.3/retrieval-graphdb-connector.html) with [this connector configuration](https://github.com/statnett/Talk2PowerSystem/blob/main/qa-dataset-ontology-schema/connector.rq). [ChatGPT Retrieval Plugin](https://github.com/openai/chatgpt-retrieval-plugin) is deprecated, but Graphwise has custom implementation supporting open-source LLMs for the embeddings.
-The source code of the tool is [here](https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/retrieval_query_tool.py), example configuration is given [here](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/config/dev%2Bretrieval.yaml#L25).
-
-##### Evaluation results and error analysis
-
-One should refer to the [Evaluation Results Wiki Page](https://github.com/statnett/Talk2PowerSystem/wiki/Evaluation-Results). Detailed error analysis for the second iteration are in [this issue](https://github.com/statnett/Talk2PowerSystem_PM/issues/228).
+The source code of the tool is [here](https://github.com/Ontotext-AD/ttyg-langgraph/blob/main/ttyg/tools/graphdb_tools/retrieval_query_tool.py), example configuration is given [here](https://github.com/statnett/Talk2PowerSystem_LLM/blob/main/config/dev%2Bretrieval.yaml#L24).
 
 ### Display Graphics tool
 
@@ -111,7 +81,7 @@ The tool has the following arguments:
 - `diagram_iri` - for PowSyBl SVG electrical diagrams or Saved GraphDB Visual Graphs
 - `diagram_configuration_iri` and `node_iri` - for advanced GraphDB Visual Graph configurations
 
-It uses the following SPARQL template for fetch the data from the knowledge graph:
+It uses the following SPARQL template to fetch the data from the knowledge graph:
 
 ```
 PREFIX dct: <http://purl.org/dc/terms/>
