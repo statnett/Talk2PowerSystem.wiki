@@ -90,10 +90,10 @@ And a call for collaboration with other electrical enterprises!
 
 ### Aug 2025
 - Mid-term Project Public Webinars. Below are links to presentations, and we’re working on publishing the recordings and transcripts as well.
-  * [CIM Fundamentals](https://drive.google.com/file/d/1MJvHWVRvSYKkepudh9Eh2uHAiG661naY/view). Svein Olsen. Oslo, Norway, 21 Aug 2025. 66 slides
-  * [Knowledge Graph and LLM Fundamentals](https://docs.google.com/presentation/d/1UmLg_3GXuTtUw1hGMiUJ1_EJP9MLu2zOHeCO8Di7Ukc/edit). Arkadiusz Chadzynsky, Vladimir Alexiev, Helmut Nagy. Manchester, Sofia, Vienna, 21 Aug 2025. 74 slides
-  * [Talk2PowerSystem Executive Summary](https://docs.google.com/presentation/d/1vk1yMV4CZfip0dKOFxKZbtlaxgAZ_WCIhj9_gkGHleo/edit). Andreas Kimsas. Oslo, Norway, 25 Aug 2025. 14 slides
-  * [Talk2PowerSystem Detailed Project Presentation](https://docs.google.com/presentation/d/1b5tH1rLoiTrKaZ2BrSIEO-7a71nr4CWb1HO49A3jtTI/edit). Vladimir Alexiev, Andrey Tagarev, Nikola Tulechki, Arkadiusz Chadzynski. Sofia, Bulgaria, 21 Aug 2025. 100 slides
+  - [IEC CIM Fundamentals](https://drive.google.com/file/d/1MJvHWVRvSYKkepudh9Eh2uHAiG661naY/view). Svein Olsen. Oslo, Norway, 21 Aug 2025. 66 slides. [Recording](https://drive.google.com/open?id=1gKLqgz77i-oZEwfmOAK_zlo6Nn1bLvlH)
+  - [Knowledge Graph and LLM Fundamentals](https://docs.google.com/presentation/d/1UmLg_3GXuTtUw1hGMiUJ1_EJP9MLu2zOHeCO8Di7Ukc/edit). Arkadiusz Chadzynsky, Vladimir Alexiev, Helmut Nagy. Manchester, Sofia, Vienna, 21 Aug 2025. 74 slides. [Recording](https://drive.google.com/open?id=19GWW8lbu-KjMFHGAgpzn-pEZqsW3oYJ5)
+  - [Talk2PowerSystem Executive Summary](https://docs.google.com/presentation/d/1vk1yMV4CZfip0dKOFxKZbtlaxgAZ_WCIhj9_gkGHleo/edit). Andreas Kimsas. Oslo, Norway, 25 Aug 2025. 14 slides. [Recording](https://drive.google.com/open?id=1vXM5qy4k6e7AawjhZEUpThVD8TfTALfg)
+  - [Talk2PowerSystem Detailed Project Presentation](https://docs.google.com/presentation/d/1b5tH1rLoiTrKaZ2BrSIEO-7a71nr4CWb1HO49A3jtTI/edit). Vladimir Alexiev, Andrey Tagarev, Nikola Tulechki, Arkadiusz Chadzynski. Sofia, Bulgaria, 21 Aug 2025. 100 slides. [Recording](https://drive.google.com/open?id=1EKLWpEPPqw7WHTs7mLfQDxWvl2sLu9xQ)
 - [Efficient Discovery of Identifiers with the Autocomplete Tool in Graphwise GraphDB](https://graphwise.ai/blog/efficient-discovery-of-identifiers-with-the-autocomplete-tool-in-graphwise-graphdb/).
   Graphwise blog post. Andrey Tagarev, 29 Aug 2025. 
   This tool was pioneered by the Talk2PowerSystem project and is now part of GraphDB’s "Talk to Your Graph" toolbox.
