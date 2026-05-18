@@ -40,7 +40,7 @@ Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of
 * [[Components-Healthcheck-Corrective Actions]]: operational monitoring and recovery
 * [[Chatbot Backend Application and Chatbot UI Application]]: backend &amp; UI implementation details
 
-=== KGQA Corpus and Code Generation ===
+=== KGQA Corpus Generation ===
 * [[KGQA Corpus Generation]]: how the Q&amp;A corpus is built
 ** [[Manual Templates for Questions]]: question templates used for generation
 * [[Code Generation]]: generating code (e.g. <code>pandas</code> / <code>PowerPanda</code>) from CIM
