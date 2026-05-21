@@ -20,13 +20,12 @@
     - [Results](#results-1)
     - [Error analysis](#error-analysis)
 - [User-identified Bad Conversations](#user-identified-bad-conversations)
-    - [Log of frustrating conversations](#log-of-frustrating-conversations)
-        - [Inability to generalize knowledge about switches](#inability-to-generalize-knowledge-about-switches)
-        - [Couldn't count transformers in substation](#couldnt-count-transformers-in-substation)
-        - [Obtain rated currents and nominal voltage for a given Substation](#obtain-rated-currents-and-nominal-voltage-for-a-given-substation)
-        - [Fails to use inferred properties when helpful/required](#fails-to-use-inferred-properties-when-helpfulrequired)
-        - [Nearly perfect conversation](#nearly-perfect-conversation)
-        - [Synchronous machines and generating units](#synchronous-machines-and-generating-units)
+    - [Inability to generalize knowledge about switches](#inability-to-generalize-knowledge-about-switches)
+    - [Couldn't count transformers in substation](#couldnt-count-transformers-in-substation)
+    - [Obtain rated currents and nominal voltage for a given Substation](#obtain-rated-currents-and-nominal-voltage-for-a-given-substation)
+    - [Fails to use inferred properties when helpful/required](#fails-to-use-inferred-properties-when-helpfulrequired)
+    - [Nearly perfect conversation](#nearly-perfect-conversation)
+    - [Synchronous machines and generating units](#synchronous-machines-and-generating-units)
 
 <!-- markdown-toc end -->
 
@@ -693,17 +692,16 @@ Task to address issues:
 
 This is a section dedicated to analyzing user-reported complaints about chatbot behavior. This is a more free-form and informal evaluation of its quality and user frustrations. Initially, we start by analyzing a log of conversations reported mostly by Vlado and Svein.
 
-## Log of frustrating conversations
-This is an analysis of the user identified bad conversation as of the end of October 2025 as available in [#171](https://github.com/statnett/Talk2PowerSystem_PM/issues/171). We analyze each conversation reported there independently.
+User-identified bad conversations as of the end of October 2025 is available in [#171](https://github.com/statnett/Talk2PowerSystem_PM/issues/171). We analyze separately each reported conversation.
 
-### Inability to generalize knowledge about switches
+## Inability to generalize knowledge about switches
 Question 1: Give me 5 switches that are normally closed
 Question 2: all such switches in Kristiansand
 Reported by: Vlado
 Replicated by: Andrey
 Cause of error: The agent doesn't make the correct connection between Switch and Substation. Specifically, after it successfully identifies the URI of the Substation correctly, it attempts to collects the requested list of cim:Switch with the following query:
 
-```sql
+```sparql
 PREFIX cim: <https://cim.ucaiug.io/ns#> 
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> 
 SELECT ?switch ?name WHERE {
@@ -718,7 +716,7 @@ Specifically, here we see the agent attempt `cim:Equipment.EquipmentContainer` t
 
 Next steps: Our analysis of M3 failure of the GPT-4.1 model already identified this issue. A task to address it has been created and planned for this Milestone: [#241 Improve chatbot understanding of inferred properties](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
 
-### Couldn't count transformers in substation
+## Couldn't count transformers in substation
 Question: tell me if there are substations with more than 1 transformer in them?
 Reported by: Nikola
 Replicated by: Andrey
@@ -750,7 +748,7 @@ This is slightly different from the one reported by Nikola but very much in the 
 
 Next Steps: Vlado recommends the good way to approach this is for the agent to use the inferred `cimr:hasPartTransitive` property. Reminding the agent about this inferred property allowed it to immediately fix its mistake in both error runs. A task to address it has been created and planned for this Milestone: [#241 Improve chatbot understanding of inferred properties](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
 
-### Obtain rated currents and nominal voltage for a given Substation
+## Obtain rated currents and nominal voltage for a given Substation
 Question: Give me the sum of all rated currents in KRISTIAN300ST1, number of equipment items and nominal voltage
 Reported by: Arkadiusz
 Replicated by: Andrey
@@ -758,7 +756,7 @@ Cause of Error: Could not replicate the error- the agent collected information i
 
 Next Steps: Keep in mind and test again later?
 
-### Fails to use inferred properties when helpful/required
+## Fails to use inferred properties when helpful/required
 Question: Which substations are connected to ARENDAL, by which lines?
 Reported by: Vlado
 Replicated by: Andrey
@@ -767,7 +765,7 @@ Cause of Error: We have examined this problem in detail and confirmed the genera
 Next Steps: A task to address it has been created and planned for this Milestone: [#241 Improve chatbot understanding of inferred properties](https://github.com/statnett/Talk2PowerSystem_PM/issues/241) 
 
 
-### Nearly perfect conversation
+## Nearly perfect conversation
 Question 1: list power plants with their production capacity
 Question 2: sum up capacity per region
 Question 3: breakdown by plant 
@@ -792,13 +790,10 @@ KRISTIANG1 to KRISTIANG4: 1,050 MW each
 ``` 
 
 
-### Synchronous machines and generating units
+## Synchronous machines and generating units
 Question: Which synchronous machines (and their associated generating units) are in NO1, what are their statuses and electrical values, and what market/scheduling metadata (limits, codes, grouping, type, and aFRR prequalification) are associated with them?
 Reported by: Andy and Vlado
 Replicated by: Andrey
 Cause of Error: This is one of the cimSparql queries. As noted in the log itself and confirmed by me now, the agent successfully manages to answer this very complicated multi-step query. Vlado identified a variation of the question that introduces an error- something to do with error dispatchable units?
 
-Next Steps: Vlado is working on a task [#131 Fix CimSparql queries/questions to correspond to our sample data](https://github.com/statnett/Talk2PowerSystem_PM/issues/131) that will improve our understanding of how the data we have in Nordic 44 corresponds to the questions in cimSparql. Next steps are to build a dataset that tests the chatbot on an appropriate adaptation of the cimSparql questions so we can get a more formal assessment.
-
-
-
+Next Steps: working on a task [#131 Fix CimSparql queries/questions to correspond to our sample data](https://github.com/statnett/Talk2PowerSystem_PM/issues/131) that will improve our understanding of how the data we have in Nordic 44 corresponds to the questions in cimSparql. Next steps are to build a dataset that tests the chatbot on an appropriate adaptation of the cimSparql questions so we can get a more formal assessment.
