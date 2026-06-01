@@ -15,10 +15,34 @@ They are important to ensure the impact and sustainability of the development ef
 This is a living document that will evolve with the project.
 It tracks ideas and actions, organized around a Timeline of monthly activities:
 
-- **Actual**: We provide as much information as possible (links to call for papers, presentation, recording, etc) 
+- **Actual**: We provide as much information as possible (links to call for papers, presentation, recording, etc)
 - **Planned**: Clearly marked TODO; the timing of future activities can change multiple times
 
 [Exploitation and Sustainability](https://github.com/statnett/Talk2PowerSystem_PM/wiki/Exploitation) are covered in a separate confidential document.
+
+### Call for Collaboration
+
+Statnett and Graphwise are looking for collaboration with other electrical enterprises!
+We can adapt the CIMon chatbot for your needs, 
+and develop it further together by 
+expanding the Q&A dataset, adding more tools, and training it on more electrical ontologies.
+
+<img src="img/Join-Talk2PowerSystem-NO.png" width="250"/>
+<img src="img/Join-Talk2PowerSystem-FR.png" width="250"/>
+<img src="img/Join-Talk2PowerSystem-CH.png" width="250"/>
+<img src="img/Join-Talk2PowerSystem-US.png" width="250"/>
+
+### Project Materials
+
+* [Graphwise: Semantic Digital Twins Use Case](https://graphwise.ai/semantic-digital-twins/)
+* [CIMon Chatbot](https://cim.ontotext.com/chat/): ask your own questions. See technical details in the "Components" page
+* [Talk2PowerSystem Promo Video](https://graphwise.ai/demo-area/talk-to-power-system/): explanation/motivation video
+* [CIMon Demo Video](https://drive.google.com/open?id=1WW6GAogHFPuIL9LTkQ--FegPXgXTPyRg&usp=drive_fs): actual interaction with the bot (narration in the final webinar, see bottom of this page)
+* [CIM GraphDB repository](https://cim.ontotext.com/graphdb/?repositoryId=cim) (semantic database) with public data (Nordic44 for TSO and Telemark120 for DSO)
+* [Talk2PowerSystem Project wiki](https://github.com/statnett/Talk2PowerSystem/wiki/) including:
+  * [Repositories related to the project](https://github.com/statnett/Talk2PowerSystem/wiki/Related-Repositories)
+  * [KGQA Corpus Generation](https://github.com/statnett/Talk2PowerSystem/wiki/KGQA-Corpus-Generation)
+  * [Evaluation Results](https://github.com/statnett/Talk2PowerSystem/wiki/Evaluation-Results)
 
 ## Dissemination
 
@@ -31,7 +55,7 @@ Scientific contributions:
   Draft (work in progress), Apr 2026.
   <!-- Abstract: This article presents a method for aligning the high-voltage electrical Common Information Model (CIM) with Building Information Modelling (BIM) stan- dards using the buildingSMART Data Dictionary (bSDD) for the purpose of constructing complex, interoperable, and multi domain digital twins. We de- veloped transformations of CIM ontology classes and properties to bSDD using SPARQL to match this dictionary format and address the problem of lack- ing standardised semantics for high-voltage electrical systems in BIM. Rele- vant transformations are coordinated within the Python utility responsible for data retrieval, deduplication, and unit of measure mappings via REST APIs. Transformation of CIM form UML to Resource Description Framework Schema (RDFS) and Ontology Web Language (OWL) was a prerequisite to transforma- tions of CIM to bSDD allowing us to publish the dictionary on the buildingSMART portal and, in this way, make it available to use within BIM software without altering both standards. Described methodology adheres to the Find- able, Accessible, Interoperable, and Reusable data principles, ensuring lifecycle- consistent data across heterogeneous applications and standards that otherwise would remain siloed within the respective domains or require replication and duplication. -->
 
-## Communication 
+## Communication
 
 Participation in events, and blog posts about the project (we planned quarterly posts, but the frequency is significantly greater).
 - TODO: Post more blogs from the series on GraphDB TTYG by Graphwise partners
@@ -52,9 +76,9 @@ Participation in events, and blog posts about the project (we planned quarterly 
 
 - [Statnett-LLM project: Talk2PowerSystem](https://docs.google.com/presentation/d/1VX6ea3uqqj7jint_H7dBcJrYWqyqBio4-RVam4tozEY/edit). Vladimir Alexiev and Neli Hateva. Graphwise LastFriday meeting, 25 Apr 2025
   * Abstract: Electricity is one of the early domains to use semantic technologies (starting in the 1990s). The IEC electrical CIM and ENTSO-E CGMES are comprehensive UML models of the electrical enterprise, from which RDFS/OWL ontologies and SHACL shapes are derived. They are the foundation of managing the electrical grid (Transmission System Operators), distribution (Distribution System Operators) and markets.
-  Statnett is the Norwegian TSO and a leader in applying and extending CIM/CGMES. They have been using GraphDB (and we have been working on electricity) for about 5 years. 
+  Statnett is the Norwegian TSO and a leader in applying and extending CIM/CGMES. They have been using GraphDB (and we have been working on electricity) for about 5 years.
   The Talk2PowerSystem project aims to "democratise power system analytics" by enabling Natural Language Querying (NLQ) over electrical KGs through SPARQL (and later GraphQL) generation, and related use cases such as integration with their enterprise systems, time-series processing, code generation for power system analytics libraries, etc. We are creating a comprehensive Q&A dataset for electricity, and will likely store it in RDF (e.g. by extending the QADO ontology). We are currently working with OpenAI models, but also plan to work with local LLMs, and perhaps train an Electricity-specific model.
-  The project started in Feb 2025 and will continue until Mar 2026. Significant dissemination is planned (blogs but also research papers). We hope to continue it with large-scale EU funded projects, and extend it in other electrical enterprises, such as the Swedish TSO and EDF (largest French producer). 
+  The project started in Feb 2025 and will continue until Mar 2026. Significant dissemination is planned (blogs but also research papers). We hope to continue it with large-scale EU funded projects, and extend it in other electrical enterprises, such as the Swedish TSO and EDF (largest French producer).
 
 ### May 2025
 
@@ -68,12 +92,6 @@ Participation in events, and blog posts about the project (we planned quarterly 
 ### Jun 2025
 
 - Presentation at CIM IEC TC57 meeting, EDF R&D, Paris-Saclay, 6 June 2025. Vladimir Alexiev and Svein Harald Olsen. [Talk2PowerSystem: Democratizing power system analytics](https://docs.google.com/presentation/d/1HjuO77pSiz2NhNjVA01Iit092d3Ex9GZ4QGASFp0ZlY/edit).
-And a call for collaboration with other electrical enterprises!
-
-<img src="img/Join-Talk2PowerSystem-NO.png" width="250"/>
-<img src="img/Join-Talk2PowerSystem-FR.png" width="250"/>
-<img src="img/Join-Talk2PowerSystem-US.png" width="250"/>
-
 - [Blog: Ontology Simplification for LLM](https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Ontology-Simplification-for-LLM). Vladimir Alexiev.
 - [Practical Approach to Leveraging IoT Data in Energy Sector](https://graphwise.ai/practical-approach-to-leveraging-iot-data-energy-sector/): shares insights from Tietoevry’s collaborative experience with GraphDB and its Talk to Your Graph interface provided by Graphwise. 20 June 2025
 - [Blog: Using Semantic Reasoning to Help LLM with SPARQL Generation in Electrical CIM](https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Using-Semantic-Reasoning-to-Help-LLM-with-SPARQL-Generation-in-Electrical-CIM)
@@ -95,7 +113,7 @@ And a call for collaboration with other electrical enterprises!
   - [Talk2PowerSystem Executive Summary](https://docs.google.com/presentation/d/1vk1yMV4CZfip0dKOFxKZbtlaxgAZ_WCIhj9_gkGHleo/edit). Andreas Kimsas. Oslo, Norway, 25 Aug 2025. 14 slides. [Recording](https://drive.google.com/open?id=1vXM5qy4k6e7AawjhZEUpThVD8TfTALfg)
   - [Talk2PowerSystem Detailed Project Presentation](https://docs.google.com/presentation/d/1b5tH1rLoiTrKaZ2BrSIEO-7a71nr4CWb1HO49A3jtTI/edit). Vladimir Alexiev, Andrey Tagarev, Nikola Tulechki, Arkadiusz Chadzynski. Sofia, Bulgaria, 21 Aug 2025. 100 slides. [Recording](https://drive.google.com/open?id=1EKLWpEPPqw7WHTs7mLfQDxWvl2sLu9xQ)
 - [Efficient Discovery of Identifiers with the Autocomplete Tool in Graphwise GraphDB](https://graphwise.ai/blog/efficient-discovery-of-identifiers-with-the-autocomplete-tool-in-graphwise-graphdb/).
-  Graphwise blog post. Andrey Tagarev, 29 Aug 2025. 
+  Graphwise blog post. Andrey Tagarev, 29 Aug 2025.
   This tool was pioneered by the Talk2PowerSystem project and is now part of GraphDB’s "Talk to Your Graph" toolbox.
 - [Tilpasser kraftsystemdata for å kunne bruke naturlig språk i KI-agentene](https://www.europower.no/digitalisering/tilpasser-kraftsystemdata-for-a-kunne-bruke-naturlig-sprak-i-ki-agentene/2-1-1865369). Europower.no interview, Andreas Kimsas. 30 Aug 2025.
   This is a Norwegian newspaper for the power industry, and most companies in the industry subscribe to it.
@@ -108,8 +126,8 @@ And a call for collaboration with other electrical enterprises!
 
 - [Talk2PowerSystem presentation](https://docs.google.com/presentation/d/1ktXSCo3akYUnZH2ZKGs8CfpmnMWYtnui) at [Digitization in the Automation Domain](https://nfea.no/arrangementer/digitalization-in-the-automation-domain-2025/).
   Svein Olsen. Oslo, Norway, 22-23 Oct 2025.
-- [Talk2PowerSystem: Power System data to the people](https://drive.google.com/open?id=1rrd53d9tnDKiVxW6q_fyDrVX9NumX_Ec&usp). 
-  Machine Learning Forum (ML-Forum).  Olav Westeng Alstad and Andreas Kimsas, Trondheim, Norway, 22 Oct 2025.  
+- [Talk2PowerSystem: Power System data to the people](https://drive.google.com/open?id=1rrd53d9tnDKiVxW6q_fyDrVX9NumX_Ec&usp).
+  Machine Learning Forum (ML-Forum).  Olav Westeng Alstad and Andreas Kimsas, Trondheim, Norway, 22 Oct 2025.
 - [Blog: Using Double Optional to Select Preferred Value in SPARQL](https://github.com/statnett/Talk2PowerSystem/wiki/Blog-Using-Double-Optional-to-Select-Preferred-Value-in-SPARQL).
   Vladimir Alexiev, 29 Oct 2025
 - Presented at NorwAI initiative (Statnett is a member: its representative is from the Data Science department. Contact: Till Lech from SINTEF (NorwAI innovation manager)
@@ -121,17 +139,17 @@ And a call for collaboration with other electrical enterprises!
 ### Feb 2026
 
 - Demo of CIMon chatbot, [NATO Innovation Continuum](https://www.act.nato.int/activities/innovation-continuum/) Spark event. Nikola Tulechki. GATE Big Data Institute (Sofia), 24 Feb 2026.
-  Generated organic interest with 100 defence IT people because the chatbot works on critical infrastructure data, and because of the complexity of the data. 
+  Generated organic interest with 100 defence IT people because the chatbot works on critical infrastructure data, and because of the complexity of the data.
 
 ### Mar 2026
 - [Talk2PowerSystem: democratizing the use of power system models](https://drive.google.com/file/d/14_ki2koPHQJdWrfQHQp6aEM3ShvkfbpC/view): How Statnett can use natural language in AI agents]. Andreas Kimsas.
-  [The Power Industry AI Conference](https://ki.europower.no/) (in Norwegian). 17 March 2026, Vulkan Arena, Oslo 
+  [The Power Industry AI Conference](https://ki.europower.no/) (in Norwegian). 17 March 2026, Vulkan Arena, Oslo
 - [Implementing Large Language Models to Empower Operators to Understand Complex Scenarios and Make Trusted Decisions](https://docs.google.com/presentation/d/1NyC7Q7gflezKSJbeobbVwdHf6g1xOsc6):
   Talk2PowerSystem: Knowledge Graph + CIM: Enabling Explainable Grid Intelligence.
   [Smart Grid Technical Forum](https://smartgrid-forums.com/). 25 March 2026. Svein Olsen.
-- [Talk to Power System promotion video](https://drive.google.com/file/d/1iVafDTKyv5eFcPRIzMUJ_6XWKFxdRDqd/view). Innovation showcase: Semantic Digital Twins. 
+- [Talk to Power System promotion video](https://drive.google.com/file/d/1iVafDTKyv5eFcPRIzMUJ_6XWKFxdRDqd/view). Innovation showcase: Semantic Digital Twins.
   Graphwise Marketing, 20 Mar 2026
-  
+
 <img src="img/CIMon-video-EMS-control-room.png" width="900"/>
 
 ### Apr 2026
@@ -142,16 +160,31 @@ And a call for collaboration with other electrical enterprises!
   - Simplified ontologies make LLMs significantly more accurate
   - Semantic shortcuts collapse deep data hierarchies reliably
   - GeoSPARQL adds spatial context and map-based visualization
-- [From Data Models to Knowledge Systems: Reasoning and Versioning in CIM](https://docs.google.com/presentation/d/1FtfFdgcvEjxaVyirl8nPb3AUBuPirshI/edit). 
+- [From Data Models to Knowledge Systems: Reasoning and Versioning in CIM](https://docs.google.com/presentation/d/1FtfFdgcvEjxaVyirl8nPb3AUBuPirshI/edit).
   Svein Harald Olsen and Vladimir Alexiev.
   [CIM User Group meeting](https://ucaiug.org/wp-content/uploads/2026/02/CIMug-Germany-Agenda-Feb-11-2026.pdf) (CIMug).
   30 Apr 2026, Cologne, Germany
 
 ### May 2026
-- [Talk2PowerSystem: Democratizing Power System Analytics via Generative AI](https://graphwise.ai/event/talk2powersystem-democratizing-power-system-analytics-via-generative-ai/):
-  Talk2PowerSystem final project webinar (CIMon results). Live Demo. Expert Panel with PNNL & Siemens Energy.
-  21 May 2026, online. Speaker lineup:
+[Talk2PowerSystem: Democratizing Power System Analytics via Generative AI](https://graphwise.ai/event/talk2powersystem-democratizing-power-system-analytics-via-generative-ai/):
+Talk2PowerSystem final project webinar (CIMon results). Live Demo. Expert Panel with PNNL & Siemens Energy.
+21 May 2026, online (and available on demand).
+
+Speaker lineup:
 
 <img src="img/CIMon-final-webinar-lineup.png" width="600"/>
 
+Final Webinar:
 
+* [Talk2PowerSystem Project Introduction, CIM, Knowledge Graphs & LLMs](https://docs.google.com/presentation/d/1wPPvjVB_GWS5OrFHVAdU7U4AU26N-rLFxvOWYnunUbA?usp=drive_fs). Andreas Kimsås, Svein Harald Olsen, Vladimir Alexiev
+* [CIMon Demo Video](https://drive.google.com/open?id=1WW6GAogHFPuIL9LTkQ--FegPXgXTPyRg&usp=drive_fs). Nikola Tulechki
+* [Talk2PowerSystem Technical Deep Dive](https://docs.google.com/presentation/d/1rQ36hlN-N43hRqquaVrG3Wlf0AVeDIVTQcy02tA1m08?usp=drive_fs). Can LLMs answer complex power system questions? Vladimir Alexiev, Neli Hateva, Andrey Tagarev.
+* [CIM-based Data Agents for Interoperability](https://drive.google.com/file/d/1856fsrS2voFZ9q8nj9wD-2i4hunNdqlI/view?usp=sharing). Enabling Control Room AI Applications with CIM and Graph Databases. Alexander Anderson, PNNL
+* From FAIR to Enterprise Knowledge Graphs over a Data Mesh. Alexander Garcia-Castro, Siemens Energy (presentation and recording are not available yet)
+* [Talk2PowerSystem Final Webinar Q&A Session](https://docs.google.com/document/d/1aVrPGbxD9fJNHu1pF7-1usOZIgCQ943rg2LhAD8DmMg/edit?usp=sharing)
+* [Talk2PowerSystem Final Webinar Recording](https://graphwise.ai/event/talk2powersystem-democratizing-power-system-analytics-via-generative-ai/): available on demand after registration
+
+Background materials:
+
+* [Connecting Minds: AI Use Cases to Bridge Power Systems and Large Language Models for Practical Applications](https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-38003.pdf)  (PNNL-38003, May 2025): Compilation of 20 high-impact use cases of LLMs for planning, operations, and asset management.
+* [cim-graph](https://pypi.org/project/cim-graph/) on PyPI, [PNNL-CIM-Tools/repositories](https://github.com/orgs/PNNL-CIM-Tools/repositories): PNNL open-source repositories for working with CIM model data
