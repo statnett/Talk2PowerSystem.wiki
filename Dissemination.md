@@ -142,7 +142,7 @@ Participation in events, and blog posts about the project (we planned quarterly 
   Generated organic interest with 100 defence IT people because the chatbot works on critical infrastructure data, and because of the complexity of the data.
 
 ### Mar 2026
-- [Talk2PowerSystem: democratizing the use of power system models](https://drive.google.com/file/d/14_ki2koPHQJdWrfQHQp6aEM3ShvkfbpC/view): How Statnett can use natural language in AI agents]. Andreas Kimsas.
+- [Talk2PowerSystem: democratizing the use of power system models](https://drive.google.com/file/d/14_ki2koPHQJdWrfQHQp6aEM3ShvkfbpC/view): How Statnett can use natural language in AI agents. Andreas Kimsas.
   [The Power Industry AI Conference](https://ki.europower.no/) (in Norwegian). 17 March 2026, Vulkan Arena, Oslo
 - [Implementing Large Language Models to Empower Operators to Understand Complex Scenarios and Make Trusted Decisions](https://docs.google.com/presentation/d/1NyC7Q7gflezKSJbeobbVwdHf6g1xOsc6):
   Talk2PowerSystem: Knowledge Graph + CIM: Enabling Explainable Grid Intelligence.
@@ -162,7 +162,7 @@ Participation in events, and blog posts about the project (we planned quarterly 
   - GeoSPARQL adds spatial context and map-based visualization
 - [From Data Models to Knowledge Systems: Reasoning and Versioning in CIM](https://docs.google.com/presentation/d/1FtfFdgcvEjxaVyirl8nPb3AUBuPirshI/edit).
   Svein Harald Olsen and Vladimir Alexiev.
-  [CIM User Group meeting](https://ucaiug.org/wp-content/uploads/2026/02/CIMug-Germany-Agenda-Feb-11-2026.pdf) (CIMug).
+  [CIM User Group meeting](https://ucaiug.org/past-ucaiug-events/cimug-cologne-germany-2026/) Germany (CIMug).
   30 Apr 2026, Cologne, Germany
 
 ### May 2026
