@@ -27,10 +27,10 @@ We can adapt the CIMon chatbot for your needs,
 and develop it further together by 
 expanding the Q&A dataset, adding more tools, and training it on more electrical ontologies.
 
-<img src="img/Join-Talk2PowerSystem-NO.png" width="250"/>
-<img src="img/Join-Talk2PowerSystem-FR.png" width="250"/>
-<img src="img/Join-Talk2PowerSystem-CH.png" width="250"/>
-<img src="img/Join-Talk2PowerSystem-US.png" width="250"/>
+<img src="img/Join-Talk2PowerSystem-NO.png" width="200"/>
+<img src="img/Join-Talk2PowerSystem-FR.png" width="200"/>
+<img src="img/Join-Talk2PowerSystem-CH.png" width="200"/>
+<img src="img/Join-Talk2PowerSystem-US.png" width="200"/>
 
 ### Project Materials
 
