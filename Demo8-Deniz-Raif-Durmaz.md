@@ -1,6 +1,6 @@
 Competency questions by Deniz Raif Durmaz. Power Systems Consultant, Software Developer at Siemens.
 - Linkedin blog [Reimagining the Electrical Grid: Why Your Digital Twin is a Query Problem, Not a Storage Problem](https://www.linkedin.com/pulse/reimagining-electrical-grid-why-your-digital-twin-query-durmaz-wbhlf/), 31 May 2026. Also see Discussion.
-- [CIM Query Capabilities for Digital Twin Implementation](https://gridlab.io/architecture/digital-twin/cim-query-capabilities-for-digital-twin-implementation/#cim-query-capabilities-for-digital-twin-implementation)
+- GridLab page [CIM Query Capabilities for Digital Twin Implementation](https://gridlab.io/architecture/digital-twin/cim-query-capabilities-for-digital-twin-implementation/#cim-query-capabilities-for-digital-twin-implementation)
 
 Deniz lists 7 very broad categories of questions.
 
