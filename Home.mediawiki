@@ -80,6 +80,7 @@ Question sets that we tried to work out with the bot:
 * [[Demo5 CimSparql]]: complex real-world queries used in production
 * [[Demo6 Diagrams]]: diagram competency questions
 * [[Demo7 Timeseries]]: time-series competency questions
+* [[Demo8 Deniz Raif Durmaz]]: competency questions by Deniz Raif Durmaz. Power Systems Consultant, Software Developer at Siemens
 
 == Dissemination ==
 * [[Dissemination]]: timeline of dissemination, communication, exploitation, sustainability
