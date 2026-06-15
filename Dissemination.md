@@ -177,7 +177,7 @@ Speaker lineup:
 Final Webinar:
 
 * [Talk2PowerSystem Project Introduction, CIM, Knowledge Graphs & LLMs](https://docs.google.com/presentation/d/1wPPvjVB_GWS5OrFHVAdU7U4AU26N-rLFxvOWYnunUbA?usp=drive_fs). Andreas Kimsås, Svein Harald Olsen, Vladimir Alexiev
-* [CIMon Demo Video](https://drive.google.com/open?id=1WW6GAogHFPuIL9LTkQ--FegPXgXTPyRg&usp=drive_fs). Nikola Tulechki
+* [CIMon Demo Video](https://drive.google.com/open?id=18qvktsA4cBH-KImieIsVVgdfxJwkJxpz&usp=drive_fs). Nikola Tulechki
 * [Talk2PowerSystem Technical Deep Dive](https://docs.google.com/presentation/d/1rQ36hlN-N43hRqquaVrG3Wlf0AVeDIVTQcy02tA1m08?usp=drive_fs). Can LLMs answer complex power system questions? Vladimir Alexiev, Neli Hateva, Andrey Tagarev.
 * [CIM-based Data Agents for Interoperability](https://drive.google.com/file/d/1856fsrS2voFZ9q8nj9wD-2i4hunNdqlI/view?usp=sharing). Enabling Control Room AI Applications with CIM and Graph Databases. Alexander Anderson, PNNL
 * From FAIR to Enterprise Knowledge Graphs over a Data Mesh. Alexander Garcia-Castro, Siemens Energy (presentation and recording are not available yet)
