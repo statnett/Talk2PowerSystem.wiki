@@ -37,7 +37,7 @@ expanding the Q&A dataset, adding more tools, and training it on more electrical
 * [Graphwise: Semantic Digital Twins Use Case](https://graphwise.ai/semantic-digital-twins/)
 * [CIMon Chatbot](https://cim.ontotext.com/chat/): ask your own questions. See technical details in the "Components" page
 * [Talk2PowerSystem Promo Video](https://graphwise.ai/demo-area/talk-to-power-system/): explanation/motivation video
-* [CIMon Demo Video](https://drive.google.com/open?id=1WW6GAogHFPuIL9LTkQ--FegPXgXTPyRg&usp=drive_fs): actual interaction with the bot (narration in the final webinar, see bottom of this page)
+* [CIMon Demo Video](https://drive.google.com/open?id=18qvktsA4cBH-KImieIsVVgdfxJwkJxpz&usp=drive_fs): actual interaction with the bot (with subtitles)
 * [CIM GraphDB repository](https://cim.ontotext.com/graphdb/?repositoryId=cim) (semantic database) with public data (Nordic44 for TSO and Telemark120 for DSO)
 * [Talk2PowerSystem Project wiki](https://github.com/statnett/Talk2PowerSystem/wiki/) including:
   * [Repositories related to the project](https://github.com/statnett/Talk2PowerSystem/wiki/Related-Repositories)
