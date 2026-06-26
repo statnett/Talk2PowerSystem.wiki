@@ -158,7 +158,33 @@ Besides visualization, geospatial data can also be queried and reasoned upon dir
 The relationships between geospatial objects—such as intersection and overlap—and the distance between them,
 as well as their geospatial characteristics (such as the area of a polygon), are accessible via a series of [SPARQL functions](https://graphdb.ontotext.com/documentation/11.1/geosparql-support.html).
 
-Here are some example queries that fetch all geometries which intersect the Sandefjord business and industry area. We use the magic predicate `geo:sfIntersects`,
+Here are some example queries that fetch all geometries which intersect the Sandefjord business and industry area:
+
+In this first example, we use the function `geof:sfIntersects` and fetch both geometries from the data:
+
+```sparql
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+SELECT * WHERE {
+    bind(<urn:uuid:4e51e598-8948-4c85-b151-f44ffddc5545> as ?psr1) #Sandefjord_business_and_industry_area
+    ?psr1 a geo:Feature ;
+          geo:hasGeometry ?loc1 .
+    ?loc1 a geo:Geometry;
+    geo:asWKT ?wkt1 .
+    
+    ?psr2 a geo:Feature ; 
+          geo:hasGeometry ?loc2 ;
+    	  cim:IdentifiedObject.name ?name2 .
+    ?loc2 a geo:Geometry;
+    	  geo:asWKT ?wkt2 ;
+    
+    filter(geof:sfIntersects(?wkt1,?wkt2))
+}
+``
+[see result](https://cim.ontotext.com/graphdb/sparql?repositoryId=cim&name=Unnamed+1&query=PREFIX+cim%3A+%3Chttps%3A%2F%2Fcim.ucaiug.io%2Fns%23%3E%0APREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E%0APREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E%0ASELECT+*+WHERE+%7B%0A++++bind%28%3Curn%3Auuid%3A4e51e598-8948-4c85-b151-f44ffddc5545%3E+as+%3Fpsr1%29+%23Sandefjord_business_and_industry_area%0A++++%3Fpsr1+a+geo%3AFeature+%3B%0A++++++++++geo%3AhasGeometry+%3Floc1+.%0A++++%3Floc1+a+geo%3AGeometry%3B%0A++++geo%3AasWKT+%3Fwkt1+.%0A++++%0A++++%3Fpsr2+a+geo%3AFeature+%3B+%0A++++++++++geo%3AhasGeometry+%3Floc2+%3B%0A++++%09++cim%3AIdentifiedObject.name+%3Fname2+.%0A++++%3Floc2+a+geo%3AGeometry%3B%0A++++%09++geo%3AasWKT+%3Fwkt2+%3B%0A++++%0A++++filter%28geof%3AsfIntersects%28%3Fwkt1%2C%3Fwkt2%29%29%0A%7D&infer=true&sameAs=true)
+
+In the second example, we use the magic predicate `geo:sfIntersects`,
 which relies on an underlying geospatial index, making querying large datasets efficient and possible.
 
 ```sparql
@@ -200,6 +226,27 @@ SELECT * WHERE {
 ```
 [see result](https://cim.ontotext.com/graphdb/sparql?repositoryId=cim&name=Unnamed+2&query=PREFIX+cim%3A+%3Chttps%3A%2F%2Fcim.ucaiug.io%2Fns%23%3E%0APREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E%0APREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E%0ASELECT+*+WHERE+%7B%0A++bind%28%22POLYGON%28%289.781351089477539+60.718296868537124%2C9.816219806671143+59.94741379052206%2C12.15358257293701+59.92807630232278%2C12.245099544525145+60.7278039605813%2C9.781351089477539+60.718296868537124%29%29%22%5E%5Egeo%3AwktLiteral+as+%3Fbbox%29+.%0A+++%3Fpsr+geo%3AhasGeometry+%3Fgeo+%3B+%0A++++cim%3AIdentifiedObject.name+%3Fname+.+%0A++++%3Fgeo+geo%3AasWKT+%3Fwkt+.%0A++++%3Fgeo+geo%3AsfIntersects+%3Fbbox%0A%7D&infer=true&sameAs=true)
 
+And here is a query ordering all geometries according to their distance from an arbitrary point:
+
+```sparql
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX cim: <https://cim.ucaiug.io/ns#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+SELECT * WHERE {
+  BIND("POINT(10.221405029296875 59.129453854784)"^^geo:wktLiteral as ?my_pos) #Sandefjord
+  
+  ?psr a geo:Feature ; 
+  		geo:hasGeometry ?loc ;
+        cim:IdentifiedObject.name ?wktLabel .
+  ?loc a geo:Geometry; geo:asWKT ?wkt .
+    
+  BIND(geof:distance(?my_pos, ?wkt, uom:metre) as ?distance)
+  FILTER(LANG(?wktLabel) != "no")    
+} ORDER BY ?distance
+```
+[see result](https://cim.ontotext.com/graphdb/sparql?repositoryId=cim&name=Unnamed+1&query=PREFIX+xsd%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23%3E%0APREFIX+cim%3A+%3Chttps%3A%2F%2Fcim.ucaiug.io%2Fns%23%3E%0APREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E%0APREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E%0APREFIX+uom%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Fuom%2FOGC%2F1.0%2F%3E%0ASELECT+*+WHERE+%7B%0A++BIND%28%22POINT%2810.221405029296875+59.129453854784%29%22%5E%5Egeo%3AwktLiteral+as+%3Fmy_pos%29+%23Sandefjord%0A++%0A++%3Fpsr+a+geo%3AFeature+%3B+%0A++%09%09geo%3AhasGeometry+%3Floc+%3B%0A++++++++cim%3AIdentifiedObject.name+%3FwktLabel+.%0A++%3Floc+a+geo%3AGeometry%3B+geo%3AasWKT+%3Fwkt+.%0A++++%0A++BIND%28geof%3Adistance%28%3Fmy_pos%2C+%3Fwkt%2C+uom%3Ametre%29+as+%3Fdistance%29%0A++FILTER%28LANG%28%3FwktLabel%29+%21%3D+%22no%22%29++++%0A%7D+ORDER+BY+%3Fdistance&infer=true&sameAs=true)
 
 # Integrating Third-Party Geospatial Data
 
