@@ -290,7 +290,7 @@ Apart from standard inference, we can use custom rulesets to:
 - Optimize inference rule efficiency
 
 See the [GraphDB documentation on Rules Optimizations](https://graphdb.ontotext.com/documentation/11.0/rules-optimisations.html#consider-specialized-property-constructs) for some ideas.
-We use a custom ruleset [cim_owl2-rl-optimized](https://github.com/statnett/Talk2PowerSystem/blob/main/load/resources/cim_owl2-rl-optimized.pie) that:
+We use a custom ruleset [cim.pie](https://github.com/statnett/Talk2PowerSystem/blob/main/data/cim.pie) that:
 - Is optimised to remove tautologies
 - Uses a more efficient `transitiveOver` rule 
 - Can be optimized further by using fixed-arity property chains, instead of chains represented with `rdf:List`
