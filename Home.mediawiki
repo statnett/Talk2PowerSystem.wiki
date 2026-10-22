@@ -51,10 +51,11 @@ Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of
 ** [[Visual Graph]]: embedded GraphDB Visual Graphs
 
 === Quality Evaluation ===
+* [https://github.com/Ontotext-AD/graphrag-eval Ontotext-AD/graphrag-eval]: Graphwise's open source Evaluation framework
 * [[Quality Evaluation]]: evaluation methodology
-** [[LLM and KGQA Evaluation Tools]]: frameworks and metrics
-** [[Evaluation Results]]: measured results across configurations
-** [[Evaluation Slow Query Performance]]: analysis and mitigation of slow queries
+* [[LLM and KGQA Evaluation Tools]]: frameworks and metrics
+* [[Evaluation Results]]: measured results across configurations
+* [[Evaluation Slow Query Performance]]: analysis and mitigation of slow queries
 
 === LLM Experiments and Fine-Tuning ===
 * [[Experiments]]: ad-hoc and systematic LLM experiments
