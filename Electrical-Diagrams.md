@@ -201,10 +201,9 @@ Notes:
   - Either directly through some of their parts (this is a modeling shortcut in Nordic44)
   - Or through a shared `Line`
 - We eliminate pair permutations by a filter `?psr1Name < ?psr2Name`
-- However, we want to order each pair by Longitude (the more western substation first, the more eastern substaion second).
-  This is 
-  - So we fetch the `geo:asWKT` (GeoSPARQL WKT) geometries of both substations
-  - Extract the `x1, x2` coordinates through regex `replace()` because GraphDB doesn't have the GeoSPARQL 1.1 functions `geof:minX, maxX`
+- However, we want to order each pair by Longitude (the more western substation first, the more eastern substation second):
+  - Fetch the `geo:asWKT` (GeoSPARQL WKT) geometries of both substations
+  - Extract the `x1, x2` coordinates through regex `replace()` because GraphDB 11 doesn't have the GeoSPARQL 1.1 functions `geof:minX, maxX`
   - Compute a flag `?swap`: whether the order of the two substations (which is alphabetical) needs to be swapped
 - Then we transform each `Name` to `Slug` by converting spaces to dashes
 - Generate a new URN for the Diagram object: `bind(uuid() as ?diag)`
