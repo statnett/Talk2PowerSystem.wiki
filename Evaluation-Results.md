@@ -1,6 +1,7 @@
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
+- [Evaluation iteration #3.1 (Oct 2026: GPT 5.4)](#evaluation-iteration-31-oct-2026-gpt-54)
 - [Evaluation iteration #3 (M5, April 2026: GPT 5.4)](#evaluation-iteration-3-m5-april-2026-gpt-54)
 - [Evaluation iteration #2.2 (M5, March 2026: GPT 5.2, 5.4)](#evaluation-iteration-22-m5-march-2026-gpt-52-54)
 - [Evaluation iteration #2.1 (M4, Jan 2026: GPT 5.2)](#evaluation-iteration-21-m4-jan-2026-gpt-52)
@@ -28,6 +29,24 @@
     - [Synchronous machines and generating units](#synchronous-machines-and-generating-units)
 
 <!-- markdown-toc end -->
+
+# Evaluation iteration #3.1 (Oct 2026: GPT 5.4)
+
+The KGQA dataset and ontology schema versions remain unchanged from iteration #3. The evaluation library was updated to version 6.6.1, which introduces no functional changes compared to 6.1.0. All evaluations were conducted using the N-Shot Tool. Following third-party library updates, this evaluation aims to check for any performance degradation in the results.
+
+| Model   | Micro (Dev) | Macro (Dev) | (Micro) Mean Tokens (Dev) | (Micro) Mean Time (Dev) |
+|:------- |------------:|------------:|--------------------------:|------------------------:|
+| gpt-5.4 |      0.9322 |      0.9185 |                  320275.8 |                   11.76 |
+
+| Model   |        Micro (Test) | Macro (Test) | (Micro) Mean Tokens (Test) | (Micro) Mean Time (Test) |
+|:--------|--------------------:|-------------:|---------------------------:|-------------------------:|
+| gpt-5.4 |              0.8062 |       0.7653 |                   322720.4 |                    11.97 |
+
+Evaluation results over the timeseries Q&A dataset:
+
+| Model   |   Micro |   Macro | (Micro) Mean Tokens | (Micro) Mean Time |
+|:--------|--------:|--------:|--------------------:|------------------:|
+| gpt-5.4 | 0.5833  | 0.5833  |            601809.6 |             22.64 |
 
 # Evaluation iteration #3 (M5, April 2026: GPT 5.4)
 
