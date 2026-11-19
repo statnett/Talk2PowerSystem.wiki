@@ -181,8 +181,8 @@ SELECT * WHERE {
     
     filter(geof:sfIntersects(?wkt1,?wkt2))
 }
-``
-[see result](https://cim.ontotext.com/graphdb/sparql?repositoryId=cim&name=Unnamed+1&query=PREFIX+cim%3A+%3Chttps%3A%2F%2Fcim.ucaiug.io%2Fns%23%3E%0APREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E%0APREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E%0ASELECT+*+WHERE+%7B%0A++++bind%28%3Curn%3Auuid%3A4e51e598-8948-4c85-b151-f44ffddc5545%3E+as+%3Fpsr1%29+%23Sandefjord_business_and_industry_area%0A++++%3Fpsr1+a+geo%3AFeature+%3B%0A++++++++++geo%3AhasGeometry+%3Floc1+.%0A++++%3Floc1+a+geo%3AGeometry%3B%0A++++geo%3AasWKT+%3Fwkt1+.%0A++++%0A++++%3Fpsr2+a+geo%3AFeature+%3B+%0A++++++++++geo%3AhasGeometry+%3Floc2+%3B%0A++++%09++cim%3AIdentifiedObject.name+%3Fname2+.%0A++++%3Floc2+a+geo%3AGeometry%3B%0A++++%09++geo%3AasWKT+%3Fwkt2+%3B%0A++++%0A++++filter%28geof%3AsfIntersects%28%3Fwkt1%2C%3Fwkt2%29%29%0A%7D&infer=true&sameAs=true)
+```
+[See result](https://cim.ontotext.com/graphdb/sparql?repositoryId=cim&name=Unnamed+1&query=PREFIX+cim%3A+%3Chttps%3A%2F%2Fcim.ucaiug.io%2Fns%23%3E%0APREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E%0APREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E%0ASELECT+*+WHERE+%7B%0A++++bind%28%3Curn%3Auuid%3A4e51e598-8948-4c85-b151-f44ffddc5545%3E+as+%3Fpsr1%29+%23Sandefjord_business_and_industry_area%0A++++%3Fpsr1+a+geo%3AFeature+%3B%0A++++++++++geo%3AhasGeometry+%3Floc1+.%0A++++%3Floc1+a+geo%3AGeometry%3B%0A++++geo%3AasWKT+%3Fwkt1+.%0A++++%0A++++%3Fpsr2+a+geo%3AFeature+%3B+%0A++++++++++geo%3AhasGeometry+%3Floc2+%3B%0A++++%09++cim%3AIdentifiedObject.name+%3Fname2+.%0A++++%3Floc2+a+geo%3AGeometry%3B%0A++++%09++geo%3AasWKT+%3Fwkt2+%3B%0A++++%0A++++filter%28geof%3AsfIntersects%28%3Fwkt1%2C%3Fwkt2%29%29%0A%7D&infer=true&sameAs=true)
 
 In the second example, we use the magic predicate `geo:sfIntersects`,
 which relies on an underlying geospatial index, making querying large datasets efficient and possible.
