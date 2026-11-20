@@ -269,7 +269,7 @@ PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
 PREFIX osmrel: <https://www.openstreetmap.org/relation/>
 PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
-SELECT * WHERE {
+SELECT ?psr2 ?geo2 ?name2 ?wkt2 WHERE {
   service <https://qlever.dev/api/osm-planet> {
     select ?wkt {
         ?osm osmkey:name "Viken" ;
@@ -285,7 +285,7 @@ SELECT * WHERE {
   filter(geof:sfIntersects(?wkt,?wkt2))
 }
 ```
-[see result](https://cim.ontotext.com/graphdb/sparql?repositoryId=cim&name=Unnamed+1&query=PREFIX+cim%3A+%3Chttps%3A%2F%2Fcim.ucaiug.io%2Fns%23%3E%0APREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E%0APREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E%0APREFIX+osmrel%3A+%3Chttps%3A%2F%2Fwww.openstreetmap.org%2Frelation%2F%3E%0APREFIX+osmkey%3A+%3Chttps%3A%2F%2Fwww.openstreetmap.org%2Fwiki%2FKey%3A%3E%0ASELECT+*+WHERE+%7B%0A++service+%3Chttps%3A%2F%2Fqlever.dev%2Fapi%2Fosm-planet%3E+%7B%0A++++select+%3Fwkt+%7B%0A++++++++%3Fosm+osmkey%3Aname+%22Viken%22+%3B%0A+++++++++++++osmkey%3Awas%3Aboundary+%22administrative%22+%3B%0A+++++++++++++osmkey%3Awas%3Aadmin_level+%224%22+%3B%0A+++++++++++++geo%3AhasGeometry++%3Fgeo+.%0A++++++++%3Fgeo+geo%3AasWKT+%3Fwkt+.%0A+++++%7D%0A++%7D%0A++%3Fpsr2+geo%3AhasGeometry+%3Fgeo2+%3B%0A++++++++cim%3AIdentifiedObject.name+%3Fname2+.%0A++%3Fgeo2+geo%3AasWKT+%3Fwkt2+.%0A++filter%28geof%3AsfIntersects%28%3Fwkt%2C%3Fwkt2%29%29%0A%7D&infer=true&sameAs=true)
+[see result](https://cim.ontotext.com/graphdb/sparql?repositoryId=cim&name=Unnamed+1&query=PREFIX+cim%3A+%3Chttps%3A%2F%2Fcim.ucaiug.io%2Fns%23%3E%0APREFIX+geo%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Font%2Fgeosparql%23%3E%0APREFIX+geof%3A+%3Chttp%3A%2F%2Fwww.opengis.net%2Fdef%2Ffunction%2Fgeosparql%2F%3E%0APREFIX+osmrel%3A+%3Chttps%3A%2F%2Fwww.openstreetmap.org%2Frelation%2F%3E%0APREFIX+osmkey%3A+%3Chttps%3A%2F%2Fwww.openstreetmap.org%2Fwiki%2FKey%3A%3E%0ASELECT+%3Fpsr2+%3Fgeo2+%3Fname2+%3Fwkt2+WHERE+%7B%0A++service+%3Chttps%3A%2F%2Fqlever.dev%2Fapi%2Fosm-planet%3E+%7B%0A++++select+%3Fwkt+%7B%0A++++++++%3Fosm+osmkey%3Aname+%22Viken%22+%3B%0A+++++++++++++osmkey%3Awas%3Aboundary+%22administrative%22+%3B%0A+++++++++++++osmkey%3Awas%3Aadmin_level+%224%22+%3B%0A+++++++++++++geo%3AhasGeometry++%3Fgeo+.%0A++++++++%3Fgeo+geo%3AasWKT+%3Fwkt+.%0A+++++%7D%0A++%7D%0A++%3Fpsr2+geo%3AhasGeometry+%3Fgeo2+%3B%0A++++++++cim%3AIdentifiedObject.name+%3Fname2+.%0A++%3Fgeo2+geo%3AasWKT+%3Fwkt2+.%0A++filter%28geof%3AsfIntersects%28%3Fwkt%2C%3Fwkt2%29%29%0A%7D&infer=true&sameAs=true)
 
 This query pattern can be extended to other sorts of features such as rivers and roads, and can be used not only for querying and displaying, but also to infer new information, such as:
 * Systematically adding associations with the administrative territorial hierarchy for all geolocated objects.
