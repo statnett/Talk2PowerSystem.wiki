@@ -188,3 +188,8 @@ Background materials:
 
 * [Connecting Minds: AI Use Cases to Bridge Power Systems and Large Language Models for Practical Applications](https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-38003.pdf)  (PNNL-38003, May 2025): Compilation of 20 high-impact use cases of LLMs for planning, operations, and asset management.
 * [cim-graph](https://pypi.org/project/cim-graph/) on PyPI, [PNNL-CIM-Tools/repositories](https://github.com/orgs/PNNL-CIM-Tools/repositories): PNNL open-source repositories for working with CIM model data
+
+# Sep 2026
+- [Talk2PowerSystem: A Graph-RAG AI Agent for Engineers Working with CIM Data](https://players.brightcove.net/2299575722001/experience_6aabc998809135dafc296397/share.html?videoId=6405189610112).
+  Svein Harald Olsen, Barbara Barzycka
+  Statnett TechDays, Sep 2026
