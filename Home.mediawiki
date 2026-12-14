@@ -9,8 +9,8 @@ SPARQL generation, diagram visualisation, time-series federation, and BIM-CIM in
 Go to  [https://cim.ontotext.com/chat/ cim.ontotext.com/chat] for a live demo of the chatbot!
 
 These external sites may also be of interest. They provide auto-generated documenation, but it's not so great since the project spans multiple [[Related Repositories]]:
-- https://deepwiki.com/statnett/Talk2PowerSystem: an alternative wiki
-- https://gitdiagram.com/statnett/Talk2PowerSystem: an architecture diagram of this repo
+* https://deepwiki.com/statnett/Talk2PowerSystem: an alternative wiki
+* https://gitdiagram.com/statnett/Talk2PowerSystem: an architecture diagram of this repo
 
 == Project ==
 * [[Project Description (Short)]]: mission, goals, expected benefits, TRL, timeline
